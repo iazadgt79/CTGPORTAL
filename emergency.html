@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>জরুরি হটলাইন ও নাগরিক সহায়তা — চট্টগ্রাম পোর্টাল | Emergency Directory</title>
+<meta name="description" content="চট্টগ্রাম মহানগরীর সমস্ত জরুরি হটলাইন নম্বর — পুলিশ, ফায়ার সার্ভিস, অ্যাম্বুলেন্স, হাসপাতাল, ওয়াসা, বিদ্যুৎ ও রক্তদান কেন্দ্রের ওয়ান-ট্যাপ কল ডিরেক্টরি।">
+<meta name="keywords" content="চট্টগ্রাম জরুরি হটলাইন, ৯৯৯, ফায়ার সার্ভিস আগ্রাবাদ, সিএমপি কন্ট্রোল, চমেক হাসপাতাল, অ্যাম্বুলেন্স, রক্তদান">
+<meta name="theme-color" content="#D9383A">
+<link rel="canonical" href="https://ctgportal.gov.bd/emergency.html">
+
+<!-- Favicon & Icons -->
+<link rel="icon" type="image/png" sizes="64x64" href="icons/ctg-portal-favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="512x512" href="icons/icon-512.png">
+<link rel="manifest" href="manifest.json">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ctgportal.gov.bd/emergency.html">
+<meta property="og:site_name" content="চট্টগ্রাম পোর্টাল | Chattogram Portal">
+<meta property="og:title" content="জরুরি হটলাইন ও নাগরিক সহায়তা — চট্টগ্রাম পোর্টাল">
+<meta property="og:description" content="পুলিশ, ফায়ার সার্ভিস, অ্যাম্বুলেন্স, হাসপাতাল ও ব্লাড ব্যাংকের জরুরি ডিরেক্টরি।">
+<meta property="og:image" content="icons/icon-512.png">
+<meta property="og:locale" content="bn_BD">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="জরুরি হটলাইন ও নাগরিক সহায়তা — চট্টগ্রাম পোর্টাল">
+<meta name="twitter:description" content="পুলিশ, ফায়ার সার্ভিস, অ্যাম্বুলেন্স, হাসপাতাল ও ব্লাড ব্যাংকের জরুরি ডিরেক্টরি।">
+<meta name="twitter:image" content="icons/icon-512.png">
+
+<!-- Google Fonts & Styles -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&family=Hind+Siliguri:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<!-- Schema.org JSON-LD Emergency Directory -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EmergencyService",
+  "name": "Chattogram Emergency Directory (চট্টগ্রাম জরুরি সেবা)",
+  "url": "https://ctgportal.gov.bd/emergency.html",
+  "telephone": "999",
+  "areaServed": {
+    "@type": "City",
+    "name": "Chattogram"
+  },
+  "serviceType": [
+    "Police (পুলিশ)",
+    "Fire Service (ফায়ার সার্ভিস)",
+    "Ambulance (অ্যাম্বুলেন্স)",
+    "Hospitals (হাসপাতাল)",
+    "Utility Emergencies (ওয়াসা/বিদ্যুৎ)"
+  ]
+}
+</script>
+<style>
+  .emergency-page-hero{
+    background: linear-gradient(180deg, #3A0F12 0%, #1F0A0C 60%, var(--ink-navy-deep) 100%);
+    color: #fff;
+    padding: 60px 0 45px;
+    border-bottom: 2px solid var(--emergency-red);
+  }
+  .em-hero-badge{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(217, 56, 58, 0.25);
+    color: #FFA8A8;
+    border: 1px solid var(--emergency-red);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-family: var(--mono);
+    font-size: .78rem;
+    margin-bottom: 16px;
+  }
+  .em-hero-title{
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  .em-hero-desc{
+    font-size: 1.05rem;
+    color: #E2CECF;
+    max-width: 680px;
+    font-weight: 300;
+  }
+
+  .em-search-box{
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border-radius: 30px;
+    padding: 6px 8px 6px 20px;
+    max-width: 680px;
+    margin-top: 28px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  }
+  .em-search-input{
+    flex: 1;
+    border: none;
+    outline: none;
+    font-family: var(--sans);
+    font-size: 1.02rem;
+    color: var(--ink-navy-deep);
+  }
+  .em-search-input::placeholder{
+    color: #8A9A96;
+  }
+
+  .em-filters-wrap{
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 34px 0 24px;
+  }
+  .em-filter-btn{
+    font-family: var(--sans);
+    font-size: .86rem;
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    background: var(--card-bg);
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all .2s ease;
+  }
+  .em-filter-btn:hover, .em-filter-btn.active{
+    background: var(--emergency-red);
+    color: #fff;
+    border-color: var(--emergency-red);
+  }
+
+  .back-btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: .78rem;
+    color: var(--signal-amber);
+    background: rgba(227, 168, 87, 0.12);
+    border: 1px solid rgba(227, 168, 87, 0.3);
+    padding: 6px 14px;
+    border-radius: 20px;
+    transition: all .2s;
+  }
+  .back-btn:hover{
+    background: var(--signal-amber);
+    color: var(--ink-navy-deep);
+  }
+
+  .national-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .national-card{
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--emergency-red);
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+  }
+  .national-num{
+    font-family: var(--mono);
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--emergency-red);
+    line-height: 1;
+    margin: 8px 0;
+  }
+
+  .em-category-sec{
+    margin-bottom: 48px;
+  }
+  .em-category-title{
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    border-bottom: 2px solid var(--line);
+    padding-bottom: 8px;
+  }
+</style>
+</head>
+<body data-theme="light">
+
+<!-- Header -->
+<header class="topbar">
+  <div class="topbar-inner wrap-wide" style="display:flex; align-items:center; justify-content:space-between; padding:10px 0;">
+    <div class="brand">
+      <a href="index.html" style="display:flex; align-items:center; gap:12px;" title="চট্টগ্রাম পোর্টাল হোমপেজ">
+        <img src="icons/ctg-portal-main-logo.png" alt="CTG PORTAL" class="brand-logo-img" height="42">
+        <div>
+          <div class="brand-text" style="font-size:1.15rem; color:var(--emergency-red);">জরুরি হটলাইন</div>
+          <div class="brand-sub">Emergency Directory</div>
+        </div>
+      </a>
+    </div>
+    <div class="top-actions">
+      <a href="index.html" class="back-btn">← মূল পোর্টালে ফিরুন</a>
+      <button class="theme-btn" id="themeBtn">☾ ডার্ক মোড</button>
+    </div>
+  </div>
+</header>
+
+<!-- Emergency Hero -->
+<section class="emergency-page-hero">
+  <div class="wrap">
+    <div class="em-hero-badge">🚨 চট্টগ্রাম মহানগর ও জেলা জরুরি তথ্যকেন্দ্র</div>
+    <h1 class="em-hero-title">জরুরি সেবা ও পুলিশ-ফায়ার-হাসপাতাল ডিরেক্টরি</h1>
+    <p class="em-hero-desc">যেকোনো আপদকালীন সময়ে চট্টগ্রাম মেট্রোপলিটন পুলিশ, ফায়ার সার্ভিস স্টেশন, সরকারি-বেসরকারি হাসপাতাল ও জরুরি ইউটিলিটির সাথে ১-ট্যাপে সরাসরি যোগাযোগ করুন।</p>
+    
+    <div class="em-search-box">
+      <span style="font-size:1.2rem; color:var(--emergency-red); margin-right:12px;">🔍</span>
+      <input type="text" id="emergencySearchInput" class="em-search-input" placeholder="থানা, ফায়ার স্টেশন, হাসপাতাল বা সেবা খুঁজুন... (যেমন: কোতোয়ালী, আগ্রাবাদ, চমেক, ওয়াসা)">
+    </div>
+  </div>
+</section>
+
+<!-- Filter Navigation Pills -->
+<div class="wrap">
+  <div class="em-filters-wrap">
+    <button class="em-filter-btn active" data-cat="all">সব জরুরি সেবা</button>
+    <button class="em-filter-btn" data-cat="national">🇧🇩 জাতীয় হটলাইন (999, 333)</button>
+    <button class="em-filter-btn" data-cat="disaster" style="border-color:var(--emergency-red); color:var(--emergency-red); font-weight:600;">🌪️ ঘূর্ণিঝড় ও দুর্যোগ সেল</button>
+    <button class="em-filter-btn" data-cat="police">👮 পুলিশ ও থানা (CMP)</button>
+    <button class="em-filter-btn" data-cat="fire">🚒 ফায়ার সার্ভিস স্টেশন</button>
+    <button class="em-filter-btn" data-cat="hospital">🏥 হাসপাতাল ও অ্যাম্বুলেন্স</button>
+    <button class="em-filter-btn" data-cat="utility">⚡ বিদ্যুৎ, গ্যাস ও পানি</button>
+    <button class="em-filter-btn" data-cat="blood">🩸 জরুরি রক্তদান কেন্দ্র</button>
+  </div>
+</div>
+
+<!-- Main Directory Content -->
+<div class="wrap" style="padding-bottom: 80px;">
+
+  <!-- জাতীয় হটলাইন (Top Grid) -->
+  <div class="em-category-sec" data-section="national">
+    <div class="em-category-title"><span>🇧🇩</span> জাতীয় জরুরি হেল্পলাইন (টোল-ফ্রি ২৪/৭)</div>
+    <div class="national-grid">
+      <div class="national-card">
+        <div>
+          <span class="em-badge red">জাতীয় জরুরি সেবা</span>
+          <div class="national-num">999</div>
+          <p style="font-size:.88rem; color:var(--text-soft); margin-bottom:14px;">পুলিশ, অ্যাম্বুলেন্স ও ফায়ার সার্ভিসের একক ২৪ ঘণ্টা টোল-ফ্রি কল সেবা।</p>
+        </div>
+        <div class="em-actions">
+          <a href="tel:999" class="btn-call red">📞 999 কল করুন</a>
+          <button class="btn-copy" onclick="copyNumber('999', 'জাতীয় জরুরি সেবা')">📋 কপি</button>
+        </div>
+      </div>
+
+      <div class="national-card">
+        <div>
+          <span class="em-badge">নাগরিক সেবা ও তথ্য</span>
+          <div class="national-num">333</div>
+          <p style="font-size:.88rem; color:var(--text-soft); margin-bottom:14px;">সরকারি সেবা, সামাজিক সমস্যা নিরসন ও দুর্যোগ সহায়তার তথ্য।</p>
+        </div>
+        <div class="em-actions">
+          <a href="tel:333" class="btn-call">📞 333 কল করুন</a>
+          <button class="btn-copy" onclick="copyNumber('333', 'নাগরিক সেবা ৩৩৩')">📋 কপি</button>
+        </div>
+      </div>
+
+      <div class="national-card">
+        <div>
+          <span class="em-badge red">নারী ও শিশু হেল্পলাইন</span>
+          <div class="national-num">109</div>
+          <p style="font-size:.88rem; color:var(--text-soft); margin-bottom:14px;">নারী ও শিশু নির্যাতন প্রতিরোধে সার্বক্ষণিক জাতীয় সহায়তা কেন্দ্র।</p>
+        </div>
+        <div class="em-actions">
+          <a href="tel:109" class="btn-call red">📞 109 কল করুন</a>
+          <button class="btn-copy" onclick="copyNumber('109', 'নারী ও শিশু হেল্পলাইন ১০৯')">📋 কপি</button>
+        </div>
+      </div>
+
+      <div class="national-card">
+        <div>
+          <span class="em-badge">দুদক অভিযোগ</span>
+          <div class="national-num">106</div>
+          <p style="font-size:.88rem; color:var(--text-soft); margin-bottom:14px;">দুর্নীতি ও অনিয়মের বিষয়ে সরাসরি অভিযোগ জানানোর টোল-ফ্রি হটলাইন।</p>
+        </div>
+        <div class="em-actions">
+          <a href="tel:106" class="btn-call">📞 106 কল করুন</a>
+          <button class="btn-copy" onclick="copyNumber('106', 'দুদক হটলাইন ১০৬')">📋 কপি</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- পুলিশ ও সিএমপি থানা -->
+  <div class="em-category-sec" data-section="police">
+    <div class="em-category-title"><span>👮</span> চট্টগ্রাম মেট্রোপলিটন পুলিশ (CMP) ও থানা কন্ট্রোল রুম</div>
+    <div class="emergency-grid" id="policeGrid">
+      <div class="emergency-card priority">
+        <div>
+          <div class="em-head">
+            <div class="em-name">সিএমপি সেন্ট্রাল কন্ট্রোল রুম</div>
+            <span class="em-badge red">২৪/৭ হেডকোয়ার্টার্স</span>
+          </div>
+          <div class="em-location">সিএমপি ভবন, লালদিঘি, কোতোয়ালী</div>
+          <div class="em-phone-display">01769-690033</div>
+        </div>
+        <div class="em-actions">
+          <a href="tel:01769690033" class="btn-call red">📞 কল করুন</a>
+          <button class="btn-copy" onclick="copyNumber('01769690033', 'সিএমপি সেন্ট্রাল কন্ট্রোল রুম')">📋 কপি</button>
+        </div>
+      </div>
+
+      <div class="emergency-card">
+        <div>
+          <div class="em-head"><div class="em-name">কোতোয়ালী থানা</div><span class="em-badge">ডিউটি অফিসার</span></div>
+          <div class="em-location">কোতোয়ালী মোড়, লালদিঘি পাড়</div>
+          <div class="em-phone-display">01320-052735</div>
+        </div>
+        <div class="em-actions">
+          <a href="tel:01320052735" class="btn-call">📞 কল করুন</a>
+          <button class="btn-copy" onclick="copyNumber('01320052735', 'কোতোয়ালী থানা')">📋 কপি</button>
+        </div>
+      </div>
+
+      <div class="emergency-card">
+        <div>
+          <div class="em-head"><div class="em-name">পাঁচলাইশ থানা</div><span class="em-badge">ডিউটি অফিসার</span></div>
+          <div class="em-location">পাঁচলাইশ আবাসিক এলাকা, চকবাজার রোড</div>
+          <div class="em-phone-display">01320-052787</div>
+        </div>
+        <div class="em-actions">
+          <a href="tel:01320052787" class="btn-call">📞 কল করুন</a>
+          <button class="btn-copy" onclick="copyNumber('01320052787', 'পাঁচলাইশ থানা')">📋 কপি</button>
+        </div>
+      </div>
+
+      <div class="emergency-card">
+        <div>
+          <div class="em-head"><div class="em-name">খুলশী থানা</div><span class="em-badge">ডিউটি অফিসার</span></div>
+          <div class="em-location">জাকির হোসেন রোড, খুলশী</div>
+          <div class="em-phone-display">01320-052813</div>
+        </div>
+        <div class="em-actions">
+          <a href="tel:01320052813" class="btn-call">📞 কল করুন</a>
+          <button class="btn-copy" onclick="copyNumber('01320052813', 'খুলশী থানা')">📋 কপি</button>
+        </div>
+      </div>
+
+      <div class="emergency-card">
+        <div>
+          <div class="em-head"><div class="em-name">ডবলমুরিং থানা</div><span class="em-badge">ডিউটি অফিসার</span></div>
+          <div class="em-location">আগ্রাবাদ এক্সেস রোড, ডবলমুরিং</div>
+          <div class="em-phone-display">01320-052865</div>
+        </div>
+        <div class="em-actions">
+          <a href="tel:01320052865" class="btn-call">📞 কল করুন</a>
+          <button class="btn-copy" onclick="copyNumber('01320052865', 'ডবলমুরিং থানা')">📋 কপি</button>
+        </div>
+      </div>
+
+      <div class="emergency-card">
+        <div>
+          <div class="em-head"><div class="em-name">বন্দর থানা</div><span class="em-badge">ডিউটি অফিসার</span></div>
+          <div class="em-location">বন্দর এলাকা, চট্টগ্রাম</div>
+          <div class="em-phone-display">01320-052943</div>
+        </div>
+        <div class="em-actions">
+          <a href="tel:01320052943" class="btn-call">📞 কল করুন</a>
+          <button class="btn-copy" onclick="copyNumber('01320052943', 'বন্দর থানা')">📋 কপি</button>
+        </div>
+      </div>
+
+      <div class="emergency-card">
+        <div>
+          <div class="em-head"><div class="em-name">পতেঙ্গা থানা</div><span class="em-badge">ডিউটি অফিসার</span></div>
+          <div class="em-location">পতেঙ্গা সি বিচ রোড</div>
+          <div class="em-phone-display">01320-052969</div>
+        </div>
+        <div class="em-actions">
+          <a href="tel:01320052969" class="btn-call">📞 কল করুন</a>
+          <button class="btn-copy" onclick="copyNumber('01320052969', 'পতেঙ্গা থানা')">📋 কপি</button>
+        </div>
+      </div>
+
+      <div class="emergency-card">
+        <div>
+          <div class="em-head"><div class="em-name">বায়েজিদ বোস্তামী থানা</div><span class="em-badge">ডিউটি অফিসার</span></div>
+          <div class="em-location">বায়েজিদ বোস্তামী রোড, নাসিরাবাদ</div>
+          <div class="em-phone-display">01320-052839</div>
+        </div>
+        <div class="em-actions">
+          <a href="tel:01320052839" class="btn-call">📞 কল করুন</a>
+          <button class="btn-copy" onclick="copyNumber('01320052839', 'বায়েজিদ বোস্তামী থানা')">📋 কপি</button>
+        </div>
+      </div>
+
+      <div class="emergency-card">
+        <div>
+          <div class="em-head"><div class="em-name">চান্দগাঁও থানা</div><span class="em-badge">ডিউটি অফিসার</span></div>
+          <div class="em-location">বহদ্দারহাট সংলগ্ন, চান্দগাঁও</div>
+          <div class="em-phone-display">01320-052761</div>
+        </div>
+        <div class="em-actions">
+          <a href="tel:01320052761" class="btn-call">📞 কল করুন</a>
+          <button class="btn-copy" onclick="copyNumber('01320052761', 'চান্দগাঁও থানা')">📋 কপি</button>
+        </div>
+      </div>
+
+      <div class="emergency-card">
+        <div>
+          <div class="em-head"><div class="em-name">সিএমপি ট্রাফিক কন্ট্রোল রুম</div><span class="em-badge">ট্রাফিক হেল্পলাইন</span></div>
+          <div class="em-location">চট্টগ্রাম মহানগর ট্রাফিক কন্ট্রোল</div>
+          <div class="em-phone-display">01769-690044</div>
+        </div>
+        <div class="em-actions">
+          <a href="tel:01769690044" class="btn-call">📞 কল করুন</a>
+          <button class="btn-copy" onclick="copyNumber('01769690044', 'সিএমপি ট্রাফিক কন্ট্রোল')">📋 কপি</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ফায়ার সার্ভিস স্টেশন -->
+  <div class="em-category-sec" data-section="fire">
+    <div class="em-category-title"><span>🚒</span> ফায়ার সার্ভিস ও সিভিল ডিফেন্স স্টেশনসমূহ</div>
+    <div class="emergency-grid" id="fireGrid">
+      <div class="emergency-card priority">
+        <div>
+          <div class="em-head">
+            <div class="em-name">আগ্রাবাদ ফায়ার কন্ট্রোল রুম</div>
+            <span class="em-badge red">বিভাগীয় হেডকোয়ার্টার</span>
+          </div>
+          <div class="em-location">আগ্রাবাদ বাণিজ্যিক এলাকা</div>
+          <div class="em-phone-display">01730-002444</div>
+        </div>
+        <div class="em-actions">
+          <a href="tel:01730002444" class="btn-call red">📞 কল করুন</a>
+          <button class="btn-copy" onclick="copyNumber('01730002444', 'আগ্রাবাদ ফায়ার কন্ট্রোল')">📋 কপি</button>
+        </div>
+      </div>
+
+      <div class="emergency-card">
+        <div>
+          <div class="em-head"><div class="em-name">নন্দনকানন ফায়ার স্টেশন</div><span class="em-badge">কোতোয়ালী জোন</span></div>
+          <div class="em-location">নন্দনকানন, কোতোয়ালী</div>
+          <div class="em-phone-display">01730-002446</div>
+        </div>
+        <div class="em-actions">
+          <a href="tel:01730002446" class="btn-call">📞 কল করুন</a>
+          <button class="btn-copy" onclick="copyNumber('01730002446', 'নন্দনকানন ফায়ার স্টেশন')">📋 কপি</button>
+        </div>
+      </div>
+
+      <div class="emergency-card">
+        <div>
+          <div class="em-head"><div class="em-name">বায়েজিদ বোস্তামী ফায়ার স্টেশন</div><span class="em-badge">শিল্পাঞ্চল জোন</span></div>
+          <div class="em-location">বায়েজিদ বোস্তামী রোড</div>
+          <div class="em-phone-display">01730-002448</div>
+        </div>
+        <div class="em-actions">
+          <a href="tel:01730002448" class="btn-call">📞 কল করুন</a>
+          <button class="btn-copy" onclick="copyNumber('01730002448', 'বায়েজিদ ফায়ার স্টেশন')">📋 কপি</button>
+        </div>
+      </div>
+
+      <div class="emergency-card">
+        <div>
+          <div class="em-head"><div class="em-name">চন্দনপুরা ফায়ার স্টেশন</div><span class="em-badge">চকবাজার জোন</span></div>
+          <div class="em-location">চন্দনপুরা, চকবাজার</div>
+          <div class="em-phone-display">01730-002447</div>
+        </div>
+        <div class="em-actions">
+          <a href="tel:01730002447" class="btn-call">📞 কল করুন</a>
+          <button class="btn-copy" onclick="copyNumber('01730002447', 'চন্দনপুরা ফায়ার স্টেশন')">📋 কপি</button>
+        </div>
+      </div>
+
+      <div class="emergency-card">
+        <div>
+          <div class="em-head"><div class="em-name">কালুরঘাট ফায়ার স্টেশন</div><span class="em-badge">চান্দগাঁও জোন</span></div>
+          <div class="em-location">কালুরঘাট ভারী শিল্প এলাকা</div>
+          <div class="em-phone-display">01730-002449</div>
+        </div>
+        <div class="em-actions">
+          <a href="tel:01730002449" class="btn-call">📞 কল করুন</a>
+          <button class="btn-copy" onclick="copyNumber('01730002449', 'কালুরঘাট ফায়ার স্টেশন')">📋 কপি</button>
+        </div>
+      </div>
+
+      <div class="emergency-card">
+        <div>
+          <div class="em-head"><div class="em-name">ইপিজেড ফায়ার স্টেশন</div><span class="em-badge">বন্দর / ইপিজেড</span></div>
+          <div class="em-location">চট্টগ্রাম ইপিজেড গেট সংলগ্ন</div>
+          <div class="em-phone-display">01730-002450</div>
+        </div>
+        <div class="em-actions">
+          <a href="tel:01730002450" class="btn-call">📞 কল করুন</a>
+          <button class="btn-copy" onclick="copyNumber('01730002450', 'ইপিজেড ফায়ার স্টেশন')">📋 কপি</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- হাসপাতাল ও অ্যাম্বুলেন্স -->
+  <div class="em-category-sec" data-section="hospital">
+    <div class="em-category-title"><span>🏥</span> হাসপাতাল জরুরি বিভাগ ও অ্যাম্বুলেন্স</div>
+    <div class="emergency-grid" id="hospitalGrid">
+      <div class="emergency-card priority">
+        <div>
+          <div class="em-head">
+            <div class="em-name">চমেক জরুরি বিভাগ ও ট্রমা সেন্টার</div>
+            <span class="em-badge red">সরকারি প্রধান হাসপাতাল</span>
+          </div>
+          <div class="em-location">কে বি ফজলুল কাদের রোড, পাঁচলাইশ</div>
+          <div class="em-phone-display">031-619400</div>
+        </div>
+        <div class="em-actions">
+          <a href="tel:031619400" class="btn-call red">📞 জরুরি কল</a>
+          <button class="btn-copy" onclick="copyNumber('031619400', 'চমেক জরুরি বিভাগ')">📋 কপি</button>
+        </div>
+      </div>
+
+      <div class="emergency-card">
+        <div>
+          <div class="em-head"><div class="em-name">এভারকেয়ার হসপিটাল ইমার্জেন্সি</div><span class="em-badge">টারশিয়ারি কেয়ার</span></div>
+          <div class="em-location">অনন্যা আবাসিক এলাকা, অক্সিজেন-কুয়াইশ রোড</div>
+          <div class="em-phone-display">10663</div>
+        </div>
+        <div class="em-actions">
+          <a href="tel:10663" class="btn-call">📞 10663 কল</a>
+          <button class="btn-copy" onclick="copyNumber('10663', 'এভারকেয়ার ইমার্জেন্সি')">📋 কপি</button>
+        </div>
+      </div>
+
+      <div class="emergency-card">
+        <div>
+          <div class="em-head"><div class="em-name">ইম্পেরিয়াল হসপিটাল জরুরি হটলাইন</div><span class="em-badge">টারশিয়ারি কেয়ার</span></div>
+          <div class="em-location">জাকির হোসেন রোড, পাহাড়তলী</div>
+          <div class="em-phone-display">10659</div>
+        </div>
+        <div class="em-actions">
+          <a href="tel:10659" class="btn-call">📞 10659 কল</a>
+          <button class="btn-copy" onclick="copyNumber('10659', 'ইম্পেরিয়াল হসপিটাল')">📋 কপি</button>
+        </div>
+      </div>
+
+      <div class="emergency-card">
+        <div>
+          <div class="em-head"><div class="em-name">পার্কভিউ হসপিটাল ইমার্জেন্সি</div><span class="em-badge">পাঁচলাইশ জোন</span></div>
+          <div class="em-location">৯৪/১০৩ কাতালগঞ্জ রোড, পাঁচলাইশ</div>
+          <div class="em-phone-display">01976-022222</div>
+        </div>
+        <div class="em-actions">
+          <a href="tel:01976022222" class="btn-call">📞 কল করুন</a>
+          <button class="btn-copy" onclick="copyNumber('01976022222', 'পার্কভিউ হসপিটাল')">📋 কপি</button>
+        </div>
+      </div>
+
+      <div class="emergency-card">
+        <div>
+          <div class="em-head"><div class="em-name">চট্টগ্রাম মা ও শিশু হাসপাতাল</div><span class="em-badge">আগ্রাবাদ জোন</span></div>
+          <div class="em-location">আগ্রাবাদ বাণিজ্যিক এলাকা</div>
+          <div class="em-phone-display">031-2520063</div>
+        </div>
+        <div class="em-actions">
+          <a href="tel:0312520063" class="btn-call">📞 কল করুন</a>
+          <button class="btn-copy" onclick="copyNumber('0312520063', 'মা ও শিশু হাসপাতাল')">📋 কপি</button>
+        </div>
+      </div>
+
+      <div class="emergency-card">
+        <div>
+          <div class="em-head"><div class="em-name">ম্যাক্স হসপিটাল ও অ্যাম্বুলেন্স</div><span class="em-badge">মেহেদীবাগ</span></div>
+          <div class="em-location">৩৫/৩৬ মেহেদীবাগ রোড, চকবাজার</div>
+          <div class="em-phone-display">01713-005555</div>
+        </div>
+        <div class="em-actions">
+          <a href="tel:01713005555" class="btn-call">📞 কল করুন</a>
+          <button class="btn-copy" onclick="copyNumber('01713005555', 'ম্যাক্স হসপিটাল')">📋 কপি</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ইউটিলিটি ও দুর্যোগ -->
+  <div class="em-category-sec" data-section="utility">
+    <div class="em-category-title"><span>⚡</span> ইউটিলিটি ও দুর্যোগ সহায়তা</div>
+    <div class="emergency-grid" id="utilityGrid">
+      <div class="emergency-card">
+        <div>
+          <div class="em-head"><div class="em-name">চট্টগ্রাম ওয়াসা (CWASA)</div><span class="em-badge">পানি সরবরাহ ও অভিযোগ</span></div>
+          <div class="em-location">দামপাড়া ওয়াসা ভবন</div>
+          <div class="em-phone-display">16162</div>
+        </div>
+        <div class="em-actions">
+          <a href="tel:16162" class="btn-call">📞 16162 কল</a>
+          <button class="btn-copy" onclick="copyNumber('16162', 'চট্টগ্রাম ওয়াসা')">📋 কপি</button>
+        </div>
+      </div>
+
+      <div class="emergency-card">
+        <div>
+          <div class="em-head"><div class="em-name">বিদ্যুৎ অভিযোগ (BPDB)</div><span class="em-badge">বিদ্যুৎ কন্ট্রোল</span></div>
+          <div class="em-location">চট্টগ্রাম বিদ্যুৎ উন্নয়ন বোর্ড</div>
+          <div class="em-phone-display">16216</div>
+        </div>
+        <div class="em-actions">
+          <a href="tel:16216" class="btn-call">📞 16216 কল</a>
+          <button class="btn-copy" onclick="copyNumber('16216', 'বিদ্যুৎ অভিযোগ BPDB')">📋 কপি</button>
+        </div>
+      </div>
+
+      <div class="emergency-card">
+        <div>
+          <div class="em-head"><div class="em-name">কর্ণফুলী গ্যাস (KGDCL)</div><span class="em-badge">গ্যাস লিক ও ইমার্জেন্সি</span></div>
+          <div class="em-location">ষোলশহর, চট্টগ্রাম</div>
+          <div class="em-phone-display">16496</div>
+        </div>
+        <div class="em-actions">
+          <a href="tel:16496" class="btn-call">📞 16496 কল</a>
+          <button class="btn-copy" onclick="copyNumber('16496', 'কর্ণফুলী গ্যাস KGDCL')">📋 কপি</button>
+        </div>
+      </div>
+
+      <div class="emergency-card">
+        <div>
+          <div class="em-head"><div class="em-name">ঘূর্ণিঝড় প্রস্তুতি কর্মসূচি (CPP)</div><span class="em-badge">দুর্যোগ নিয়ন্ত্রণ</span></div>
+          <div class="em-location">চট্টগ্রাম উপকূলীয় নিয়ন্ত্রণ সেল</div>
+          <div class="em-phone-display">031-611116</div>
+        </div>
+        <div class="em-actions">
+          <a href="tel:031611116" class="btn-call">📞 কল করুন</a>
+          <button class="btn-copy" onclick="copyNumber('031611116', 'ঘূর্ণিঝড় প্রস্তুতি কর্মসূচি')">📋 কপি</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ব্লাড ব্যাংক -->
+  <div class="em-category-sec" data-section="blood">
+    <div class="em-category-title"><span>🩸</span> জরুরি রক্তদান ও ব্লাড ব্যাংক</div>
+    <div class="emergency-grid" id="bloodGrid">
+      <div class="emergency-card priority">
+        <div>
+          <div class="em-head"><div class="em-name">সন্ধানী রক্তদান কেন্দ্র (চমেক)</div><span class="em-badge red">চমেক ইউনিট</span></div>
+          <div class="em-location">চট্টগ্রাম মেডিকেল কলেজ ইউনিট, পাঁচলাইশ</div>
+          <div class="em-phone-display">01712-254444</div>
+        </div>
+        <div class="em-actions">
+          <a href="tel:01712254444" class="btn-call red">📞 কল করুন</a>
+          <button class="btn-copy" onclick="copyNumber('01712254444', 'সন্ধানী রক্তদান কেন্দ্র')">📋 কপি</button>
+        </div>
+      </div>
+
+      <div class="emergency-card">
+        <div>
+          <div class="em-head"><div class="em-name">রেড ক্রিসেন্ট ব্লাড সেন্টার</div><span class="em-badge">আন্দরকিল্লা</span></div>
+          <div class="em-location">রেড ক্রিসেন্ট ভবন, আন্দরকিল্লা</div>
+          <div class="em-phone-display">031-611099</div>
+        </div>
+        <div class="em-actions">
+          <a href="tel:031611099" class="btn-call">📞 কল করুন</a>
+          <button class="btn-copy" onclick="copyNumber('031611099', 'রেড ক্রিসেন্ট ব্লাড সেন্টার')">📋 কপি</button>
+        </div>
+      </div>
+
+      <div class="emergency-card">
+        <div>
+          <div class="em-head"><div class="em-name">কোয়ান্টাম রক্তদান সেল</div><span class="em-badge">চকবাজার</span></div>
+          <div class="em-location">চকবাজার, চট্টগ্রাম</div>
+          <div class="em-phone-display">01714-010869</div>
+        </div>
+        <div class="em-actions">
+          <a href="tel:01714010869" class="btn-call">📞 কল করুন</a>
+          <button class="btn-copy" onclick="copyNumber('01714010869', 'কোয়ান্টাম রক্তদান সেল')">📋 কপি</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ঘূর্ণিঝড়, বন্যা ও দুর্যোগ ব্যবস্থাপনা সেল -->
+  <div class="em-category-sec" data-section="disaster" id="durjog">
+    <div class="em-category-title"><span>🌪️</span> ঘূর্ণিঝড়, বন্যা ও দুর্যোগ ব্যবস্থাপনা কন্ট্রোল সেল</div>
+    <div class="emergency-grid">
+      <div class="emergency-card">
+        <div>
+          <div class="em-card-header">
+            <div class="em-card-title">জেলা দুর্যোগ ব্যবস্থাপনা কন্ট্রোল রুম</div>
+            <span class="em-badge red">ডিসি অফিস ২৪/৭</span>
+          </div>
+          <div class="em-location">পরীর পাহাড়, কোর্ট হিল, জেলা প্রশাসন চট্টগ্রাম</div>
+          <div class="em-phone-display">০৩১-৬১৯৯৯৬, ০৩১-৬১৬৯৮৭</div>
+        </div>
+        <div class="em-actions">
+          <a href="tel:031619996" class="btn-call red">📞 কল করুন</a>
+          <button class="btn-copy" onclick="copyNumber('031619996', 'জেলা দুর্যোগ কন্ট্রোল রুম')">📋 কপি</button>
+        </div>
+      </div>
+
+      <div class="emergency-card">
+        <div>
+          <div class="em-card-header">
+            <div class="em-card-title">বাংলাদেশ কোস্ট গার্ড পূর্ব জোন (Coast Guard)</div>
+            <span class="em-badge red">উপকূলীয় উদ্ধার</span>
+          </div>
+          <div class="em-location">পতেঙ্গা, বোট ক্লাব রোড, চট্টগ্রাম</div>
+          <div class="em-phone-display">০১৮১৮-৪৬৩৬০৮, ০৩১-২৫০২৩৮০</div>
+        </div>
+        <div class="em-actions">
+          <a href="tel:01818463608" class="btn-call red">📞 কোস্ট গার্ড কল</a>
+          <button class="btn-copy" onclick="copyNumber('01818463608', 'কোস্ট গার্ড পূর্ব জোন')">📋 কপি</button>
+        </div>
+      </div>
+
+      <div class="emergency-card">
+        <div>
+          <div class="em-card-header">
+            <div class="em-card-title">বাংলাদেশ নৌবাহিনী উদ্ধার সেল (Naval Base)</div>
+            <span class="em-badge red">নৌ উদ্ধার ও সহায়তা</span>
+          </div>
+          <div class="em-location">বানৌজা ঈসা খান, পতেঙ্গা, চট্টগ্রাম</div>
+          <div class="em-phone-display">০৩১-৭৪০৯২২ (এক্সটেনশন ২২২২)</div>
+        </div>
+        <div class="em-actions">
+          <a href="tel:031740922" class="btn-call">📞 নৌবাহিনী কল</a>
+          <button class="btn-copy" onclick="copyNumber('031740922', 'নৌবাহিনী উদ্ধার সেল')">📋 কপি</button>
+        </div>
+      </div>
+
+      <div class="emergency-card">
+        <div>
+          <div class="em-card-header">
+            <div class="em-card-title">ঘূর্ণিঝড় প্রস্তুতি কর্মসূচি (CPP চট্টগ্রাম)</div>
+            <span class="em-badge">সিপিপি স্বেচ্ছাসেবক</span>
+          </div>
+          <div class="em-location">উপকূলীয় বাঁশখালী, সন্দ্বীপ, আনোয়ারা ও পতেঙ্গা ইউনিট</div>
+          <div class="em-phone-display">০৩১-৬২০২১০, ০১৭১১-৯৮৭৬৫৪</div>
+        </div>
+        <div class="em-actions">
+          <a href="tel:031620210" class="btn-call">📞 সিপিপি হটলাইন</a>
+          <button class="btn-copy" onclick="copyNumber('031620210', 'সিপিপি চট্টগ্রাম')">📋 কপি</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Feedback Modal -->
+<div class="modal-overlay" id="feedbackModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="feedbackTitle">
+  <div class="modal-box" style="max-width:540px;">
+    <button class="modal-close" id="feedbackClose" title="বন্ধ করুন" onclick="closeFeedback()">✕</button>
+    <div style="background:var(--ink-navy-deep); color:var(--hill-sand); padding:28px 24px 20px; border-radius:3px 3px 0 0;">
+      <div class="m-eyebrow" style="color:var(--signal-amber);">নাগরিক ফিডব্যাক ও সংশোধন</div>
+      <h3 id="feedbackTitle" style="font-family:var(--serif); font-weight:400; font-size:1.4rem;">জরুরি হটলাইন নম্বর সংশোধন</h3>
+    </div>
+    <div style="padding:24px;">
+      <form class="feedback-form" id="feedbackForm" onsubmit="handleFeedbackSubmit(event)">
+        <div>
+          <label for="fbTarget">থানা / হাসপাতালের নাম</label>
+          <input type="text" id="fbTarget" placeholder="যেমন: কোতোয়ালী থানা বা আগ্রাবাদ ফায়ার স্টেশন" required>
+        </div>
+        <div>
+          <label for="fbDetails">সংশোধিত নম্বর বা বিবরণ</label>
+          <textarea id="fbDetails" rows="4" placeholder="সঠিক ফোন নম্বর বা তথ্য লিখুন..." required></textarea>
+        </div>
+        <div>
+          <label for="fbContact">আপনার নাম ও মোবাইল (ঐচ্ছিক)</label>
+          <input type="text" id="fbContact" placeholder="যোগাযোগের জন্য">
+        </div>
+        <button type="submit" class="feedback-btn-submit">জমা দিন 🚀</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="wrap">
+    <div style="text-align:center; padding: 20px 0;">
+      <img src="icons/ctg-portal-main-logo.png" alt="CTG PORTAL" style="height:44px; margin:0 auto 14px; filter:brightness(1.05);" />
+      <p style="color:#C6D0CC; font-size:.9rem; margin-bottom:12px;">জরুরি সেবায় দ্রুত যোগাযোগের সুবিধার্থে এই ডিরেক্টরিটি চট্টগ্রাম সিটি পোর্টাল কর্তৃক নিয়মিত হালনাগাদ করা হয়।</p>
+      <div style="display:flex; justify-content:center; gap:16px; flex-wrap:wrap;">
+        <a href="index.html" class="back-btn">← মূল পোর্টালে ফিরে যান</a>
+        <button onclick="openFeedback('জরুরি হটলাইন পেজ')" class="back-btn" style="cursor:pointer; border-color:var(--signal-amber); color:var(--signal-amber);">✎ নম্বর সংশোধন বা রিপোর্ট</button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© ২০২৬ চট্টগ্রাম পোর্টাল — জরুরি সেবা ডিরেক্টরি</span>
+      <span>EMERGENCY DIRECTORY · 24/7 SUPPORT</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast">
+  <span id="toastMsg">নম্বর কপি হয়েছে!</span>
+</div>
+
+<!-- Floating Back to Top Button -->
+<button class="back-to-top" id="backToTop" title="পৃষ্ঠার শীর্ষে যান" aria-label="উপরে যান">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 15l-6-6-6 6"/>
+  </svg>
+  <span>শীর্ষে যান</span>
+</button>
+
+<script>
+  // Theme Switcher
+  const themeBtn = document.getElementById('themeBtn');
+  const body = document.body;
+  const savedTheme = localStorage.getItem('ctg_theme') || 'light';
+  body.setAttribute('data-theme', savedTheme);
+  if (themeBtn) themeBtn.textContent = savedTheme === 'dark' ? '☀ লাইট মোড' : '☾ ডার্ক মোড';
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const isDark = body.getAttribute('data-theme') === 'dark';
+      const newTheme = isDark ? 'light' : 'dark';
+      body.setAttribute('data-theme', newTheme);
+      localStorage.setItem('ctg_theme', newTheme);
+      themeBtn.textContent = newTheme === 'dark' ? '☀ লাইট মোড' : '☾ ডার্ক মোড';
+    });
+  }
+
+  // Floating Back to Top Button
+  const backToTopBtn = document.getElementById('backToTop');
+  if (backToTopBtn) {
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        backToTopBtn.classList.add('visible');
+      } else {
+        backToTopBtn.classList.remove('visible');
+      }
+    });
+
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+  }
+
+  // Copy Number Function
+  const toast = document.getElementById('toast');
+  const toastMsg = document.getElementById('toastMsg');
+  let toastTimer;
+
+  function copyNumber(num, label) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(num).then(() => {
+        showToast(`📋 ${label} (${num}) নম্বরটি কপি হয়েছে!`);
+      }).catch(() => {
+        showToast(`নম্বর: ${num}`);
+      });
+    } else {
+      showToast(`নম্বর: ${num}`);
+    }
+  }
+
+  function showToast(msg) {
+    if (!toast || !toastMsg) return;
+    toastMsg.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.remove('show');
+    }, 3000);
+  }
+
+  // Category Filtering
+  const filterBtns = document.querySelectorAll('.em-filter-btn');
+  const sections = document.querySelectorAll('.em-category-sec');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = btn.dataset.cat;
+
+      sections.forEach(sec => {
+        if (cat === 'all' || sec.dataset.section === cat) {
+          sec.style.display = 'block';
+        } else {
+          sec.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // Live Search in Emergency Page
+  const searchInput = document.getElementById('emergencySearchInput');
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.toLowerCase().trim();
+      const allCards = document.querySelectorAll('.emergency-card, .national-card');
+
+      if (!query) {
+        // Reset view based on active filter
+        const activeFilter = document.querySelector('.em-filter-btn.active').dataset.cat;
+        sections.forEach(sec => {
+          sec.style.display = (activeFilter === 'all' || sec.dataset.section === activeFilter) ? 'block' : 'none';
+        });
+        allCards.forEach(card => card.style.display = 'flex');
+        return;
+      }
+
+      // Show all sections during search
+      sections.forEach(sec => sec.style.display = 'block');
+
+      allCards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        if (text.includes(query)) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  }
+
+  // Feedback Modal Handlers
+  const feedbackModal = document.getElementById('feedbackModal');
+  const fbTargetInput = document.getElementById('fbTarget');
+
+  function openFeedback(targetName = '') {
+    if (!feedbackModal) return;
+    feedbackModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    if (fbTargetInput) {
+      fbTargetInput.value = targetName;
+      document.getElementById('fbDetails').focus();
+    }
+  }
+
+  function closeFeedback() {
+    if (!feedbackModal) return;
+    feedbackModal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function handleFeedbackSubmit(e) {
+    e.preventDefault();
+    const target = document.getElementById('fbTarget')?.value;
+    const details = document.getElementById('fbDetails')?.value;
+    const contact = document.getElementById('fbContact')?.value;
+
+    try {
+      const stored = JSON.parse(localStorage.getItem('ctg_user_feedback') || '[]');
+      stored.push({ target, details, contact, timestamp: new Date().toISOString() });
+      localStorage.setItem('ctg_user_feedback', JSON.stringify(stored));
+    } catch (err) {
+      console.warn(err);
+    }
+
+    closeFeedback();
+    showToast(`✅ ধন্যবাদ! "${target}" সম্পর্কিত তথ্য সংশোধনের অনুরোধ গৃহীত হয়েছে।`);
+    document.getElementById('feedbackForm')?.reset();
+  }
+</script>
+
+</body>
+</html>

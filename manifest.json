@@ -1,0 +1,30 @@
+{
+  "name": "চট্টগ্রাম পোর্টাল — বন্দরনগরীর সম্পূর্ণ তথ্যভাণ্ডার",
+  "short_name": "চট্টগ্রাম পোর্টাল",
+  "description": "বাংলাদেশের বাণিজ্যিক রাজধানী চট্টগ্রামের পর্যটন, ইতিহাস, ব্যবসা, হাসপাতাল ও জরুরি সেবা ডিরেক্টরি।",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF6EE",
+  "theme_color": "#0F2438",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
