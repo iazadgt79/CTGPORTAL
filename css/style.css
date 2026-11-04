@@ -38,116 +38,124 @@ img{max-width:100%; display:block;}
 ::selection{background:var(--signal-amber); color:var(--ink-navy-deep);}
 @media (prefers-reduced-motion: reduce){*{animation-duration:.001ms !important; transition-duration:.001ms !important;} html{scroll-behavior:auto;}}
 
-/* Top bar - 2 Rows: Line 1 Brand + Actions; Line 2 Full Wrapped Category Nav */
-header.topbar{position:sticky; top:0; z-index:100; background:var(--paper); border-bottom:1px solid var(--line); backdrop-filter:blur(8px); box-shadow:0 2px 10px rgba(0,0,0,0.04);}
-
-/* Row 1: Brand & Action Buttons */
-.topbar-main{padding:10px 0; border-bottom:1px solid var(--line);}
-.topbar-main-inner{display:flex; align-items:center; justify-content:space-between; gap:16px;}
-.brand{display:flex; align-items:center; gap:10px; cursor:pointer; text-decoration:none; color:var(--text-main); transition:transform .2s ease;}
-.brand:hover{transform:scale(1.02);}
-.brand-logo-img{height:46px; width:auto; max-width:220px; object-fit:contain; display:block; filter:drop-shadow(0 2px 4px rgba(0,0,0,0.06)); transition:transform .2s ease;}
-@media (max-width: 600px) {
-  .brand-logo-img{height:36px; max-width:160px;}
+/* Unified Clean Topbar with Logo */
+header.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
 }
-.stamp{width:42px; height:42px; border-radius:50%; border:1.5px solid var(--cargo-rust); display:flex; align-items:center; justify-content:center; transform:rotate(-8deg); font-family:var(--mono); font-size:9px; letter-spacing:.5px; color:var(--cargo-rust); text-align:center; flex-shrink:0; position:relative;}
-.stamp::before{content:""; position:absolute; inset:3px; border:1px dashed var(--cargo-rust); border-radius:50%; opacity:.55;}
-.brand-text{font-family:var(--serif); font-size:1.32rem; font-weight:600; letter-spacing:.3px; line-height:1.15;}
-.brand-sub{font-family:var(--mono); font-size:.62rem; color:var(--text-soft); letter-spacing:1.5px; text-transform:uppercase;}
-
-.top-actions{display:flex; align-items:center; gap:8px; flex-shrink:0;}
-.emergency-action-btn{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  background:var(--emergency-red);
-  color:#ffffff !important;
-  padding:7px 14px;
-  border-radius:20px;
-  font-family:var(--sans);
-  font-size:.82rem;
-  font-weight:600;
-  white-space:nowrap;
-  border:1px solid var(--emergency-red);
-  transition:all .2s ease;
-  box-shadow:0 2px 8px rgba(217,56,58,0.25);
-  text-decoration:none;
+.topbar-unified-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 24px;
 }
-.emergency-action-btn:hover{
-  background:#B7282A;
-  transform:translateY(-1px);
-  box-shadow:0 4px 12px rgba(217,56,58,0.4);
+.brand {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+  transition: transform .2s ease;
 }
-
-.search-trigger-btn{font-family:var(--sans); font-size:.82rem; border:1px solid var(--line); background:var(--card-bg); color:var(--text-main); padding:7px 12px; border-radius:20px; cursor:pointer; display:flex; align-items:center; gap:6px; transition:all .2s;}
-.search-trigger-btn:hover{border-color:var(--cargo-rust); color:var(--cargo-rust);}
-.search-trigger-btn kbd{font-family:var(--mono); font-size:.65rem; background:var(--line); padding:2px 6px; border-radius:4px;}
-.lang-btn{font-family:var(--mono); font-size:.72rem; border:1px solid var(--line); background:transparent; color:var(--text-main); padding:7px 10px; border-radius:20px; cursor:pointer; display:flex; align-items:center; gap:4px; font-weight:600;}
-.lang-btn:hover{border-color:var(--cargo-rust); color:var(--cargo-rust);}
-.theme-btn{font-family:var(--mono); font-size:.72rem; border:1px solid var(--line); background:transparent; color:var(--text-main); padding:7px 10px; border-radius:20px; cursor:pointer; display:flex; align-items:center; gap:4px;}
-.theme-btn:hover{border-color:var(--cargo-rust);}
-.navtoggle-btn{display:none; flex-direction:column; gap:4px; background:none; border:none; cursor:pointer; padding:6px;}
-.navtoggle-btn span{width:22px; height:2px; background:var(--text-main);}
-
-/* Row 2: Full Category Navigation Bar (Wrap, No Scrolling) */
-.topbar-nav{padding:7px 0; background:var(--card-bg); transition:background .3s ease;}
-[data-theme="dark"] .topbar-nav{background:var(--ink-navy-deep);}
-nav.mainnav{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:4px 10px;
-  justify-content:flex-start;
+.brand:hover { transform: scale(1.02); }
+.brand-logo-img {
+  height: 42px;
+  width: auto;
+  max-width: 200px;
+  object-fit: contain;
+  display: block;
 }
-nav.mainnav a{
-  font-size:.82rem;
-  font-weight:500;
-  color:var(--text-soft);
-  transition:all .18s ease;
-  white-space:nowrap;
-  padding:3px 8px;
-  border-radius:12px;
+.topbar-nav {
+  flex: 1;
+  display: flex;
+  align-items: center;
 }
-nav.mainnav a:hover{
-  color:var(--cargo-rust);
-  background:rgba(181,87,46,0.09);
+nav.mainnav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  justify-content: flex-end;
 }
-[data-theme="dark"] nav.mainnav a:hover{
-  color:var(--signal-amber);
-  background:rgba(227,168,87,0.14);
+nav.mainnav a {
+  font-size: .82rem;
+  font-weight: 500;
+  color: var(--text-soft);
+  transition: all .18s ease;
+  white-space: nowrap;
+  padding: 4px 8px;
+  border-radius: 12px;
+}
+nav.mainnav a:hover {
+  color: var(--cargo-rust);
+  background: rgba(181,87,46,0.09);
+}
+[data-theme="dark"] nav.mainnav a:hover {
+  color: var(--signal-amber);
+  background: rgba(227,168,87,0.14);
 }
 
-@media(max-width:980px){
-  .topbar-nav{display:none;}
-  .topbar-nav.open{
-    display:block;
-    position:fixed;
-    inset:60px 0 0 0;
-    background:var(--paper);
-    overflow-y:auto;
-    padding:24px 28px;
-    z-index:150;
-    border-top:1px solid var(--line);
+.navtoggle-btn {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+}
+.navtoggle-btn span {
+  width: 22px;
+  height: 2px;
+  background: var(--text-main);
+}
+
+@media(max-width: 980px) {
+  .topbar-unified-wrap {
+    padding: 8px 16px;
   }
-  .topbar-nav.open nav.mainnav{
-    flex-direction:column;
-    align-items:flex-start;
-    gap:10px;
+  .brand-logo-img {
+    height: 36px;
+    max-width: 160px;
   }
-  .topbar-nav.open nav.mainnav a{
-    font-size:1.02rem;
-    width:100%;
-    padding:8px 0;
-    border-bottom:1px solid var(--line);
+  .topbar-nav {
+    display: none;
   }
-  .navtoggle-btn{display:flex;}
-  .search-trigger-btn kbd{display:none;}
+  .topbar-nav.open {
+    display: block;
+    position: fixed;
+    inset: 54px 0 0 0;
+    background: var(--paper);
+    overflow-y: auto;
+    padding: 24px 28px;
+    z-index: 150;
+    border-top: 1px solid var(--line);
+  }
+  .topbar-nav.open nav.mainnav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .topbar-nav.open nav.mainnav a {
+    font-size: 1.02rem;
+    width: 100%;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .navtoggle-btn {
+    display: flex;
+  }
 }
 
 /* Floating Back to Top Button */
 .back-to-top{
   position:fixed;
-  bottom:86px;
+  bottom:142px;
   right:28px;
   z-index:99;
   background:var(--cargo-rust);
@@ -1581,3 +1589,46 @@ footer{background:var(--ink-navy-deep); color:var(--hill-sand); padding:60px 0 2
 
 
 
+
+/* Floating Action Stack: Hotline Button (Above) + Chatbot FAB (Below) */
+.floating-hotline-fab {
+  position: fixed;
+  bottom: 84px;
+  right: 28px;
+  z-index: 210;
+  background: var(--emergency-red);
+  color: #ffffff !important;
+  border: 1px solid #FF7B7D;
+  border-radius: 32px;
+  padding: 10px 18px;
+  font-family: var(--sans);
+  font-size: .88rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 8px 24px rgba(217,56,58,0.35);
+  transition: all .25s ease;
+  text-decoration: none;
+}
+.floating-hotline-fab:hover {
+  background: #B7282A;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(217,56,58,0.5);
+}
+.floating-hotline-fab .f-hotline-icon {
+  font-size: 1.05rem;
+}
+@media(max-width: 600px) {
+  .floating-hotline-fab {
+    bottom: 70px;
+    right: 18px;
+    padding: 8px 14px;
+    font-size: .82rem;
+  }
+  .back-to-top {
+    bottom: 122px;
+    right: 18px;
+  }
+}

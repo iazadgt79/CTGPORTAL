@@ -1269,7 +1269,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!chatInitialized) {
         chatInitialized = true;
         appendChatMessage(`
-          <div>আসসালামু আলাইকুম / নমস্কার! ⚓ <b>চাটগাঁইয়া স্মার্ট গাইডে</b> স্বাগতম!</div>
+          <div>আসসালামু আলাইকুম / নমস্কার! <b>চাটগাঁইয়া স্মার্ট গাইডে</b> স্বাগতম!</div>
           <div style="margin-top:6px;">চট্টগ্রামের <b>পর্যটন, বাস/সিএনজি ভাড়া, সেরা মেজবান, হাসপাতাল, ব্লাড ব্যাংক, হোটেল বা ১৫টি উপজেলার</b> যেকোনো বিষয়ে প্রশ্ন করুন—আমি উত্তর দেওয়ার পাশাপাশি আপনাকে পেজের সেই অংশে নিয়ে যাবো!</div>
         `, 'bot');
       }
@@ -1537,7 +1537,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 9. General Overview / Fallback with Section Shortcuts
     return {
       html: `
-        <div>আপনার প্রশ্নের জন্য ধন্যবাদ! ⚓ আপনি চট্টগ্রামের যেকোনো <b>দর্শনীয় স্থান (যেমন: পতেঙ্গা, পারকি, চন্দ্রনাথ, খৈয়াছড়া), বাস/সিএনজি ভাড়া, হাসপাতাল, রক্তদান বা খাবার</b> নিয়ে জিজ্ঞেস করতে পারেন।</div>
+        <div>আপনার প্রশ্নের জন্য ধন্যবাদ! আপনি চট্টগ্রামের যেকোনো <b>দর্শনীয় স্থান (যেমন: পতেঙ্গা, পারকি, চন্দ্রনাথ, খৈয়াছড়া), বাস/সিএনজি ভাড়া, হাসপাতাল, রক্তদান বা খাবার</b> নিয়ে জিজ্ঞেস করতে পারেন।</div>
         <div style="margin-top:6px;">অথবা নিচের যেকোনো বিভাগে সরাসরি যেতে ক্লিক করুন:</div>
         <div class="chat-msg-actions">
           <button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('scroll', '#ctg-passport')">🏆 চট্টগ্রাম পাসপোর্ট</button>
@@ -1558,7 +1558,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const passportGroups = [
     {
       id: 'zone',
-      title: '🗺️ ১৬টি অঞ্চল (চট্টগ্রাম মহানগর + ১৫টি উপজেলা)',
+      title: '১৬টি অঞ্চল (চট্টগ্রাম মহানগর + ১৫টি উপজেলা)',
       subtitle: 'যে অঞ্চলগুলো আপনি ঘুরেছেন তাতে ক্লিক করুন',
       items: [
         { id: 'z_city', label: 'চট্টগ্রাম সিটি', short: 'চট্টগ্রাম সিটি', popular: true },
@@ -1581,59 +1581,59 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 'nature',
-      title: '⛰️ শীর্ষ পাহাড়, ঝর্ণা, সৈকত ও পর্যটন স্পট (২৪টি)',
+      title: 'শীর্ষ পাহাড়, ঝর্ণা, সৈকত ও পর্যটন স্পট (২৪টি)',
       subtitle: 'চট্টগ্রামের পর্যটন সেকশনের সকল আকর্ষণ',
       items: [
-        { id: 'n_patenga', label: '🌅 পতেঙ্গা সমুদ্র সৈকত', short: 'পতেঙ্গা বিচ', popular: true },
-        { id: 'n_parki', label: '🏖️ পারকি সমুদ্র সৈকত', short: 'পারকি বিচ', popular: true },
-        { id: 'n_guliakhali', label: '🌿 গুলিয়াখালী সি বিচ', short: 'গুলিয়াখালী', popular: true },
-        { id: 'n_banshkhali_beach', label: '🌊 বাঁশখালী সমুদ্র সৈকত', short: 'বাঁশখালী সৈকত', popular: false },
-        { id: 'n_karnaphuli_naval', label: '⚓ কর্ণফুলী নদী তীর ও নেভাল', short: 'নেভাল একাডেমি', popular: true },
-        { id: 'n_chandranath', label: '⛰️ চন্দ্রনাথ পাহাড় ও মন্দির', short: 'চন্দ্রনাথ চূড়া', popular: true },
-        { id: 'n_batali', label: '🏞️ বাটালি হিল ও জিলানী পার্ক', short: 'বাটালি হিল', popular: true },
-        { id: 'n_dchill', label: '🌳 ডিসি হিল ও নজরুল চত্বর', short: 'ডিসি হিল', popular: false },
-        { id: 'n_crb_hill', label: '🌲 সিআরবি পাহাড়ি এলাকা ও শিরীষতলা', short: 'সিআরবি পাহাড়', popular: true },
-        { id: 'n_tigerpass', label: '🐅 টাইগার পাস টিলা ও ড্রাইভওয়ে', short: 'টাইগার পাস', popular: false },
-        { id: 'n_khoiyachora', label: '💦 খৈয়াছড়া ঝর্ণা (মিরসরাই)', short: 'খৈয়াছড়া ঝর্ণা', popular: true },
-        { id: 'n_napittachora', label: '🌊 নাপিত্তাছড়া ঝর্ণা ট্রেইল', short: 'নাপিত্তাছড়া', popular: false },
-        { id: 'n_sahasradhara', label: '💧 সহস্রধারা ঝর্ণা (সীতাকুণ্ড)', short: 'সহস্রধারা ঝর্ণা', popular: false },
-        { id: 'n_suptadhara', label: '🌿 সুপ্তধারা ঝর্ণা (ইকোপার্ক)', short: 'সুপ্তধারা ঝর্ণা', popular: false },
-        { id: 'n_jhorjhori', label: '🧗 ঝরঝরি ঝর্ণা ট্রেইল (পন্থিছিলা)', short: 'ঝরঝরি ট্রেইল', popular: false },
-        { id: 'n_foyslake', label: '🎢 ফয়স লেক ও সি ওয়ার্ল্ড', short: 'ফয়স লেক', popular: true },
-        { id: 'n_mohamaya', label: '🛶 মহামায়া লেক ও কায়াকিং', short: 'মহামায়া লেক', popular: true },
-        { id: 'n_bhatiari', label: '🌄 ভাটিয়ারী লেক ও সানসেট পয়েন্ট', short: 'ভাটিয়ারী লেক', popular: true },
-        { id: 'n_sitakunda_eco', label: '🌺 সীতাকুণ্ড ইকোপার্ক ও বোটানিক্যাল গার্ডেন', short: 'সীতাকুণ্ড ইকোপার্ক', popular: false },
-        { id: 'n_banshkhali_eco', label: '🌉 বাঁশখালী ইকোপার্ক ও ঝুলন্ত সেতু', short: 'বাঁশখালী ইকোপার্ক', popular: false },
-        { id: 'n_hazarikhil', label: '🐾 হাজারীখীল বন্যপ্রাণ অভয়ারণ্য', short: 'হাজারীখীল', popular: false },
-        { id: 'n_dc_park', label: '🌷 ডিসি পার্ক ফৌজদারহাট (টিউলিপ মেলা)', short: 'ডিসি পার্ক', popular: true },
-        { id: 'n_ctg_zoo', label: '🐅 চট্টগ্রাম চিড়িয়াখানা (খুলশী)', short: 'চট্টগ্রাম চিড়িয়াখানা', popular: true },
-        { id: 'n_butterfly', label: '🦋 বাটারফ্লাই পার্ক (পতেঙ্গা)', short: 'বাটারফ্লাই পার্ক', popular: false }
+        { id: 'n_patenga', label: 'পতেঙ্গা সমুদ্র সৈকত', short: 'পতেঙ্গা বিচ', popular: true },
+        { id: 'n_parki', label: 'পারকি সমুদ্র সৈকত', short: 'পারকি বিচ', popular: true },
+        { id: 'n_guliakhali', label: 'গুলিয়াখালী সি বিচ', short: 'গুলিয়াখালী', popular: true },
+        { id: 'n_banshkhali_beach', label: 'বাঁশখালী সমুদ্র সৈকত', short: 'বাঁশখালী সৈকত', popular: false },
+        { id: 'n_karnaphuli_naval', label: 'কর্ণফুলী নদী তীর ও নেভাল', short: 'নেভাল একাডেমি', popular: true },
+        { id: 'n_chandranath', label: 'চন্দ্রনাথ পাহাড় ও মন্দির', short: 'চন্দ্রনাথ চূড়া', popular: true },
+        { id: 'n_batali', label: 'বাটালি হিল ও জিলানী পার্ক', short: 'বাটালি হিল', popular: true },
+        { id: 'n_dchill', label: 'ডিসি হিল ও নজরুল চত্বর', short: 'ডিসি হিল', popular: false },
+        { id: 'n_crb_hill', label: 'সিআরবি পাহাড়ি এলাকা ও শিরীষতলা', short: 'সিআরবি পাহাড়', popular: true },
+        { id: 'n_tigerpass', label: 'টাইগার পাস টিলা ও ড্রাইভওয়ে', short: 'টাইগার পাস', popular: false },
+        { id: 'n_khoiyachora', label: 'খৈয়াছড়া ঝর্ণা (মিরসরাই)', short: 'খৈয়াছড়া ঝর্ণা', popular: true },
+        { id: 'n_napittachora', label: 'নাপিত্তাছড়া ঝর্ণা ট্রেইল', short: 'নাপিত্তাছড়া', popular: false },
+        { id: 'n_sahasradhara', label: 'সহস্রধারা ঝর্ণা (সীতাকুণ্ড)', short: 'সহস্রধারা ঝর্ণা', popular: false },
+        { id: 'n_suptadhara', label: 'সুপ্তধারা ঝর্ণা (ইকোপার্ক)', short: 'সুপ্তধারা ঝর্ণা', popular: false },
+        { id: 'n_jhorjhori', label: 'ঝরঝরি ঝর্ণা ট্রেইল (পন্থিছিলা)', short: 'ঝরঝরি ট্রেইল', popular: false },
+        { id: 'n_foyslake', label: 'ফয়স লেক ও সি ওয়ার্ল্ড', short: 'ফয়স লেক', popular: true },
+        { id: 'n_mohamaya', label: 'মহামায়া লেক ও কায়াকিং', short: 'মহামায়া লেক', popular: true },
+        { id: 'n_bhatiari', label: 'ভাটিয়ারী লেক ও সানসেট পয়েন্ট', short: 'ভাটিয়ারী লেক', popular: true },
+        { id: 'n_sitakunda_eco', label: 'সীতাকুণ্ড ইকোপার্ক ও বোটানিক্যাল গার্ডেন', short: 'সীতাকুণ্ড ইকোপার্ক', popular: false },
+        { id: 'n_banshkhali_eco', label: 'বাঁশখালী ইকোপার্ক ও ঝুলন্ত সেতু', short: 'বাঁশখালী ইকোপার্ক', popular: false },
+        { id: 'n_hazarikhil', label: 'হাজারীখীল বন্যপ্রাণ অভয়ারণ্য', short: 'হাজারীখীল', popular: false },
+        { id: 'n_dc_park', label: 'ডিসি পার্ক ফৌজদারহাট (টিউলিপ মেলা)', short: 'ডিসি পার্ক', popular: true },
+        { id: 'n_ctg_zoo', label: 'চট্টগ্রাম চিড়িয়াখানা (খুলশী)', short: 'চট্টগ্রাম চিড়িয়াখানা', popular: true },
+        { id: 'n_butterfly', label: 'বাটারফ্লাই পার্ক (পতেঙ্গা)', short: 'বাটারফ্লাই পার্ক', popular: false }
       ]
     },
     {
       id: 'heritage',
-      title: '🚂 ঐতিহ্য, মেলা ও আইকনিক অভিজ্ঞতা (৮টি)',
+      title: 'ঐতিহ্য, মেলা ও আইকনিক অভিজ্ঞতা (৮টি)',
       subtitle: 'চাটগাঁর ঐতিহাসিক মেলা, নদী ও সংস্কৃতি',
       items: [
-        { id: 'h_sampan', label: '⛵ অভয়মিত্র ঘাটের সাম্পান ভ্রমণ', short: 'অভয়মিত্র সাম্পান', popular: true },
-        { id: 'h_kalurghat', label: '🌉 কালুরঘাট ব্রিজ পারাপার', short: 'কালুরঘাট ব্রিজ', popular: true },
-        { id: 'h_bolikhela', label: '🤼 লালদিঘীর জব্বারের বলি খেলা', short: 'জব্বারের বলি খেলা', popular: true },
-        { id: 'h_bijoymela', label: '🎪 আউটার স্টেডিয়ামের বিজয় মেলা', short: 'আউটার বিজয় মেলা', popular: true },
-        { id: 'h_tunnel', label: '🚇 কর্ণফুলী টানেল পারাপার', short: 'কর্ণফুলী টানেল', popular: true },
-        { id: 'h_shuttle', label: '🚂 চবি শাটল ট্রেনে চড়া', short: 'চবি শাটল ট্রেন', popular: true },
-        { id: 'h_crb', label: '🌳 সিআরবি শিরীষতলায় আড্ডা', short: 'সিআরবি শিরীষতলা', popular: true },
-        { id: 'h_warcemetery', label: '🏛️ কমনওয়েলথ ওয়ার সিমেট্রি / কোর্ট হিল', short: 'ওয়ার সিমেট্রি', popular: false }
+        { id: 'h_sampan', label: 'অভয়মিত্র ঘাটের সাম্পান ভ্রমণ', short: 'অভয়মিত্র সাম্পান', popular: true },
+        { id: 'h_kalurghat', label: 'কালুরঘাট ব্রিজ পারাপার', short: 'কালুরঘাট ব্রিজ', popular: true },
+        { id: 'h_bolikhela', label: 'লালদিঘীর জব্বারের বলি খেলা', short: 'জব্বারের বলি খেলা', popular: true },
+        { id: 'h_bijoymela', label: 'আউটার স্টেডিয়ামের বিজয় মেলা', short: 'আউটার বিজয় মেলা', popular: true },
+        { id: 'h_tunnel', label: 'কর্ণফুলী টানেল পারাপার', short: 'কর্ণফুলী টানেল', popular: true },
+        { id: 'h_shuttle', label: 'চবি শাটল ট্রেনে চড়া', short: 'চবি শাটল ট্রেন', popular: true },
+        { id: 'h_crb', label: 'সিআরবি শিরীষতলায় আড্ডা', short: 'সিআরবি শিরীষতলা', popular: true },
+        { id: 'h_warcemetery', label: 'কমনওয়েলথ ওয়ার সিমেট্রি / কোর্ট হিল', short: 'ওয়ার সিমেট্রি', popular: false }
       ]
     },
     {
       id: 'food',
-      title: '🍲 চাটগাঁইয়া রসনাবিলাস ও স্বাদ (৪টি)',
+      title: 'চাটগাঁইয়া রসনাবিলাস ও স্বাদ (৪টি)',
       subtitle: 'খাঁটি চট্টগ্রামের রসনাবিলাস',
       items: [
-        { id: 'f_mezban', label: '🍖 খাঁটি মেজবানি মাংস', short: 'মেজবানি মাংস', popular: true },
-        { id: 'f_kalabhuna', label: '🍲 ঐতিহ্যবাহী কালাভুনা', short: 'কালাভুনা', popular: true },
-        { id: 'f_crab', label: '🦀 পতেঙ্গার কাঁকড়া ভাজা', short: 'পতেঙ্গার কাঁকড়া', popular: false },
-        { id: 'f_shutki', label: '🐟 লইট্টা ও ঐতিহ্যবাহী শুঁটকি', short: 'চাটগাঁইয়া শুঁটকি', popular: true }
+        { id: 'f_mezban', label: 'খাঁটি মেজবানি মাংস', short: 'মেজবানি মাংস', popular: true },
+        { id: 'f_kalabhuna', label: 'ঐতিহ্যবাহী কালাভুনা', short: 'কালাভুনা', popular: true },
+        { id: 'f_crab', label: 'পতেঙ্গার কাঁকড়া ভাজা', short: 'পতেঙ্গার কাঁকড়া', popular: false },
+        { id: 'f_shutki', label: 'লইট্টা ও ঐতিহ্যবাহী শুঁটকি', short: 'চাটগাঁইয়া শুঁটকি', popular: true }
       ]
     }
   ];
@@ -1767,9 +1767,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const miniStats = document.getElementById('pMiniStats');
     if (miniStats) {
       miniStats.innerHTML = `
-        <span>🗺️ অঞ্চল: ${toBanglaDigits(zoneCount)}/১৬</span>
-        <span>⛰️ পর্যটন ও স্পট: ${toBanglaDigits(natureCount)}/২৪</span>
-        <span>🚂 ঐতিহ্য ও স্বাদ: ${toBanglaDigits(heritageFoodCount)}/১২</span>
+        <span>অঞ্চল: ${toBanglaDigits(zoneCount)}/১৬</span>
+        <span>পর্যটন ও স্পট: ${toBanglaDigits(natureCount)}/২৪</span>
+        <span>ঐতিহ্য ও স্বাদ: ${toBanglaDigits(heritageFoodCount)}/১২</span>
       `;
     }
 
@@ -1944,7 +1944,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     ctx.fillStyle = '#E3A857';
     ctx.font = '600 22px "Hind Siliguri", sans-serif';
-    ctx.fillText('🗺️ আমার ঘোরা চট্টগ্রামের অঞ্চল ম্যাপ', 102, 518);
+    ctx.fillText('আমার ঘোরা চট্টগ্রামের অঞ্চল ম্যাপ', 102, 518);
 
     // Render the Real Geographic Map of Chattogram inside the Left Map Box (Red = Unvisited, Green = Visited, No Text)
     ctx.save();
@@ -1986,7 +1986,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     ctx.fillStyle = '#E3A857';
     ctx.font = '600 22px "Hind Siliguri", sans-serif';
-    ctx.fillText('✨ অভিজ্ঞতা ও বাকেট লিস্ট স্ট্যাম্প', 574, 514);
+    ctx.fillText('অভিজ্ঞতা ও বাকেট লিস্ট স্ট্যাম্প', 574, 514);
 
     const allExp = [...passportGroups[1].items, ...passportGroups[2].items, ...passportGroups[3].items];
     // Sort so visited items are shown first on the poster
@@ -2037,7 +2037,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     ctx.fillStyle = '#FFFFFF';
     ctx.font = '700 23px "Hind Siliguri", sans-serif';
-    ctx.fillText('🔥 আপনি কত % চট্টগ্রাম ঘুরেছেন? কার্ড বানান:', 102, 1246);
+    ctx.fillText('আপনি কত % চট্টগ্রাম ঘুরেছেন? কার্ড বানান:', 102, 1246);
 
     ctx.fillStyle = '#E3A857';
     ctx.font = '700 24px "IBM Plex Mono", monospace';
