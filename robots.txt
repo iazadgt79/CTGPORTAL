@@ -1,6 +1,6 @@
-﻿User-agent: *
+User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /api/
 
-Sitemap: https://ctgportal.gov.bd/sitemap.xml
+Sitemap: https://ctgportal.com/sitemap.xml

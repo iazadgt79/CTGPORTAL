@@ -8,7 +8,7 @@
 <meta name="keywords" content="চট্টগ্রাম, চট্টগ্রাম পোর্টাল, Chattogram, Chittagong, পর্যটন, পতেঙ্গা, চমেক, জরুরি হটলাইন, হাসপাতাল, হোটেল">
 <meta name="author" content="Chattogram Portal Team">
 <meta name="theme-color" content="#0F2438">
-<link rel="canonical" href="https://ctgportal.gov.bd/">
+<link rel="canonical" href="https://ctgportal.com/">
 
 <!-- Favicon & Apple Touch Icons -->
 <link rel="icon" type="image/png" sizes="64x64" href="icons/ctg-portal-favicon.png">
@@ -19,7 +19,7 @@
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://ctgportal.gov.bd/">
+<meta property="og:url" content="https://ctgportal.com/">
 <meta property="og:site_name" content="চট্টগ্রাম পোর্টাল | Chattogram Portal">
 <meta property="og:title" content="চট্টগ্রাম পোর্টাল — বন্দরনগরীর সম্পূর্ণ তথ্যভাণ্ডার">
 <meta property="og:description" content="জরুরি হটলাইন, পর্যটন, স্বাস্থ্যসেবা, ঐতিহ্য ও নাগরিক তথ্যের সম্পূর্ণ ডিজিটাল প্ল্যাটফর্ম।">
@@ -48,24 +48,24 @@
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://ctgportal.gov.bd/#website",
-      "url": "https://ctgportal.gov.bd/",
+      "@id": "https://ctgportal.com/#website",
+      "url": "https://ctgportal.com/",
       "name": "চট্টগ্রাম পোর্টাল",
       "alternateName": "Chattogram Portal",
       "description": "বন্দরনগরী চট্টগ্রামের সম্পূর্ণ ডিজিটাল তথ্যকোষ ও নাগরিক গাইড",
       "inLanguage": "bn-BD",
       "potentialAction": {
         "@type": "SearchAction",
-        "target": "https://ctgportal.gov.bd/?q={search_term_string}",
+        "target": "https://ctgportal.com/?q={search_term_string}",
         "query-input": "required name=search_term_string"
       }
     },
     {
       "@type": "GovernmentOrganization",
-      "@id": "https://ctgportal.gov.bd/#organization",
+      "@id": "https://ctgportal.com/#organization",
       "name": "Chattogram Portal",
-      "url": "https://ctgportal.gov.bd/",
-      "logo": "https://ctgportal.gov.bd/icons/icon-512.png",
+      "url": "https://ctgportal.com/",
+      "logo": "https://ctgportal.com/icons/icon-512.png",
       "areaServed": {
         "@type": "City",
         "name": "Chattogram",
@@ -105,6 +105,8 @@
   <div class="topbar-nav" id="topbarNav">
     <div class="wrap-wide">
       <nav class="mainnav" id="mainnav">
+        <a href="#ctg-passport" style="color:var(--signal-amber); font-weight:700;">🏆 চট্টগ্রাম পাসপোর্ট</a>
+        <a href="#route-planner" style="color:var(--cargo-rust); font-weight:700;">🚌 রুট ও ভাড়া ক্যালকুলেটর</a>
         <a href="#itihash" data-i18n="nav_itihash">ইতিহাস</a>
         <a href="#oitihasik" data-i18n="nav_oitihasik">ঐতিহাসিক স্থান</a>
         <a href="#dhormio" data-i18n="nav_dhormio">ধর্মীয় স্থান</a>
@@ -148,6 +150,9 @@
       </div>
       <div class="search-hints">
         <span data-i18n="quick_search_label">দ্রুত খুঁজুন:</span>
+        <span class="hint-tag" style="background:linear-gradient(135deg, #B5572E, #D9822B); border-color:var(--signal-amber); color:#ffffff; font-weight:700;" onclick="document.getElementById('ctg-passport').scrollIntoView({behavior:'smooth'})">🏆 আমার চট্টগ্রাম পাসপোর্ট (ভাইরাল স্কোর)</span>
+        <span class="hint-tag" style="background:rgba(227,168,87,0.25); border-color:var(--signal-amber); color:#FFE8B6; font-weight:600;" onclick="document.getElementById('route-planner').scrollIntoView({behavior:'smooth'})">🚌 রুট ও ভাড়া ক্যালকুলেটর</span>
+        <span class="hint-tag" style="background:rgba(31,92,88,0.45); border-color:#8FD6CC; color:#ffffff; font-weight:600;" onclick="toggleCtgChatbot(true)">🤖 চাটগাঁইয়া গাইড (চ্যাটবট)</span>
         <span class="hint-tag" onclick="quickSearch('পতেঙ্গা')">পতেঙ্গা</span>
         <span class="hint-tag" onclick="quickSearch('সিআরবি')">সিআরবি শিরীষতলা</span>
         <span class="hint-tag" onclick="quickSearch('পারকি')">পারকি বিচ</span>
@@ -260,6 +265,198 @@
       </a>
     </div>
 
+  </div>
+</section>
+
+<div class="contour-divider" data-c></div>
+
+<!-- চট্টগ্রাম স্মার্ট রুট, ন্যায্য ভাড়া ও জোয়ার-জলাবদ্ধতা রাডার -->
+<section id="route-planner">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-stamp" style="border-color:var(--karnaphuli-teal); color:var(--karnaphuli-teal);">🚌 ডেইলি ইউটিলিটি · স্মার্ট কমিউট ও রাডার</div>
+      <h2 class="section-title">কীভাবে যাবো ও ভাড়া কত? — রুট ও জলাবদ্ধতা রাডার</h2>
+      <p class="section-desc">চট্টগ্রামের যেকোনো মোড় থেকে পর্যটন স্পট, হাসপাতাল বা উপজেলায় যাওয়ার লোকাল বাস/টেম্পু রুট, সিএনজির ন্যায্য ভাড়া এবং কর্ণফুলীর জোয়ার-জলাবদ্ধতার লাইভ পূর্বাভাস।</p>
+    </div>
+
+    <!-- ১. কর্ণফুলী জোয়ার-ভাটা ও জলাবদ্ধতা লাইভ রাডার বার -->
+    <div class="tide-radar-box reveal" id="tideRadarBox">
+      <div class="tide-radar-top">
+        <div class="tide-status-left">
+          <span class="tide-live-dot" id="tideLiveDot"></span>
+          <div>
+            <div class="tide-headline" id="tideHeadline">🌊 কর্ণফুলী নদী (সদরঘাট–পতেঙ্গা পয়েন্ট): জোয়ার-ভাটা ও সড়ক পরিস্থিতি বিশ্লেষণ করা হচ্ছে...</div>
+            <div class="tide-subline" id="tideSubline">চট্টগ্রামের নিচু এলাকার (আগ্রাবাদ, মুরাদপুর, চকবাজার, বহদ্দারহাট) জলাবদ্ধতা কর্ণফুলীর জোয়ার ও বৃষ্টিপাতের ওপর নির্ভরশীল।</div>
+          </div>
+        </div>
+        <div class="tide-controls">
+          <span class="weather-pill" id="ctgWeatherPill">🌤️ চট্টগ্রাম: ২৮°C</span>
+          <button type="button" class="tide-sim-btn" id="tideSimBtn" onclick="toggleRainSimulation()">🌧️ বর্ষা/জোয়ার অ্যালার্ট টেস্ট করুন</button>
+        </div>
+      </div>
+
+      <div class="waterlog-zones-strip" id="waterlogZonesStrip">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </div>
+
+    <!-- ২. ইন্টারেক্টিভ রুট ও ন্যায্য ভাড়া ক্যালকুলেটর -->
+    <div class="commute-planner-card reveal">
+      <div class="commute-Quick-bar">
+        <span class="commute-quick-label">⚡ জনপ্রিয় রুট (১-ক্লিক):</span>
+        <button type="button" class="commute-preset-pill active" onclick="setCommuteRoute('station', 'patenga', this)">বটতলী স্টেশন ➔ পতেঙ্গা</button>
+        <button type="button" class="commute-preset-pill" onclick="setCommuteRoute('ak_khan', 'cmch', this)">অলংকার/এ কে খান ➔ চমেক হাসপাতাল</button>
+        <button type="button" class="commute-preset-pill" onclick="setCommuteRoute('gec', 'parki', this)">জিইসি ➔ পারকি বিচ (টানেল)</button>
+        <button type="button" class="commute-preset-pill" onclick="setCommuteRoute('newmarket', 'cu', this)">নিউ মার্কেট ➔ চবি ক্যাম্পাস</button>
+        <button type="button" class="commute-preset-pill" onclick="setCommuteRoute('ak_khan', 'sitakunda', this)">এ কে খান ➔ চন্দ্রনাথ/সীতাকুণ্ড</button>
+        <button type="button" class="commute-preset-pill" onclick="setCommuteRoute('lalkhan', 'airport', this)">লালখান বাজার ➔ বিমানবন্দর (এক্সপ্রেসওয়ে)</button>
+        <button type="button" class="commute-preset-pill" onclick="setCommuteRoute('muradpur', 'foyslake', this)">মুরাদপুর/২ নং গেট ➔ ফয়'স লেক</button>
+        <button type="button" class="commute-preset-pill" onclick="setCommuteRoute('notun_bridge', 'banshkhali', this)">নতুন ব্রিজ ➔ আনোয়ারা/বাঁশখালী</button>
+      </div>
+
+      <div class="commute-selector-row">
+        <div class="commute-field">
+          <label for="routeFromSelect">📍 কোথা থেকে যাত্রা শুরু করবেন? (Origin)</label>
+          <select id="routeFromSelect" onchange="calculateCommuteRoute()">
+            <option value="station">চট্টগ্রাম রেলওয়ে স্টেশন (বটতলী / নিউ মার্কেট)</option>
+            <option value="newmarket">নিউ মার্কেট / কোতোয়ালী মোড়</option>
+            <option value="gec">জিইসি মোড় (GEC Circle) / ২ নং গেট</option>
+            <option value="ak_khan">অলংকার / এ কে খান মোড় (বাস টার্মিনাল)</option>
+            <option value="muradpur">মুরাদপুর / বহদ্দারহাট মোড়</option>
+            <option value="agrabad">আগ্রাবাদ বাদামতলী / চৌমুহনী</option>
+            <option value="chawkbazar">চকবাজার / আন্দরকিল্লা</option>
+            <option value="lalkhan">লালখান বাজার / টাইগারপাস</option>
+            <option value="oxygen">অক্সিজেন মোড় / বায়েজিদ</option>
+            <option value="notun_bridge">নতুন ব্রিজ (শাহ আমানত সেতু)</option>
+            <option value="patenga">পতেঙ্গা সমুদ্র সৈকত / নেভাল</option>
+            <option value="airport">শাহ আমানত আন্তর্জাতিক বিমানবন্দর</option>
+          </select>
+        </div>
+
+        <button type="button" class="commute-swap-btn" onclick="swapCommuteLocations()" title="স্থান অদলবদল করুন" aria-label="স্থান অদলবদল করুন">⇄</button>
+
+        <div class="commute-field">
+          <label for="routeToSelect">🎯 কোথায় যাবেন? (Destination)</label>
+          <select id="routeToSelect" onchange="calculateCommuteRoute()">
+            <option value="patenga">পতেঙ্গা সমুদ্র সৈকত ও নেভাল একাডেমি</option>
+            <option value="cmch">চট্টগ্রাম মেডিকেল কলেজ হাসপাতাল (চমেক)</option>
+            <option value="parki">পারকি সমুদ্র সৈকত ও কর্ণফুলী টানেল (আনোয়ারা)</option>
+            <option value="foyslake">ফয়'স লেক, সি ওয়ার্ল্ড ও চিড়িয়াখানা (খুলশী)</option>
+            <option value="airport">শাহ আমানত আন্তর্জাতিক বিমানবন্দর</option>
+            <option value="cu">চট্টগ্রাম বিশ্ববিদ্যালয় (চবি ক্যাম্পাস)</option>
+            <option value="sitakunda">চন্দ্রনাথ পাহাড়, সীতাকুণ্ড ও গুলিয়াখালী</option>
+            <option value="mirsarai">খৈয়াছড়া ঝর্ণা ও মহামায়া লেক (মিরসরাই)</option>
+            <option value="crb">সিআরবি শিরীষতলা, বাটালী হিল ও ওয়ার সিমেট্রি</option>
+            <option value="cuet">চুয়েট (CUET) ও কাপ্তাই রুট (রাউজান)</option>
+            <option value="banshkhali">বাঁশখালী ইকোপার্ক, সমুদ্র সৈকত ও কক্সবাজার রুট</option>
+            <option value="dc_park">ডিসি পার্ক ফৌজদারহাট ও ভাটিয়ারী লেক</option>
+            <option value="gec">জিইসি মোড় / পেনিনসুলা / রেডিসন ব্লু</option>
+            <option value="agrabad">আগ্রাবাদ বাণিজ্যিক এলাকা ও জাতিতাত্ত্বিক জাদুঘর</option>
+            <option value="newmarket">নিউ মার্কেট, রিয়াজউদ্দিন বাজার ও আন্দরকিল্লা</option>
+            <option value="station">চট্টগ্রাম রেলওয়ে স্টেশন (বটতলী)</option>
+            <option value="ak_khan">অলংকার / এ কে খান দূরপাল্লার বাস টার্মিনাল</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- ফলাফল কার্ড গ্রিড -->
+      <div class="commute-result-box" id="commuteResultBox">
+        <!-- Populated dynamically via calculateCommuteRoute() in app.js -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="contour-divider" data-c></div>
+
+<!-- 🏆 আমার চট্টগ্রাম পাসপোর্ট ও এক্সপ্লোরার ম্যাপ (Unseen Chattogram Viral Score Generator) -->
+<section id="ctg-passport" class="bg-alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-stamp" style="background:rgba(181,87,46,0.12); border-color:var(--cargo-rust); color:var(--cargo-rust);">🏆 ভাইরাল ট্রাভেল চ্যালেঞ্জ · UNSEEN CHATTOGRAM PASSPORT</div>
+      <h2 class="section-title">আপনি কত শতাংশ (%) চট্টগ্রাম চষে বেড়িয়েছেন?</h2>
+      <p class="section-desc">চট্টগ্রামের ১৫টি উপজেলা, পাহাড়-ঝর্ণা, সমুদ্র সৈকত ও ঐতিহ্যবাহী খাবারের মধ্যে আপনি কোনগুলো ঘুরেছেন বা টেস্ট করেছেন তা সিলেক্ট করুন—এবং ১-ক্লিকে আপনার ব্যক্তিগত <b>"চাটগাঁইয়া পাসপোর্ট কার্ড"</b> ডাউনলোড করে বন্ধুদের চ্যালেঞ্জ করুন!</p>
+    </div>
+
+    <div class="passport-shell reveal">
+      <!-- Top Control Bar: User Name & Quick Actions -->
+      <div class="passport-top-bar">
+        <div class="passport-name-box">
+          <label for="passportUserName">✍️ পাসপোর্টে আপনার নাম:</label>
+          <input type="text" id="passportUserName" placeholder="আপনার নাম লিখুন (যেমন: তানভীর আহমেদ)" maxlength="32" oninput="updateCtgPassportState()">
+        </div>
+        <div class="passport-top-actions">
+          <button type="button" class="passport-ctrl-btn" onclick="presetCtgPassport('popular')">✨ জনপ্রিয় স্পট সিলেক্ট</button>
+          <button type="button" class="passport-ctrl-btn" onclick="presetCtgPassport('all')">✓ সব সিলেক্ট (১০০%)</button>
+          <button type="button" class="passport-ctrl-btn reset" onclick="presetCtgPassport('none')">↺ রিসেট</button>
+        </div>
+      </div>
+
+      <!-- Main 2-Column Grid: Left = Interactive Map & Live Passport Preview | Right = 32 Checkboxes -->
+      <div class="passport-main-grid">
+        <!-- Left Column: Live Passport Card + Interactive SVG Map of 16 Zones -->
+        <div class="passport-preview-col">
+          <div class="passport-live-card" id="passportLiveCard">
+            <div class="p-card-header">
+              <div>
+                <div class="p-card-eyebrow">PORTO GRANDE DE BENGALA · OFFICIAL EXPLORER PASSPORT</div>
+                <div class="p-card-holder" id="pCardHolderName">অভিযাত্রী: নাম লিখুন</div>
+              </div>
+              <div class="p-card-stamp">CTG<br>VERIFIED</div>
+            </div>
+
+            <!-- Score Ring & Rank -->
+            <div class="p-score-row">
+              <div class="p-score-circle" id="pScoreCircle">
+                <span class="p-score-num" id="pScorePercent">০%</span>
+                <span class="p-score-lbl">এক্সপ্লোরড</span>
+              </div>
+              <div class="p-rank-info">
+                <div class="p-rank-tag" id="pRankTag">আমি চট্টগ্রাম থাকি</div>
+                <div class="p-rank-desc" id="pRankDesc">নিচের ম্যাপ বা তালিকা থেকে আপনার ঘোরা জায়গাগুলোতে টিক দিন!</div>
+                <div class="p-mini-stats" id="pMiniStats">
+                  <span>🗺️ অঞ্চল: ০/১৬</span>
+                  <span>⛰️ পর্যটন ও স্পট: ০/২৪</span>
+                  <span>🚂 ঐতিহ্য ও স্বাদ: ০/১২</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Real Geographic SVG Map of Chattogram (16 Regions) -->
+            <div class="p-map-box">
+              <div class="p-map-caption">🗺️ <b>চট্টগ্রাম জেলার রিয়েল ম্যাপ:</b> যেকোনো অঞ্চলে ক্লিক করলেই সবুজ হয়ে যাবে!</div>
+              <svg id="ctgPassportSvgMap" viewBox="0 0 380 490" xmlns="http://www.w3.org/2000/svg" aria-label="চট্টগ্রামের ১৬ অঞ্চলের মানচিত্র">
+                <!-- Dynamically populated & bound in js/app.js -->
+              </svg>
+              <div class="p-map-legend">
+                <span><i class="leg-box visited"></i> ঘোরা হয়েছে (সবুজ)</span>
+                <span><i class="leg-box unvisited"></i> এখনো বাকি (লাল)</span>
+              </div>
+            </div>
+
+            <div class="p-card-footer">
+              <span>🌐 ctgportal.com · আপনার স্কোর কত?</span>
+              <span id="pCheckedTotalBadge">০ / ৫২ সম্পন্ন</span>
+            </div>
+          </div>
+
+          <!-- Download & Share Poster Buttons -->
+          <div class="passport-download-bar">
+            <button type="button" class="passport-dl-btn" onclick="downloadPassportPoster()">
+              📸 পাসপোর্ট পোস্টার ডাউনলোড করুন (PNG)
+            </button>
+            <button type="button" class="passport-share-btn" onclick="sharePassportScoreText()">
+              📲 স্কোর শেয়ার / কপি করুন
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Categorized Interactive Checklist -->
+        <div class="passport-checklist-col" id="passportChecklistContainer">
+          <!-- Populated dynamically via js/app.js -->
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -2128,6 +2325,44 @@
   </svg>
   <span>শীর্ষে যান</span>
 </button>
+
+<!-- 🤖 চট্টগ্রাম স্মার্ট চ্যাটবট (Chattogram AI Guide & Navigator) -->
+<button class="ctg-chat-fab" id="ctgChatFab" onclick="toggleCtgChatbot()" aria-label="চট্টগ্রাম স্মার্ট গাইড চ্যাটবট খুলুন">
+  <span class="ctg-chat-fab-icon">🤖</span>
+  <span class="ctg-chat-fab-label">চাটগাঁইয়া গাইড</span>
+  <span class="ctg-chat-pulse"></span>
+</button>
+
+<div class="ctg-chat-window" id="ctgChatWindow" role="dialog" aria-label="চট্টগ্রাম স্মার্ট চ্যাটবট" aria-hidden="true">
+  <div class="ctg-chat-header">
+    <div class="ctg-chat-brand">
+      <div class="ctg-chat-avatar">⚓</div>
+      <div>
+        <div class="ctg-chat-title">চাটগাঁইয়া স্মার্ট গাইড</div>
+        <div class="ctg-chat-status"><span class="online-dot"></span> বাংলা ও Banglish-এ যেকোনো প্রশ্ন করুন</div>
+      </div>
+    </div>
+    <button type="button" class="ctg-chat-close" onclick="toggleCtgChatbot(false)" title="বন্ধ করুন">✕</button>
+  </div>
+
+  <div class="ctg-chat-messages" id="ctgChatMessages">
+    <!-- Initial greeting injected by app.js -->
+  </div>
+
+  <div class="ctg-chat-quick-chips" id="ctgChatQuickChips">
+    <button type="button" class="chat-q-chip" onclick="askCtgBot('পতেঙ্গা কিভাবে যাবো ও ভাড়া কত?')">🏖️ পতেঙ্গা রুট ও ভাড়া</button>
+    <button type="button" class="chat-q-chip" onclick="askCtgBot('চট্টগ্রামের সেরা মেজবান ও কালাভুনা কোথায় পাওয়া যায়?')">🍲 সেরা মেজবান কোথায়?</button>
+    <button type="button" class="chat-q-chip" onclick="askCtgBot('সীতাকুণ্ড ও চন্দ্রনাথ পাহাড় ভ্রমণ গাইড')">⛰️ চন্দ্রনাথ ও সীতাকুণ্ড</button>
+    <button type="button" class="chat-q-chip" onclick="askCtgBot('জরুরি রক্ত ও হাসপাতাল নম্বর লাগবে')">🩸 রক্ত ও হাসপাতাল</button>
+    <button type="button" class="chat-q-chip" onclick="askCtgBot('এখন শহরে জলাবদ্ধতা বা জোয়ার আছে?')">🌊 জলাবদ্ধতা স্ট্যাটাস</button>
+    <button type="button" class="chat-q-chip" onclick="askCtgBot('চট্টগ্রামের সেরা হোটেল ও রিসোর্ট')">🏨 হোটেল ও রিসোর্ট</button>
+  </div>
+
+  <form class="ctg-chat-input-bar" onsubmit="handleCtgChatSubmit(event)">
+    <input type="text" id="ctgChatInput" placeholder="যেমন: পতেঙ্গা ভাড়া, চমেক নম্বর, মেজবান, পারকি বিচ..." autocomplete="off">
+    <button type="submit" class="ctg-chat-send-btn" title="পাঠান">➤</button>
+  </form>
+</div>
 
 <!-- Leaflet Map JS -->
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
