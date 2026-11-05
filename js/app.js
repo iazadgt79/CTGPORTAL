@@ -2146,43 +2146,39 @@ document.addEventListener('DOMContentLoaded', () => {
     const rank = getPassportRank(percent);
     const userName = document.getElementById('passportUserName')?.value.trim() || 'চট্টগ্রাম অভিযাত্রী';
 
-    // 1. Deep Maritime Navy & Karnaphuli Teal Gradient Background
-    const bgGrad = ctx.createLinearGradient(0, 0, 1080, 1350);
-    bgGrad.addColorStop(0, '#071422');
-    bgGrad.addColorStop(0.55, '#0F2438');
-    bgGrad.addColorStop(1, '#174744');
-    ctx.fillStyle = bgGrad;
+    // 1. Crisp Clean White Background with subtle warm parchment frame
+    ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(0, 0, 1080, 1350);
 
-    // 2. Double Vintage Gold Border Frame
-    ctx.strokeStyle = 'rgba(227, 168, 87, 0.65)';
+    // 2. Double Vintage Elegant Border Frame (Teal & Warm Amber Gold)
+    ctx.strokeStyle = '#1F5C58';
     ctx.lineWidth = 4;
     ctx.strokeRect(34, 34, 1012, 1282);
-    ctx.strokeStyle = 'rgba(227, 168, 87, 0.25)';
+    ctx.strokeStyle = 'rgba(181, 87, 46, 0.4)';
     ctx.lineWidth = 1.5;
     ctx.strokeRect(46, 46, 988, 1258);
 
     // 3. Top Header Banner
-    ctx.fillStyle = '#E3A857';
+    ctx.fillStyle = '#B5572E';
     ctx.font = '600 20px "IBM Plex Mono", monospace';
     ctx.fillText('PORTO GRANDE DE BENGALA · OFFICIAL EXPLORER PASSPORT', 76, 96);
 
-    ctx.fillStyle = '#FFFFFF';
+    ctx.fillStyle = '#0F2438';
     ctx.font = '700 44px "Hind Siliguri", sans-serif';
     ctx.fillText('আমার চাটগাঁইয়া পাসপোর্ট ও ভ্রমণ স্কোর', 76, 152);
 
-    ctx.fillStyle = '#B9C6C4';
-    ctx.font = '500 25px "Hind Siliguri", sans-serif';
+    ctx.fillStyle = '#475569';
+    ctx.font = '600 25px "Hind Siliguri", sans-serif';
     ctx.fillText(`অভিযাত্রী: ${userName}`, 76, 196);
 
     // Stamp on Top Right
     ctx.save();
     ctx.translate(920, 125);
-    ctx.rotate(-0.1);
-    ctx.strokeStyle = '#E3A857';
+    ctx.rotate(-0.08);
+    ctx.strokeStyle = '#B5572E';
     ctx.lineWidth = 3;
     ctx.strokeRect(-90, -40, 180, 80);
-    ctx.fillStyle = '#E3A857';
+    ctx.fillStyle = '#B5572E';
     ctx.font = '700 20px "IBM Plex Mono", monospace';
     ctx.textAlign = 'center';
     ctx.fillText('CTG PORTAL', 0, -6);
@@ -2190,7 +2186,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ctx.restore();
 
     // Divider line
-    ctx.strokeStyle = 'rgba(242, 233, 216, 0.2)';
+    ctx.strokeStyle = '#CBD5E1';
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(76, 224);
@@ -2200,30 +2196,30 @@ document.addEventListener('DOMContentLoaded', () => {
     // 4. Score Ring & Rank Box (Left)
     ctx.beginPath();
     ctx.arc(190, 355, 92, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(227, 168, 87, 0.14)';
+    ctx.fillStyle = '#F0FDF4';
     ctx.fill();
     ctx.lineWidth = 8;
-    ctx.strokeStyle = '#E3A857';
+    ctx.strokeStyle = '#1F5C58';
     ctx.stroke();
 
-    ctx.fillStyle = '#E3A857';
+    ctx.fillStyle = '#1F5C58';
     ctx.font = '700 54px "IBM Plex Mono", monospace';
     ctx.textAlign = 'center';
     ctx.fillText(`${toBanglaDigits(percent)}%`, 190, 362);
-    ctx.fillStyle = '#F2E9D8';
-    ctx.font = '500 20px "Hind Siliguri", sans-serif';
+    ctx.fillStyle = '#475569';
+    ctx.font = '600 20px "Hind Siliguri", sans-serif';
     ctx.fillText(`${toBanglaDigits(done)}/${toBanglaDigits(total)} সম্পন্ন`, 190, 396);
 
     // Rank Info (Right of Score Circle)
     ctx.textAlign = 'left';
-    ctx.fillStyle = '#D06A3A';
+    ctx.fillStyle = '#B5572E';
     ctx.fillRect(320, 278, 660, 52);
     ctx.fillStyle = '#FFFFFF';
     ctx.font = '700 28px "Hind Siliguri", sans-serif';
     ctx.fillText(rank.title, 340, 314);
 
-    ctx.fillStyle = '#D8E0DB';
-    ctx.font = '400 22px "Hind Siliguri", sans-serif';
+    ctx.fillStyle = '#1E293B';
+    ctx.font = '500 22px "Hind Siliguri", sans-serif';
     wrapCanvasText(ctx, rank.desc, 320, 366, 660, 28, 2);
 
     const zoneCount = passportGroups[0].items.filter(i => checkedPassportIds.has(i.id)).length;
@@ -2233,22 +2229,22 @@ document.addEventListener('DOMContentLoaded', () => {
       passportGroups[3].items.filter(i => checkedPassportIds.has(i.id)).length
     );
 
-    ctx.fillStyle = '#E3A857';
+    ctx.fillStyle = '#1F5C58';
     ctx.font = '600 21px "Hind Siliguri", sans-serif';
     ctx.fillText(`অঞ্চল: ${toBanglaDigits(zoneCount)}/১৬   |   পর্যটন ও স্পট: ${toBanglaDigits(natureCount)}/২৪   |   ঐতিহ্য ও স্বাদ: ${toBanglaDigits(heritageFoodCount)}/১২`, 320, 436);
 
     // 5. Draw Stylized Map (Left Half of Poster Body) & Checked Badges (Right Half)
-    ctx.fillStyle = 'rgba(6, 16, 26, 0.6)';
+    ctx.fillStyle = '#F8FAFC';
     ctx.fillRect(76, 475, 450, 690);
-    ctx.strokeStyle = 'rgba(227, 168, 87, 0.35)';
+    ctx.strokeStyle = '#CBD5E1';
     ctx.lineWidth = 2;
     ctx.strokeRect(76, 475, 450, 690);
 
-    ctx.fillStyle = '#E3A857';
-    ctx.font = '600 22px "Hind Siliguri", sans-serif';
+    ctx.fillStyle = '#0F2438';
+    ctx.font = '700 22px "Hind Siliguri", sans-serif';
     ctx.fillText('আমার ঘোরা চট্টগ্রামের অঞ্চল ম্যাপ', 102, 518);
 
-    // Render the Real Geographic Map of Chattogram inside the Left Map Box (Red = Unvisited, Green = Visited, No Text)
+    // Render the Real Geographic Map of Chattogram inside the Left Map Box
     ctx.save();
     ctx.translate(106, 535);
     ctx.scale(1.04, 1.04);
@@ -2258,45 +2254,45 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!dPath) return;
       const isVis = checkedPassportIds.has(z.id);
       const p2d = new Path2D(dPath);
-      ctx.fillStyle = isVis ? '#27AE60' : '#D9383A';
+      ctx.fillStyle = isVis ? '#10B981' : '#F87171';
       ctx.strokeStyle = '#FFFFFF';
-      ctx.lineWidth = 1.25;
+      ctx.lineWidth = 1.35;
       ctx.fill(p2d);
       ctx.stroke(p2d);
     });
     ctx.restore();
 
     // Map Legend inside Canvas Box
-    ctx.fillStyle = '#27AE60';
+    ctx.fillStyle = '#10B981';
     ctx.fillRect(145, 1126, 18, 18);
-    ctx.fillStyle = '#FFFFFF';
+    ctx.fillStyle = '#1E293B';
     ctx.font = '600 17px "Hind Siliguri", sans-serif';
     ctx.textAlign = 'left';
     ctx.fillText('ঘোরা হয়েছে (সবুজ)', 172, 1141);
 
-    ctx.fillStyle = '#D9383A';
+    ctx.fillStyle = '#F87171';
     ctx.fillRect(335, 1126, 18, 18);
-    ctx.fillStyle = '#FFFFFF';
+    ctx.fillStyle = '#1E293B';
     ctx.fillText('এখনো বাকি (লাল)', 362, 1141);
 
     // Right Column on Poster: Highlights Checklist (All 36 Experiences - Tourism + Heritage + Food)
     ctx.textAlign = 'left';
-    ctx.fillStyle = 'rgba(6, 16, 26, 0.6)';
+    ctx.fillStyle = '#F8FAFC';
     ctx.fillRect(550, 475, 454, 690);
-    ctx.strokeStyle = 'rgba(227, 168, 87, 0.35)';
+    ctx.strokeStyle = '#CBD5E1';
+    ctx.lineWidth = 2;
     ctx.strokeRect(550, 475, 454, 690);
 
-    ctx.fillStyle = '#E3A857';
-    ctx.font = '600 22px "Hind Siliguri", sans-serif';
+    ctx.fillStyle = '#0F2438';
+    ctx.font = '700 22px "Hind Siliguri", sans-serif';
     ctx.fillText('অভিজ্ঞতা ও বাকেট লিস্ট স্ট্যাম্প', 574, 514);
 
     const allExp = [...passportGroups[1].items, ...passportGroups[2].items, ...passportGroups[3].items];
-    // Sort so visited items are shown first on the poster
     const sortedExp = [...allExp].sort((a, b) => {
       const vA = checkedPassportIds.has(a.id) ? 1 : 0;
       const vB = checkedPassportIds.has(b.id) ? 1 : 0;
       return vB - vA;
-    }).slice(0, 28); // Show top 28 badges in a clean 2-column grid
+    }).slice(0, 28);
 
     sortedExp.forEach((item, idx) => {
       const col = idx % 2;
@@ -2307,33 +2303,33 @@ document.addEventListener('DOMContentLoaded', () => {
       const bh = 36;
       const isVis = checkedPassportIds.has(item.id);
 
-      ctx.fillStyle = isVis ? 'rgba(39, 174, 96, 0.25)' : 'rgba(217, 56, 58, 0.12)';
-      ctx.strokeStyle = isVis ? '#27AE60' : 'rgba(255, 255, 255, 0.18)';
+      ctx.fillStyle = isVis ? '#ECFDF5' : '#FFFFFF';
+      ctx.strokeStyle = isVis ? '#10B981' : '#CBD5E1';
       ctx.lineWidth = 1.4;
       ctx.fillRect(bx, by, bw, bh);
       ctx.strokeRect(bx, by, bw, bh);
 
-      ctx.fillStyle = isVis ? '#A3E4D7' : '#C0392B';
+      ctx.fillStyle = isVis ? '#059669' : '#94A3B8';
       ctx.font = '700 14px "Hind Siliguri", sans-serif';
       ctx.fillText(isVis ? '✓ ' : '○ ', bx + 8, by + 23);
 
-      ctx.fillStyle = isVis ? '#FFFFFF' : '#99A3A4';
-      ctx.font = '500 13px "Hind Siliguri", sans-serif';
+      ctx.fillStyle = isVis ? '#0F172A' : '#64748B';
+      ctx.font = '600 13px "Hind Siliguri", sans-serif';
       ctx.fillText(item.short, bx + 26, by + 23);
     });
 
     if (allExp.length > 28) {
-      ctx.fillStyle = '#E3A857';
-      ctx.font = '500 13px "Hind Siliguri", sans-serif';
+      ctx.fillStyle = '#B5572E';
+      ctx.font = '600 13px "Hind Siliguri", sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText(`+ আরও ${toBanglaDigits(allExp.length - 28)}টি পর্যটন ও ঐতিহ্য স্পট সাইটে অন্তর্ভুক্ত`, 777, 1152);
     }
 
     // 6. Footer Challenge Banner
     ctx.textAlign = 'left';
-    ctx.fillStyle = '#071422';
+    ctx.fillStyle = '#0F2438';
     ctx.fillRect(76, 1195, 928, 84);
-    ctx.strokeStyle = '#E3A857';
+    ctx.strokeStyle = '#1F5C58';
     ctx.lineWidth = 2;
     ctx.strokeRect(76, 1195, 928, 84);
 

@@ -2100,3 +2100,88 @@ footer{background:var(--ink-navy-deep); color:var(--hill-sand); padding:60px 0 2
     box-shadow: none;
   }
 }
+
+/* ==========================================================================
+   PWA Installation & All Device Responsiveness Support
+   ========================================================================== */
+.topbar-pwa-btn {
+  background: var(--karnaphuli-teal);
+  color: #FFFFFF !important;
+  border: 1px solid #3AA39B;
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(31,92,88,0.25);
+}
+.topbar-pwa-btn:hover {
+  background: #174744;
+  transform: translateY(-1px);
+}
+[data-theme="dark"] .topbar-pwa-btn {
+  background: var(--cargo-rust);
+  border-color: #E27242;
+}
+
+/* Safe-Area Insets for iPhone notch & Home Bar */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .ctg-chat-fab {
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+  .floating-hotline-fab {
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+  .back-to-top {
+    bottom: calc(144px + env(safe-area-inset-bottom, 0px));
+  }
+  @media (max-width: 600px) {
+    .ctg-chat-fab {
+      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    }
+    .floating-hotline-fab {
+      bottom: calc(66px + env(safe-area-inset-bottom, 0px));
+    }
+    .back-to-top {
+      bottom: calc(116px + env(safe-area-inset-bottom, 0px));
+    }
+  }
+}
+
+/* Touch targets & Mobile Screen Polish */
+html {
+  -webkit-text-size-adjust: 100%;
+  touch-action: manipulation;
+}
+button, a, input, select, textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+@media (max-width: 480px) {
+  .p-check-item {
+    min-height: 44px;
+    padding: 10px 12px;
+  }
+  .passport-ctrl-btn, .passport-dl-btn, .passport-share-btn {
+    min-height: 44px;
+    font-size: 0.84rem;
+  }
+  .quiz-opt {
+    min-height: 48px;
+  }
+  .hero-search-input {
+    font-size: 0.9rem;
+  }
+}
+
+/* Standalone PWA Window Support */
+@media all and (display-mode: standalone) {
+  header.topbar {
+    padding-top: max(8px, env(safe-area-inset-top, 0px));
+  }
+}

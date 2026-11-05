@@ -8,6 +8,11 @@
 <meta name="keywords" content="চট্টগ্রাম, চট্টগ্রাম পোর্টাল, Chattogram, Chittagong, পর্যটন, পতেঙ্গা, চমেক, জরুরি হটলাইন, হাসপাতাল, হোটেল">
 <meta name="author" content="Chattogram Portal Team">
 <meta name="theme-color" content="#0F2438">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="চট্টগ্রাম পোর্টাল">
+<meta name="application-name" content="চট্টগ্রাম পোর্টাল">
 <link rel="canonical" href="https://ctgportal.gtouchbd.com/">
 
 <!-- Favicon & Apple Touch Icons -->
@@ -84,7 +89,10 @@
     <a href="index.html" class="brand" title="চট্টগ্রাম পোর্টাল">
       <img src="icons/ctg-portal-main-logo.png" alt="CTG PORTAL" class="brand-logo-img">
     </a>
-    <button class="navtoggle-btn" id="navToggle" aria-label="মেনু"><span></span><span></span><span></span></button>
+    <div style="display:flex; align-items:center; gap:8px;">
+      <button type="button" class="topbar-pwa-btn" id="pwaInstallBtn" onclick="triggerPWAInstall()" style="display:none;" title="চট্টগ্রাম পোর্টাল অ্যাপ ইনস্টল করুন">অ্যাপ ইনস্টল</button>
+      <button class="navtoggle-btn" id="navToggle" aria-label="মেনু"><span></span><span></span><span></span></button>
+    </div>
     <div class="topbar-nav" id="topbarNav">
       <nav class="mainnav" id="mainnav">
         <a href="#ctg-passport" style="color:var(--signal-amber); font-weight:700;">চট্টগ্রাম পাসপোর্ট</a>

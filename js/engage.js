@@ -273,40 +273,42 @@ document.addEventListener('DOMContentLoaded', () => {
     const name = api.getName() || 'চট্টগ্রাম অভিযাত্রী';
     const wrap = window.wrapCanvasText;
 
-    const bg = ctx.createLinearGradient(0, 0, W, H);
-    bg.addColorStop(0, '#071422'); bg.addColorStop(0.55, '#0F2438'); bg.addColorStop(1, '#174744');
-    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-    ctx.strokeStyle = 'rgba(227,168,87,0.65)'; ctx.lineWidth = 4; ctx.strokeRect(36, 36, W - 72, H - 72);
-    ctx.strokeStyle = 'rgba(227,168,87,0.25)'; ctx.lineWidth = 1.5; ctx.strokeRect(50, 50, W - 100, H - 100);
+    // 1. Crisp Clean White Background (Story Size: 1080x1920)
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, W, H);
+
+    // 2. Double Vintage Elegant Border Frame (Teal & Warm Amber Gold)
+    ctx.strokeStyle = '#1F5C58'; ctx.lineWidth = 4; ctx.strokeRect(36, 36, W - 72, H - 72);
+    ctx.strokeStyle = 'rgba(181,87,46,0.45)'; ctx.lineWidth = 1.5; ctx.strokeRect(50, 50, W - 100, H - 100);
 
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#E3A857'; ctx.font = '600 24px "IBM Plex Mono", monospace';
-    ctx.fillText('CHATTOGRAM EXPLORER PASSPORT', W / 2, 130);
-    ctx.fillStyle = '#FFFFFF'; ctx.font = '700 58px "Hind Siliguri", sans-serif';
+    ctx.fillStyle = '#B5572E'; ctx.font = '600 24px "IBM Plex Mono", monospace';
+    ctx.fillText('PORTO GRANDE DE BENGALA · EXPLORER PASSPORT', W / 2, 130);
+    ctx.fillStyle = '#0F2438'; ctx.font = '700 58px "Hind Siliguri", sans-serif';
     ctx.fillText('আমার চাটগাঁইয়া পাসপোর্ট', W / 2, 210);
-    ctx.fillStyle = '#B9C6C4'; ctx.font = '500 32px "Hind Siliguri", sans-serif';
+    ctx.fillStyle = '#475569'; ctx.font = '600 32px "Hind Siliguri", sans-serif';
     ctx.fillText(`অভিযাত্রী: ${name}`, W / 2, 266);
 
     // Score ring with progress arc
     const cx = W / 2, cy = 430, r = 118;
     ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(227,168,87,0.12)'; ctx.fill();
-    ctx.lineWidth = 14; ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.stroke();
+    ctx.fillStyle = '#F0FDF4'; ctx.fill();
+    ctx.lineWidth = 14; ctx.strokeStyle = '#E2E8F0'; ctx.stroke();
     ctx.beginPath(); ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * percent / 100));
-    ctx.strokeStyle = '#E3A857'; ctx.lineCap = 'round'; ctx.stroke(); ctx.lineCap = 'butt';
-    ctx.fillStyle = '#E3A857'; ctx.font = '700 76px "IBM Plex Mono", monospace';
+    ctx.strokeStyle = '#1F5C58'; ctx.lineCap = 'round'; ctx.stroke(); ctx.lineCap = 'butt';
+    ctx.fillStyle = '#1F5C58'; ctx.font = '700 76px "IBM Plex Mono", monospace';
     ctx.fillText(`${B(percent)}%`, cx, cy + 18);
-    ctx.fillStyle = '#F2E9D8'; ctx.font = '500 26px "Hind Siliguri", sans-serif';
+    ctx.fillStyle = '#475569'; ctx.font = '600 26px "Hind Siliguri", sans-serif';
     ctx.fillText(`${B(done)}/${B(total)} সম্পন্ন`, cx, cy + 62);
 
     // Rank banner
-    ctx.fillStyle = '#D06A3A'; ctx.fillRect(140, 590, W - 280, 76);
+    ctx.fillStyle = '#B5572E'; ctx.fillRect(140, 590, W - 280, 76);
     ctx.fillStyle = '#FFFFFF'; ctx.font = '700 40px "Hind Siliguri", sans-serif';
     ctx.fillText(rank.title, W / 2, 642);
-    ctx.fillStyle = '#D8E0DB'; ctx.font = '400 27px "Hind Siliguri", sans-serif';
+    ctx.fillStyle = '#1E293B'; ctx.font = '500 27px "Hind Siliguri", sans-serif';
     if (wrap) wrap(ctx, rank.desc, W / 2, 715, 820, 38, 2);
 
-    // Map
+    // Map Box on White Card
     const mapScale = 1.75;
     const mapW = 380 * mapScale;
     ctx.save();
@@ -317,8 +319,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const d = api.zonePaths[z.id];
       if (!d) return;
       const p = new Path2D(d);
-      ctx.fillStyle = set.has(z.id) ? '#27AE60' : '#D9383A';
-      ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 0.9;
+      ctx.fillStyle = set.has(z.id) ? '#10B981' : '#F87171';
+      ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1.1;
       ctx.fill(p); ctx.stroke(p);
     });
     ctx.restore();
@@ -327,7 +329,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const earned = badgeProgress(set).filter(b => b.earned).slice(0, 6);
     const badgeY = 1660;
     if (earned.length) {
-      ctx.fillStyle = '#E3A857'; ctx.font = '600 26px "Hind Siliguri", sans-serif';
+      ctx.fillStyle = '#0F2438'; ctx.font = '700 26px "Hind Siliguri", sans-serif';
       ctx.fillText('অর্জিত ব্যাজ', W / 2, badgeY - 24);
       ctx.font = '600 22px "Hind Siliguri", sans-serif';
       const widths = earned.map(b => ctx.measureText(b.title).width + 36);
@@ -341,22 +343,22 @@ document.addEventListener('DOMContentLoaded', () => {
         let x = (W - totalW) / 2;
         row.forEach(i => {
           const y = badgeY + ri * 54;
-          ctx.fillStyle = 'rgba(39,174,96,0.25)'; ctx.fillRect(x, y, widths[i], 42);
-          ctx.strokeStyle = '#27AE60'; ctx.lineWidth = 1.5; ctx.strokeRect(x, y, widths[i], 42);
-          ctx.fillStyle = '#FFFFFF'; ctx.fillText(earned[i].title, x + widths[i] / 2, y + 29);
+          ctx.fillStyle = '#ECFDF5'; ctx.fillRect(x, y, widths[i], 42);
+          ctx.strokeStyle = '#10B981'; ctx.lineWidth = 1.5; ctx.strokeRect(x, y, widths[i], 42);
+          ctx.fillStyle = '#065F46'; ctx.fillText(earned[i].title, x + widths[i] / 2, y + 29);
           x += widths[i] + 12;
         });
       });
     } else {
-      ctx.fillStyle = '#B9C6C4'; ctx.font = '500 26px "Hind Siliguri", sans-serif';
+      ctx.fillStyle = '#64748B'; ctx.font = '500 26px "Hind Siliguri", sans-serif';
       ctx.fillText('প্রথম ব্যাজ জিততে আরও ঘুরে বেড়ান!', W / 2, badgeY + 10);
     }
 
     // Footer
-    ctx.fillStyle = '#071422'; ctx.fillRect(90, 1780, W - 180, 80);
-    ctx.strokeStyle = '#E3A857'; ctx.lineWidth = 2; ctx.strokeRect(90, 1780, W - 180, 80);
+    ctx.fillStyle = '#0F2438'; ctx.fillRect(90, 1780, W - 180, 80);
+    ctx.strokeStyle = '#1F5C58'; ctx.lineWidth = 2; ctx.strokeRect(90, 1780, W - 180, 80);
     ctx.fillStyle = '#FFFFFF'; ctx.font = '700 26px "Hind Siliguri", sans-serif';
-    ctx.fillText('আপনার স্কোর কত?', W / 2, 1813);
+    ctx.fillText('আপনার স্কোর কত? কার্ড বানান:', W / 2, 1813);
     ctx.fillStyle = '#E3A857'; ctx.font = '700 26px "IBM Plex Mono", monospace';
     ctx.fillText('ctgportal.gtouchbd.com', W / 2, 1846);
 
@@ -592,4 +594,37 @@ document.addEventListener('DOMContentLoaded', () => {
   setTimeout(handleDirectNavigation, 750);
   window.addEventListener('load', () => setTimeout(handleDirectNavigation, 120));
   window.addEventListener('hashchange', handleDirectNavigation);
+
+  // ===================================================================
+  // 8. PWA INSTALL PROMPT & APP SUPPORT
+  // ===================================================================
+  let deferredInstallPrompt = null;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    const btn = document.getElementById('pwaInstallBtn');
+    if (btn) btn.style.display = 'inline-flex';
+  });
+
+  window.triggerPWAInstall = function() {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      deferredInstallPrompt.userChoice.then((choiceResult) => {
+        if (choiceResult.outcome === 'accepted') {
+          toast('ধন্যবাদ! চট্টগ্রাম পোর্টাল অ্যাপ হিসেবে ইনস্টল হচ্ছে...');
+        }
+        deferredInstallPrompt = null;
+        const btn = document.getElementById('pwaInstallBtn');
+        if (btn) btn.style.display = 'none';
+      });
+    } else {
+      toast('আপনার ব্রাউজার মেনু থেকে "Add to Home Screen" বা "Install" চাপুন।');
+    }
+  };
+
+  window.addEventListener('appinstalled', () => {
+    toast('অভিনন্দন! চট্টগ্রাম পোর্টাল সফলভাবে ইনস্টল হয়েছে!');
+    const btn = document.getElementById('pwaInstallBtn');
+    if (btn) btn.style.display = 'none';
+  });
 });
