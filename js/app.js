@@ -2335,12 +2335,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     ctx.fillStyle = '#FFFFFF';
     ctx.font = '700 23px "Hind Siliguri", sans-serif';
-    ctx.fillText('আপনি কত % চট্টগ্রাম ঘুরেছেন? কার্ড বানান:', 102, 1246);
+    ctx.fillText('নিজের পাসপোর্ট কার্ড বানান:', 102, 1246);
 
     ctx.fillStyle = '#E3A857';
-    ctx.font = '700 24px "IBM Plex Mono", monospace';
+    ctx.font = '700 23px "IBM Plex Mono", monospace';
     ctx.textAlign = 'right';
-    ctx.fillText('ctgportal.gtouchbd.com', 978, 1246);
+    ctx.fillText('ctgportal.gtouchbd.com/passport', 978, 1246);
 
     // Trigger PNG Download
     const dataUrl = canvas.toDataURL('image/png');

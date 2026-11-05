@@ -5,7 +5,7 @@
  * - Stale-While-Revalidate for static CSS, JS, fonts, and icons (blazing fast load)
  */
 
-const CACHE_VERSION = 'ctg-portal-v2.4';
+const CACHE_VERSION = 'ctg-portal-v2.5';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const DYNAMIC_CACHE = `${CACHE_VERSION}-dynamic`;
 
@@ -25,7 +25,7 @@ const PRECACHE_URLS = [
   './icons/icon-maskable.png',
   './vendor/leaflet/leaflet.css',
   './vendor/leaflet/leaflet.js',
-  'https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&family=Hind+Siliguri:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap'
+  'https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Tiro+Bangla&family=IBM+Plex+Mono:wght@500;600&display=swap'
 ];
 
 // Install Event: Pre-cache App Shell

@@ -13,8 +13,8 @@
   --card-bg:#FFFFFF;
   --emergency-red:#D9383A;
   --emergency-bg:rgba(217,56,58,0.08);
-  --serif:'Tiro Bangla', 'Noto Serif Bengali', serif;
-  --sans:'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+  --serif:'Tiro Bangla', 'Noto Serif Bengali', 'Bangla Sangam MN', Georgia, serif;
+  --sans:'Hind Siliguri', 'Noto Sans Bengali', 'Kohinoor Bangla', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --mono:'IBM Plex Mono', monospace;
 }
 

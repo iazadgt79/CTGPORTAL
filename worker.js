@@ -6,6 +6,17 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
+    // Direct Short URLs (for easy typing from posters & social shares)
+    if (url.pathname === '/passport' || url.pathname === '/p') {
+      return Response.redirect(`${url.origin}/?view=passport#ctg-passport`, 302);
+    }
+    if (url.pathname === '/quiz' || url.pathname === '/q') {
+      return Response.redirect(`${url.origin}/?view=quiz#ctg-quiz`, 302);
+    }
+    if (url.pathname === '/emergency' || url.pathname === '/hotline') {
+      return Response.redirect(`${url.origin}/emergency.html`, 302);
+    }
+
     // Weather API with 10-min Edge Cache
     if (url.pathname === '/api/weather') {
       const targetUrl = 'https://api.open-meteo.com/v1/forecast?latitude=22.3569&longitude=91.7832&current=temperature_2m,rain&timezone=auto';

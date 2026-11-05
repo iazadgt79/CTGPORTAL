@@ -357,10 +357,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // Footer
     ctx.fillStyle = '#0F2438'; ctx.fillRect(90, 1780, W - 180, 80);
     ctx.strokeStyle = '#1F5C58'; ctx.lineWidth = 2; ctx.strokeRect(90, 1780, W - 180, 80);
-    ctx.fillStyle = '#FFFFFF'; ctx.font = '700 26px "Hind Siliguri", sans-serif';
-    ctx.fillText('আপনার স্কোর কত? কার্ড বানান:', W / 2, 1813);
+    ctx.fillStyle = '#FFFFFF'; ctx.font = '700 25px "Hind Siliguri", sans-serif';
+    ctx.fillText('নিজের পাসপোর্ট কার্ড বানান:', W / 2, 1813);
     ctx.fillStyle = '#E3A857'; ctx.font = '700 26px "IBM Plex Mono", monospace';
-    ctx.fillText('ctgportal.gtouchbd.com', W / 2, 1846);
+    ctx.fillText('ctgportal.gtouchbd.com/passport', W / 2, 1846);
 
     const link = document.createElement('a');
     link.download = `chattogram-passport-story-${percent}pct.png`;
