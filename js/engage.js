@@ -46,6 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function buildChallengeUrl() {
     const params = new URLSearchParams();
+    params.set('view', 'passport');
     params.set('p', encodePassport(api.getChecked()));
     const name = api.getName();
     if (name) params.set('n', name.slice(0, 32));
@@ -65,15 +66,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const rank = api.getRank(percent);
     const name = api.getName() || 'একজন চট্টগ্রাম অভিযাত্রী';
     const url = buildChallengeUrl();
-    const text = `আমার চাটগাঁইয়া পাসপোর্ট স্কোর: ${B(percent)}% (${B(done)}/${B(total)})\nঅভিযাত্রী: ${name}\nখেতাব: ${rank.title}\n\nতুমি কি আমাকে হারাতে পারবে? এই লিংকে আমার ম্যাপ দেখো আর নিজের স্কোর বানাও:\n${url}`;
+    const text = `🏆 আমার চাটগাঁইয়া পাসপোর্ট স্কোর: ${B(percent)}% (${B(done)}/${B(total)})!\n👤 অভিযাত্রী: ${name}\n🎖️ খেতাব: ${rank.title}\n\nতুমি কি আমাকে হারাতে পারবে? এই লিংকে আমার স্কোর দেখো আর নিজের পাসপোর্ট কার্ড বানিয়ে চ্যালেঞ্জ নাও:\n👉 ${url}`;
 
     if (navigator.share) {
-      navigator.share({ title: 'আমার চট্টগ্রাম পাসপোর্ট চ্যালেঞ্জ', text }).catch(() => {});
+      navigator.share({ title: 'আমার চট্টগ্রাম পাসপোর্ট চ্যালেঞ্জ', text, url }).catch(() => {});
       return;
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text)
-        .then(() => toast('চ্যালেঞ্জ লিংক কপি হয়েছে! ফেসবুক বা মেসেঞ্জারে পেস্ট করুন।'))
+        .then(() => toast('📋 পাসপোর্ট চ্যালেঞ্জ লিংক কপি হয়েছে! ফেসবুক বা মেসেঞ্জারে পেস্ট করুন।'))
         .catch(() => window.prompt('লিংকটি কপি করুন:', url));
     } else {
       window.prompt('লিংকটি কপি করুন:', url);
@@ -442,6 +443,23 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  function shareQuizLink(scoreText = '') {
+    const quizUrl = `${SITE_URL}?view=quiz#ctg-quiz`;
+    const text = scoreText
+      ? `${scoreText}\n\nতুমি কতটা চাটগাঁইয়া? পরীক্ষা দিয়ে দেখো:\n👉 ${quizUrl}`
+      : `🗣️ "আপনি কতটা চাটগাঁইয়া?"—১০টি খাঁটি চাটগাঁইয়া শব্দের অর্থ জানেন কি? এখনই পরীক্ষা দিয়ে তোমার স্কোর ও খেতাব জানো:\n👉 ${quizUrl}`;
+
+    if (navigator.share) {
+      navigator.share({ title: 'আপনি কতটা চাটগাঁইয়া? কুইজ', text: text, url: quizUrl }).catch(() => {});
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => toast('📋 কুইজের লিংক কপি হয়েছে! ফেসবুক বা মেসেঞ্জারে পেস্ট করুন।'));
+    } else {
+      window.prompt('কুইজের লিংকটি কপি করুন:', quizUrl);
+    }
+  }
+
   function renderQuizResult(shell) {
     const rank = quizRank(quizState.score);
     try { localStorage.setItem('ctg_quiz_best', String(Math.max(quizState.score, Number(localStorage.getItem('ctg_quiz_best') || 0)))); } catch (e) {}
@@ -457,9 +475,8 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>`;
     document.getElementById('quizRetryBtn').addEventListener('click', startQuiz);
     document.getElementById('quizShareBtn').addEventListener('click', () => {
-      const text = `"আপনি কতটা চাটগাঁইয়া?" কুইজে আমি পেয়েছি ${B(quizState.score)}/${B(QUIZ.length)} — খেতাব: ${rank.title}!\nতুমি কত পাবে? খেলে দেখো:\n${SITE_URL}#ctg-quiz`;
-      if (navigator.share) { navigator.share({ title: 'চাটগাঁইয়া কুইজ', text }).catch(() => {}); return; }
-      if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => toast('ফলাফল কপি হয়েছে! ফেসবুকে পোস্ট করুন।'));
+      const summary = `🏆 "আপনি কতটা চাটগাঁইয়া?" কুইজে আমি পেয়েছি ${B(quizState.score)}/${B(QUIZ.length)} — খেতাব: ${rank.title}!`;
+      shareQuizLink(summary);
     });
   }
 
@@ -472,9 +489,13 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="quiz-result">
         <div class="quiz-q">১০টি প্রশ্ন · প্রতিটিতে ৪টি অপশন</div>
         <p class="px-desc">${best ? `আপনার আগের সেরা স্কোর: <b>${B(best)}/${B(QUIZ.length)}</b>` : 'চাটগাঁইয়া শব্দগুলোর মানে কতটা জানেন, যাচাই করুন!'}</p>
-        <button type="button" class="passport-dl-btn" id="quizStartBtn">কুইজ শুরু করুন</button>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:16px;">
+          <button type="button" class="passport-dl-btn" id="quizStartBtn">কুইজ শুরু করুন</button>
+          <button type="button" class="passport-share-btn" id="quizIntroShareBtn">কুইজ লিংক বন্ধুদের পাঠান</button>
+        </div>
       </div>`;
     document.getElementById('quizStartBtn').addEventListener('click', startQuiz);
+    document.getElementById('quizIntroShareBtn')?.addEventListener('click', () => shareQuizLink());
   }
 
   // ===================================================================
@@ -510,16 +531,65 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ===================================================================
+  // 7. ROBUST DIRECT NAVIGATION (for Facebook/Messenger/WhatsApp shares)
+  // ===================================================================
+  function smoothScrollToElement(el) {
+    if (!el) return;
+    const header = document.querySelector('header.topbar');
+    const headerHeight = header ? header.offsetHeight : 65;
+    const rect = el.getBoundingClientRect();
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    const targetY = Math.max(0, rect.top + scrollTop - headerHeight - 16);
+
+    window.scrollTo({
+      top: targetY,
+      behavior: 'smooth'
+    });
+
+    el.classList.remove('section-target-highlight');
+    void el.offsetWidth;
+    el.classList.add('section-target-highlight');
+  }
+
+  function handleDirectNavigation() {
+    const params = new URLSearchParams(window.location.search);
+    const hash = (window.location.hash || '').toLowerCase();
+    const view = (params.get('view') || params.get('tab') || params.get('sec') || '').toLowerCase();
+
+    // 1. Passport navigation (via ?view=passport, ?p=..., or #ctg-passport)
+    if (view === 'passport' || params.has('p') || hash === '#ctg-passport' || hash === '#passport') {
+      const target = document.getElementById('passportFriendCompare') || document.getElementById('ctg-passport');
+      if (target) {
+        smoothScrollToElement(target);
+        return;
+      }
+    }
+
+    // 2. Quiz navigation (via ?view=quiz, ?quiz=..., or #ctg-quiz)
+    if (view === 'quiz' || params.has('quiz') || hash === '#ctg-quiz' || hash === '#quiz') {
+      const target = document.getElementById('ctg-quiz');
+      if (target) {
+        smoothScrollToElement(target);
+        return;
+      }
+    }
+  }
+
+  // ===================================================================
   // INIT
   // ===================================================================
   if (api) {
     api.onChange(() => { renderPassportExtras(); renderFriendCompare(); });
     renderPassportExtras();
     renderFriendCompare();
-    if (friendSet) {
-      setTimeout(() => document.getElementById('ctg-passport')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 400);
-    }
   }
   renderQuizIntro();
   renderEventCountdown();
+
+  // Multi-stage auto-navigation triggers to overcome mobile in-app browser delays
+  handleDirectNavigation();
+  setTimeout(handleDirectNavigation, 300);
+  setTimeout(handleDirectNavigation, 750);
+  window.addEventListener('load', () => setTimeout(handleDirectNavigation, 120));
+  window.addEventListener('hashchange', handleDirectNavigation);
 });

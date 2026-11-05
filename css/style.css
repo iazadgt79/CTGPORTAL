@@ -2081,3 +2081,22 @@ footer{background:var(--ink-navy-deep); color:var(--hill-sand); padding:60px 0 2
   color: var(--text-soft);
   margin-top: 4px;
 }
+
+/* Direct link target highlight pulse */
+.section-target-highlight {
+  position: relative;
+  animation: sectionTargetGlow 2s ease-out;
+}
+@keyframes sectionTargetGlow {
+  0% {
+    box-shadow: 0 0 0 4px var(--signal-amber);
+    border-radius: 12px;
+  }
+  30% {
+    box-shadow: 0 0 30px 8px rgba(227, 168, 87, 0.45);
+    border-radius: 12px;
+  }
+  100% {
+    box-shadow: none;
+  }
+}

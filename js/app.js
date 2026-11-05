@@ -2093,13 +2093,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const userName = nameInput?.value.trim() || 'একজন চট্টগ্রাম অভিযাত্রী';
     const zoneCount = passportGroups[0].items.filter(i => checkedPassportIds.has(i.id)).length;
 
-    const text = `আমার চাটগাঁইয়া পাসপোর্ট স্কোর: ${toBanglaDigits(percent)}% (${toBanglaDigits(done)}/${toBanglaDigits(total)})!\nঅভিযাত্রী: ${userName}\nখেতাব: ${rank.title}\nঘোরা অঞ্চল: ${toBanglaDigits(zoneCount)}/১৬টি উপজেলা ও সিটি\n\nআপনি কত % চট্টগ্রাম চষে বেড়িয়েছেন? আপনার পাসপোর্ট কার্ড তৈরি করুন:\nhttps://ctgportal.gtouchbd.com/#ctg-passport`;
+    const text = `আমার চাটগাঁইয়া পাসপোর্ট স্কোর: ${toBanglaDigits(percent)}% (${toBanglaDigits(done)}/${toBanglaDigits(total)})!\nঅভিযাত্রী: ${userName}\nখেতাব: ${rank.title}\nঘোরা অঞ্চল: ${toBanglaDigits(zoneCount)}/১৬টি উপজেলা ও সিটি\n\nআপনি কত % চট্টগ্রাম চষে বেড়িয়েছেন? আপনার পাসপোর্ট কার্ড তৈরি করুন:\nhttps://ctgportal.gtouchbd.com/?view=passport#ctg-passport`;
 
     if (navigator.share) {
       navigator.share({
         title: 'আমার চট্টগ্রাম পাসপোর্ট স্কোর',
         text: text,
-        url: window.location.href.split('#')[0] + '#ctg-passport'
+        url: 'https://ctgportal.gtouchbd.com/?view=passport#ctg-passport'
       }).catch(() => {});
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
