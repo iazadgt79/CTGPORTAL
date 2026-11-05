@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /api/
 
-Sitemap: https://ctgportal.com/sitemap.xml
+Sitemap: https://ctgportal.gtouchbd.com/sitemap.xml
