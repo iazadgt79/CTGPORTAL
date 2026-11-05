@@ -25,7 +25,7 @@ const placeData = {
           <tr><td>উপযুক্ত সময়</td><td>অক্টোবর–ফেব্রুয়ারি (বিকেল ৪টা থেকে সূর্যাস্ত)</td></tr>
           <tr><td>প্রবেশ মূল্য</td><td>বিনামূল্যে</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Patenga+Sea+Beach+Chattogram" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে অবস্থান ও দিকনির্দেশনা ↗</a>
+        <a href="https://maps.google.com/?q=Patenga+Sea+Beach+Chattogram" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে অবস্থান ও দিকনির্দেশনা ↗</a>
       </div>
       <div class="m-section">
         <h4>পরিচিতি ও আকর্ষণ</h4>
@@ -78,7 +78,7 @@ const placeData = {
           <tr><td>বিশেষত্ব</td><td>শতবর্ষী রেইনট্রি (শিরীষ বৃক্ষ), কাঠের বাংলো, পাহাড়ি আঁকাবাঁকা পথ</td></tr>
           <tr><td>প্রবেশ</td><td>বিনামূল্যে (সবার জন্য উন্মুক্ত)</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=CRB+Chittagong" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে সিআরবি দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=CRB+Chittagong" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে সিআরবি দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>পরিচিতি ও ঐতিহ্য</h4>
@@ -130,7 +130,7 @@ const placeData = {
           <tr><td>দূরত্ব</td><td>চট্টগ্রাম শহর থেকে প্রায় ২৫ কিমি (টানেল হয়ে ৩০–৪০ মিনিট)</td></tr>
           <tr><td>প্রধান আকর্ষণ</td><td>ঘন ঝাউবন, লাল কাঁকড়ার বিচরণ, শান্ত বালুকাময় সৈকত</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Parki+Beach+Anwara" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে পারকি বিচ দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Parki+Beach+Anwara" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে পারকি বিচ দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>পরিচিতি ও ভ্রমণ তথ্য</h4>
@@ -176,7 +176,7 @@ const placeData = {
           <tr><td>প্রকৃতি</td><td>সবুজ ঘাসের গালিচা ও খাঁড়িযুক্ত প্রাকৃতিক সোয়াম্প বিচ</td></tr>
           <tr><td>সেরা সময়</td><td>বর্ষার শেষভাগ ও শীতকাল (জোয়ারের সময় বিশেষ সতর্কতা প্রয়োজন)</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Guliakhali+Sea+Beach+Sitakunda" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে গুলিয়াখালী বিচ দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Guliakhali+Sea+Beach+Sitakunda" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে গুলিয়াখালী বিচ দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>অনন্য বৈশিষ্ট্য</h4>
@@ -223,7 +223,7 @@ const placeData = {
           <tr><td>ট্রেকিং সময়</td><td>উঠতে প্রায় ১.৫–২.৫ ঘণ্টা (সিঁড়িপথ ও পাহাড়ি ট্রেইল)</td></tr>
           <tr><td>কঠিনতা স্তর</td><td>মাঝারি থেকে চ্যালেঞ্জিং</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Chandranath+Temple+Sitakunda" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে চন্দ্রনাথ পাহাড় দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Chandranath+Temple+Sitakunda" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে চন্দ্রনাথ পাহাড় দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>পরিচিতি ও রোমাঞ্চ</h4>
@@ -275,7 +275,7 @@ const placeData = {
           <tr><td>অবস্থান</td><td>টাইগারপাস মোড় সংলগ্ন, লালখান বাজার / খুলশী</td></tr>
           <tr><td>ভিউ</td><td>৩৬০ ডিগ্রি চট্টগ্রাম শহর, কর্ণফুলী নদী ও বঙ্গোপসাগরের দিগন্ত</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Batali+Hill+Chattogram" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে বাটালি হিল দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Batali+Hill+Chattogram" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে বাটালি হিল দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>পরিচিতি</h4>
@@ -321,7 +321,7 @@ const placeData = {
           <tr><td>প্রধান আকর্ষণ</td><td>ভাটিয়ারী লেক, সানসেট ক্যাফে, গলফ ক্লাব ও পাহাড়ি আঁকাবাঁকা সড়ক</td></tr>
           <tr><td>দূরত্ব</td><td>জিইসি মোড় থেকে প্রায় ১৪ কিমি</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Bhatiari+Sunset+Point" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে ভাটিয়ারী দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Bhatiari+Sunset+Point" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে ভাটিয়ারী দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>পরিচিতি</h4>
@@ -367,7 +367,7 @@ const placeData = {
           <tr><td>প্রতিষ্ঠাতা</td><td>বুজুর্গ উমেদ খাঁ</td></tr>
           <tr><td>অবস্থান</td><td>আন্দরকিল্লা পাহাড় চূড়া, কোতোয়ালী</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Andarkilla+Shahi+Jame+Mosque" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে আন্দরকিল্লা মসজিদ দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Andarkilla+Shahi+Jame+Mosque" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে আন্দরকিল্লা মসজিদ দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>ঐতিহাসিক তাৎপর্য</h4>
@@ -415,7 +415,7 @@ const placeData = {
           <tr><td>অবস্থান</td><td>মেহেদীবাগ রোড, দামপাড়া, চট্টগ্রাম</td></tr>
           <tr><td>সময়সূচি</td><td>প্রতিদিন সকাল ৯:০০–১২:০০ এবং দুপুর ২:০০–বিকাল ৫:০০ (প্রবেশ বিনামূল্যে)</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Chittagong+War+Cemetery" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে ওয়ার সিমেট্রি দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Chittagong+War+Cemetery" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে ওয়ার সিমেট্রি দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>পরিচিতি ও পরিবেশ</h4>
@@ -462,7 +462,7 @@ const placeData = {
           <tr><td>অবস্থান</td><td>রাউজান, কাপ্তাই রোড, চট্টগ্রাম</td></tr>
           <tr><td>ওয়েবসাইট</td><td>cuet.ac.bd</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=CUET+Chittagong" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে চুয়েট ক্যাম্পাস দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=CUET+Chittagong" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে চুয়েট ক্যাম্পাস দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>পরিচিতি ও একাডেমিক শক্তি</h4>
@@ -508,7 +508,7 @@ const placeData = {
           <tr><td>অবস্থান</td><td>কোতোয়ালী সংলগ্ন কর্ণফুলী ও চাক্তাই খালের তীর</td></tr>
           <tr><td>বাণিজ্য পণ্য</td><td>চাল, ডাল, তেল, চিনি, গম, মসলা, পেঁয়াজ, রসুন ও শুকনো মাছ</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Khatungonj+Chattogram" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে খাতুনগঞ্জ দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Khatungonj+Chattogram" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে খাতুনগঞ্জ দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>বাণিজ্যিক গুরুত্ব ও ঐতিহ্য</h4>
@@ -555,7 +555,7 @@ const placeData = {
           <tr><td>নকশা</td><td>Two-Tube, Four-Lane ড্রাইভওয়ে</td></tr>
           <tr><td>টোল ফি</td><td>গাড়ির শ্রেণিভেদে নির্ধারিত</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Bangabandhu+Tunnel+Patenga" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে টানেল দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Bangabandhu+Tunnel+Patenga" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে টানেল দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>মেগাপ্রকল্পের গুরুত্ব</h4>
@@ -607,7 +607,7 @@ const placeData = {
           <tr><td>নির্মাণ সাল</td><td>১৯২৪ (আসাম-বেঙ্গল রেলওয়ে)</td></tr>
           <tr><td>উপযুক্ত ভ্রমণ</td><td>পরিবার, বন্ধু, দম্পতি, শিশু, কর্পোরেট পিকনিক</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Foys+Lake+Chittagong" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে ফয়স লেক দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Foys+Lake+Chittagong" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে ফয়স লেক দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>পরিচিতি</h4>
@@ -654,7 +654,7 @@ const placeData = {
           <tr><td>মোট ধাপ</td><td>৯টি ক্যাসকেড ধাপ</td></tr>
           <tr><td>ট্রেকিং দূরত্ব</td><td>প্রায় ৪–৫ কিমি (১.৫ ঘণ্টা হাঁটা)</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Khoiyachora+Waterfall+Mirsharai" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে খৈয়াছড়া দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Khoiyachora+Waterfall+Mirsharai" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে খৈয়াছড়া দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>পরিচিতি</h4>
@@ -700,7 +700,7 @@ const placeData = {
           <tr><td>স্থাপত্যশৈলী</td><td>Indo-Saracenic (ইন্দো-সারাসেনিক)</td></tr>
           <tr><td>অবস্থান</td><td>পরীর পাহাড় (Fairy Hill), কোতোয়ালী</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Court+Building+Chittagong" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে কোর্ট বিল্ডিং দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Court+Building+Chittagong" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে কোর্ট বিল্ডিং দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>পরিচিতি ও ইতিহাস</h4>
@@ -748,7 +748,7 @@ const placeData = {
           <tr><td>সময়সূচি</td><td>শনিবার–বুধবার: সকাল ১০:৩০–বিকাল ৫:৩০, শুক্রবার: বিকাল ৩:৩০–সন্ধ্যা ৭:৩০ (বৃহস্পতিবার বন্ধ)</td></tr>
           <tr><td>প্রবেশ ফি</td><td>জনপ্রতি ২০ টাকা (ছাত্রছাত্রী ৫ টাকা, বিদেশি ৫০০ টাকা)</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Zia+Memorial+Museum+Chittagong" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে জিয়া স্মৃতি জাদুঘর দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Zia+Memorial+Museum+Chittagong" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে জিয়া স্মৃতি জাদুঘর দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>ইতিহাস ও প্রধান আকর্ষণ</h4>
@@ -805,7 +805,7 @@ const placeData = {
           <tr><td>সময়সূচি</td><td>শনিবার–বুধবার: সকাল ১০:০০–বিকাল ৫:০০, শুক্রবার: বিকাল ৩:০০–সন্ধ্যা ৭:০০ (রবিবার সাপ্তাহিক বন্ধ)</td></tr>
           <tr><td>প্রবেশ ফি</td><td>জনপ্রতি ২০ টাকা (ছাত্রছাত্রী ৫ টাকা, বিদেশি নাগরিক ৩০০ টাকা)</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Ethnological+Museum+Chittagong" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে জাতিতাত্ত্বিক জাদুঘর দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Ethnological+Museum+Chittagong" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে জাতিতাত্ত্বিক জাদুঘর দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>পরিচিতি ও অনন্য সংগ্রহ</h4>
@@ -862,7 +862,7 @@ const placeData = {
           <tr><td>উন্মুক্ত সময়</td><td>বহির্ভাগ দিনরাত উন্মুক্ত (অভ্যন্তরীণ রেল অফিস সকাল ৯:০০–বিকাল ৫:০০)</td></tr>
           <tr><td>প্রবেশ ফি</td><td>সম্পূর্ণ বিনামূল্যে (সবার জন্য উন্মুক্ত চত্বর)</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Old+Railway+Station+Chittagong" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে পুরাতন রেলওয়ে স্টেশন দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Old+Railway+Station+Chittagong" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে পুরাতন রেলওয়ে স্টেশন দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>ইতিহাস ও ঐতিহ্য</h4>
@@ -917,7 +917,7 @@ const placeData = {
           <tr><td>অবস্থান</td><td>নাসিরাবাদ, চট্টগ্রাম</td></tr>
           <tr><td>প্রধান আকর্ষণ</td><td>বিরল বোস্তামী কচ্ছপ (Black Softshell Turtle)</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Bayazid+Bostami+Shrine+Chittagong" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে বায়েজিদ মাজার দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Bayazid+Bostami+Shrine+Chittagong" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে বায়েজিদ মাজার দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>পরিচিতি</h4>
@@ -964,7 +964,7 @@ const placeData = {
           <tr><td>অনুষদ ও বিভাগ</td><td>১০টি অনুষদ, ৪৮টি বিভাগ</td></tr>
           <tr><td>বিশেষত্ব</td><td>বিখ্যাত বিশ্ববিদ্যালয় শাটল ট্রেন</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=University+of+Chittagong" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে চবি ক্যাম্পাস দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=University+of+Chittagong" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে চবি ক্যাম্পাস দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>পরিচিতি</h4>
@@ -1010,7 +1010,7 @@ const placeData = {
           <tr><td>অবস্থান</td><td>জাকির হোসেন রোড, ফয়'স লেক সংলগ্ন</td></tr>
           <tr><td>বিশেষায়িত ক্ষেত্র</td><td>মেডিকেল (IAHS/BBMH), ফার্মেসি, সিএসই, বিবিএ</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=USTC+Chittagong" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে ইউএসটিসি দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=USTC+Chittagong" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে ইউএসটিসি দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>কীভাবে যাবেন</h4>
@@ -1051,7 +1051,7 @@ const placeData = {
           <tr><td>ধরন</td><td>সেন্ট্রাল বিজনেস ডিস্ট্রিক্ট (CBD)</td></tr>
           <tr><td>গুরুত্বপূর্ণ প্রতিষ্ঠান</td><td>ওয়ার্ল্ড ট্রেড সেন্টার, চেম্বার অব কমার্স, ব্যাংক হেডকোয়ার্টার্স</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Agrabad+Commercial+Area+Chittagong" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে আগ্রাবাদ দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Agrabad+Commercial+Area+Chittagong" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে আগ্রাবাদ দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>পরিচিতি</h4>
@@ -1097,7 +1097,7 @@ const placeData = {
           <tr><td>অবস্থান</td><td>কর্ণফুলী নদী ও বঙ্গোপসাগর মোহনা</td></tr>
           <tr><td>বাণিজ্যিক অংশ</td><td>দেশের ৯২%+ সামুদ্রিক বাণিজ্যের প্রধান প্রবেশদ্বার</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Chittagong+Port+Authority" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে চট্টগ্রাম বন্দর দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Chittagong+Port+Authority" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে চট্টগ্রাম বন্দর দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>অর্থনৈতিক গুরুত্ব</h4>
@@ -1143,7 +1143,7 @@ const placeData = {
           <tr><td>অবস্থান</td><td>নন্দনকানন, কোতোয়ালী, চট্টগ্রাম</td></tr>
           <tr><td>প্রবেশ মূল্য</td><td>বিনামূল্যে</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=DC+Hill+Chittagong" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে ডিসি হিল দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=DC+Hill+Chittagong" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে ডিসি হিল দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>পরিচিতি</h4>
@@ -1190,7 +1190,7 @@ const placeData = {
           <tr><td>অবস্থান</td><td>সিরাজুদ্দৌলা রোড, চন্দনপুরা, চকবাজার, চট্টগ্রাম</td></tr>
           <tr><td>বিশেষ আকর্ষণ</td><td>মিনারের ওপর পিতলের কারুকাজ ও রঙিন কাচের মোজাইক</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Chandanpura+Mosque+Chittagong" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে চন্দনপুরা মসজিদ দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Chandanpura+Mosque+Chittagong" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে চন্দনপুরা মসজিদ দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>পরিচিতি ও অনন্য স্থাপত্য</h4>
@@ -1237,7 +1237,7 @@ const placeData = {
           <tr><td>অবস্থান</td><td>জেল রোড, লালদিঘির পূর্ব পাড়, কোতোয়ালী, চট্টগ্রাম</td></tr>
           <tr><td>জিয়ারত সময়</td><td>ফজর থেকে রাত ১১:০০ পর্যন্ত ভক্তদের জন্য উন্মুক্ত</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Shrine+of+Hazrat+Shah+Amanat+Chittagong" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে শাহ আমানত মাজার দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Shrine+of+Hazrat+Shah+Amanat+Chittagong" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে শাহ আমানত মাজার দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>পরিচিতি ও মাহাত্ম্য</h4>
@@ -1283,7 +1283,7 @@ const placeData = {
           <tr><td>অবস্থান</td><td>সিডিএ আবাসিক এলাকা, হালিশহর, চট্টগ্রাম</td></tr>
           <tr><td>উপযুক্ত সময়</td><td>সকাল ৬:০০ থেকে রাত ১০:০০</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Hazrat+Garib+e+Newaz+Mazar+Chittagong" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে গরিবে নেওয়াজ মাজার দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Hazrat+Garib+e+Newaz+Mazar+Chittagong" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে গরিবে নেওয়াজ মাজার দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>পরিচিতি</h4>
@@ -1330,7 +1330,7 @@ const placeData = {
           <tr><td>সাংস্কৃতিক গুরুত্ব</td><td>মরমী মাইজভান্ডারী গান ও বিশ্বজনীন সুফি মানবপ্রেম</td></tr>
           <tr><td>প্রধান উৎসব</td><td>বার্ষিক ওরশ শরিফ (মাঘ ও ফাল্গুন মাস)</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Maizbhandar+Darbar+Sharif+Fatikchhari" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে মাইজভান্ডার দরবার দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Maizbhandar+Darbar+Sharif+Fatikchhari" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে মাইজভান্ডার দরবার দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>পরিচিতি ও ঐতিহ্য</h4>
@@ -1377,7 +1377,7 @@ const placeData = {
           <tr><td>প্রতিষ্ঠাকাল</td><td>১৯৩০-এর দশক (পাহাড়ঘেরা আশ্রম ও দিঘি)</td></tr>
           <tr><td>প্রধান উৎসব</td><td>রামঠাকুরের তিরোভাব ও শুভ আবির্ভাব মহোৎসব</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Kaibalyadham+Ashram+Chittagong" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে কৈবল্যধাম আশ্রম দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Kaibalyadham+Ashram+Chittagong" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে কৈবল্যধাম আশ্রম দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>পরিচিতি ও মাহাত্ম্য</h4>
@@ -1423,7 +1423,7 @@ const placeData = {
           <tr><td>অবস্থান</td><td>চট্টেশ্বরী রোড, মেহেদীবাগ / দামপাড়া সংলগ্ন, চকবাজার, চট্টগ্রাম</td></tr>
           <tr><td>প্রধান পূজা</td><td>শারদীয় দুর্গাপূজা, শ্যামাপূজা ও অমাবস্যা কালীপূজা</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Chatteshwari+Temple+Chittagong" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে চট্টেশ্বরী মন্দির দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Chatteshwari+Temple+Chittagong" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে চট্টেশ্বরী মন্দির দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>পরিচিতি ও ইতিহাস</h4>
@@ -1469,7 +1469,7 @@ const placeData = {
           <tr><td>অবস্থান</td><td>করলডেঙ্গা পাহাড়ের চূড়া, শাকপুরা, বোয়ালখালী উপজেলা, চট্টগ্রাম</td></tr>
           <tr><td>প্রধান উৎসব</td><td>বাসন্তী দুর্গাপূজা ও বাৎসরিক তীর্থ মহোৎসব</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Medhas+Muni+Ashram+Boalkhali" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে মেধস মুনির আশ্রম দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Medhas+Muni+Ashram+Boalkhali" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে মেধস মুনির আশ্রম দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>পৌরাণিক মাহাত্ম্য ও নিসর্গ</h4>
@@ -1516,7 +1516,7 @@ const placeData = {
           <tr><td>পবিত্র নিদর্শন</td><td>ভগবান বুদ্ধের পবিত্র কেশধাতু ও প্রাচীন শ্বেতপাথরের বুদ্ধমূর্তি</td></tr>
           <tr><td>প্রধান উৎসব</td><td>বৈশাখী পূর্ণিমা, প্রবারণা পূর্ণিমা ও কঠিন চীবর দান</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Nandankanan+Buddhist+Temple+Chittagong" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে নন্দনকানন বৌদ্ধ মন্দির দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Nandankanan+Buddhist+Temple+Chittagong" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে নন্দনকানন বৌদ্ধ মন্দির দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>পরিচিতি ও ঐতিহ্য</h4>
@@ -1562,7 +1562,7 @@ const placeData = {
           <tr><td>অবস্থান</td><td>দক্ষিণ কাট্টলী, পাহাড়তলী সংলগ্ন, চট্টগ্রাম</td></tr>
           <tr><td>পরিবেশ</td><td>ছায়াঘন বৃক্ষরাজি ও শান্ত ধ্যানমগ্ন পরিবেশ</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Kattali+Shantidham+Bihar+Chittagong" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে কাট্টলী শান্তিধাম বিহার দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Kattali+Shantidham+Bihar+Chittagong" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে কাট্টলী শান্তিধাম বিহার দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>পরিচিতি</h4>
@@ -1608,7 +1608,7 @@ const placeData = {
           <tr><td>অবস্থান</td><td>মহামুনি গ্রাম, পাহাড়তলী ইউনিয়ন, রাউজান উপজেলা, চট্টগ্রাম</td></tr>
           <tr><td>প্রধান আকর্ষণ</td><td>শতবর্ষী ঐতিহ্যবাহী "মহামুনি মেলা" (চৈত্র সংক্রান্তি ও বৈসাবি)</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Mohamuni+Buddhist+Temple+Raozan" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে মহামুনি বিহার দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Mohamuni+Buddhist+Temple+Raozan" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে মহামুনি বিহার দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>পরিচিতি ও শতবর্ষী মেলা</h4>
@@ -1655,7 +1655,7 @@ const placeData = {
           <tr><td>ঐতিহাসিক পটভূমি</td><td>১৫৩৭ সালে পর্তুগিজ মিশনারি ও বণিকদের আগমনের স্মারক</td></tr>
           <tr><td>প্রধান উৎসব</td><td>পবিত্র বড়দিন (২৫ ডিসেম্বর) ও শুভ ইস্টার সানডে</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Our+Lady+of+the+Holy+Rosary+Cathedral+Chittagong" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে পাথরঘাটা গির্জা দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Our+Lady+of+the+Holy+Rosary+Cathedral+Chittagong" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে পাথরঘাটা গির্জা দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>ইতিহাস ও স্থাপত্য</h4>
@@ -1701,7 +1701,7 @@ const placeData = {
           <tr><td>ক্যাটাগরি</td><td>ঐতিহাসিক খ্রিস্টীয় চার্চ ও শিক্ষা প্রতিষ্ঠান চত্বর</td></tr>
           <tr><td>পরিবেশ</td><td>মনোরম শান্ত আঙিনা ও ঐতিহাসিক বেল টাওয়ার</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=St+Marys+Church+Jamalkhan+Chittagong" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে সেন্ট মেরিজ চার্চ দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=St+Marys+Church+Jamalkhan+Chittagong" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে সেন্ট মেরিজ চার্চ দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>পরিচিতি</h4>
@@ -1747,7 +1747,7 @@ const placeData = {
           <tr><td>প্রধান আকর্ষণ</td><td>ঘন ঝাউবন, লাল কাঁকড়ার অবাধ বিচরণ, নির্জন বালুকাবেলা ও সূর্যাস্ত</td></tr>
           <tr><td>প্রবেশ মূল্য</td><td>বিনামূল্যে (সবার জন্য উন্মুক্ত)</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Banshkhali+Sea+Beach+Chattogram" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে বাঁশখালী সৈকত দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Banshkhali+Sea+Beach+Chattogram" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে বাঁশখালী সৈকত দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>পরিচিতি ও প্রাকৃতিক সৌন্দর্য</h4>
@@ -1794,7 +1794,7 @@ const placeData = {
           <tr><td>অ্যাক্টিভিটি</td><td>কায়াকিং (Kayaking), ইঞ্জিন বোট ভ্রমণ, পাহাড়ি ট্রেইল ও ক্যাম্পিং</td></tr>
           <tr><td>সময়সূচি ও ফি</td><td>সকাল ৯:০০–সন্ধ্যা ৬:০০ · প্রবেশ ফি ২০ টাকা · কায়াকিং ২০০–৩০০ টাকা/ঘণ্টা</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Mohamaya+Lake+Mirsharai" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে মহামায়া লেক দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Mohamaya+Lake+Mirsharai" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে মহামায়া লেক দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>পরিচিতি ও রোমাঞ্চ</h4>
@@ -1840,7 +1840,7 @@ const placeData = {
           <tr><td>প্রধান আকর্ষণ</td><td>কর্ণফুলী মোহনা, কার্গো ও যুদ্ধজাহাজ ভিউ, সান্ধ্যকালীন আড্ডা ও ক্র্যাব ফ্রাই</td></tr>
           <tr><td>প্রবেশ মূল্য</td><td>বিনামূল্যে (সবার জন্য উন্মুক্ত)</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Bangladesh+Naval+Academy+Patenga" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে নেভাল রোড দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Bangladesh+Naval+Academy+Patenga" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে নেভাল রোড দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>পরিচিতি</h4>
@@ -1886,7 +1886,7 @@ const placeData = {
           <tr><td>বিশেষত্ব</td><td>পাহাড় কেটে তৈরি আঁকাবাঁকা চার লেন সড়ক, ঐতিহাসিক বাঘের ভাস্কর্য ও বাটালি হিল তোরণ</td></tr>
           <tr><td>প্রবেশ মূল্য</td><td>উন্মুক্ত সড়ক ও ড্রাইভওয়ে</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Tigerpass+Intersection+Chattogram" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে টাইগারপাস দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Tigerpass+Intersection+Chattogram" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে টাইগারপাস দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>ইতিহাস ও নান্দনিকতা</h4>
@@ -1933,7 +1933,7 @@ const placeData = {
           <tr><td>ট্রেকিং সময়</td><td>যাওয়া-আসা মিলিয়ে প্রায় ৩–৪ ঘণ্টা</td></tr>
           <tr><td>কঠিনতা স্তর</td><td>মাঝারি অ্যাডভেঞ্চার</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Napittachora+Waterfall+Mirsharai" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে নাপিত্তাছড়া দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Napittachora+Waterfall+Mirsharai" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে নাপিত্তাছড়া দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>পরিচিতি ও ট্রেইল বৈশিষ্ট্য</h4>
@@ -1979,7 +1979,7 @@ const placeData = {
           <tr><td>প্রকৃতি</td><td>পাথুরে খাড়া পাহাড় বেয়ে নেমে আসা বহুধারার প্রাকৃতিক জলপ্রপাত</td></tr>
           <tr><td>সেরা সময়</td><td>বর্ষাকাল ও শরৎকাল (জুলাই–নভেম্বর)</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Sahasradhara+Waterfall+Sitakunda" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে সহস্রধারা দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Sahasradhara+Waterfall+Sitakunda" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে সহস্রধারা দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>পরিচিতি ও সৌন্দর্য</h4>
@@ -2025,7 +2025,7 @@ const placeData = {
           <tr><td>বিশেষত্ব</td><td>সুউচ্চ পাহাড় থেকে সোজা ক্যাসকেড পুলে পতিত জলপ্রপাত</td></tr>
           <tr><td>সুবিধা</td><td>পাকা সিঁড়িপথ ও পর্যবেক্ষণ শেড রয়েছে</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Suptadhara+Waterfall+Sitakunda" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে সুপ্তধারা দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Suptadhara+Waterfall+Sitakunda" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে সুপ্তধারা দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>পরিচিতি</h4>
@@ -2072,7 +2072,7 @@ const placeData = {
           <tr><td>ট্রেকিং দূরত্ব</td><td>প্রায় ৬ কিমি (যাওয়া-আসা ৪ ঘণ্টা)</td></tr>
           <tr><td>কঠিনতা</td><td>চ্যালেঞ্জিং ও রোমাঞ্চকর</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Jhorjhori+Trail+Panthichila+Sitakunda" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে ঝরঝরি ট্রেইল দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Jhorjhori+Trail+Panthichila+Sitakunda" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে ঝরঝরি ট্রেইল দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>পরিচিতি ও ট্রেইল বিবরণ</h4>
@@ -2119,7 +2119,7 @@ const placeData = {
           <tr><td>প্রধান আকর্ষণ</td><td>অর্কিড হাউস, সুপ্তধারা ও সহস্রধারা ঝর্ণা, ওয়াচ টাওয়ার, পাহাড়ি ড্রাইভওয়ে ও পিকনিক স্পট</td></tr>
           <tr><td>সময়সূচি ও ফি</td><td>প্রতিদিন সকাল ৮:৩০–বিকাল ৫:৩০ · প্রবেশ ফি ২০ টাকা</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Sitakunda+Botanical+Garden+and+Eco+Park" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে ইকোপার্ক দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Sitakunda+Botanical+Garden+and+Eco+Park" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে ইকোপার্ক দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>পরিচিতি ও জীববৈচিত্র্য</h4>
@@ -2165,7 +2165,7 @@ const placeData = {
           <tr><td>প্রধান আকর্ষণ</td><td>বামের ছড়া ও ডানের ছড়া লেক, সুদীর্ঘ ঝুলন্ত সেতু (Hanging Bridge), স্পিডবোটিং ও প্যাডেল বোট</td></tr>
           <tr><td>সময়সূচি ও ফি</td><td>সকাল ৯:০০–বিকাল ৫:৩০ · প্রবেশ ফি ৩০ টাকা</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Banshkhali+Eco+Park+Chattogram" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে বাঁশখালী ইকোপার্ক দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Banshkhali+Eco+Park+Chattogram" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে বাঁশখালী ইকোপার্ক দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>পরিচিতি ও নিসর্গ</h4>
@@ -2212,7 +2212,7 @@ const placeData = {
           <tr><td>প্রধান আকর্ষণ</td><td>ট্রি-টপ অ্যাডভেঞ্চার ট্রেইল (Tree Top Trail), জিপলাইন, ঝুলন্ত সেতু, তাঁবু ক্যাম্পিং ও বন্যপ্রাণী দর্শন</td></tr>
           <tr><td>সময়সূচি ও ফি</td><td>সকাল ৮:৩০–বিকাল ৫:০০ · প্রবেশ ফি ২০–৩০ টাকা (অ্যাক্টিভিটি আলাদা)</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Hazarikhil+Wildlife+Sanctuary+Fatikchhari" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে হাজারীখীল দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Hazarikhil+Wildlife+Sanctuary+Fatikchhari" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে হাজারীখীল দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>পরিচিতি ও অ্যাডভেঞ্চার</h4>
@@ -2258,7 +2258,7 @@ const placeData = {
           <tr><td>প্রধান আকর্ষণ</td><td>মসৃণ ড্রাইভওয়ে, জাহাজের আলো ঝলমলে দৃশ্য, সামুদ্রিক ঠাণ্ডা বাতাস ও ক্র্যাব ফ্রাই</td></tr>
           <tr><td>প্রবেশ মূল্য</td><td>উন্মুক্ত সড়ক (বিনামূল্যে)</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Naval+Road+Patenga+Chattogram" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে নেভাল রোড দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Naval+Road+Patenga+Chattogram" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে নেভাল রোড দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>পরিচিতি</h4>
@@ -2305,7 +2305,7 @@ const placeData = {
           <tr><td>প্রধান আকর্ষণ</td><td>বিরল সাদা বাঘ (White Tiger), রয়েল বেঙ্গল টাইগার, সিংহ, জেব্রা, ভাল্লুক, চিত্রা হরিণ ও সুবিশাল পক্ষিশালা (Aviary)</td></tr>
           <tr><td>সময়সূচি ও ফি</td><td>প্রতিদিন সকাল ৯:০০–সন্ধ্যা ৬:০০ · প্রবেশ ফি ৭০ টাকা</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Chittagong+Zoo+Khulshi" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে চিড়িয়াখানা দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Chittagong+Zoo+Khulshi" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে চিড়িয়াখানা দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>পরিচিতি ও গৌরব</h4>
@@ -2352,7 +2352,7 @@ const placeData = {
           <tr><td>বিশেষ আকর্ষণ</td><td>শীতকালীন "আন্তর্জাতিক ফুল উৎসব ও টিউলিপ প্রদর্শনী", ১২০+ জাতের ফুল, কায়াকিং ও সানসেট ভিউ</td></tr>
           <tr><td>সময়সূচি ও ফি</td><td>সকাল ৯:০০–রাত ৮:০০ · প্রবেশ ফি ৩০–৫০ টাকা (উৎসবকালীন পরিবর্তনযোগ্য)</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=DC+Park+Faujdarhat+Chattogram" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে ডিসি পার্ক দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=DC+Park+Faujdarhat+Chattogram" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে ডিসি পার্ক দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>পরিচিতি ও টিউলিপ মহোৎসব</h4>
@@ -2399,7 +2399,7 @@ const placeData = {
           <tr><td>প্রধান আকর্ষণ</td><td>হাজারো রঙিন জ্যান্ত প্রজাপতি, প্রজাপতি গবেষণা ও প্রজনন কেন্দ্র, কৃত্রিম ঝর্ণা ও বাচ্চাদের খেলার জোন</td></tr>
           <tr><td>সময়সূচি ও ফি</td><td>প্রতিদিন সকাল ৯:০০–সন্ধ্যা ৬:০০ · প্রবেশ ফি ১০০ টাকা</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Butterfly+Park+Bangladesh+Patenga" target="_blank" rel="noopener" class="m-map-btn">📍 গুগল ম্যাপে বাটারফ্লাই পার্ক দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Butterfly+Park+Bangladesh+Patenga" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে বাটারফ্লাই পার্ক দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>পরিচিতি ও বিশেষত্ব</h4>
@@ -2611,7 +2611,7 @@ const searchIndex = [
   { title: "চট্টগ্রাম ওয়াসা পানি অভিযোগ (১৬১৬২)", category: "emergency", type: "ইউটিলিটি", desc: "CWASA পানি সরবরাহ ও পাইপলাইন অভিযোগ হটলাইন", actionType: "link", target: "emergency.html", keywords: "wasa 16162 পানি ওয়াসা water dampara" },
   { title: "বিদ্যুৎ অভিযোগ BPDB (১৬২১৬)", category: "emergency", type: "ইউটিলিটি", desc: "বিদ্যুৎ সরবরাহ ও লাইন সমস্যা অভিযোগ কেন্দ্র", actionType: "link", target: "emergency.html", keywords: "electricity bpdb 16216 বিদ্যুৎ কারেন্ট" },
   { title: "সন্ধানী রক্তদান কেন্দ্র (চমেক)", category: "emergency", type: "রক্তদান", desc: "চমেক হাসপাতাল ইউনিট (০১৭১২-২৫৪৪৪৪)", actionType: "link", target: "emergency.html", keywords: "blood sandhani রক্ত ব্লাড সন্ধান চমেক cmch" },
-  { title: "🚨 সম্পূর্ণ জরুরি হটলাইন ডিরেক্টরি পেজ", category: "emergency", type: "ডিরেক্টরি পেজ", desc: "সকল থানা, ফায়ার স্টেশন, অ্যাম্বুলেন্স ও হাসপাতালের তালিকা", actionType: "link", target: "emergency.html", keywords: "emergency hotline police fire hospital রক্ত থানা" },
+  { title: "সম্পূর্ণ জরুরি হটলাইন ডিরেক্টরি পেজ", category: "emergency", type: "ডিরেক্টরি পেজ", desc: "সকল থানা, ফায়ার স্টেশন, অ্যাম্বুলেন্স ও হাসপাতালের তালিকা", actionType: "link", target: "emergency.html", keywords: "emergency hotline police fire hospital রক্ত থানা" },
 
   // Tourism & Heritage Places (Modals)
   { title: "পতেঙ্গা সমুদ্র সৈকত (Patenga Sea Beach)", category: "place", type: "সৈকত", desc: "কর্ণফুলী মোহনা, সূর্যাস্ত, জাহাজের ভিউ ও মেরিন ড্রাইভ", actionType: "modal", modalId: "patenga", keywords: "patenga sea beach potenga পতেঙ্গা সমুদ্র সৈকত বিচ জাহাজ" },

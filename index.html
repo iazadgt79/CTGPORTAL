@@ -38,7 +38,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&family=Hind+Siliguri:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <!-- Leaflet Map CSS -->
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="css/style.css">
 
 <!-- Schema.org JSON-LD Structured Data -->
@@ -125,7 +125,7 @@
     <!-- Instant Live Search Bar in Hero -->
     <div class="hero-search-wrapper">
       <div class="hero-search-box">
-        <div class="hero-search-icon">🔍</div>
+        <div class="hero-search-icon"></div>
         <input type="text" class="hero-search-input" id="heroSearchInput" data-i18n="hero_search_placeholder" placeholder="যেকোনো স্থান, হাসপাতাল, জরুরি সেবা বা খাবার খুঁজুন... (যেমন: পতেঙ্গা, চমেক, ৯৯৯, মেজবান, সিআরবি)" autocomplete="off">
         <button class="hero-search-btn" id="heroSearchBtn" data-i18n="hero_search_btn">সার্চ</button>
       </div>
@@ -187,8 +187,8 @@
           <div class="em-phone-display">999</div>
         </div>
         <div class="em-actions">
-          <a href="tel:999" class="btn-call red" data-i18n="btn_call">📞 কল করুন</a>
-          <button class="btn-copy" onclick="copyNumber('999', 'জাতীয় জরুরি সেবা (৯৯৯)')" data-i18n="btn_copy">📋 কপি</button>
+          <a href="tel:999" class="btn-call red" data-i18n="btn_call">কল করুন</a>
+          <button class="btn-copy" onclick="copyNumber('999', 'জাতীয় জরুরি সেবা (৯৯৯)')" data-i18n="btn_copy">কপি</button>
         </div>
       </div>
 
@@ -202,8 +202,8 @@
           <div class="em-phone-display">333</div>
         </div>
         <div class="em-actions">
-          <a href="tel:333" class="btn-call" data-i18n="btn_call">📞 কল করুন</a>
-          <button class="btn-copy" onclick="copyNumber('333', 'নাগরিক সেবা (৩৩৩)')" data-i18n="btn_copy">📋 কপি</button>
+          <a href="tel:333" class="btn-call" data-i18n="btn_call">কল করুন</a>
+          <button class="btn-copy" onclick="copyNumber('333', 'নাগরিক সেবা (৩৩৩)')" data-i18n="btn_copy">কপি</button>
         </div>
       </div>
 
@@ -217,8 +217,8 @@
           <div class="em-phone-display">01769-690033</div>
         </div>
         <div class="em-actions">
-          <a href="tel:01769690033" class="btn-call">📞 কল করুন</a>
-          <button class="btn-copy" onclick="copyNumber('01769690033', 'সিএমপি কন্ট্রোল রুম')">📋 কপি</button>
+          <a href="tel:01769690033" class="btn-call">কল করুন</a>
+          <button class="btn-copy" onclick="copyNumber('01769690033', 'সিএমপি কন্ট্রোল রুম')">কপি</button>
         </div>
       </div>
 
@@ -232,8 +232,8 @@
           <div class="em-phone-display">01730-002444</div>
         </div>
         <div class="em-actions">
-          <a href="tel:01730002444" class="btn-call red">📞 কল করুন</a>
-          <button class="btn-copy" onclick="copyNumber('01730002444', 'আগ্রাবাদ ফায়ার কন্ট্রোল')">📋 কপি</button>
+          <a href="tel:01730002444" class="btn-call red">কল করুন</a>
+          <button class="btn-copy" onclick="copyNumber('01730002444', 'আগ্রাবাদ ফায়ার কন্ট্রোল')">কপি</button>
         </div>
       </div>
     </div>
@@ -350,7 +350,7 @@
 
 <div class="contour-divider" data-c></div>
 
-<!-- 🏆 আমার চট্টগ্রাম পাসপোর্ট ও এক্সপ্লোরার ম্যাপ (Unseen Chattogram Viral Score Generator) -->
+<!-- আমার চট্টগ্রাম পাসপোর্ট ও এক্সপ্লোরার ম্যাপ (Unseen Chattogram Viral Score Generator) -->
 <section id="ctg-passport" class="bg-alt">
   <div class="wrap">
     <div class="section-head reveal">
@@ -416,7 +416,7 @@
             </div>
 
             <div class="p-card-footer">
-              <span>🌐 ctgportal.gtouchbd.com · আপনার স্কোর কত?</span>
+              <span>ctgportal.gtouchbd.com · আপনার স্কোর কত?</span>
               <span id="pCheckedTotalBadge">০ / ৫২ সম্পন্ন</span>
             </div>
           </div>
@@ -424,10 +424,14 @@
           <!-- Download & Share Poster Buttons -->
           <div class="passport-download-bar">
             <button type="button" class="passport-dl-btn" onclick="downloadPassportPoster()">
-              পাসপোর্ট পোস্টার ডাউনলোড করুন (PNG)
+              পোস্টার ডাউনলোড (১০৮০×১৩৫০)
+            </button>
+            <button type="button" class="passport-dl-btn alt" onclick="downloadPassportStory()">
+              স্টোরি সাইজ ডাউনলোড (১০৮০×১৯২০)
             </button>
             <button type="button" class="passport-share-btn" onclick="sharePassportScoreText()">
-              স্কোর শেয়ার / কপি করুন
+  
+              বন্ধুকে চ্যালেঞ্জ লিংক পাঠান
             </button>
           </div>
         </div>
@@ -437,7 +441,24 @@
           <!-- Populated dynamically via js/app.js -->
         </div>
       </div>
+
+      <!-- Badges, Next Destinations & Seasonal Challenge (populated by js/engage.js) -->
+      <div class="passport-extras" id="passportExtras"></div>
     </div>
+  </div>
+</section>
+
+<div class="contour-divider" data-c></div>
+
+<!-- চাটগাঁইয়া ভাষা কুইজ -->
+<section id="ctg-quiz">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-stamp" style="background:rgba(31,92,88,0.12); border-color:var(--karnaphuli-teal); color:var(--karnaphuli-teal);">আঞ্চলিক ভাষা চ্যালেঞ্জ · CHATGAIYA QUIZ</div>
+      <h2 class="section-title">আপনি কতটা চাটগাঁইয়া?</h2>
+      <p class="section-desc">১০টি চাটগাঁইয়া শব্দ ও বাক্যের সঠিক মানে বলুন, তারপর খেতাবসহ ফলাফল বন্ধুদের সাথে শেয়ার করুন।</p>
+    </div>
+    <div class="quiz-shell reveal" id="ctgQuizShell"></div>
   </div>
 </section>
 
@@ -868,8 +889,8 @@
           </div>
         </div>
         <div class="info-card-footer">
-          <a href="tel:031619400" class="info-hotline-btn">📞 জরুরি কল</a>
-          <button class="btn-copy" onclick="copyNumber('031619400', 'চমেক জরুরি বিভাগ')">📋 নম্বর কপি</button>
+          <a href="tel:031619400" class="info-hotline-btn">জরুরি কল</a>
+          <button class="btn-copy" onclick="copyNumber('031619400', 'চমেক জরুরি বিভাগ')">নম্বর কপি</button>
         </div>
       </div>
 
@@ -890,8 +911,8 @@
           </div>
         </div>
         <div class="info-card-footer">
-          <a href="tel:10663" class="info-hotline-btn">📞 10663 কল</a>
-          <button class="btn-copy" onclick="copyNumber('10663', 'এভারকেয়ার হসপিটাল চট্টগ্রাম')">📋 কপি</button>
+          <a href="tel:10663" class="info-hotline-btn">10663 কল</a>
+          <button class="btn-copy" onclick="copyNumber('10663', 'এভারকেয়ার হসপিটাল চট্টগ্রাম')">কপি</button>
         </div>
       </div>
 
@@ -912,8 +933,8 @@
           </div>
         </div>
         <div class="info-card-footer">
-          <a href="tel:01976022222" class="info-hotline-btn">📞 জরুরি কল</a>
-          <button class="btn-copy" onclick="copyNumber('01976022222', 'পার্কভিউ হসপিটাল')">📋 কপি</button>
+          <a href="tel:01976022222" class="info-hotline-btn">জরুরি কল</a>
+          <button class="btn-copy" onclick="copyNumber('01976022222', 'পার্কভিউ হসপিটাল')">কপি</button>
         </div>
       </div>
 
@@ -934,8 +955,8 @@
           </div>
         </div>
         <div class="info-card-footer">
-          <a href="tel:10659" class="info-hotline-btn">📞 10659 কল</a>
-          <button class="btn-copy" onclick="copyNumber('10659', 'ইম্পেরিয়াল হসপিটাল')">📋 কপি</button>
+          <a href="tel:10659" class="info-hotline-btn">10659 কল</a>
+          <button class="btn-copy" onclick="copyNumber('10659', 'ইম্পেরিয়াল হসপিটাল')">কপি</button>
         </div>
       </div>
 
@@ -956,8 +977,8 @@
           </div>
         </div>
         <div class="info-card-footer">
-          <a href="tel:01713005555" class="info-hotline-btn">📞 কল করুন</a>
-          <button class="btn-copy" onclick="copyNumber('01713005555', 'ম্যাক্স হসপিটাল')">📋 কপি</button>
+          <a href="tel:01713005555" class="info-hotline-btn">কল করুন</a>
+          <button class="btn-copy" onclick="copyNumber('01713005555', 'ম্যাক্স হসপিটাল')">কপি</button>
         </div>
       </div>
 
@@ -978,8 +999,8 @@
           </div>
         </div>
         <div class="info-card-footer">
-          <a href="tel:01822819178" class="info-hotline-btn">📞 কল করুন</a>
-          <button class="btn-copy" onclick="copyNumber('01822819178', 'ন্যাশনাল হসপিটাল')">📋 কপি</button>
+          <a href="tel:01822819178" class="info-hotline-btn">কল করুন</a>
+          <button class="btn-copy" onclick="copyNumber('01822819178', 'ন্যাশনাল হসপিটাল')">কপি</button>
         </div>
       </div>
     </div>
@@ -1042,8 +1063,8 @@
           </div>
         </div>
         <div class="info-card-footer">
-          <a href="tel:031619996" class="info-hotline-btn">📞 ০৩১-৬১৯৯৯৬</a>
-          <button class="btn-copy" onclick="copyNumber('031619996', 'জেলা প্রশাসক কার্যালয় চট্টগ্রাম')">📋 কপি</button>
+          <a href="tel:031619996" class="info-hotline-btn">০৩১-৬১৯৯৯৬</a>
+          <button class="btn-copy" onclick="copyNumber('031619996', 'জেলা প্রশাসক কার্যালয় চট্টগ্রাম')">কপি</button>
         </div>
       </div>
 
@@ -1064,8 +1085,8 @@
           </div>
         </div>
         <div class="info-card-footer">
-          <a href="tel:16107" class="info-hotline-btn">📞 16107 চসিক</a>
-          <button class="btn-copy" onclick="copyNumber('16107', 'চসিক হটলাইন')">📋 কপি</button>
+          <a href="tel:16107" class="info-hotline-btn">16107 চসিক</a>
+          <button class="btn-copy" onclick="copyNumber('16107', 'চসিক হটলাইন')">কপি</button>
         </div>
       </div>
 
@@ -1086,8 +1107,8 @@
           </div>
         </div>
         <div class="info-card-footer">
-          <a href="tel:031726055" class="info-hotline-btn">📞 ০৩১-৭২৬০৫৫</a>
-          <button class="btn-copy" onclick="copyNumber('031726055', 'বিআরটিএ চট্টগ্রাম')">📋 কপি</button>
+          <a href="tel:031726055" class="info-hotline-btn">০৩১-৭২৬০৫৫</a>
+          <button class="btn-copy" onclick="copyNumber('031726055', 'বিআরটিএ চট্টগ্রাম')">কপি</button>
         </div>
       </div>
 
@@ -1108,8 +1129,8 @@
           </div>
         </div>
         <div class="info-card-footer">
-          <a href="tel:031713333" class="info-hotline-btn">📞 ০৩১-৭১৩৩৩৩</a>
-          <button class="btn-copy" onclick="copyNumber('031713333', 'পাসপোর্ট অফিস মনসুরাবাদ')">📋 কপি</button>
+          <a href="tel:031713333" class="info-hotline-btn">০৩১-৭১৩৩৩৩</a>
+          <button class="btn-copy" onclick="copyNumber('031713333', 'পাসপোর্ট অফিস মনসুরাবাদ')">কপি</button>
         </div>
       </div>
     </div>
@@ -1342,8 +1363,8 @@
               </div>
             </div>
             <div class="info-card-footer">
-              <a href="tel:031610022" class="info-hotline-btn">📞 কল ও বুকিং</a>
-              <button class="btn-copy" onclick="copyNumber('031610022', 'রেডিসন ব্লু চট্টগ্রাম')">📋 কপি</button>
+              <a href="tel:031610022" class="info-hotline-btn">কল ও বুকিং</a>
+              <button class="btn-copy" onclick="copyNumber('031610022', 'রেডিসন ব্লু চট্টগ্রাম')">কপি</button>
             </div>
           </div>
 
@@ -1364,8 +1385,8 @@
               </div>
             </div>
             <div class="info-card-footer">
-              <a href="tel:0312850860" class="info-hotline-btn">📞 কল ও বুকিং</a>
-              <button class="btn-copy" onclick="copyNumber('0312850860', 'দ্য পেনিনসুলা চট্টগ্রাম')">📋 কপি</button>
+              <a href="tel:0312850860" class="info-hotline-btn">কল ও বুকিং</a>
+              <button class="btn-copy" onclick="copyNumber('0312850860', 'দ্য পেনিনসুলা চট্টগ্রাম')">কপি</button>
             </div>
           </div>
 
@@ -1386,8 +1407,8 @@
               </div>
             </div>
             <div class="info-card-footer">
-              <a href="tel:031713391" class="info-hotline-btn">📞 কল ও বুকিং</a>
-              <button class="btn-copy" onclick="copyNumber('031713391', 'হোটেল আগ্রাবাদ')">📋 কপি</button>
+              <a href="tel:031713391" class="info-hotline-btn">কল ও বুকিং</a>
+              <button class="btn-copy" onclick="copyNumber('031713391', 'হোটেল আগ্রাবাদ')">কপি</button>
             </div>
           </div>
 
@@ -1408,8 +1429,8 @@
               </div>
             </div>
             <div class="info-card-footer">
-              <a href="tel:0312555558" class="info-hotline-btn">📞 কল ও বুকিং</a>
-              <button class="btn-copy" onclick="copyNumber('0312555558', 'ওয়েল পার্ক রেসিডেন্স')">📋 কপি</button>
+              <a href="tel:0312555558" class="info-hotline-btn">কল ও বুকিং</a>
+              <button class="btn-copy" onclick="copyNumber('0312555558', 'ওয়েল পার্ক রেসিডেন্স')">কপি</button>
             </div>
           </div>
         </div>
@@ -1435,8 +1456,8 @@
               </div>
             </div>
             <div class="info-card-footer">
-              <a href="tel:031613124" class="info-hotline-btn">📞 কল করুন</a>
-              <button class="btn-copy" onclick="copyNumber('031613124', 'দি এভিনিউ হোটেল')">📋 কপি</button>
+              <a href="tel:031613124" class="info-hotline-btn">কল করুন</a>
+              <button class="btn-copy" onclick="copyNumber('031613124', 'দি এভিনিউ হোটেল')">কপি</button>
             </div>
           </div>
 
@@ -1457,8 +1478,8 @@
               </div>
             </div>
             <div class="info-card-footer">
-              <a href="tel:031627612" class="info-hotline-btn">📞 কল করুন</a>
-              <button class="btn-copy" onclick="copyNumber('031627612', 'হোটেল টাওয়ার ইন')">📋 কপি</button>
+              <a href="tel:031627612" class="info-hotline-btn">কল করুন</a>
+              <button class="btn-copy" onclick="copyNumber('031627612', 'হোটেল টাওয়ার ইন')">কপি</button>
             </div>
           </div>
 
@@ -1479,8 +1500,8 @@
               </div>
             </div>
             <div class="info-card-footer">
-              <a href="tel:0312552622" class="info-hotline-btn">📞 কল করুন</a>
-              <button class="btn-copy" onclick="copyNumber('0312552622', 'হোটেল লর্ডস ইন')">📋 কপি</button>
+              <a href="tel:0312552622" class="info-hotline-btn">কল করুন</a>
+              <button class="btn-copy" onclick="copyNumber('0312552622', 'হোটেল লর্ডস ইন')">কপি</button>
             </div>
           </div>
 
@@ -1501,8 +1522,8 @@
               </div>
             </div>
             <div class="info-card-footer">
-              <a href="tel:031716061" class="info-hotline-btn">📞 কল করুন</a>
-              <button class="btn-copy" onclick="copyNumber('031716061', 'হোটেল সেন্ট মার্টিন')">📋 কপি</button>
+              <a href="tel:031716061" class="info-hotline-btn">কল করুন</a>
+              <button class="btn-copy" onclick="copyNumber('031716061', 'হোটেল সেন্ট মার্টিন')">কপি</button>
             </div>
           </div>
         </div>
@@ -1528,8 +1549,8 @@
               </div>
             </div>
             <div class="info-card-footer">
-              <a href="tel:01913531498" class="info-hotline-btn">📞 বুকিং ও তথ্য</a>
-              <button class="btn-copy" onclick="copyNumber('01913531498', 'ফয়স লেক রিসোর্ট')">📋 কপি</button>
+              <a href="tel:01913531498" class="info-hotline-btn">বুকিং ও তথ্য</a>
+              <button class="btn-copy" onclick="copyNumber('01913531498', 'ফয়স লেক রিসোর্ট')">কপি</button>
             </div>
           </div>
 
@@ -1550,8 +1571,8 @@
               </div>
             </div>
             <div class="info-card-footer">
-              <a href="tel:01816789456" class="info-hotline-btn">📞 বুকিং ও তথ্য</a>
-              <button class="btn-copy" onclick="copyNumber('01816789456', 'পারকি বিচ রিসোর্ট')">📋 কপি</button>
+              <a href="tel:01816789456" class="info-hotline-btn">বুকিং ও তথ্য</a>
+              <button class="btn-copy" onclick="copyNumber('01816789456', 'পারকি বিচ রিসোর্ট')">কপি</button>
             </div>
           </div>
 
@@ -1572,8 +1593,8 @@
               </div>
             </div>
             <div class="info-card-footer">
-              <a href="tel:01799112233" class="info-hotline-btn">📞 বুকিং ও তথ্য</a>
-              <button class="btn-copy" onclick="copyNumber('01799112233', 'সীতাকুণ্ড ইকো ক্যাম্প')">📋 কপি</button>
+              <a href="tel:01799112233" class="info-hotline-btn">বুকিং ও তথ্য</a>
+              <button class="btn-copy" onclick="copyNumber('01799112233', 'সীতাকুণ্ড ইকো ক্যাম্প')">কপি</button>
             </div>
           </div>
         </div>
@@ -1595,9 +1616,9 @@
 
     <div class="tabs-group reveal" data-group="upazila">
       <div class="tab-bar">
-        <button class="tab-btn active" data-tab="u-north">⛰️ উত্তর চট্টগ্রাম (৭ উপজেলা)</button>
-        <button class="tab-btn" data-tab="u-south">🌊 দক্ষিণ চট্টগ্রাম (৮ উপজেলা)</button>
-        <button class="tab-btn" data-tab="u-planner">🗺️ ডে-ট্যুর রুট প্ল্যানার</button>
+        <button class="tab-btn active" data-tab="u-north">উত্তর চট্টগ্রাম (৭ উপজেলা)</button>
+        <button class="tab-btn" data-tab="u-south">দক্ষিণ চট্টগ্রাম (৮ উপজেলা)</button>
+        <button class="tab-btn" data-tab="u-planner">ডে-ট্যুর রুট প্ল্যানার</button>
       </div>
 
       <!-- Tab 1: North Chattogram -->
@@ -1894,9 +1915,9 @@
 
     <div class="tabs-group reveal" data-group="manisha">
       <div class="tab-bar">
-        <button class="tab-btn active" data-tab="m-revolution">⚔️ বিপ্লবী ও মুক্তি সংগ্রাম</button>
-        <button class="tab-btn" data-tab="m-scholar">🎓 জ্ঞান, বিজ্ঞান ও সাহিত্য</button>
-        <button class="tab-btn" data-tab="m-culture">🎨 শিল্প, সংগীত ও সমাজসেবা</button>
+        <button class="tab-btn active" data-tab="m-revolution">বিপ্লবী ও মুক্তি সংগ্রাম</button>
+        <button class="tab-btn" data-tab="m-scholar">জ্ঞান, বিজ্ঞান ও সাহিত্য</button>
+        <button class="tab-btn" data-tab="m-culture">শিল্প, সংগীত ও সমাজসেবা</button>
       </div>
 
       <!-- Tab 1: Revolutionaries -->
@@ -1914,7 +1935,7 @@
               <p class="manisha-card-body">১৯৩০ সালের ঐতিহাসিক চট্টগ্রাম অস্ত্রাগার দখল ও জালালাবাদ যুদ্ধের মহানায়ক। ব্রিটিশ সাম্রাজ্য থেকে চট্টগ্রামকে কয়েক দিনের জন্য স্বাধীন ঘোষণা করেছিলেন।</p>
             </div>
             <div class="manisha-card-footer">
-              <span class="manisha-origin">📍 রাউজান, চট্টগ্রাম</span>
+              <span class="manisha-origin">রাউজান, চট্টগ্রাম</span>
               <span class="manisha-link">জীবনী দেখুন ↗</span>
             </div>
           </div>
@@ -1931,7 +1952,7 @@
               <p class="manisha-card-body">১৯৩২ সালে পাহাড়তলী ইউরোপিয়ান ক্লাব সফলভাবে আক্রমণের নেতৃত্ব দেন। ধরা না পড়ার প্রত্যয়ে পটাসিয়াম সায়ানাইড খেয়ে আত্মাহুতি দেন।</p>
             </div>
             <div class="manisha-card-footer">
-              <span class="manisha-origin">📍 পটিয়া, চট্টগ্রাম</span>
+              <span class="manisha-origin">পটিয়া, চট্টগ্রাম</span>
               <span class="manisha-link">জীবনী দেখুন ↗</span>
             </div>
           </div>
@@ -1948,7 +1969,7 @@
               <p class="manisha-card-body">ইন্ডিয়ান রিপাবলিকান আর্মির সাহসী যোদ্ধা। সূর্য সেনের ঘনিষ্ঠ সহযোগী হিসেবে চট্টগ্রামের স্বাধীনতা আন্দোলনে গুরুত্বপূর্ণ ভূমিকা পালন করেন।</p>
             </div>
             <div class="manisha-card-footer">
-              <span class="manisha-origin">📍 বোয়ালখালী, চট্টগ্রাম</span>
+              <span class="manisha-origin">বোয়ালখালী, চট্টগ্রাম</span>
               <span class="manisha-link">জীবনী দেখুন ↗</span>
             </div>
           </div>
@@ -1965,7 +1986,7 @@
               <p class="manisha-card-body">বঙ্গবন্ধু শেখ মুজিবুর রহমানের ঘনিষ্ঠ সহচর এবং ঐতিহাসিক ৬ দফা আন্দোলনের অন্যতম রূপকার ও চট্টগ্রামের অবিসংবাদিত নেতা।</p>
             </div>
             <div class="manisha-card-footer">
-              <span class="manisha-origin">📍 হালিশহর, চট্টগ্রাম</span>
+              <span class="manisha-origin">হালিশহর, চট্টগ্রাম</span>
               <span class="manisha-link">জীবনী দেখুন ↗</span>
             </div>
           </div>
@@ -1987,7 +2008,7 @@
               <p class="manisha-card-body">কেমব্রিজের রাজকীয় গবেষণা ছেড়ে চট্টগ্রাম বিশ্ববিদ্যালয়ে ফিরে প্রতিষ্ঠা করেন আন্তর্জাতিক মানের গবেষণা প্রতিষ্ঠান (RCMPS)। স্টিফেন হকিংয়ের ঘনিষ্ঠ বন্ধু ও সহকর্মী।</p>
             </div>
             <div class="manisha-card-footer">
-              <span class="manisha-origin">📍 চট্টগ্রাম</span>
+              <span class="manisha-origin">চট্টগ্রাম</span>
               <span class="manisha-link">জীবনী দেখুন ↗</span>
             </div>
           </div>
@@ -2004,7 +2025,7 @@
               <p class="manisha-card-body">গ্রামীণ ব্যাংকের প্রতিষ্ঠাতা ও ক্ষুদ্রঋণ ধারণার জনক। চট্টগ্রামের জোবরা গ্রামে ক্ষুদ্রঋণ প্রকল্পের মাধ্যমে বিশ্বব্যাপী দারিদ্র্য দূরীকরণে এক যুগান্তকারী বিপ্লব সৃষ্টি করেন।</p>
             </div>
             <div class="manisha-card-footer">
-              <span class="manisha-origin">📍 হাটহাজারী, চট্টগ্রাম</span>
+              <span class="manisha-origin">হাটহাজারী, চট্টগ্রাম</span>
               <span class="manisha-link">জীবনী দেখুন ↗</span>
             </div>
           </div>
@@ -2021,7 +2042,7 @@
               <p class="manisha-card-body">মধ্যযুগীয় ও প্রাচীন বাংলা সাহিত্যের বিরল পুঁথি সংগ্রহ ও উদ্ধারকারী পথিকৃৎ। আলাওলের 'পদ্মাবতী' সহ বহু অমূল্য সাহিত্য নিদর্শন উন্মোচন করেন।</p>
             </div>
             <div class="manisha-card-footer">
-              <span class="manisha-origin">📍 পটিয়া, চট্টগ্রাম</span>
+              <span class="manisha-origin">পটিয়া, চট্টগ্রাম</span>
               <span class="manisha-link">জীবনী দেখুন ↗</span>
             </div>
           </div>
@@ -2038,7 +2059,7 @@
               <p class="manisha-card-body">'পলাশীর যুদ্ধ' মহাকাব্যের রচয়িতা এবং আধুনিক বাংলা কবিতার অন্যতম পুরোধা ব্যক্তিত্ব। তাঁর দেশপ্রেমমূলক সাহিত্য বাংলা ভাষাভাষীদের গভীরভাবে অনুপ্রাণিত করে।</p>
             </div>
             <div class="manisha-card-footer">
-              <span class="manisha-origin">📍 রাউজান, চট্টগ্রাম</span>
+              <span class="manisha-origin">রাউজান, চট্টগ্রাম</span>
               <span class="manisha-link">জীবনী দেখুন ↗</span>
             </div>
           </div>
@@ -2060,7 +2081,7 @@
               <p class="manisha-card-body">'আঞ্চলিক গানের সম্রাজ্ঞী' শেফালী ঘোষ ও কিংবদন্তি শ্যামসুন্দর বৈষ্ণব চাটগাঁইয়া সুর ও লোকসংস্কৃতিকে সারা বিশ্বের দরবারে অনন্য মর্যাদায় প্রতিষ্ঠিত করেছেন।</p>
             </div>
             <div class="manisha-card-footer">
-              <span class="manisha-origin">📍 বোয়ালখালী ও রাউজান</span>
+              <span class="manisha-origin">বোয়ালখালী ও রাউজান</span>
               <span class="manisha-link">বিস্তারিত দেখুন ↗</span>
             </div>
           </div>
@@ -2077,7 +2098,7 @@
               <p class="manisha-card-body">ভাষা আন্দোলনের বীর সংগ্রামী এবং চারুকলা ও এপিগ্রাফির শীর্ষ গবেষক। চট্টগ্রাম বিশ্ববিদ্যালয়ের চারুকলা বিভাগের সাবেক অধ্যাপক ও চেয়ারম্যান।</p>
             </div>
             <div class="manisha-card-footer">
-              <span class="manisha-origin">📍 চট্টগ্রাম</span>
+              <span class="manisha-origin">চট্টগ্রাম</span>
               <span class="manisha-link">বিস্তারিত দেখুন ↗</span>
             </div>
           </div>
@@ -2094,7 +2115,7 @@
               <p class="manisha-card-body">মাইজভাণ্ডারী তরিকার প্রবর্তক, সুফি ভাবধারার আধ্যাত্মিক সাধক ও চট্টগ্রামের অন্যতম প্রধান আধ্যাত্মিক পথপ্রদর্শক।</p>
             </div>
             <div class="manisha-card-footer">
-              <span class="manisha-origin">📍 ফটিকছড়ি, চট্টগ্রাম</span>
+              <span class="manisha-origin">ফটিকছড়ি, চট্টগ্রাম</span>
               <span class="manisha-link">বিস্তারিত দেখুন ↗</span>
             </div>
           </div>
@@ -2130,6 +2151,7 @@
       <h2 class="section-title">বাৎসরিক ইভেন্ট ও উৎসব</h2>
       <p class="section-desc">বছরজুড়ে বন্দরনগরীতে আয়োজিত উল্লেখযোগ্য বার্ষিক মেলা ও সাংস্কৃতিক উৎসব।</p>
     </div>
+    <div class="event-countdown-grid reveal" id="eventCountdownGrid"></div>
     <div class="chip-grid reveal">
       <span class="chip">চট্টগ্রাম অমর একুশে বইমেলা (এম এ আজিজ আউটার)</span><span class="chip">ঐতিহাসিক জব্বারের বলীখেলা ও মেলা</span><span class="chip clickable-chip" onclick="openPlace('crb')">সিআরবি ও ডিসি হিল পহেলা বৈশাখ</span><span class="chip">আন্তর্জাতিক বাণিজ্য মেলা (পলো গ্রাউন্ড)</span><span class="chip">মাইজভান্ডার ওরশ শরিফ</span><span class="chip">বিশ্ববিদ্যালয় চাকরি মেলা (Job Fair)</span>
     </div>
@@ -2168,15 +2190,15 @@
       <p class="section-desc">পোর্টালকে পূর্ণাঙ্গ ডিজিটাল স্মার্ট সিটি প্ল্যাটফর্মে রূপ দিতে শীঘ্রই যুক্ত হচ্ছে এই ফিচারগুলো।</p>
     </div>
     <div class="roadmap-grid reveal">
-      <span class="roadmap-chip">🗺️ Interactive City Map (গুগল ম্যাপ ভিউ)</span>
-      <span class="roadmap-chip">🌊 পতেঙ্গা জোয়ার-ভাটার লাইভ সময়সূচি</span>
-      <span class="roadmap-chip">🤖 AI স্মার্ট ট্রিপ প্ল্যানার</span>
-      <span class="roadmap-chip">🚆 চবি শাটল ট্রেন ও বাস রুট লাইভ ট্র্যাকিং</span>
-      <span class="roadmap-chip">🏨 হোটেল ও রিসোর্ট ডিরেক্ট বুকিং</span>
-      <span class="roadmap-chip">📱 PWA অফলাইন সাপোর্ট (ইন্টারনেট ছাড়া জরুরি ডিরেক্টরি)</span>
-      <span class="roadmap-chip">🌐 বাংলা ও ইংরেজি ডুয়াল ল্যাঙ্গুয়েজ সুইচ</span>
-      <span class="roadmap-chip">🌤️ বন্দর ও উপকূলীয় আবহাওয়া ও সিগন্যাল অ্যালার্ট</span>
-      <span class="roadmap-chip">📍 Near Me (আমার আশেপাশের সেবাসমূহ)</span>
+      <span class="roadmap-chip">Interactive City Map (গুগল ম্যাপ ভিউ)</span>
+      <span class="roadmap-chip">পতেঙ্গা জোয়ার-ভাটার লাইভ সময়সূচি</span>
+      <span class="roadmap-chip">AI স্মার্ট ট্রিপ প্ল্যানার</span>
+      <span class="roadmap-chip">চবি শাটল ট্রেন ও বাস রুট লাইভ ট্র্যাকিং</span>
+      <span class="roadmap-chip">হোটেল ও রিসোর্ট ডিরেক্ট বুকিং</span>
+      <span class="roadmap-chip">PWA অফলাইন সাপোর্ট (ইন্টারনেট ছাড়া জরুরি ডিরেক্টরি)</span>
+      <span class="roadmap-chip">বাংলা ও ইংরেজি ডুয়াল ল্যাঙ্গুয়েজ সুইচ</span>
+      <span class="roadmap-chip">বন্দর ও উপকূলীয় আবহাওয়া ও সিগন্যাল অ্যালার্ট</span>
+      <span class="roadmap-chip">Near Me (আমার আশেপাশের সেবাসমূহ)</span>
     </div>
   </div>
 </section>
@@ -2198,7 +2220,7 @@
       </div>
       <div>
         <h5>নাগরিক সেবা</h5>
-        <a href="emergency.html">🚨 জরুরি হটলাইন পেজ</a>
+        <a href="emergency.html">জরুরি হটলাইন পেজ</a>
         <a href="#hospital">হাসপাতাল তালিকা</a>
         <a href="#sarkari">সরকারি দপ্তর</a>
         <a href="#directory">ব্যবসা ডিরেক্টরি</a>
@@ -2213,7 +2235,7 @@
       <div>
         <h5>যোগাযোগ ও তথ্য</h5>
         <p>চট্টগ্রাম, বাংলাদেশ</p>
-        <a href="javascript:void(0)" onclick="openSearchModal()">🔍 দ্রুত সার্চ করুন</a>
+        <a href="javascript:void(0)" onclick="openSearchModal()">দ্রুত সার্চ করুন</a>
         <a href="emergency.html">৯৯৯ ও জরুরি ডিরেক্টরি</a>
         <a href="javascript:void(0)" onclick="openFeedback('সাধারণ পোর্টাল ফিডব্যাক')" style="color:var(--signal-amber);">তথ্য সংশোধন বা ফিডব্যাক</a>
       </div>
@@ -2229,18 +2251,18 @@
 <div class="search-modal-overlay" id="searchModal">
   <div class="search-modal-box">
     <div class="search-modal-header">
-      <span style="font-size:1.2rem;">🔍</span>
+      <span style="font-size:1.2rem;"></span>
       <input type="text" class="search-modal-input" id="searchModalInput" placeholder="যেকোনো স্থান, হাসপাতাল, থানা, রেস্টুরেন্ট বা জরুরি সেবা খুঁজুন..." autocomplete="off">
       <button class="search-modal-close" id="searchModalClose" title="বন্ধ করুন">✕</button>
     </div>
     <div class="search-filter-pills">
       <button class="s-pill active" data-filter="all">সব ফলাফল</button>
-      <button class="s-pill" data-filter="emergency">🚨 জরুরি সেবা</button>
-      <button class="s-pill" data-filter="place">🏞️ পর্যটন ও স্থান</button>
-      <button class="s-pill" data-filter="hospital">🏥 হাসপাতাল</button>
-      <button class="s-pill" data-filter="education">🎓 শিক্ষা প্রতিষ্ঠান</button>
-      <button class="s-pill" data-filter="food">🍲 খাবার</button>
-      <button class="s-pill" data-filter="business">🏢 ব্যবসা ও অফিস</button>
+      <button class="s-pill" data-filter="emergency">জরুরি সেবা</button>
+      <button class="s-pill" data-filter="place">পর্যটন ও স্থান</button>
+      <button class="s-pill" data-filter="hospital">হাসপাতাল</button>
+      <button class="s-pill" data-filter="education">শিক্ষা প্রতিষ্ঠান</button>
+      <button class="s-pill" data-filter="food">খাবার</button>
+      <button class="s-pill" data-filter="business">ব্যবসা ও অফিস</button>
     </div>
     <div class="search-results-list" id="searchResultsList">
       <!-- Dynamically populated from data.js -->
@@ -2309,7 +2331,7 @@
 
 <!-- Floating Action Stack: Hotline Button (Above) + Chatbot FAB (Below) -->
 <a href="emergency.html" class="floating-hotline-fab" id="floatingHotlineFab" title="জরুরি হটলাইন ডিরেক্টরি">
-  <span class="f-hotline-icon">📞</span>
+  <span class="f-hotline-icon"></span>
   <span class="f-hotline-label">জরুরি হটলাইন</span>
 </a>
 
@@ -2348,12 +2370,13 @@
 </div>
 
 <!-- Leaflet Map JS -->
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="vendor/leaflet/leaflet.js"></script>
 
 <!-- Modular Scripts -->
 <script src="js/data.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/app.js"></script>
+<script src="js/engage.js"></script>
 
 </body>
 </html>

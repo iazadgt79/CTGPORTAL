@@ -1,0 +1,36 @@
+# Cloudflare Pages Headers Configuration
+# Ensures aggressive caching for static assets while keeping HTML fresh on deployments
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(self), microphone=(), camera=()
+
+# HTML documents: immediate revalidation on git push
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Static CSS & JS
+/css/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/js/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+# Vendored third-party libraries (Leaflet)
+/vendor/*
+  Cache-Control: public, max-age=2592000, immutable
+
+# Icons and Manifest
+/icons/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/manifest.json
+  Cache-Control: public, max-age=86400
+
+/sw.js
+  Cache-Control: public, max-age=0, must-revalidate
