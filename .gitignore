@@ -9,3 +9,7 @@ Desktop.ini
 .idea/
 *.swp
 *.swo
+
+# Cloudflare & Node
+.wrangler/
+node_modules/
