@@ -1297,13 +1297,16 @@ footer{background:var(--ink-navy-deep); color:var(--hill-sand); padding:60px 0 2
 }
 
 /* Live Passport Visual Card */
+/* Live Passport Preview Card (Official Explorer Passport - Clean White Theme) */
 .passport-live-card{
-  background:linear-gradient(155deg, #071522 0%, #0F2438 55%, #184946 100%);
-  color:#F2E9D8;
+  background:#FFFFFF;
+  color:#1E293B;
   border-radius:14px;
   padding:22px;
-  border:2px solid rgba(227,168,87,0.45);
-  box-shadow:0 18px 44px rgba(8,23,38,0.35);
+  border:2.5px solid #1F5C58;
+  outline:1.5px solid rgba(181, 87, 46, 0.45);
+  outline-offset:-6px;
+  box-shadow:0 18px 44px rgba(8,23,38,0.12), 0 2px 8px rgba(0,0,0,0.06);
   position:relative;
   overflow:hidden;
 }
@@ -1313,31 +1316,34 @@ footer{background:var(--ink-navy-deep); color:var(--hill-sand); padding:60px 0 2
   align-items:flex-start;
   gap:10px;
   padding-bottom:14px;
-  border-bottom:1px dashed rgba(227,168,87,0.3);
+  border-bottom:1.5px dashed #CBD5E1;
 }
 .p-card-eyebrow{
   font-family:var(--mono);
-  font-size:.63rem;
+  font-size:.64rem;
   letter-spacing:1.4px;
-  color:var(--signal-amber);
+  color:#B5572E;
+  font-weight:700;
 }
 .p-card-holder{
   font-family:var(--serif);
-  font-size:1.28rem;
-  color:#ffffff;
+  font-size:1.32rem;
+  font-weight:700;
+  color:#0F2438;
   margin-top:4px;
 }
 .p-card-stamp{
-  border:1.5px dashed var(--signal-amber);
-  color:var(--signal-amber);
+  border:2px dashed #B5572E;
+  color:#B5572E;
   font-family:var(--mono);
-  font-size:.62rem;
+  font-size:.65rem;
   font-weight:700;
-  padding:5px 8px;
+  padding:5px 9px;
   border-radius:6px;
   text-align:center;
-  line-height:1.15;
+  line-height:1.2;
   transform:rotate(-6deg);
+  background:rgba(181,87,46,0.06);
 }
 .p-score-row{
   display:flex;
@@ -1346,44 +1352,46 @@ footer{background:var(--ink-navy-deep); color:var(--hill-sand); padding:60px 0 2
   margin:18px 0;
 }
 .p-score-circle{
-  width:88px;
-  height:88px;
+  width:92px;
+  height:92px;
   border-radius:50%;
-  background:rgba(227,168,87,0.14);
-  border:3px solid var(--signal-amber);
+  background:#F0FDF4;
+  border:3px solid #1F5C58;
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
   flex-shrink:0;
-  box-shadow:0 0 20px rgba(227,168,87,0.22);
+  box-shadow:0 4px 16px rgba(31,92,88,0.15);
 }
 .p-score-num{
   font-family:var(--mono);
-  font-size:1.5rem;
+  font-size:1.55rem;
   font-weight:700;
-  color:var(--signal-amber);
+  color:#1F5C58;
   line-height:1.1;
 }
 .p-score-lbl{
   font-size:.66rem;
-  color:#D8E0DB;
+  font-weight:600;
+  color:#64748B;
 }
 .p-rank-tag{
   display:inline-block;
-  background:var(--cargo-rust);
+  background:#B5572E;
   color:#fff;
   font-family:var(--sans);
-  font-size:.86rem;
+  font-size:.88rem;
   font-weight:700;
-  padding:3px 12px;
+  padding:4px 14px;
   border-radius:14px;
-  margin-bottom:5px;
+  margin-bottom:6px;
 }
 .p-rank-desc{
-  font-size:.8rem;
-  color:#C9D6D2;
-  line-height:1.35;
+  font-size:.82rem;
+  color:#334155;
+  line-height:1.4;
+  font-weight:500;
 }
 .p-mini-stats{
   display:flex;
@@ -1392,18 +1400,26 @@ footer{background:var(--ink-navy-deep); color:var(--hill-sand); padding:60px 0 2
   margin-top:8px;
   font-family:var(--mono);
   font-size:.68rem;
-  color:var(--signal-amber);
+  font-weight:600;
+  color:#1F5C58;
+}
+.p-mini-stats span{
+  background:#F1F5F9;
+  border:1px solid #E2E8F0;
+  padding:3px 8px;
+  border-radius:6px;
 }
 .p-map-box{
-  background:rgba(6,16,26,0.55);
-  border:1px solid rgba(242,233,216,0.14);
+  background:#F8FAFC;
+  border:1px solid #E2E8F0;
   border-radius:10px;
   padding:12px;
   text-align:center;
 }
 .p-map-caption{
   font-size:.76rem;
-  color:#D8E0DB;
+  font-weight:600;
+  color:#334155;
   margin-bottom:8px;
 }
 #ctgPassportSvgMap{
@@ -1412,31 +1428,31 @@ footer{background:var(--ink-navy-deep); color:var(--hill-sand); padding:60px 0 2
   display:block;
   margin:0 auto;
   user-select:none;
-  filter:drop-shadow(0 6px 16px rgba(0,0,0,0.35));
+  filter:drop-shadow(0 4px 12px rgba(0,0,0,0.08));
 }
 .svg-zone-node{
   cursor:pointer;
   transition:all .2s ease;
 }
 .svg-zone-node path{
-  fill:#D9383A;
-  stroke:rgba(255,255,255,0.82);
-  stroke-width:1.15;
+  fill:#F87171;
+  stroke:#FFFFFF;
+  stroke-width:1.2;
   stroke-linejoin:round;
   transition:fill .2s ease, stroke .2s ease, stroke-width .2s ease;
 }
 .svg-zone-node:hover path{
-  fill:#F04D4F;
+  fill:#EF4444;
   stroke:#FFFFFF;
   stroke-width:1.7;
 }
 .svg-zone-node.visited path{
-  fill:#27AE60;
+  fill:#10B981;
   stroke:#FFFFFF;
   stroke-width:1.35;
 }
 .svg-zone-node.visited:hover path{
-  fill:#2ECC71;
+  fill:#059669;
   stroke:#FFFFFF;
   stroke-width:1.8;
 }
@@ -1446,7 +1462,8 @@ footer{background:var(--ink-navy-deep); color:var(--hill-sand); padding:60px 0 2
   gap:18px;
   margin-top:10px;
   font-size:.76rem;
-  color:#D8E0DB;
+  font-weight:600;
+  color:#334155;
 }
 .leg-box{
   display:inline-block;
@@ -1456,18 +1473,19 @@ footer{background:var(--ink-navy-deep); color:var(--hill-sand); padding:60px 0 2
   margin-right:5px;
   vertical-align:middle;
 }
-.leg-box.visited{background:#27AE60; border:1px solid #ffffff;}
-.leg-box.unvisited{background:#D9383A; border:1px solid #ffffff;}
+.leg-box.visited{background:#10B981; border:1px solid #059669;}
+.leg-box.unvisited{background:#F87171; border:1px solid #DC2626;}
 
 .p-card-footer{
   margin-top:14px;
   padding-top:10px;
-  border-top:1px solid rgba(242,233,216,0.14);
+  border-top:1px solid #E2E8F0;
   display:flex;
   justify-content:space-between;
   font-family:var(--mono);
-  font-size:.7rem;
-  color:#A9B8B4;
+  font-size:.72rem;
+  font-weight:600;
+  color:#64748B;
 }
 
 .passport-download-bar{

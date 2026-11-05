@@ -2134,7 +2134,8 @@ document.addEventListener('DOMContentLoaded', () => {
   window.wrapCanvasText = wrapCanvasText;
 
   // ---------- High-Resolution HTML5 Canvas Poster Generator (PNG Download) ----------
-  window.downloadPassportPoster = function() {
+  window.downloadPassportPoster = async function() {
+    try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) {}
     const canvas = document.createElement('canvas');
     canvas.width = 1080;
     canvas.height = 1350;
