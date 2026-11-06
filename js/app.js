@@ -1914,19 +1914,102 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   ];
 
+  // =========================================================================
+  // চট্টগ্রাম সিটি কর্পোরেশন (চসিক) — ৪১টি ওয়ার্ড ভিত্তিক পাসপোর্ট ও মানচিত্র
+  // =========================================================================
+  const ctgCityWards = [
+    // ১. উত্তর ও পাহাড়তলী অঞ্চল (North Zone)
+    { id: 'w1', no: 1, name: '১ নং দক্ষিণ পাহাড়তলী', label: '১ নং দক্ষিণ পাহাড়তলী', short: '১ নং দ. পাহাড়তলী', en: 'South Pahartali', spot: "ফয়'স লেক ও সি-ওয়ার্ল্ড অ্যামিউজমেন্ট পার্ক", group: 'north', cx: 145, cy: 75, d: 'M110,50 L180,45 L180,100 L110,105 Z' },
+    { id: 'w2', no: 2, name: '২ নং জালালাবাদ', label: '২ নং জালালাবাদ', short: '২ নং জালালাবাদ', en: 'Jalalabad', spot: 'বায়েজিদ বোস্তামী মাজার, লিংক রোড ও সেনানিবাস', group: 'north', cx: 228, cy: 70, d: 'M185,45 L270,40 L270,95 L185,100 Z' },
+    { id: 'w3', no: 3, name: '৩ নং পাঁচলাইশ', label: '৩ নং পাঁচলাইশ', short: '৩ নং পাঁচলাইশ', en: 'Panchlaish', spot: 'কমনওয়েলথ ওয়ার সিমেট্রি, প্রবর্তক মোড় ও চমেক', group: 'north', cx: 310, cy: 80, d: 'M275,40 L345,50 L340,115 L275,95 Z' },
+    { id: 'w5', no: 5, name: '৫ নং মোহরা', label: '৫ নং মোহরা', short: '৫ নং মোহরা', en: 'Mohra', spot: 'কাপ্তাই সংযোগ, কর্ণফুলী মোহনা ও ওয়াসা ট্রিটমেন্ট প্ল্যান্ট', group: 'north', cx: 388, cy: 85, d: 'M350,50 L425,55 L425,120 L345,115 Z' },
+    { id: 'w4', no: 4, name: '৪ নং চান্দগাঁও', label: '৪ নং চান্দগাঁও', short: '৪ নং চান্দগাঁও', en: 'Chandgaon', spot: 'কালুরঘাট বেতার কেন্দ্র ও স্বাধীনতা কমপ্লেক্স', group: 'north', cx: 382, cy: 145, d: 'M340,120 L425,125 L420,175 L340,170 Z' },
+    { id: 'w6', no: 6, name: '৬ নং পূর্ব ষোলশহর', label: '৬ নং পূর্ব ষোলশহর', short: '৬ নং পূর্ব ষোলশহর', en: 'East Sholashahar', spot: 'বহদ্দারহাট চত্বর ও বহদ্দারহাট বাস টার্মিনাল', group: 'north', cx: 375, cy: 205, d: 'M335,175 L420,180 L415,235 L335,230 Z' },
+    { id: 'w7', no: 7, name: '৭ নং পশ্চিম ষোলশহর', label: '৭ নং পশ্চিম ষোলশহর', short: '৭ নং পশ্চিম ষোলশহর', en: 'West Sholashahar', spot: 'ঐতিহাসিক বিপ্লব উদ্যান, ২ নম্বর গেট ও শপিং এলাকা', group: 'north', cx: 210, cy: 130, d: 'M175,105 L250,105 L245,160 L175,155 Z' },
+    { id: 'w8', no: 8, name: '৮ নং শুলকবহর', label: '৮ নং শুলকবহর', short: '৮ নং শুলকবহর', en: 'Shulakbahar', spot: 'মির্জাপুল, মুরাদপুর চত্বর ও বহদ্দার পুকুর পাড়', group: 'north', cx: 290, cy: 135, d: 'M255,105 L335,110 L335,165 L250,160 Z' },
+
+    // ২. উপকূল, স্টেডিয়াম ও পাহাড়তলী অঞ্চল (West Coast & Pahartali)
+    { id: 'w10', no: 10, name: '১০ নং উত্তর কাট্টলী', label: '১০ নং উত্তর কাট্টলী', short: '১০ নং উ. কাট্টলী', en: 'North Kattali', spot: 'কাট্টলী সমুদ্র সৈকত ও ঢাকা-চট্টগ্রাম ট্রাঙ্ক রোড', group: 'west', cx: 68, cy: 95, d: 'M35,60 L105,55 L105,125 L35,130 Z' },
+    { id: 'w11', no: 11, name: '১১ নং দক্ষিণ কাট্টলী', label: '১১ নং দক্ষিণ কাট্টলী', short: '১১ নং দ. কাট্টলী', en: 'South Kattali', spot: 'সাগরিকা বিচ লিঙ্ক, টোল রোড ও স্টেডিয়াম সংযোগ', group: 'west', cx: 68, cy: 160, d: 'M35,135 L105,130 L105,190 L35,190 Z' },
+    { id: 'w9', no: 9, name: '৯ নং উত্তর পাহাড়তলী', label: '৯ নং উত্তর পাহাড়তলী', short: '৯ নং উ. পাহাড়তলী', en: 'North Pahartali', spot: 'জাকির হোসেন রোড ও পাহাড়তলী রেলওয়ে ওয়ার্কশপ', group: 'west', cx: 140, cy: 135, d: 'M110,110 L170,110 L170,160 L110,160 Z' },
+    { id: 'w12', no: 12, name: '১২ নং সরাইপাড়া', label: '১২ নং সরাইপাড়া', short: '১২ নং সরাইপাড়া', en: 'Saraipara', spot: 'জহুর আহমেদ চৌধুরী আন্তর্জাতিক ক্রিকেট স্টেডিয়াম', group: 'west', cx: 75, cy: 220, d: 'M40,195 L110,195 L110,250 L40,250 Z' },
+    { id: 'w13', no: 13, name: '১৩ নং পাহাড়তলী', label: '১৩ নং পাহাড়তলী', short: '১৩ নং পাহাড়তলী', en: 'Pahartali', spot: 'ঐতিহাসিক ইউরোপিয়ান ক্লাব ও প্রীতিলতা স্মৃতিফলক', group: 'west', cx: 145, cy: 195, d: 'M115,165 L180,165 L175,225 L115,225 Z' },
+
+    // ৩. কেন্দ্রীয় ঐতিহ্য ও সংস্কৃতি অঞ্চল (Central Heritage)
+    { id: 'w14', no: 14, name: '১৪ নং লালখান বাজার', label: '১৪ নং লালখান বাজার', short: '১৪ নং লালখান বাজার', en: 'Lalkhan Bazar', spot: 'বাটালি হিল (শহরের সর্বোচ্চ চূড়া) ও ইস্পাহানি মোড়', group: 'central', cx: 215, cy: 190, d: 'M185,165 L250,165 L245,220 L180,225 Z' },
+    { id: 'w15', no: 15, name: '১৫ নং বাগমনিরাম', label: '১৫ নং বাগমনিরাম', short: '১৫ নং বাগমনিরাম', en: 'Bagmoniram', spot: 'সিআরবি শিরীষতলা (CRB) ও এম এ আজিজ স্টেডিয়াম', group: 'central', cx: 205, cy: 250, d: 'M175,225 L240,225 L235,280 L175,280 Z' },
+    { id: 'w16', no: 16, name: '১৬ নং চকবাজার', label: '১৬ নং চকবাজার', short: '১৬ নং চকবাজার', en: 'Chawkbazar', spot: 'ঐতিহাসিক চন্দনপুরা জামে মসজিদ ও চকবাজারের খাবার গলি', group: 'central', cx: 285, cy: 195, d: 'M255,165 L325,170 L320,225 L250,220 Z' },
+    { id: 'w20', no: 20, name: '২০ নং দেওয়ান বাজার', label: '২০ নং দেওয়ান বাজার', short: '২০ নং দেওয়ান বাজার', en: 'Dewan Bazar', spot: 'ঐতিহাসিক দেওয়ানজি পুকুর ও সিরাজউদ্দৌলা রোড', group: 'central', cx: 315, cy: 255, d: 'M290,230 L340,230 L340,285 L290,285 Z' },
+    { id: 'w21', no: 21, name: '২১ নং জামালখান', label: '২১ নং জামালখান', short: '২১ নং জামালখান', en: 'Jamalkhan', spot: 'সাংস্কৃতিক ওয়াকওয়ে, প্রেস ক্লাব, দেয়ালচিত্র ও ডা. খাস্তগীর স্কুল', group: 'central', cx: 265, cy: 255, d: 'M245,225 L285,225 L285,280 L240,280 Z' },
+    { id: 'w22', no: 22, name: '২২ নং এনায়েত বাজার', label: '২২ নং এনায়েত বাজার', short: '২২ নং এনায়েত বাজার', en: 'Enayet Bazar', spot: 'জে এম সেন হল ও ঐতিহাসিক বৌদ্ধ মন্দির সড়ক', group: 'central', cx: 210, cy: 305, d: 'M185,280 L235,280 L235,335 L185,335 Z' },
+    { id: 'w31', no: 31, name: '৩১ নং আলকরণ', label: '৩১ নং আলকরণ', short: '৩১ নং আলকরণ', en: 'Alkaran', spot: 'রিয়াজউদ্দিন বাজার, নিউ মার্কেট চত্বর ও প্রাচীন রেলস্টেশন', group: 'central', cx: 265, cy: 310, d: 'M240,285 L290,285 L290,335 L240,335 Z' },
+    { id: 'w32', no: 32, name: '৩২ নং আন্দরকিল্লা', label: '৩২ নং আন্দরকিল্লা', short: '৩২ নং আন্দরকিল্লা', en: 'Anderkilla', spot: 'ঐতিহাসিক আন্দরকিল্লা শাহী জামে মসজিদ (১৬৬৬) ও লালদীঘি', group: 'central', cx: 318, cy: 310, d: 'M295,285 L340,285 L340,335 L295,335 Z' },
+
+    // ৪. বাণিজ্য, নদী ও ঘাট অঞ্চল (Trade & Riverfront)
+    { id: 'w17', no: 17, name: '১৭ নং পশ্চিম বাকলিয়া', label: '১৭ নং পশ্চিম বাকলিয়া', short: '১৭ নং প. বাকলিয়া', en: 'West Bakalia', spot: 'চাক্তাই খাল মোহনা ও আসাদগঞ্জ পাইকারি আড়ত', group: 'trade', cx: 375, cy: 265, d: 'M345,235 L420,240 L415,295 L345,290 Z' },
+    { id: 'w18', no: 18, name: '১৮ নং পূর্ব বকশীর হাট', label: '১৮ নং পূর্ব বকশীর হাট', short: '১৮ নং পূ. বকশীর হাট', en: 'East Bakshirhat', spot: 'রাজাখালী ও বক্সিরহাট ঐতিহ্যবাহী কাঁচাবাজার', group: 'trade', cx: 380, cy: 325, d: 'M345,295 L420,300 L415,350 L345,345 Z' },
+    { id: 'w19', no: 19, name: '১৯ নং দক্ষিণ বাকলিয়া', label: '১৯ নং দক্ষিণ বাকলিয়া', short: '১৯ নং দ. বাকলিয়া', en: 'South Bakalia', spot: 'শাহ আমানত ৩য় কর্ণফুলী সেতু চত্বর ও মেরিন ড্রাইভ সংযোগ', group: 'trade', cx: 385, cy: 385, d: 'M350,355 L425,355 L420,415 L350,415 Z' },
+    { id: 'w35', no: 35, name: '৩৫ নং বকশীর হাট', label: '৩৫ নং বকশীর হাট', short: '৩৫ নং বকশীর হাট', en: 'Bakshirhat', spot: 'টেরিবাজার বস্ত্র মার্কেট ও খাতুনগঞ্জ প্রাচীন মসলা আড়ত', group: 'trade', cx: 315, cy: 360, d: 'M290,335 L340,335 L340,385 L290,385 Z' },
+    { id: 'w34', no: 34, name: '৩৪ নং পাথরঘাটা', label: '৩৪ নং পাথরঘাটা', short: '৩৪ নং পাথরঘাটা', en: 'Patharghata', spot: 'ঐতিহাসিক পর্তুগিজ পাড়া ও ক্যাথলিক চার্চ (১৮৬৪)', group: 'trade', cx: 375, cy: 365, d: 'M345,340 L410,340 L410,390 L345,390 Z' },
+    { id: 'w33', no: 33, name: '৩৩ নং ফিরিঙ্গি বাজার', label: '৩৩ নং ফিরিঙ্গি বাজার', short: '৩৩ নং ফিরিঙ্গি বাজার', en: 'Firingi Bazar', spot: 'ফিরিঙ্গি বাজার কর্ণফুলী নদী তীর ও ব্রিটিশ বধ্যভূমি', group: 'trade', cx: 320, cy: 415, d: 'M290,390 L345,390 L345,445 L290,445 Z' },
+    { id: 'w29', no: 29, name: '২৯ নং পশ্চিম মাদারবাড়ী', label: '২৯ নং পশ্চিম মাদারবাড়ী', short: '২৯ নং প. মাদারবাড়ী', en: 'West Madarbari', spot: 'মাঝিরঘাট কর্ণফুলী ঘাট ও লবণ বাণিজ্য আড়ত', group: 'trade', cx: 190, cy: 360, d: 'M160,335 L225,335 L225,385 L160,385 Z' },
+    { id: 'w30', no: 30, name: '৩০ নং পূর্ব মাদারবাড়ী', label: '৩০ নং পূর্ব মাদারবাড়ী', short: '৩০ নং পূ. মাদারবাড়ী', en: 'East Madarbari', spot: 'রেলওয়ে স্টেশন এপ্রোচ ও সদরঘাট সংযোগ', group: 'trade', cx: 255, cy: 360, d: 'M230,335 L285,335 L285,385 L230,385 Z' },
+
+    // ৫. আগ্রাবাদ ও পশ্চিম হালিশহর অঞ্চল (Agrabad & Halishahar)
+    { id: 'w23', no: 23, name: '২৩ নং উত্তর পাঠানটুলী', label: '২৩ নং উত্তর পাঠানটুলী', short: '২৩ নং উ. পাঠানটুলী', en: 'North Pathantooly', spot: 'দেওয়ানহাট মোড়, ফ্লাইওভার ও মনসুরাবাদ', group: 'agrabad', cx: 145, cy: 260, d: 'M120,235 L170,235 L170,285 L120,285 Z' },
+    { id: 'w25', no: 25, name: '২৫ নং রামপুর', label: '২৫ নং রামপুর', short: '২৫ নং রামপুর', en: 'Rampur', spot: 'পোর্ট কানেক্টিং রোড, সবুজবাগ ও শান্তিবাগ আবাসিক', group: 'agrabad', cx: 75, cy: 280, d: 'M45,255 L115,255 L115,305 L45,305 Z' },
+    { id: 'w28', no: 28, name: '২৮ নং পাঠানটুলী', label: '২৮ নং পাঠানটুলী', short: '২৮ নং পাঠানটুলী', en: 'Pathantooly', spot: 'ডবলমুরিং থানা মোড় ও কদমতলী বাস টার্মিনাল', group: 'agrabad', cx: 155, cy: 310, d: 'M130,285 L180,285 L180,335 L130,335 Z' },
+    { id: 'w24', no: 24, name: '২৪ নং উত্তর আগ্রাবাদ', label: '২৪ নং উত্তর আগ্রাবাদ', short: '২৪ নং উ. আগ্রাবাদ', en: 'North Agrabad', spot: 'আগ্রাবাদ বাণিজ্যিক ব্যাংক পাড়া ও বাদামতলী মোড়', group: 'agrabad', cx: 95, cy: 335, d: 'M65,310 L125,310 L125,360 L65,360 Z' },
+    { id: 'w26', no: 26, name: '২৬ নং উত্তর হালিশহর', label: '২৬ নং উত্তর হালিশহর', short: '২৬ নং উ. হালিশহর', en: 'North Halishahar', spot: 'হালিশহর আর্টিলারি সেন্টার ও আবাহনী খেলার মাঠ', group: 'agrabad', cx: 55, cy: 385, d: 'M30,360 L85,360 L85,415 L30,415 Z' },
+    { id: 'w27', no: 27, name: '২৭ নং দক্ষিণ আগ্রাবাদ', label: '২৭ নং দক্ষিণ আগ্রাবাদ', short: '২৭ নং দ. আগ্রাবাদ', en: 'South Agrabad', spot: 'মনোরম জাম্বুরি পার্ক ও লেক, নৃবিজ্ঞান জাদুঘর', group: 'agrabad', cx: 125, cy: 390, d: 'M90,365 L155,365 L155,415 L90,415 Z' },
+
+    // ৬. বন্দর, উপকূল ও পতেঙ্গা সমুদ্র সৈকত অঞ্চল (Port & Patenga)
+    { id: 'w36', no: 36, name: '৩৬ নং গোসাইলডাঙ্গা', label: '৩৬ নং গোসাইলডাঙ্গা', short: '৩৬ নং গোসাইলডাঙ্গা', en: 'Gosaildanga', spot: 'চট্টগ্রাম কাস্টমস হাউস, বন্দর ভবন এলাকা ও বারিক বিল্ডিং মোড়', group: 'port', cx: 140, cy: 445, d: 'M105,420 L180,420 L175,475 L105,470 Z' },
+    { id: 'w37', no: 37, name: '৩৭ নং উত্তর মধ্যম হালিশহর', label: '৩৭ নং উত্তর মধ্যম হালিশহর', short: '৩৭ নং উ.ম. হালিশহর', en: 'North Mid Halishahar', spot: 'আনন্দবাজার সমুদ্র সৈকত ও হালিশহর হাউজিং কে-ব্লক', group: 'port', cx: 65, cy: 445, d: 'M30,420 L100,420 L100,470 L30,470 Z' },
+    { id: 'w38', no: 38, name: '৩৮ নং দক্ষিণ মধ্যম হালিশহর', label: '৩৮ নং দক্ষিণ মধ্যম হালিশহর', short: '৩৮ নং দ.ম. হালিশহর', en: 'South Mid Halishahar', spot: 'পোর্ট কন্টেইনার টার্মিনাল ইয়ার্ড ও বন্দর সংযোগ', group: 'port', cx: 75, cy: 500, d: 'M35,475 L115,475 L110,530 L35,530 Z' },
+    { id: 'w39', no: 39, name: '৩৯ নং দক্ষিণ হালিশহর', label: '৩৯ নং দক্ষিণ হালিশহর', short: '৩৯ নং দ. হালিশহর', en: 'South Halishahar', spot: 'চট্টগ্রাম ইপিজেড (CEPZ), মাইজপাড়া ও কাঠগড় মোড়', group: 'port', cx: 120, cy: 535, d: 'M70,505 L170,505 L165,560 L70,560 Z' },
+    { id: 'w40', no: 40, name: '৪০ নং উত্তর পতেঙ্গা', label: '৪০ নং উত্তর পতেঙ্গা', short: '৪০ নং উ. পতেঙ্গা', en: 'North Patenga', spot: 'শাহ আমানত আন্তর্জাতিক বিমানবন্দর, ড্রাই ডক ও বোট ক্লাব', group: 'port', cx: 165, cy: 575, d: 'M115,555 L215,555 L210,600 L115,600 Z' },
+    { id: 'w41', no: 41, name: '৪১ নং দক্ষিণ পতেঙ্গা', label: '৪১ নং দক্ষিণ পতেঙ্গা', short: '৪১ নং দ. পতেঙ্গা', en: 'South Patenga', spot: 'পতেঙ্গা সমুদ্র সৈকত (Patenga Sea Beach), নেভাল রোড ও টানেল মোহনা', group: 'port', cx: 210, cy: 615, d: 'M155,595 L270,595 L260,635 L155,635 Z' }
+  ];
+
+  const cityWardGroups = [
+    { id: 'north', title: 'উত্তর ও পাহাড়তলী অঞ্চল (৮টি ওয়ার্ড)', items: ctgCityWards.filter(w => w.group === 'north') },
+    { id: 'central', title: 'কেন্দ্রীয় ঐতিহ্য ও সংস্কৃতি অঞ্চল (৮টি ওয়ার্ড)', items: ctgCityWards.filter(w => w.group === 'central') },
+    { id: 'trade', title: 'বাণিজ্য, কর্ণফুলী তীর ও ঘাট অঞ্চল (৮টি ওয়ার্ড)', items: ctgCityWards.filter(w => w.group === 'trade') },
+    { id: 'west', title: 'পশ্চিম উপকূল ও পাহাড়তলী স্টেডিয়াম (৫টি ওয়ার্ড)', items: ctgCityWards.filter(w => w.group === 'west') },
+    { id: 'agrabad', title: 'আগ্রাবাদ ও পশ্চিম হালিশহর (৬টি ওয়ার্ড)', items: ctgCityWards.filter(w => w.group === 'agrabad') },
+    { id: 'port', title: 'বন্দর, উপকূল ও পতেঙ্গা সমুদ্র সৈকত (৬টি ওয়ার্ড)', items: ctgCityWards.filter(w => w.group === 'port') }
+  ];
+
+  // State
+  let currentPassportMode = 'city'; // 'city' (41 Wards) | 'district' (16 Zones & Highlights)
+  try {
+    const savedMode = localStorage.getItem('ctg_passport_mode');
+    if (savedMode === 'district' || savedMode === 'city') currentPassportMode = savedMode;
+  } catch (e) {}
+
   const allPassportItems = passportGroups.flatMap(g => g.items.map(it => ({ ...it, groupId: g.id })));
   let checkedPassportIds = new Set();
+  let checkedCityWardIds = new Set();
   const passportChangeListeners = [];
 
   // Load saved passport state from localStorage
   try {
-    const savedIds = JSON.parse(localStorage.getItem('ctg_passport_checked') || 'null');
-    if (Array.isArray(savedIds) && savedIds.length > 0) {
-      savedIds.forEach(id => checkedPassportIds.add(id));
+    const savedDistrictIds = JSON.parse(localStorage.getItem('ctg_passport_checked') || 'null');
+    if (Array.isArray(savedDistrictIds) && savedDistrictIds.length > 0) {
+      savedDistrictIds.forEach(id => checkedPassportIds.add(id));
     } else {
-      // Default starter selection so new visitors immediately see how vibrant it looks
       ['z_city', 'z_sitakunda', 'n_patenga', 'h_crb', 'f_mezban'].forEach(id => checkedPassportIds.add(id));
     }
+
+    const savedCityIds = JSON.parse(localStorage.getItem('ctg_city_checked') || 'null');
+    if (Array.isArray(savedCityIds) && savedCityIds.length > 0) {
+      savedCityIds.forEach(id => checkedCityWardIds.add(id));
+    } else {
+      // Starter selection of iconic city wards
+      ['w1', 'w7', 'w14', 'w15', 'w16', 'w21', 'w24', 'w27', 'w31', 'w32', 'w41'].forEach(id => checkedCityWardIds.add(id));
+    }
+
     const savedName = localStorage.getItem('ctg_passport_name') || '';
     const nameInput = document.getElementById('passportUserName');
     if (nameInput && savedName) nameInput.value = savedName;
@@ -1962,62 +2045,166 @@ document.addEventListener('DOMContentLoaded', () => {
     };
   }
 
+  function getCityPassportRank(percent) {
+    if (percent >= 85) {
+      return {
+        title: 'হেরিটেজ সিটি কিংবদন্তি (Chittagong Master)',
+        desc: 'অবিশ্বাস্য! আপনি চট্টগ্রাম মহানগরের প্রায় প্রতিটি অলিগলি চষে ফেলেছেন—আপনি সত্যিকারের জীবন্ত চাটগাঁইয়া এনসাইক্লোপিডিয়া!'
+      };
+    }
+    if (percent >= 60) {
+      return {
+        title: 'আগ্রাবাদ-টু-পতেঙ্গা পরিব্রাজক (City Voyager)',
+        desc: 'চমৎকার! বন্দর, পাহাড় ও উপকূল মিলিয়ে শহরের বেশিরভাগ ওয়ার্ডে আপনার স্পষ্ট পদচিহ্ন রয়েছে।'
+      };
+    }
+    if (percent >= 35) {
+      return {
+        title: 'পাকা চাটগাঁইয়া নগরবাসী (Port City Explorer)',
+        desc: 'দারুণ! শহরের প্রধান সব পাড়া ও ঐতিহাসিক স্পট আপনার চেনা। বাকি ওয়ার্ডগুলোও দ্রুত কভার করুন!'
+      };
+    }
+    if (percent >= 15) {
+      return {
+        title: 'চাটগাঁইয়া পথচারী (Town Walker)',
+        desc: 'ভালো শুরু! মহানগরের বেশ কয়েকটি গুরুত্বপূর্ণ এলাকায় আপনার নিয়মিত বিচরণ রয়েছে।'
+      };
+    }
+    return {
+      title: 'নবাগত নগরবাসী (City Novice)',
+      desc: 'মাত্র শহর চেনা শুরু করেছেন! নিচের ৪১টি ওয়ার্ড ম্যাপ দেখে আপনার ঘোরা ওয়ার্ডগুলোতে টিক দিন।'
+    };
+  }
+
+  window.switchPassportMode = function(mode) {
+    if (mode !== 'city' && mode !== 'district') return;
+    currentPassportMode = mode;
+    try { localStorage.setItem('ctg_passport_mode', mode); } catch (e) {}
+
+    const btnCity = document.getElementById('btnModeCity');
+    const btnDistrict = document.getElementById('btnModeDistrict');
+    if (btnCity && btnDistrict) {
+      if (mode === 'city') {
+        btnCity.classList.add('active');
+        btnCity.setAttribute('aria-selected', 'true');
+        btnDistrict.classList.remove('active');
+        btnDistrict.setAttribute('aria-selected', 'false');
+      } else {
+        btnDistrict.classList.add('active');
+        btnDistrict.setAttribute('aria-selected', 'true');
+        btnCity.classList.remove('active');
+        btnCity.setAttribute('aria-selected', 'false');
+      }
+    }
+    renderPassportChecklistAndMap();
+  };
+
   function renderPassportChecklistAndMap() {
     const container = document.getElementById('passportChecklistContainer');
     const svgMap = document.getElementById('ctgPassportSvgMap');
     if (!container || !svgMap) return;
 
-    // 1. Render Real Geographic SVG Map of Chattogram (Red = Unvisited, Green = Visited, No Text)
-    const zoneItems = passportGroups[0].items;
-    svgMap.innerHTML = zoneItems.map(z => {
-      const isVis = checkedPassportIds.has(z.id);
-      const dPath = ctgRealZonePaths[z.id] || '';
-      return `
-        <g class="svg-zone-node ${isVis ? 'visited' : ''}" onclick="togglePassportItem('${z.id}')">
-          <title>${z.short} (${isVis ? 'ঘোরা হয়েছে ✓' : 'ক্লিক করে সবুজ করুন'})</title>
-          <path d="${dPath}"/>
-        </g>
-      `;
-    }).join('');
+    if (currentPassportMode === 'city') {
+      // 1. Render Chittagong City Corporation 41 Wards Interactive Map
+      svgMap.setAttribute('viewBox', '0 0 460 645');
+      svgMap.innerHTML = ctgCityWards.map(w => {
+        const isVis = checkedCityWardIds.has(w.id);
+        return `
+          <g class="svg-zone-node ${isVis ? 'visited' : ''}" onclick="togglePassportItem('${w.id}')">
+            <title>${w.name} (${w.spot}) - ${isVis ? 'ঘোরা হয়েছে ✓' : 'ক্লিক করে সবুজ করুন'}</title>
+            <path d="${w.d}"/>
+            <circle cx="${w.cx}" cy="${w.cy}" r="11" class="w-badge-bg"/>
+            <text x="${w.cx}" y="${w.cy}" class="w-badge-num">${toBanglaDigits(w.no)}</text>
+          </g>
+        `;
+      }).join('');
 
-    // 2. Render Checklist Groups
-    container.innerHTML = passportGroups.map(grp => {
-      const doneInGrp = grp.items.filter(i => checkedPassportIds.has(i.id)).length;
-      return `
-        <div class="p-check-group">
-          <div class="p-check-group-title">
-            <span>${grp.title}</span>
-            <span style="font-family:var(--mono); font-size:.76rem; color:var(--cargo-rust);">${toBanglaDigits(doneInGrp)}/${toBanglaDigits(grp.items.length)}</span>
+      // 2. Render Checklist Groups for 41 Wards
+      container.innerHTML = cityWardGroups.map(grp => {
+        const doneInGrp = grp.items.filter(i => checkedCityWardIds.has(i.id)).length;
+        return `
+          <div class="p-check-group">
+            <div class="p-check-group-title">
+              <span>${grp.title}</span>
+              <span style="font-family:var(--mono); font-size:.76rem; color:var(--cargo-rust);">${toBanglaDigits(doneInGrp)}/${toBanglaDigits(grp.items.length)}</span>
+            </div>
+            <div class="p-check-grid">
+              ${grp.items.map(it => {
+                const checked = checkedCityWardIds.has(it.id);
+                return `
+                  <div class="p-check-item ${checked ? 'checked' : ''}" onclick="togglePassportItem('${it.id}')" role="checkbox" aria-checked="${checked}" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePassportItem('${it.id}');}">
+                    <span class="p-check-box">${checked ? '✓' : ''}</span>
+                    <span class="p-check-text">
+                      <strong class="p-check-main">${it.label}</strong>
+                      <small class="p-check-sub">${it.spot}</small>
+                    </span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
           </div>
-          <div class="p-check-grid">
-            ${grp.items.map(it => {
-              const checked = checkedPassportIds.has(it.id);
-              return `
-                <div class="p-check-item ${checked ? 'checked' : ''}" onclick="togglePassportItem('${it.id}')" role="checkbox" aria-checked="${checked}" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePassportItem('${it.id}');}">
-                  <span class="p-check-box">${checked ? '✓' : ''}</span>
-                  <span>${it.label}</span>
-                </div>
-              `;
-            }).join('')}
+        `;
+      }).join('');
+
+    } else {
+      // 1. Render Real Geographic SVG Map of Chattogram District (16 Zones)
+      svgMap.setAttribute('viewBox', '0 0 380 490');
+      const zoneItems = passportGroups[0].items;
+      svgMap.innerHTML = zoneItems.map(z => {
+        const isVis = checkedPassportIds.has(z.id);
+        const dPath = ctgRealZonePaths[z.id] || '';
+        return `
+          <g class="svg-zone-node ${isVis ? 'visited' : ''}" onclick="togglePassportItem('${z.id}')">
+            <title>${z.short} (${isVis ? 'ঘোরা হয়েছে ✓' : 'ক্লিক করে সবুজ করুন'})</title>
+            <path d="${dPath}"/>
+          </g>
+        `;
+      }).join('');
+
+      // 2. Render District Checklist Groups
+      container.innerHTML = passportGroups.map(grp => {
+        const doneInGrp = grp.items.filter(i => checkedPassportIds.has(i.id)).length;
+        return `
+          <div class="p-check-group">
+            <div class="p-check-group-title">
+              <span>${grp.title}</span>
+              <span style="font-family:var(--mono); font-size:.76rem; color:var(--cargo-rust);">${toBanglaDigits(doneInGrp)}/${toBanglaDigits(grp.items.length)}</span>
+            </div>
+            <div class="p-check-grid">
+              ${grp.items.map(it => {
+                const checked = checkedPassportIds.has(it.id);
+                return `
+                  <div class="p-check-item ${checked ? 'checked' : ''}" onclick="togglePassportItem('${it.id}')" role="checkbox" aria-checked="${checked}" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePassportItem('${it.id}');}">
+                    <span class="p-check-box">${checked ? '✓' : ''}</span>
+                    <span>${it.label}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
           </div>
-        </div>
-      `;
-    }).join('');
+        `;
+      }).join('');
+    }
 
     updatePassportSummaryUI();
   }
 
   function updatePassportSummaryUI() {
-    const total = allPassportItems.length;
-    const done = checkedPassportIds.size;
+    const isCity = (currentPassportMode === 'city');
+    const total = isCity ? ctgCityWards.length : allPassportItems.length;
+    const done = isCity ? checkedCityWardIds.size : checkedPassportIds.size;
     const percent = Math.round((done / total) * 100);
-    const rank = getPassportRank(percent);
+    const rank = isCity ? getCityPassportRank(percent) : getPassportRank(percent);
 
     const nameInput = document.getElementById('passportUserName');
     const rawName = nameInput?.value.trim() || '';
     try {
       localStorage.setItem('ctg_passport_name', rawName);
-      localStorage.setItem('ctg_passport_checked', JSON.stringify(Array.from(checkedPassportIds)));
+      if (isCity) {
+        localStorage.setItem('ctg_city_checked', JSON.stringify(Array.from(checkedCityWardIds)));
+      } else {
+        localStorage.setItem('ctg_passport_checked', JSON.stringify(Array.from(checkedPassportIds)));
+      }
     } catch (e) {}
 
     const holderEl = document.getElementById('pCardHolderName');
@@ -2025,8 +2212,30 @@ document.addEventListener('DOMContentLoaded', () => {
       holderEl.textContent = rawName ? `অভিযাত্রী: ${rawName}` : 'অভিযাত্রী: আপনার নাম লিখুন';
     }
 
+    const eyebrowEl = document.querySelector('.p-card-eyebrow');
+    if (eyebrowEl) {
+      eyebrowEl.textContent = isCity
+        ? 'CHATTOGRAM CITY CORPORATION · 41 WARDS EXPLORER PASSPORT'
+        : 'PORTO GRANDE DE BENGALA · OFFICIAL EXPLORER PASSPORT';
+    }
+
+    const stampEl = document.querySelector('.p-card-stamp');
+    if (stampEl) {
+      stampEl.innerHTML = isCity ? 'CCC 41<br>VERIFIED' : 'CTG<br>VERIFIED';
+    }
+
+    const mapCapEl = document.querySelector('.p-map-caption');
+    if (mapCapEl) {
+      mapCapEl.innerHTML = isCity
+        ? '<b>চট্টগ্রাম মহানগরের ৪১টি ওয়ার্ডের মানচিত্র:</b> যেকোনো ওয়ার্ডে ক্লিক করলেই সবুজ হবে!'
+        : '<b>চট্টগ্রাম জেলার মানচিত্র:</b> যেকোনো অঞ্চলে ক্লিক করলেই সবুজ হয়ে যাবে!';
+    }
+
     const pctEl = document.getElementById('pScorePercent');
     if (pctEl) pctEl.textContent = `${toBanglaDigits(percent)}%`;
+
+    const scoreLbl = document.querySelector('.p-score-lbl');
+    if (scoreLbl) scoreLbl.textContent = isCity ? 'ওয়ার্ড এক্সপ্লোরড' : 'এক্সপ্লোরড';
 
     const rankTag = document.getElementById('pRankTag');
     if (rankTag) rankTag.textContent = rank.title;
@@ -2034,34 +2243,59 @@ document.addEventListener('DOMContentLoaded', () => {
     const rankDesc = document.getElementById('pRankDesc');
     if (rankDesc) rankDesc.textContent = rank.desc;
 
-    const zoneCount = passportGroups[0].items.filter(i => checkedPassportIds.has(i.id)).length;
-    const natureCount = passportGroups[1].items.filter(i => checkedPassportIds.has(i.id)).length;
-    const heritageFoodCount = (
-      passportGroups[2].items.filter(i => checkedPassportIds.has(i.id)).length +
-      passportGroups[3].items.filter(i => checkedPassportIds.has(i.id)).length
-    );
-
     const miniStats = document.getElementById('pMiniStats');
     if (miniStats) {
-      miniStats.innerHTML = `
-        <span>অঞ্চল: ${toBanglaDigits(zoneCount)}/১৬</span>
-        <span>পর্যটন ও স্পট: ${toBanglaDigits(natureCount)}/২৪</span>
-        <span>ঐতিহ্য ও স্বাদ: ${toBanglaDigits(heritageFoodCount)}/১২</span>
-      `;
+      if (isCity) {
+        const nDone = cityWardGroups[0].items.filter(w => checkedCityWardIds.has(w.id)).length;
+        const cDone = cityWardGroups[1].items.filter(w => checkedCityWardIds.has(w.id)).length;
+        const tDone = cityWardGroups[2].items.filter(w => checkedCityWardIds.has(w.id)).length;
+        const wDone = cityWardGroups[3].items.filter(w => checkedCityWardIds.has(w.id)).length;
+        const aDone = cityWardGroups[4].items.filter(w => checkedCityWardIds.has(w.id)).length;
+        const pDone = cityWardGroups[5].items.filter(w => checkedCityWardIds.has(w.id)).length;
+        miniStats.innerHTML = `
+          <span>উত্তর: ${toBanglaDigits(nDone)}/৮</span>
+          <span>ঐতিহ্য: ${toBanglaDigits(cDone)}/৮</span>
+          <span>বাণিজ্য: ${toBanglaDigits(tDone)}/৮</span>
+          <span>আগ্রাবাদ: ${toBanglaDigits(wDone + aDone)}/১১</span>
+          <span>পতেঙ্গা: ${toBanglaDigits(pDone)}/৬</span>
+        `;
+      } else {
+        const zoneCount = passportGroups[0].items.filter(i => checkedPassportIds.has(i.id)).length;
+        const natureCount = passportGroups[1].items.filter(i => checkedPassportIds.has(i.id)).length;
+        const heritageFoodCount = (
+          passportGroups[2].items.filter(i => checkedPassportIds.has(i.id)).length +
+          passportGroups[3].items.filter(i => checkedPassportIds.has(i.id)).length
+        );
+        miniStats.innerHTML = `
+          <span>অঞ্চল: ${toBanglaDigits(zoneCount)}/১৬</span>
+          <span>পর্যটন ও স্পট: ${toBanglaDigits(natureCount)}/২৪</span>
+          <span>ঐতিহ্য ও স্বাদ: ${toBanglaDigits(heritageFoodCount)}/১২</span>
+        `;
+      }
     }
 
     const totalBadge = document.getElementById('pCheckedTotalBadge');
     if (totalBadge) {
-      totalBadge.textContent = `${toBanglaDigits(done)} / ${toBanglaDigits(total)} সম্পন্ন`;
+      totalBadge.textContent = isCity
+        ? `${toBanglaDigits(done)} / ৪১ ওয়ার্ড সম্পন্ন`
+        : `${toBanglaDigits(done)} / ${toBanglaDigits(total)} সম্পন্ন`;
     }
     passportChangeListeners.forEach(fn => { try { fn(); } catch (e) {} });
   }
 
   window.togglePassportItem = function(itemId) {
-    if (checkedPassportIds.has(itemId)) {
-      checkedPassportIds.delete(itemId);
+    if (currentPassportMode === 'city') {
+      if (checkedCityWardIds.has(itemId)) {
+        checkedCityWardIds.delete(itemId);
+      } else {
+        checkedCityWardIds.add(itemId);
+      }
     } else {
-      checkedPassportIds.add(itemId);
+      if (checkedPassportIds.has(itemId)) {
+        checkedPassportIds.delete(itemId);
+      } else {
+        checkedPassportIds.add(itemId);
+      }
     }
     renderPassportChecklistAndMap();
   };
@@ -2071,38 +2305,56 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   window.presetCtgPassport = function(mode) {
-    checkedPassportIds.clear();
-    if (mode === 'all') {
-      allPassportItems.forEach(i => checkedPassportIds.add(i.id));
-      showToast('অভিনন্দন! ১০০% চট্টগ্রাম এক্সপ্লোরার লিজেন্ড সিলেক্ট করা হয়েছে!');
-    } else if (mode === 'popular') {
-      allPassportItems.filter(i => i.popular).forEach(i => checkedPassportIds.add(i.id));
-      showToast('চট্টগ্রামের জনপ্রিয় স্পট ও উপজেলাগুলো সিলেক্ট করা হয়েছে!');
+    if (currentPassportMode === 'city') {
+      checkedCityWardIds.clear();
+      if (mode === 'all') {
+        ctgCityWards.forEach(w => checkedCityWardIds.add(w.id));
+        showToast('অভিনন্দন! চট্টগ্রাম মহানগরের ৪১টি ওয়ার্ডের সবগুলো সিলেক্ট করা হয়েছে!');
+      } else if (mode === 'popular') {
+        ['w1', 'w3', 'w4', 'w7', 'w14', 'w15', 'w16', 'w21', 'w24', 'w27', 'w31', 'w32', 'w35', 'w41'].forEach(id => checkedCityWardIds.add(id));
+        showToast('মহানগরের প্রধান প্রধান জনপ্রিয় ওয়ার্ডগুলো সিলেক্ট করা হয়েছে!');
+      } else {
+        showToast('ওয়ার্ড পাসপোর্ট চেকলিস্ট রিসেট করা হয়েছে।');
+      }
     } else {
-      showToast('পাসপোর্ট চেকলিস্ট রিসেট করা হয়েছে।');
+      checkedPassportIds.clear();
+      if (mode === 'all') {
+        allPassportItems.forEach(i => checkedPassportIds.add(i.id));
+        showToast('অভিনন্দন! ১০০% চট্টগ্রাম জেলা এক্সপ্লোরার লিজেন্ড সিলেক্ট করা হয়েছে!');
+      } else if (mode === 'popular') {
+        allPassportItems.filter(i => i.popular).forEach(i => checkedPassportIds.add(i.id));
+        showToast('চট্টগ্রাম জেলার জনপ্রিয় স্পট ও উপজেলাগুলো সিলেক্ট করা হয়েছে!');
+      } else {
+        showToast('জেলা পাসপোর্ট চেকলিস্ট রিসেট করা হয়েছে।');
+      }
     }
     renderPassportChecklistAndMap();
   };
 
   window.sharePassportScoreText = function() {
-    const total = allPassportItems.length;
-    const done = checkedPassportIds.size;
+    const isCity = (currentPassportMode === 'city');
+    const total = isCity ? ctgCityWards.length : allPassportItems.length;
+    const done = isCity ? checkedCityWardIds.size : checkedPassportIds.size;
     const percent = Math.round((done / total) * 100);
-    const rank = getPassportRank(percent);
+    const rank = isCity ? getCityPassportRank(percent) : getPassportRank(percent);
     const nameInput = document.getElementById('passportUserName');
     const userName = nameInput?.value.trim() || 'একজন চট্টগ্রাম অভিযাত্রী';
-    const zoneCount = passportGroups[0].items.filter(i => checkedPassportIds.has(i.id)).length;
 
-    const text = `আমার চাটগাঁইয়া পাসপোর্ট স্কোর: ${toBanglaDigits(percent)}% (${toBanglaDigits(done)}/${toBanglaDigits(total)})!\nঅভিযাত্রী: ${userName}\nখেতাব: ${rank.title}\nঘোরা অঞ্চল: ${toBanglaDigits(zoneCount)}/১৬টি উপজেলা ও সিটি\n\nআপনি কত % চট্টগ্রাম চষে বেড়িয়েছেন? আপনার পাসপোর্ট কার্ড তৈরি করুন:\nhttps://ctgportal.gtouchbd.com/?view=passport#ctg-passport`;
+    let text = '';
+    if (isCity) {
+      text = `🏙️ আমার চাটগাঁইয়া মহানগর পাসপোর্ট স্কোর: ${toBanglaDigits(percent)}% (${toBanglaDigits(done)}/৪১ ওয়ার্ড)!\n👤 অভিযাত্রী: ${userName}\n🎖️ খেতাব: ${rank.title}\n\nআপনি চট্টগ্রাম শহরের ৪১টি ওয়ার্ডের কতটিতে পা রেখেছেন? আপনার সিটি পাসপোর্ট কার্ড বানিয়ে চ্যালেঞ্জ নিন:\n👉 https://ctgportal.gtouchbd.com/?view=passport#ctg-passport`;
+    } else {
+      const zoneCount = passportGroups[0].items.filter(i => checkedPassportIds.has(i.id)).length;
+      text = `🏆 আমার চাটগাঁইয়া জেলা পাসপোর্ট স্কোর: ${toBanglaDigits(percent)}% (${toBanglaDigits(done)}/${toBanglaDigits(total)})!\n👤 অভিযাত্রী: ${userName}\n🎖️ খেতাব: ${rank.title}\nঘোরা অঞ্চল: ${toBanglaDigits(zoneCount)}/১৬টি উপজেলা ও সিটি\n\nআপনি কত % চট্টগ্রাম চষে বেড়িয়েছেন? আপনার পাসপোর্ট কার্ড তৈরি করুন:\n👉 https://ctgportal.gtouchbd.com/?view=passport#ctg-passport`;
+    }
 
     if (navigator.share) {
       navigator.share({
-        title: 'আমার চট্টগ্রাম পাসপোর্ট স্কোর',
+        title: isCity ? 'আমার চট্টগ্রাম মহানগর ৪১ ওয়ার্ড পাসপোর্ট' : 'আমার চট্টগ্রাম জেলা পাসপোর্ট স্কোর',
         text: text,
         url: 'https://ctgportal.gtouchbd.com/?view=passport#ctg-passport'
       }).catch(() => {});
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(() => {
         showToast('আপনার স্কোর ও চ্যালেঞ্জ মেসেজ কপি হয়েছে! ফেসবুকে পোস্ট করুন!');
       });
@@ -2141,10 +2393,11 @@ document.addEventListener('DOMContentLoaded', () => {
     canvas.height = 1350;
     const ctx = canvas.getContext('2d');
 
-    const total = allPassportItems.length;
-    const done = checkedPassportIds.size;
+    const isCity = (currentPassportMode === 'city');
+    const total = isCity ? ctgCityWards.length : allPassportItems.length;
+    const done = isCity ? checkedCityWardIds.size : checkedPassportIds.size;
     const percent = Math.round((done / total) * 100);
-    const rank = getPassportRank(percent);
+    const rank = isCity ? getCityPassportRank(percent) : getPassportRank(percent);
     const userName = document.getElementById('passportUserName')?.value.trim() || 'চট্টগ্রাম অভিযাত্রী';
 
     // 1. Crisp Clean White Background with subtle warm parchment frame
@@ -2161,12 +2414,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 3. Top Header Banner
     ctx.fillStyle = '#B5572E';
-    ctx.font = '600 20px "IBM Plex Mono", monospace';
-    ctx.fillText('PORTO GRANDE DE BENGALA · OFFICIAL EXPLORER PASSPORT', 76, 96);
+    ctx.font = '700 20px "IBM Plex Mono", monospace';
+    ctx.fillText(isCity ? 'CHATTOGRAM CITY CORPORATION · 41 WARDS OFFICIAL PASSPORT' : 'PORTO GRANDE DE BENGALA · OFFICIAL EXPLORER PASSPORT', 76, 96);
 
     ctx.fillStyle = '#0F2438';
     ctx.font = '700 44px "Hind Siliguri", sans-serif';
-    ctx.fillText('আমার চাটগাঁইয়া পাসপোর্ট ও ভ্রমণ স্কোর', 76, 152);
+    ctx.fillText(isCity ? 'আমার চাটগাঁইয়া মহানগর পাসপোর্ট ও ওয়ার্ড স্কোর' : 'আমার চাটগাঁইয়া জেলা পাসপোর্ট ও ভ্রমণ স্কোর', 76, 152);
 
     ctx.fillStyle = '#475569';
     ctx.font = '600 25px "Hind Siliguri", sans-serif';
@@ -2182,7 +2435,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ctx.fillStyle = '#B5572E';
     ctx.font = '700 20px "IBM Plex Mono", monospace';
     ctx.textAlign = 'center';
-    ctx.fillText('CTG PORTAL', 0, -6);
+    ctx.fillText(isCity ? 'CCC 41 WARDS' : 'CTG PORTAL', 0, -6);
     ctx.fillText('VERIFIED 2026', 0, 22);
     ctx.restore();
 
@@ -2209,7 +2462,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ctx.fillText(`${toBanglaDigits(percent)}%`, 190, 362);
     ctx.fillStyle = '#475569';
     ctx.font = '600 20px "Hind Siliguri", sans-serif';
-    ctx.fillText(`${toBanglaDigits(done)}/${toBanglaDigits(total)} সম্পন্ন`, 190, 396);
+    ctx.fillText(isCity ? `${toBanglaDigits(done)}/৪১ ওয়ার্ড সম্পন্ন` : `${toBanglaDigits(done)}/${toBanglaDigits(total)} সম্পন্ন`, 190, 396);
 
     // Rank Info (Right of Score Circle)
     ctx.textAlign = 'left';
@@ -2223,16 +2476,24 @@ document.addEventListener('DOMContentLoaded', () => {
     ctx.font = '500 22px "Hind Siliguri", sans-serif';
     wrapCanvasText(ctx, rank.desc, 320, 366, 660, 28, 2);
 
-    const zoneCount = passportGroups[0].items.filter(i => checkedPassportIds.has(i.id)).length;
-    const natureCount = passportGroups[1].items.filter(i => checkedPassportIds.has(i.id)).length;
-    const heritageFoodCount = (
-      passportGroups[2].items.filter(i => checkedPassportIds.has(i.id)).length +
-      passportGroups[3].items.filter(i => checkedPassportIds.has(i.id)).length
-    );
-
     ctx.fillStyle = '#1F5C58';
     ctx.font = '600 21px "Hind Siliguri", sans-serif';
-    ctx.fillText(`অঞ্চল: ${toBanglaDigits(zoneCount)}/১৬   |   পর্যটন ও স্পট: ${toBanglaDigits(natureCount)}/২৪   |   ঐতিহ্য ও স্বাদ: ${toBanglaDigits(heritageFoodCount)}/১২`, 320, 436);
+    if (isCity) {
+      const nDone = cityWardGroups[0].items.filter(w => checkedCityWardIds.has(w.id)).length;
+      const cDone = cityWardGroups[1].items.filter(w => checkedCityWardIds.has(w.id)).length;
+      const tDone = cityWardGroups[2].items.filter(w => checkedCityWardIds.has(w.id)).length;
+      const aDone = (cityWardGroups[3].items.filter(w => checkedCityWardIds.has(w.id)).length + cityWardGroups[4].items.filter(w => checkedCityWardIds.has(w.id)).length);
+      const pDone = cityWardGroups[5].items.filter(w => checkedCityWardIds.has(w.id)).length;
+      ctx.fillText(`উত্তর: ${toBanglaDigits(nDone)}/৮  |  ঐতিহ্য: ${toBanglaDigits(cDone)}/৮  |  বাণিজ্য: ${toBanglaDigits(tDone)}/৮  |  আগ্রাবাদ: ${toBanglaDigits(aDone)}/১১  |  পতেঙ্গা: ${toBanglaDigits(pDone)}/৬`, 320, 436);
+    } else {
+      const zoneCount = passportGroups[0].items.filter(i => checkedPassportIds.has(i.id)).length;
+      const natureCount = passportGroups[1].items.filter(i => checkedPassportIds.has(i.id)).length;
+      const heritageFoodCount = (
+        passportGroups[2].items.filter(i => checkedPassportIds.has(i.id)).length +
+        passportGroups[3].items.filter(i => checkedPassportIds.has(i.id)).length
+      );
+      ctx.fillText(`অঞ্চল: ${toBanglaDigits(zoneCount)}/১৬   |   পর্যটন ও স্পট: ${toBanglaDigits(natureCount)}/২৪   |   ঐতিহ্য ও স্বাদ: ${toBanglaDigits(heritageFoodCount)}/১২`, 320, 436);
+    }
 
     // 5. Draw Stylized Map (Left Half of Poster Body) & Checked Badges (Right Half)
     ctx.fillStyle = '#F8FAFC';
@@ -2243,25 +2504,59 @@ document.addEventListener('DOMContentLoaded', () => {
 
     ctx.fillStyle = '#0F2438';
     ctx.font = '700 22px "Hind Siliguri", sans-serif';
-    ctx.fillText('আমার ঘোরা চট্টগ্রামের অঞ্চল ম্যাপ', 102, 518);
+    ctx.fillText(isCity ? 'আমার ঘোরা চট্টগ্রাম মহানগরের ৪১ ওয়ার্ড' : 'আমার ঘোরা চট্টগ্রামের অঞ্চল ম্যাপ', 102, 514);
 
-    // Render the Real Geographic Map of Chattogram inside the Left Map Box
-    ctx.save();
-    ctx.translate(106, 535);
-    ctx.scale(1.04, 1.04);
-    ctx.lineJoin = 'round';
-    passportGroups[0].items.forEach(z => {
-      const dPath = ctgRealZonePaths[z.id];
-      if (!dPath) return;
-      const isVis = checkedPassportIds.has(z.id);
-      const p2d = new Path2D(dPath);
-      ctx.fillStyle = isVis ? '#10B981' : '#F87171';
-      ctx.strokeStyle = '#FFFFFF';
-      ctx.lineWidth = 1.35;
-      ctx.fill(p2d);
-      ctx.stroke(p2d);
-    });
-    ctx.restore();
+    if (isCity) {
+      // Draw 41 City Wards on Canvas
+      ctx.save();
+      ctx.translate(76, 522);
+      ctx.scale(0.96, 0.96);
+      ctx.lineJoin = 'round';
+
+      ctgCityWards.forEach(w => {
+        const isVis = checkedCityWardIds.has(w.id);
+        const p2d = new Path2D(w.d);
+        ctx.fillStyle = isVis ? '#10B981' : '#F87171';
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 1.35;
+        ctx.fill(p2d);
+        ctx.stroke(p2d);
+
+        // Ward badge circle & number
+        ctx.beginPath();
+        ctx.arc(w.cx, w.cy, 11, 0, Math.PI * 2);
+        ctx.fillStyle = isVis ? '#064E3B' : '#FFFFFF';
+        ctx.fill();
+        ctx.strokeStyle = isVis ? '#10B981' : '#94A3B8';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        ctx.fillStyle = isVis ? '#FFFFFF' : '#0F172A';
+        ctx.font = '700 10px "IBM Plex Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(toBanglaDigits(w.no), w.cx, w.cy);
+      });
+      ctx.restore();
+    } else {
+      // Render Real Geographic District Map
+      ctx.save();
+      ctx.translate(106, 535);
+      ctx.scale(1.04, 1.04);
+      ctx.lineJoin = 'round';
+      passportGroups[0].items.forEach(z => {
+        const dPath = ctgRealZonePaths[z.id];
+        if (!dPath) return;
+        const isVis = checkedPassportIds.has(z.id);
+        const p2d = new Path2D(dPath);
+        ctx.fillStyle = isVis ? '#10B981' : '#F87171';
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 1.35;
+        ctx.fill(p2d);
+        ctx.stroke(p2d);
+      });
+      ctx.restore();
+    }
 
     // Map Legend inside Canvas Box
     ctx.fillStyle = '#10B981';
@@ -2276,7 +2571,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ctx.fillStyle = '#1E293B';
     ctx.fillText('এখনো বাকি (লাল)', 362, 1141);
 
-    // Right Column on Poster: Highlights Checklist (All 36 Experiences - Tourism + Heritage + Food)
+    // Right Column on Poster: Highlights Checklist
     ctx.textAlign = 'left';
     ctx.fillStyle = '#F8FAFC';
     ctx.fillRect(550, 475, 454, 690);
@@ -2286,23 +2581,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
     ctx.fillStyle = '#0F2438';
     ctx.font = '700 22px "Hind Siliguri", sans-serif';
-    ctx.fillText('অভিজ্ঞতা ও বাকেট লিস্ট স্ট্যাম্প', 574, 514);
+    ctx.fillText(isCity ? '৪১টি ওয়ার্ড চেকলিস্ট ও বিখ্যাত স্পট' : 'অভিজ্ঞতা ও বাকেট লিস্ট স্ট্যাম্প', 574, 514);
 
-    const allExp = [...passportGroups[1].items, ...passportGroups[2].items, ...passportGroups[3].items];
-    const sortedExp = [...allExp].sort((a, b) => {
-      const vA = checkedPassportIds.has(a.id) ? 1 : 0;
-      const vB = checkedPassportIds.has(b.id) ? 1 : 0;
+    const itemsToRender = isCity ? ctgCityWards : [...passportGroups[1].items, ...passportGroups[2].items, ...passportGroups[3].items];
+    const checkedSet = isCity ? checkedCityWardIds : checkedPassportIds;
+
+    const sortedItems = [...itemsToRender].sort((a, b) => {
+      const vA = checkedSet.has(a.id) ? 1 : 0;
+      const vB = checkedSet.has(b.id) ? 1 : 0;
       return vB - vA;
     }).slice(0, 28);
 
-    sortedExp.forEach((item, idx) => {
+    sortedItems.forEach((item, idx) => {
       const col = idx % 2;
       const row = Math.floor(idx / 2);
       const bx = 568 + col * 212;
       const by = 532 + row * 43;
       const bw = 202;
       const bh = 36;
-      const isVis = checkedPassportIds.has(item.id);
+      const isVis = checkedSet.has(item.id);
 
       ctx.fillStyle = isVis ? '#ECFDF5' : '#FFFFFF';
       ctx.strokeStyle = isVis ? '#10B981' : '#CBD5E1';
@@ -2319,11 +2616,11 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.fillText(item.short, bx + 26, by + 23);
     });
 
-    if (allExp.length > 28) {
+    if (itemsToRender.length > 28) {
       ctx.fillStyle = '#B5572E';
       ctx.font = '600 13px "Hind Siliguri", sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(`+ আরও ${toBanglaDigits(allExp.length - 28)}টি পর্যটন ও ঐতিহ্য স্পট সাইটে অন্তর্ভুক্ত`, 777, 1152);
+      ctx.fillText(isCity ? `+ আরও ${toBanglaDigits(itemsToRender.length - 28)}টি ওয়ার্ড সাইটে তালিকাভুক্ত` : `+ আরও ${toBanglaDigits(itemsToRender.length - 28)}টি পর্যটন ও ঐতিহ্য স্পট সাইটে অন্তর্ভুক্ত`, 777, 1152);
     }
 
     // 6. Footer Challenge Banner
@@ -2336,7 +2633,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     ctx.fillStyle = '#FFFFFF';
     ctx.font = '700 23px "Hind Siliguri", sans-serif';
-    ctx.fillText('নিজের পাসপোর্ট কার্ড বানান:', 102, 1246);
+    ctx.fillText(isCity ? 'নিজের ৪১ ওয়ার্ড সিটি পাসপোর্ট কার্ড বানান:' : 'নিজের পাসপোর্ট কার্ড বানান:', 102, 1246);
 
     ctx.fillStyle = '#E3A857';
     ctx.font = '700 23px "IBM Plex Mono", monospace';
@@ -2346,30 +2643,39 @@ document.addEventListener('DOMContentLoaded', () => {
     // Trigger PNG Download
     const dataUrl = canvas.toDataURL('image/png');
     const link = document.createElement('a');
-    link.download = `chattogram-passport-${percent}pct.png`;
+    link.download = isCity ? `chattogram-city-passport-41wards-${percent}pct.png` : `chattogram-passport-${percent}pct.png`;
     link.href = dataUrl;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
 
-    showToast('আপনার চট্টগ্রাম পাসপোর্ট পোস্টার (PNG) ডাউনলোড হয়েছে! এখন ফেসবুকে শেয়ার করুন!');
+    showToast(isCity ? 'আপনার চট্টগ্রাম মহানগর ৪১ ওয়ার্ড পাসপোর্ট পোস্টার ডাউনলোড হয়েছে!' : 'আপনার চট্টগ্রাম জেলা পাসপোর্ট পোস্টার ডাউনলোড হয়েছে!');
   };
 
   renderPassportChecklistAndMap();
 
-  // Public API consumed by js/passport-plus.js (share links, badges, story poster, challenges)
+  // Public API consumed by js/engage.js (share links, badges, story poster, challenges)
   window.ctgPassportAPI = {
+    getMode: () => currentPassportMode,
+    setMode: (m) => switchPassportMode(m),
+    cityWards: ctgCityWards,
+    cityGroups: cityWardGroups,
     groups: passportGroups,
     allItems: allPassportItems,
     zonePaths: ctgRealZonePaths,
-    getChecked: () => new Set(checkedPassportIds),
+    getChecked: () => (currentPassportMode === 'city' ? new Set(checkedCityWardIds) : new Set(checkedPassportIds)),
     setChecked: (ids) => {
-      checkedPassportIds.clear();
-      ids.forEach(id => checkedPassportIds.add(id));
+      if (currentPassportMode === 'city') {
+        checkedCityWardIds.clear();
+        ids.forEach(id => checkedCityWardIds.add(id));
+      } else {
+        checkedPassportIds.clear();
+        ids.forEach(id => checkedPassportIds.add(id));
+      }
       renderPassportChecklistAndMap();
     },
     getName: () => document.getElementById('passportUserName')?.value.trim() || '',
-    getRank: getPassportRank,
+    getRank: (pct) => (currentPassportMode === 'city' ? getCityPassportRank(pct) : getPassportRank(pct)),
     toBangla: toBanglaDigits,
     onChange: (fn) => passportChangeListeners.push(fn)
   };

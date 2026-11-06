@@ -48,7 +48,7 @@
 </noscript>
 <!-- Leaflet Map CSS -->
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="css/style.css?v=2.7.0">
+<link rel="stylesheet" href="css/style.css?v=2.8.0">
 
 <!-- Schema.org JSON-LD Structured Data -->
 <script type="application/ld+json">
@@ -372,6 +372,24 @@
     </div>
 
     <div class="passport-shell reveal">
+      <!-- Passport Mode Toggle: City 41 Wards vs District 16 Zones -->
+      <div class="passport-mode-nav" role="tablist" aria-label="পাসপোর্ট ক্যাটাগরি">
+        <button type="button" class="passport-mode-btn active" id="btnModeCity" onclick="switchPassportMode('city')" role="tab" aria-selected="true">
+          <span class="mode-icon">🏙️</span>
+          <span class="mode-info">
+            <span class="mode-title">চট্টগ্রাম মহানগর পাসপোর্ট</span>
+            <span class="mode-subtitle">চসিকের ৪১টি ওয়ার্ড ভ্রমণ ও মানচিত্র</span>
+          </span>
+        </button>
+        <button type="button" class="passport-mode-btn" id="btnModeDistrict" onclick="switchPassportMode('district')" role="tab" aria-selected="false">
+          <span class="mode-icon">📍</span>
+          <span class="mode-info">
+            <span class="mode-title">বৃহত্তর চট্টগ্রাম জেলা</span>
+            <span class="mode-subtitle">১৬টি অঞ্চল, উপজেলা ও শীর্ষ আকর্ষণ</span>
+          </span>
+        </button>
+      </div>
+
       <!-- Top Control Bar: User Name & Quick Actions -->
       <div class="passport-top-bar">
         <div class="passport-name-box">
@@ -2385,10 +2403,10 @@
 <script src="vendor/leaflet/leaflet.js" defer></script>
 
 <!-- Modular Scripts (Deferred for instant mobile paint, version-tagged for instant cache invalidation) -->
-<script src="js/data.js?v=2.7.0" defer></script>
-<script src="js/i18n.js?v=2.7.0" defer></script>
-<script src="js/app.js?v=2.7.0" defer></script>
-<script src="js/engage.js?v=2.7.0" defer></script>
+<script src="js/data.js?v=2.8.0" defer></script>
+<script src="js/i18n.js?v=2.8.0" defer></script>
+<script src="js/app.js?v=2.8.0" defer></script>
+<script src="js/engage.js?v=2.8.0" defer></script>
 
 </body>
 </html>

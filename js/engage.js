@@ -267,8 +267,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const canvas = document.createElement('canvas');
     canvas.width = W; canvas.height = H;
     const ctx = canvas.getContext('2d');
+    const isCity = (api && api.getMode && api.getMode() === 'city');
     const set = api.getChecked();
-    const { done, total, percent } = scoreOf(set);
+    const total = isCity ? (api.cityWards ? api.cityWards.length : 41) : api.allItems.length;
+    const done = isCity ? (api.cityWards ? api.cityWards.filter(w => set.has(w.id)).length : set.size) : api.allItems.filter(i => set.has(i.id)).length;
+    const percent = Math.round((done / total) * 100);
     const rank = api.getRank(percent);
     const name = api.getName() || 'চট্টগ্রাম অভিযাত্রী';
     const wrap = window.wrapCanvasText;
@@ -283,9 +286,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     ctx.textAlign = 'center';
     ctx.fillStyle = '#B5572E'; ctx.font = '600 24px "IBM Plex Mono", monospace';
-    ctx.fillText('PORTO GRANDE DE BENGALA · EXPLORER PASSPORT', W / 2, 130);
+    ctx.fillText(isCity ? 'CHATTOGRAM CITY CORPORATION · 41 WARDS EXPLORER' : 'PORTO GRANDE DE BENGALA · EXPLORER PASSPORT', W / 2, 130);
     ctx.fillStyle = '#0F2438'; ctx.font = '700 58px "Hind Siliguri", sans-serif';
-    ctx.fillText('আমার চাটগাঁইয়া পাসপোর্ট', W / 2, 210);
+    ctx.fillText(isCity ? 'আমার চাটগাঁইয়া মহানগর পাসপোর্ট' : 'আমার চাটগাঁইয়া জেলা পাসপোর্ট', W / 2, 210);
     ctx.fillStyle = '#475569'; ctx.font = '600 32px "Hind Siliguri", sans-serif';
     ctx.fillText(`অভিযাত্রী: ${name}`, W / 2, 266);
 
@@ -299,7 +302,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ctx.fillStyle = '#1F5C58'; ctx.font = '700 76px "IBM Plex Mono", monospace';
     ctx.fillText(`${B(percent)}%`, cx, cy + 18);
     ctx.fillStyle = '#475569'; ctx.font = '600 26px "Hind Siliguri", sans-serif';
-    ctx.fillText(`${B(done)}/${B(total)} সম্পন্ন`, cx, cy + 62);
+    ctx.fillText(isCity ? `${B(done)}/৪১ ওয়ার্ড সম্পন্ন` : `${B(done)}/${B(total)} সম্পন্ন`, cx, cy + 62);
 
     // Rank banner
     ctx.fillStyle = '#B5572E'; ctx.fillRect(140, 590, W - 280, 76);
@@ -309,64 +312,120 @@ document.addEventListener('DOMContentLoaded', () => {
     if (wrap) wrap(ctx, rank.desc, W / 2, 715, 820, 38, 2);
 
     // Map Box on White Card
-    const mapScale = 1.75;
-    const mapW = 380 * mapScale;
-    ctx.save();
-    ctx.translate((W - mapW) / 2, 800);
-    ctx.scale(mapScale, mapScale);
-    ctx.lineJoin = 'round';
-    api.groups[0].items.forEach(z => {
-      const d = api.zonePaths[z.id];
-      if (!d) return;
-      const p = new Path2D(d);
-      ctx.fillStyle = set.has(z.id) ? '#10B981' : '#F87171';
-      ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1.1;
-      ctx.fill(p); ctx.stroke(p);
-    });
-    ctx.restore();
+    if (isCity && api.cityWards) {
+      const mapScale = 1.5;
+      const mapW = 460 * mapScale;
+      ctx.save();
+      ctx.translate((W - mapW) / 2, 785);
+      ctx.scale(mapScale, mapScale);
+      ctx.lineJoin = 'round';
+      api.cityWards.forEach(w => {
+        const isVis = set.has(w.id);
+        const p = new Path2D(w.d);
+        ctx.fillStyle = isVis ? '#10B981' : '#F87171';
+        ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1.2;
+        ctx.fill(p); ctx.stroke(p);
 
-    // Earned badges row
-    const earned = badgeProgress(set).filter(b => b.earned).slice(0, 6);
-    const badgeY = 1660;
-    if (earned.length) {
-      ctx.fillStyle = '#0F2438'; ctx.font = '700 26px "Hind Siliguri", sans-serif';
-      ctx.fillText('অর্জিত ব্যাজ', W / 2, badgeY - 24);
-      ctx.font = '600 22px "Hind Siliguri", sans-serif';
-      const widths = earned.map(b => ctx.measureText(b.title).width + 36);
-      const rows = [[]]; let rowW = 0;
-      earned.forEach((b, i) => {
-        if (rowW + widths[i] > 900 && rows[rows.length - 1].length) { rows.push([]); rowW = 0; }
-        rows[rows.length - 1].push(i); rowW += widths[i] + 12;
+        // Badge
+        ctx.beginPath(); ctx.arc(w.cx, w.cy, 10, 0, Math.PI * 2);
+        ctx.fillStyle = isVis ? '#064E3B' : '#FFFFFF'; ctx.fill();
+        ctx.strokeStyle = isVis ? '#10B981' : '#94A3B8'; ctx.lineWidth = 1; ctx.stroke();
+        ctx.fillStyle = isVis ? '#FFFFFF' : '#0F172A';
+        ctx.font = '700 9px "IBM Plex Mono", monospace';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(B(w.no), w.cx, w.cy);
       });
-      rows.slice(0, 2).forEach((row, ri) => {
-        const totalW = row.reduce((s, i) => s + widths[i] + 12, -12);
-        let x = (W - totalW) / 2;
-        row.forEach(i => {
-          const y = badgeY + ri * 54;
-          ctx.fillStyle = '#ECFDF5'; ctx.fillRect(x, y, widths[i], 42);
-          ctx.strokeStyle = '#10B981'; ctx.lineWidth = 1.5; ctx.strokeRect(x, y, widths[i], 42);
-          ctx.fillStyle = '#065F46'; ctx.fillText(earned[i].title, x + widths[i] / 2, y + 29);
-          x += widths[i] + 12;
-        });
-      });
+      ctx.restore();
     } else {
-      ctx.fillStyle = '#64748B'; ctx.font = '500 26px "Hind Siliguri", sans-serif';
-      ctx.fillText('প্রথম ব্যাজ জিততে আরও ঘুরে বেড়ান!', W / 2, badgeY + 10);
+      const mapScale = 1.75;
+      const mapW = 380 * mapScale;
+      ctx.save();
+      ctx.translate((W - mapW) / 2, 800);
+      ctx.scale(mapScale, mapScale);
+      ctx.lineJoin = 'round';
+      api.groups[0].items.forEach(z => {
+        const d = api.zonePaths[z.id];
+        if (!d) return;
+        const p = new Path2D(d);
+        ctx.fillStyle = set.has(z.id) ? '#10B981' : '#F87171';
+        ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1.1;
+        ctx.fill(p); ctx.stroke(p);
+      });
+      ctx.restore();
+    }
+
+    // Earned highlights row
+    const badgeY = 1660;
+    if (isCity && api.cityWards) {
+      const visitedWards = api.cityWards.filter(w => set.has(w.id)).slice(0, 6);
+      if (visitedWards.length) {
+        ctx.fillStyle = '#0F2438'; ctx.font = '700 26px "Hind Siliguri", sans-serif';
+        ctx.fillText('ঘোরা জনপ্রিয় ওয়ার্ডসমূহ', W / 2, badgeY - 24);
+        ctx.font = '600 22px "Hind Siliguri", sans-serif';
+        const titles = visitedWards.map(w => w.short);
+        const widths = titles.map(t => ctx.measureText(t).width + 36);
+        const rows = [[]]; let rowW = 0;
+        titles.forEach((t, i) => {
+          if (rowW + widths[i] > 900 && rows[rows.length - 1].length) { rows.push([]); rowW = 0; }
+          rows[rows.length - 1].push(i); rowW += widths[i] + 12;
+        });
+        rows.slice(0, 2).forEach((row, ri) => {
+          const totalW = row.reduce((s, i) => s + widths[i] + 12, -12);
+          let x = (W - totalW) / 2;
+          row.forEach(i => {
+            const y = badgeY + ri * 54;
+            ctx.fillStyle = '#ECFDF5'; ctx.fillRect(x, y, widths[i], 42);
+            ctx.strokeStyle = '#10B981'; ctx.lineWidth = 1.5; ctx.strokeRect(x, y, widths[i], 42);
+            ctx.fillStyle = '#065F46'; ctx.fillText(titles[i], x + widths[i] / 2, y + 29);
+            x += widths[i] + 12;
+          });
+        });
+      } else {
+        ctx.fillStyle = '#64748B'; ctx.font = '500 26px "Hind Siliguri", sans-serif';
+        ctx.fillText('শহরের প্রথম ওয়ার্ডে পা রাখতে ম্যাপে টিক দিন!', W / 2, badgeY + 10);
+      }
+    } else {
+      const earned = badgeProgress(set).filter(b => b.earned).slice(0, 6);
+      if (earned.length) {
+        ctx.fillStyle = '#0F2438'; ctx.font = '700 26px "Hind Siliguri", sans-serif';
+        ctx.fillText('অর্জিত ব্যাজ', W / 2, badgeY - 24);
+        ctx.font = '600 22px "Hind Siliguri", sans-serif';
+        const widths = earned.map(b => ctx.measureText(b.title).width + 36);
+        const rows = [[]]; let rowW = 0;
+        earned.forEach((b, i) => {
+          if (rowW + widths[i] > 900 && rows[rows.length - 1].length) { rows.push([]); rowW = 0; }
+          rows[rows.length - 1].push(i); rowW += widths[i] + 12;
+        });
+        rows.slice(0, 2).forEach((row, ri) => {
+          const totalW = row.reduce((s, i) => s + widths[i] + 12, -12);
+          let x = (W - totalW) / 2;
+          row.forEach(i => {
+            const y = badgeY + ri * 54;
+            ctx.fillStyle = '#ECFDF5'; ctx.fillRect(x, y, widths[i], 42);
+            ctx.strokeStyle = '#10B981'; ctx.lineWidth = 1.5; ctx.strokeRect(x, y, widths[i], 42);
+            ctx.fillStyle = '#065F46'; ctx.fillText(earned[i].title, x + widths[i] / 2, y + 29);
+            x += widths[i] + 12;
+          });
+        });
+      } else {
+        ctx.fillStyle = '#64748B'; ctx.font = '500 26px "Hind Siliguri", sans-serif';
+        ctx.fillText('প্রথম ব্যাজ জিততে আরও ঘুরে বেড়ান!', W / 2, badgeY + 10);
+      }
     }
 
     // Footer
     ctx.fillStyle = '#0F2438'; ctx.fillRect(90, 1780, W - 180, 80);
     ctx.strokeStyle = '#1F5C58'; ctx.lineWidth = 2; ctx.strokeRect(90, 1780, W - 180, 80);
     ctx.fillStyle = '#FFFFFF'; ctx.font = '700 25px "Hind Siliguri", sans-serif';
-    ctx.fillText('নিজের পাসপোর্ট কার্ড বানান:', W / 2, 1813);
+    ctx.fillText(isCity ? 'নিজের ৪১ ওয়ার্ড সিটি পাসপোর্ট বানান:' : 'নিজের পাসপোর্ট কার্ড বানান:', W / 2, 1813);
     ctx.fillStyle = '#E3A857'; ctx.font = '700 26px "IBM Plex Mono", monospace';
     ctx.fillText('ctgportal.gtouchbd.com/passport', W / 2, 1846);
 
     const link = document.createElement('a');
-    link.download = `chattogram-passport-story-${percent}pct.png`;
+    link.download = isCity ? `chattogram-city-passport-story-${percent}pct.png` : `chattogram-passport-story-${percent}pct.png`;
     link.href = canvas.toDataURL('image/png');
     document.body.appendChild(link); link.click(); document.body.removeChild(link);
-    toast('স্টোরি সাইজ পোস্টার ডাউনলোড হয়েছে! ফেসবুক/ইনস্টাগ্রাম স্টোরিতে দিন।');
+    toast(isCity ? 'মহানগর ৪১ ওয়ার্ড স্টোরি পোস্টার ডাউনলোড হয়েছে! স্টোরিতে দিন।' : 'স্টোরি সাইজ পোস্টার ডাউনলোড হয়েছে! ফেসবুক/ইনস্টাগ্রাম স্টোরিতে দিন।');
   };
 
   // ===================================================================
