@@ -313,7 +313,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Map Box on White Card
     if (isCity && api.cityWards) {
-      const mapScale = 1.5;
+      const mapScale = 1.45;
       const mapW = 460 * mapScale;
       ctx.save();
       ctx.translate((W - mapW) / 2, 785);
@@ -325,15 +325,6 @@ document.addEventListener('DOMContentLoaded', () => {
         ctx.fillStyle = isVis ? '#10B981' : '#F87171';
         ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1.2;
         ctx.fill(p); ctx.stroke(p);
-
-        // Badge
-        ctx.beginPath(); ctx.arc(w.cx, w.cy, 10, 0, Math.PI * 2);
-        ctx.fillStyle = isVis ? '#064E3B' : '#FFFFFF'; ctx.fill();
-        ctx.strokeStyle = isVis ? '#10B981' : '#94A3B8'; ctx.lineWidth = 1; ctx.stroke();
-        ctx.fillStyle = isVis ? '#FFFFFF' : '#0F172A';
-        ctx.font = '700 9px "IBM Plex Mono", monospace';
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText(B(w.no), w.cx, w.cy);
       });
       ctx.restore();
     } else {

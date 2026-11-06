@@ -1520,34 +1520,58 @@ footer{background:var(--ink-navy-deep); color:var(--hill-sand); padding:60px 0 2
   stroke:#FFFFFF;
   stroke-width:1.35;
 }
+.svg-zone-node:hover path{
+  fill:#EF4444;
+  stroke:#0F2438;
+  stroke-width:2.2;
+  filter:drop-shadow(0 2px 8px rgba(0,0,0,0.22));
+}
 .svg-zone-node.visited:hover path{
   fill:#059669;
-  stroke:#FFFFFF;
-  stroke-width:1.8;
+  stroke:#0F2438;
+  stroke-width:2.2;
+  filter:drop-shadow(0 2px 8px rgba(0,0,0,0.22));
 }
 
-/* Ward Badges on 41-Ward SVG City Map */
-.w-badge-bg {
-  fill: #FFFFFF;
-  stroke: rgba(15, 23, 42, 0.28);
-  stroke-width: 1.2;
+/* Dynamic Live Hover Pill above Map */
+.p-map-hover-bar {
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin: 6px auto 10px auto;
+  font-size: 0.82rem;
+  color: #1E293B;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  text-align: left;
   transition: all 0.2s ease;
 }
-.svg-zone-node.visited .w-badge-bg {
-  fill: #064E3B;
-  stroke: #FFFFFF;
+.p-map-hover-bar .hover-icon {
+  font-size: 1rem;
+  flex-shrink: 0;
 }
-.w-badge-num {
-  font-family: var(--mono);
-  font-size: 10px;
+.p-map-hover-bar .hover-text {
+  flex: 1;
+  line-height: 1.35;
+}
+.p-map-hover-bar.active {
+  background: #ECFDF5;
+  border-color: #10B981;
+  color: #064E3B;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.12);
+}
+.p-map-hover-bar .hover-vis {
+  color: #059669;
   font-weight: 700;
-  fill: #0F172A;
-  text-anchor: middle;
-  dominant-baseline: central;
-  pointer-events: none;
+  margin-left: 4px;
 }
-.svg-zone-node.visited .w-badge-num {
-  fill: #FFFFFF;
+.p-map-hover-bar .hover-unvis {
+  color: #DC2626;
+  font-weight: 600;
+  margin-left: 4px;
 }
 .p-map-legend{
   display:flex;

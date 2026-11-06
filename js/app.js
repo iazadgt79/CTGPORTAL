@@ -1916,60 +1916,61 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // =========================================================================
   // চট্টগ্রাম সিটি কর্পোরেশন (চসিক) — ৪১টি ওয়ার্ড ভিত্তিক পাসপোর্ট ও মানচিত্র
+  // বাস্তব ভৌগোলিক সীমানা (Authentic Geographic Boundaries)
   // =========================================================================
   const ctgCityWards = [
     // ১. উত্তর ও পাহাড়তলী অঞ্চল (North Zone)
-    { id: 'w1', no: 1, name: '১ নং দক্ষিণ পাহাড়তলী', label: '১ নং দক্ষিণ পাহাড়তলী', short: '১ নং দ. পাহাড়তলী', en: 'South Pahartali', spot: "ফয়'স লেক ও সি-ওয়ার্ল্ড অ্যামিউজমেন্ট পার্ক", group: 'north', cx: 145, cy: 75, d: 'M110,50 L180,45 L180,100 L110,105 Z' },
-    { id: 'w2', no: 2, name: '২ নং জালালাবাদ', label: '২ নং জালালাবাদ', short: '২ নং জালালাবাদ', en: 'Jalalabad', spot: 'বায়েজিদ বোস্তামী মাজার, লিংক রোড ও সেনানিবাস', group: 'north', cx: 228, cy: 70, d: 'M185,45 L270,40 L270,95 L185,100 Z' },
-    { id: 'w3', no: 3, name: '৩ নং পাঁচলাইশ', label: '৩ নং পাঁচলাইশ', short: '৩ নং পাঁচলাইশ', en: 'Panchlaish', spot: 'কমনওয়েলথ ওয়ার সিমেট্রি, প্রবর্তক মোড় ও চমেক', group: 'north', cx: 310, cy: 80, d: 'M275,40 L345,50 L340,115 L275,95 Z' },
-    { id: 'w5', no: 5, name: '৫ নং মোহরা', label: '৫ নং মোহরা', short: '৫ নং মোহরা', en: 'Mohra', spot: 'কাপ্তাই সংযোগ, কর্ণফুলী মোহনা ও ওয়াসা ট্রিটমেন্ট প্ল্যান্ট', group: 'north', cx: 388, cy: 85, d: 'M350,50 L425,55 L425,120 L345,115 Z' },
-    { id: 'w4', no: 4, name: '৪ নং চান্দগাঁও', label: '৪ নং চান্দগাঁও', short: '৪ নং চান্দগাঁও', en: 'Chandgaon', spot: 'কালুরঘাট বেতার কেন্দ্র ও স্বাধীনতা কমপ্লেক্স', group: 'north', cx: 382, cy: 145, d: 'M340,120 L425,125 L420,175 L340,170 Z' },
-    { id: 'w6', no: 6, name: '৬ নং পূর্ব ষোলশহর', label: '৬ নং পূর্ব ষোলশহর', short: '৬ নং পূর্ব ষোলশহর', en: 'East Sholashahar', spot: 'বহদ্দারহাট চত্বর ও বহদ্দারহাট বাস টার্মিনাল', group: 'north', cx: 375, cy: 205, d: 'M335,175 L420,180 L415,235 L335,230 Z' },
-    { id: 'w7', no: 7, name: '৭ নং পশ্চিম ষোলশহর', label: '৭ নং পশ্চিম ষোলশহর', short: '৭ নং পশ্চিম ষোলশহর', en: 'West Sholashahar', spot: 'ঐতিহাসিক বিপ্লব উদ্যান, ২ নম্বর গেট ও শপিং এলাকা', group: 'north', cx: 210, cy: 130, d: 'M175,105 L250,105 L245,160 L175,155 Z' },
-    { id: 'w8', no: 8, name: '৮ নং শুলকবহর', label: '৮ নং শুলকবহর', short: '৮ নং শুলকবহর', en: 'Shulakbahar', spot: 'মির্জাপুল, মুরাদপুর চত্বর ও বহদ্দার পুকুর পাড়', group: 'north', cx: 290, cy: 135, d: 'M255,105 L335,110 L335,165 L250,160 Z' },
+    { id: 'w1', no: 1, name: '১ নং দক্ষিণ পাহাড়তলী', label: '১ নং দক্ষিণ পাহাড়তলী', short: '১ নং দ. পাহাড়তলী', en: 'South Pahartali', spot: "ফয়'স লেক ও সি-ওয়ার্ল্ড অ্যামিউজমেন্ট পার্ক", group: 'north', d: 'M 85,50 C 110,35 140,28 175,25 L 195,50 L 178,98 L 128,112 L 85,90 Z' },
+    { id: 'w2', no: 2, name: '২ নং জালালাবাদ', label: '২ নং জালালাবাদ', short: '২ নং জালালাবাদ', en: 'Jalalabad', spot: 'বায়েজিদ বোস্তামী মাজার, লিংক রোড ও সেনানিবাস', group: 'north', d: 'M 175,25 C 215,22 255,20 290,24 L 295,75 L 240,90 L 195,50 Z' },
+    { id: 'w5', no: 5, name: '৫ নং মোহরা', label: '৫ নং মোহরা', short: '৫ নং মোহরা', en: 'Mohra', spot: 'কাপ্তাই সংযোগ, কর্ণফুলী মোহনা ও ওয়াসা ট্রিটমেন্ট প্ল্যান্ট', group: 'north', d: 'M 290,24 C 335,26 380,36 420,58 C 432,78 428,105 405,118 L 340,105 L 295,75 Z' },
+    { id: 'w3', no: 3, name: '৩ নং পাঁচলাইশ', label: '৩ নং পাঁচলাইশ', short: '৩ নং পাঁচলাইশ', en: 'Panchlaish', spot: 'কমনওয়েলথ ওয়ার সিমেট্রি, প্রবর্তক মোড় ও চমেক', group: 'north', d: 'M 178,98 L 240,90 L 295,75 L 308,126 L 245,136 L 190,136 Z' },
+    { id: 'w4', no: 4, name: '৪ নং চান্দগাঁও', label: '৪ নং চান্দগাঁও', short: '৪ নং চান্দগাঁও', en: 'Chandgaon', spot: 'কালুরঘাট বেতার কেন্দ্র ও স্বাধীনতা কমপ্লেক্স', group: 'north', d: 'M 340,105 L 405,118 C 426,140 435,170 430,200 L 362,188 L 308,126 Z' },
+    { id: 'w7', no: 7, name: '৭ নং পশ্চিম ষোলশহর', label: '৭ নং পশ্চিম ষোলশহর', short: '৭ নং পশ্চিম ষোলশহর', en: 'West Sholashahar', spot: 'ঐতিহাসিক বিপ্লব উদ্যান, ২ নম্বর গেট ও শপিং এলাকা', group: 'north', d: 'M 128,112 L 178,98 L 190,136 L 245,136 L 235,178 L 165,172 Z' },
+    { id: 'w8', no: 8, name: '৮ নং শুলকবহর', label: '৮ নং শুলকবহর', short: '৮ নং শুলকবহর', en: 'Shulakbahar', spot: 'মির্জাপুল, মুরাদপুর চত্বর ও বহদ্দার পুকুর পাড়', group: 'north', d: 'M 245,136 L 308,126 L 322,182 L 255,188 L 235,178 Z' },
+    { id: 'w6', no: 6, name: '৬ নং পূর্ব ষোলশহর', label: '৬ নং পূর্ব ষোলশহর', short: '৬ নং পূর্ব ষোলশহর', en: 'East Sholashahar', spot: 'বহদ্দারহাট চত্বর ও বহদ্দারহাট বাস টার্মিনাল', group: 'north', d: 'M 308,126 L 362,188 C 378,210 388,230 390,250 L 325,238 L 322,182 Z' },
 
     // ২. উপকূল, স্টেডিয়াম ও পাহাড়তলী অঞ্চল (West Coast & Pahartali)
-    { id: 'w10', no: 10, name: '১০ নং উত্তর কাট্টলী', label: '১০ নং উত্তর কাট্টলী', short: '১০ নং উ. কাট্টলী', en: 'North Kattali', spot: 'কাট্টলী সমুদ্র সৈকত ও ঢাকা-চট্টগ্রাম ট্রাঙ্ক রোড', group: 'west', cx: 68, cy: 95, d: 'M35,60 L105,55 L105,125 L35,130 Z' },
-    { id: 'w11', no: 11, name: '১১ নং দক্ষিণ কাট্টলী', label: '১১ নং দক্ষিণ কাট্টলী', short: '১১ নং দ. কাট্টলী', en: 'South Kattali', spot: 'সাগরিকা বিচ লিঙ্ক, টোল রোড ও স্টেডিয়াম সংযোগ', group: 'west', cx: 68, cy: 160, d: 'M35,135 L105,130 L105,190 L35,190 Z' },
-    { id: 'w9', no: 9, name: '৯ নং উত্তর পাহাড়তলী', label: '৯ নং উত্তর পাহাড়তলী', short: '৯ নং উ. পাহাড়তলী', en: 'North Pahartali', spot: 'জাকির হোসেন রোড ও পাহাড়তলী রেলওয়ে ওয়ার্কশপ', group: 'west', cx: 140, cy: 135, d: 'M110,110 L170,110 L170,160 L110,160 Z' },
-    { id: 'w12', no: 12, name: '১২ নং সরাইপাড়া', label: '১২ নং সরাইপাড়া', short: '১২ নং সরাইপাড়া', en: 'Saraipara', spot: 'জহুর আহমেদ চৌধুরী আন্তর্জাতিক ক্রিকেট স্টেডিয়াম', group: 'west', cx: 75, cy: 220, d: 'M40,195 L110,195 L110,250 L40,250 Z' },
-    { id: 'w13', no: 13, name: '১৩ নং পাহাড়তলী', label: '১৩ নং পাহাড়তলী', short: '১৩ নং পাহাড়তলী', en: 'Pahartali', spot: 'ঐতিহাসিক ইউরোপিয়ান ক্লাব ও প্রীতিলতা স্মৃতিফলক', group: 'west', cx: 145, cy: 195, d: 'M115,165 L180,165 L175,225 L115,225 Z' },
+    { id: 'w10', no: 10, name: '১০ নং উত্তর কাট্টলী', label: '১০ নং উত্তর কাট্টলী', short: '১০ নং উ. কাট্টলী', en: 'North Kattali', spot: 'কাট্টলী সমুদ্র সৈকত ও ঢাকা-চট্টগ্রাম ট্রাঙ্ক রোড', group: 'west', d: 'M 50,60 C 62,54 74,52 85,50 L 85,90 L 92,148 L 40,142 C 36,110 40,82 50,60 Z' },
+    { id: 'w11', no: 11, name: '১১ নং দক্ষিণ কাট্টলী', label: '১১ নং দক্ষিণ কাট্টলী', short: '১১ নং দ. কাট্টলী', en: 'South Kattali', spot: 'সাগরিকা বিচ লিঙ্ক, টোল রোড ও স্টেডিয়াম সংযোগ', group: 'west', d: 'M 40,142 L 92,148 L 88,208 L 34,212 C 33,185 36,160 40,142 Z' },
+    { id: 'w9', no: 9, name: '৯ নং উত্তর পাহাড়তলী', label: '৯ নং উত্তর পাহাড়তলী', short: '৯ নং উ. পাহাড়তলী', en: 'North Pahartali', spot: 'জাকির হোসেন রোড ও পাহাড়তলী রেলওয়ে ওয়ার্কশপ', group: 'west', d: 'M 92,148 L 128,112 L 165,172 L 125,188 L 88,208 Z' },
+    { id: 'w12', no: 12, name: '১২ নং সরাইপাড়া', label: '১২ নং সরাইপাড়া', short: '১২ নং সরাইপাড়া', en: 'Saraipara', spot: 'জহুর আহমেদ চৌধুরী আন্তর্জাতিক ক্রিকেট স্টেডিয়াম', group: 'west', d: 'M 34,212 L 88,208 L 125,188 L 115,248 L 48,258 C 40,242 36,226 34,212 Z' },
+    { id: 'w13', no: 13, name: '১৩ নং পাহাড়তলী', label: '১৩ নং পাহাড়তলী', short: '১৩ নং পাহাড়তলী', en: 'Pahartali', spot: 'ঐতিহাসিক ইউরোপিয়ান ক্লাব ও প্রীতিলতা স্মৃতিফলক', group: 'west', d: 'M 125,188 L 165,172 L 175,228 L 115,248 Z' },
 
     // ৩. কেন্দ্রীয় ঐতিহ্য ও সংস্কৃতি অঞ্চল (Central Heritage)
-    { id: 'w14', no: 14, name: '১৪ নং লালখান বাজার', label: '১৪ নং লালখান বাজার', short: '১৪ নং লালখান বাজার', en: 'Lalkhan Bazar', spot: 'বাটালি হিল (শহরের সর্বোচ্চ চূড়া) ও ইস্পাহানি মোড়', group: 'central', cx: 215, cy: 190, d: 'M185,165 L250,165 L245,220 L180,225 Z' },
-    { id: 'w15', no: 15, name: '১৫ নং বাগমনিরাম', label: '১৫ নং বাগমনিরাম', short: '১৫ নং বাগমনিরাম', en: 'Bagmoniram', spot: 'সিআরবি শিরীষতলা (CRB) ও এম এ আজিজ স্টেডিয়াম', group: 'central', cx: 205, cy: 250, d: 'M175,225 L240,225 L235,280 L175,280 Z' },
-    { id: 'w16', no: 16, name: '১৬ নং চকবাজার', label: '১৬ নং চকবাজার', short: '১৬ নং চকবাজার', en: 'Chawkbazar', spot: 'ঐতিহাসিক চন্দনপুরা জামে মসজিদ ও চকবাজারের খাবার গলি', group: 'central', cx: 285, cy: 195, d: 'M255,165 L325,170 L320,225 L250,220 Z' },
-    { id: 'w20', no: 20, name: '২০ নং দেওয়ান বাজার', label: '২০ নং দেওয়ান বাজার', short: '২০ নং দেওয়ান বাজার', en: 'Dewan Bazar', spot: 'ঐতিহাসিক দেওয়ানজি পুকুর ও সিরাজউদ্দৌলা রোড', group: 'central', cx: 315, cy: 255, d: 'M290,230 L340,230 L340,285 L290,285 Z' },
-    { id: 'w21', no: 21, name: '২১ নং জামালখান', label: '২১ নং জামালখান', short: '২১ নং জামালখান', en: 'Jamalkhan', spot: 'সাংস্কৃতিক ওয়াকওয়ে, প্রেস ক্লাব, দেয়ালচিত্র ও ডা. খাস্তগীর স্কুল', group: 'central', cx: 265, cy: 255, d: 'M245,225 L285,225 L285,280 L240,280 Z' },
-    { id: 'w22', no: 22, name: '২২ নং এনায়েত বাজার', label: '২২ নং এনায়েত বাজার', short: '২২ নং এনায়েত বাজার', en: 'Enayet Bazar', spot: 'জে এম সেন হল ও ঐতিহাসিক বৌদ্ধ মন্দির সড়ক', group: 'central', cx: 210, cy: 305, d: 'M185,280 L235,280 L235,335 L185,335 Z' },
-    { id: 'w31', no: 31, name: '৩১ নং আলকরণ', label: '৩১ নং আলকরণ', short: '৩১ নং আলকরণ', en: 'Alkaran', spot: 'রিয়াজউদ্দিন বাজার, নিউ মার্কেট চত্বর ও প্রাচীন রেলস্টেশন', group: 'central', cx: 265, cy: 310, d: 'M240,285 L290,285 L290,335 L240,335 Z' },
-    { id: 'w32', no: 32, name: '৩২ নং আন্দরকিল্লা', label: '৩২ নং আন্দরকিল্লা', short: '৩২ নং আন্দরকিল্লা', en: 'Anderkilla', spot: 'ঐতিহাসিক আন্দরকিল্লা শাহী জামে মসজিদ (১৬৬৬) ও লালদীঘি', group: 'central', cx: 318, cy: 310, d: 'M295,285 L340,285 L340,335 L295,335 Z' },
+    { id: 'w14', no: 14, name: '১৪ নং লালখান বাজার', label: '১৪ নং লালখান বাজার', short: '১৪ নং লালখান বাজার', en: 'Lalkhan Bazar', spot: 'বাটালি হিল (শহরের সর্বোচ্চ চূড়া) ও ইস্পাহানি মোড়', group: 'central', d: 'M 165,172 L 235,178 L 225,232 L 175,228 Z' },
+    { id: 'w16', no: 16, name: '১৬ নং চকবাজার', label: '১৬ নং চকবাজার', short: '১৬ নং চকবাজার', en: 'Chawkbazar', spot: 'ঐতিহাসিক চন্দনপুরা জামে মসজিদ ও চকবাজারের খাবার গলি', group: 'central', d: 'M 235,178 L 255,188 L 322,182 L 312,238 L 245,238 L 225,232 Z' },
+    { id: 'w15', no: 15, name: '১৫ নং বাগমনিরাম', label: '১৫ নং বাগমনিরাম', short: '১৫ নং বাগমনিরাম', en: 'Bagmoniram', spot: 'সিআরবি শিরীষতলা (CRB) ও এম এ আজিজ স্টেডিয়াম', group: 'central', d: 'M 175,228 L 225,232 L 220,288 L 165,282 Z' },
+    { id: 'w21', no: 21, name: '২১ নং জামালখান', label: '২১ নং জামালখান', short: '২১ নং জামালখান', en: 'Jamalkhan', spot: 'সাংস্কৃতিক ওয়াকওয়ে, প্রেস ক্লাব, দেয়ালচিত্র ও ডা. খাস্তগীর স্কুল', group: 'central', d: 'M 225,232 L 265,235 L 260,288 L 220,288 Z' },
+    { id: 'w20', no: 20, name: '২০ নং দেওয়ান বাজার', label: '২০ নং দেওয়ান বাজার', short: '২০ নং দেওয়ান বাজার', en: 'Dewan Bazar', spot: 'ঐতিহাসিক দেওয়ানজি পুকুর ও সিরাজউদ্দৌলা রোড', group: 'central', d: 'M 265,235 L 312,238 L 306,288 L 260,288 Z' },
+    { id: 'w22', no: 22, name: '২২ নং এনায়েত বাজার', label: '২২ নং এনায়েত বাজার', short: '২২ নং এনায়েত বাজার', en: 'Enayet Bazar', spot: 'জে এম সেন হল ও ঐতিহাসিক বৌদ্ধ মন্দির সড়ক', group: 'central', d: 'M 165,282 L 220,288 L 215,342 L 160,338 Z' },
+    { id: 'w31', no: 31, name: '৩১ নং আলকরণ', label: '৩১ নং আলকরণ', short: '৩১ নং আলকরণ', en: 'Alkaran', spot: 'রিয়াজউদ্দিন বাজার, নিউ মার্কেট চত্বর ও প্রাচীন রেলস্টেশন', group: 'central', d: 'M 220,288 L 260,288 L 255,342 L 215,342 Z' },
+    { id: 'w32', no: 32, name: '৩২ নং আন্দরকিল্লা', label: '৩২ নং আন্দরকিল্লা', short: '৩২ নং আন্দরকিল্লা', en: 'Anderkilla', spot: 'ঐতিহাসিক আন্দরকিল্লা শাহী জামে মসজিদ (১৬৬৬) ও লালদীঘি', group: 'central', d: 'M 260,288 L 306,288 L 300,342 L 255,342 Z' },
 
     // ৪. বাণিজ্য, নদী ও ঘাট অঞ্চল (Trade & Riverfront)
-    { id: 'w17', no: 17, name: '১৭ নং পশ্চিম বাকলিয়া', label: '১৭ নং পশ্চিম বাকলিয়া', short: '১৭ নং প. বাকলিয়া', en: 'West Bakalia', spot: 'চাক্তাই খাল মোহনা ও আসাদগঞ্জ পাইকারি আড়ত', group: 'trade', cx: 375, cy: 265, d: 'M345,235 L420,240 L415,295 L345,290 Z' },
-    { id: 'w18', no: 18, name: '১৮ নং পূর্ব বকশীর হাট', label: '১৮ নং পূর্ব বকশীর হাট', short: '১৮ নং পূ. বকশীর হাট', en: 'East Bakshirhat', spot: 'রাজাখালী ও বক্সিরহাট ঐতিহ্যবাহী কাঁচাবাজার', group: 'trade', cx: 380, cy: 325, d: 'M345,295 L420,300 L415,350 L345,345 Z' },
-    { id: 'w19', no: 19, name: '১৯ নং দক্ষিণ বাকলিয়া', label: '১৯ নং দক্ষিণ বাকলিয়া', short: '১৯ নং দ. বাকলিয়া', en: 'South Bakalia', spot: 'শাহ আমানত ৩য় কর্ণফুলী সেতু চত্বর ও মেরিন ড্রাইভ সংযোগ', group: 'trade', cx: 385, cy: 385, d: 'M350,355 L425,355 L420,415 L350,415 Z' },
-    { id: 'w35', no: 35, name: '৩৫ নং বকশীর হাট', label: '৩৫ নং বকশীর হাট', short: '৩৫ নং বকশীর হাট', en: 'Bakshirhat', spot: 'টেরিবাজার বস্ত্র মার্কেট ও খাতুনগঞ্জ প্রাচীন মসলা আড়ত', group: 'trade', cx: 315, cy: 360, d: 'M290,335 L340,335 L340,385 L290,385 Z' },
-    { id: 'w34', no: 34, name: '৩৪ নং পাথরঘাটা', label: '৩৪ নং পাথরঘাটা', short: '৩৪ নং পাথরঘাটা', en: 'Patharghata', spot: 'ঐতিহাসিক পর্তুগিজ পাড়া ও ক্যাথলিক চার্চ (১৮৬৪)', group: 'trade', cx: 375, cy: 365, d: 'M345,340 L410,340 L410,390 L345,390 Z' },
-    { id: 'w33', no: 33, name: '৩৩ নং ফিরিঙ্গি বাজার', label: '৩৩ নং ফিরিঙ্গি বাজার', short: '৩৩ নং ফিরিঙ্গি বাজার', en: 'Firingi Bazar', spot: 'ফিরিঙ্গি বাজার কর্ণফুলী নদী তীর ও ব্রিটিশ বধ্যভূমি', group: 'trade', cx: 320, cy: 415, d: 'M290,390 L345,390 L345,445 L290,445 Z' },
-    { id: 'w29', no: 29, name: '২৯ নং পশ্চিম মাদারবাড়ী', label: '২৯ নং পশ্চিম মাদারবাড়ী', short: '২৯ নং প. মাদারবাড়ী', en: 'West Madarbari', spot: 'মাঝিরঘাট কর্ণফুলী ঘাট ও লবণ বাণিজ্য আড়ত', group: 'trade', cx: 190, cy: 360, d: 'M160,335 L225,335 L225,385 L160,385 Z' },
-    { id: 'w30', no: 30, name: '৩০ নং পূর্ব মাদারবাড়ী', label: '৩০ নং পূর্ব মাদারবাড়ী', short: '৩০ নং পূ. মাদারবাড়ী', en: 'East Madarbari', spot: 'রেলওয়ে স্টেশন এপ্রোচ ও সদরঘাট সংযোগ', group: 'trade', cx: 255, cy: 360, d: 'M230,335 L285,335 L285,385 L230,385 Z' },
+    { id: 'w17', no: 17, name: '১৭ নং পশ্চিম বাকলিয়া', label: '১৭ নং পশ্চিম বাকলিয়া', short: '১৭ নং প. বাকলিয়া', en: 'West Bakalia', spot: 'চাক্তাই খাল মোহনা ও আসাদগঞ্জ পাইকারি আড়ত', group: 'trade', d: 'M 322,182 L 325,238 L 378,248 L 370,302 L 306,288 L 312,238 Z' },
+    { id: 'w18', no: 18, name: '১৮ নং পূর্ব বকশীর হাট', label: '১৮ নং পূর্ব বকশীর হাট', short: '১৮ নং পূ. বকশীর হাট', en: 'East Bakshirhat', spot: 'রাজাখালী ও বক্সিরহাট ঐতিহ্যবাহী কাঁচাবাজার', group: 'trade', d: 'M 306,288 L 370,302 L 362,358 L 296,350 L 300,342 Z' },
+    { id: 'w19', no: 19, name: '১৯ নং দক্ষিণ বাকলিয়া', label: '১৯ নং দক্ষিণ বাকলিয়া', short: '১৯ নং দ. বাকলিয়া', en: 'South Bakalia', spot: 'শাহ আমানত ৩য় কর্ণফুলী সেতু চত্বর ও মেরিন ড্রাইভ সংযোগ', group: 'trade', d: 'M 378,248 C 420,268 440,305 435,350 C 428,390 402,415 366,422 L 362,358 L 370,302 Z' },
+    { id: 'w35', no: 35, name: '৩৫ নং বকশীর হাট', label: '৩৫ নং বকশীর হাট', short: '৩৫ নং বকশীর হাট', en: 'Bakshirhat', spot: 'টেরিবাজার বস্ত্র মার্কেট ও খাতুনগঞ্জ প্রাচীন মসলা আড়ত', group: 'trade', d: 'M 255,342 L 300,342 L 295,398 L 250,392 Z' },
+    { id: 'w34', no: 34, name: '৩৪ নং পাথরঘাটা', label: '৩৪ নং পাথরঘাটা', short: '৩৪ নং পাথরঘাটা', en: 'Patharghata', spot: 'ঐতিহাসিক পর্তুগিজ পাড়া ও ক্যাথলিক চার্চ (১৮৬৪)', group: 'trade', d: 'M 296,350 L 362,358 L 346,418 L 290,408 L 295,398 Z' },
+    { id: 'w33', no: 33, name: '৩৩ নং ফিরিঙ্গি বাজার', label: '৩৩ নং ফিরিঙ্গি বাজার', short: '৩৩ নং ফিরিঙ্গি বাজার', en: 'Firingi Bazar', spot: 'ফিরিঙ্গি বাজার কর্ণফুলী নদী তীর ও ব্রিটিশ বধ্যভূমি', group: 'trade', d: 'M 250,392 L 295,398 L 290,452 C 270,458 250,452 240,448 L 245,398 Z' },
+    { id: 'w29', no: 29, name: '২৯ নং পশ্চিম মাদারবাড়ী', label: '২৯ নং পশ্চিম মাদারবাড়ী', short: '২৯ নং প. মাদারবাড়ী', en: 'West Madarbari', spot: 'মাঝিরঘাট কর্ণফুলী ঘাট ও লবণ বাণিজ্য আড়ত', group: 'trade', d: 'M 160,338 L 215,342 L 210,342 L 205,398 L 155,398 Z' },
+    { id: 'w30', no: 30, name: '৩০ নং পূর্ব মাদারবাড়ী', label: '৩০ নং পূর্ব মাদারবাড়ী', short: '৩০ নং পূ. মাদারবাড়ী', en: 'East Madarbari', spot: 'রেলওয়ে স্টেশন এপ্রোচ ও সদরঘাট সংযোগ', group: 'trade', d: 'M 215,342 L 255,342 L 250,392 L 245,398 L 205,398 L 210,342 Z' },
 
     // ৫. আগ্রাবাদ ও পশ্চিম হালিশহর অঞ্চল (Agrabad & Halishahar)
-    { id: 'w23', no: 23, name: '২৩ নং উত্তর পাঠানটুলী', label: '২৩ নং উত্তর পাঠানটুলী', short: '২৩ নং উ. পাঠানটুলী', en: 'North Pathantooly', spot: 'দেওয়ানহাট মোড়, ফ্লাইওভার ও মনসুরাবাদ', group: 'agrabad', cx: 145, cy: 260, d: 'M120,235 L170,235 L170,285 L120,285 Z' },
-    { id: 'w25', no: 25, name: '২৫ নং রামপুর', label: '২৫ নং রামপুর', short: '২৫ নং রামপুর', en: 'Rampur', spot: 'পোর্ট কানেক্টিং রোড, সবুজবাগ ও শান্তিবাগ আবাসিক', group: 'agrabad', cx: 75, cy: 280, d: 'M45,255 L115,255 L115,305 L45,305 Z' },
-    { id: 'w28', no: 28, name: '২৮ নং পাঠানটুলী', label: '২৮ নং পাঠানটুলী', short: '২৮ নং পাঠানটুলী', en: 'Pathantooly', spot: 'ডবলমুরিং থানা মোড় ও কদমতলী বাস টার্মিনাল', group: 'agrabad', cx: 155, cy: 310, d: 'M130,285 L180,285 L180,335 L130,335 Z' },
-    { id: 'w24', no: 24, name: '২৪ নং উত্তর আগ্রাবাদ', label: '২৪ নং উত্তর আগ্রাবাদ', short: '২৪ নং উ. আগ্রাবাদ', en: 'North Agrabad', spot: 'আগ্রাবাদ বাণিজ্যিক ব্যাংক পাড়া ও বাদামতলী মোড়', group: 'agrabad', cx: 95, cy: 335, d: 'M65,310 L125,310 L125,360 L65,360 Z' },
-    { id: 'w26', no: 26, name: '২৬ নং উত্তর হালিশহর', label: '২৬ নং উত্তর হালিশহর', short: '২৬ নং উ. হালিশহর', en: 'North Halishahar', spot: 'হালিশহর আর্টিলারি সেন্টার ও আবাহনী খেলার মাঠ', group: 'agrabad', cx: 55, cy: 385, d: 'M30,360 L85,360 L85,415 L30,415 Z' },
-    { id: 'w27', no: 27, name: '২৭ নং দক্ষিণ আগ্রাবাদ', label: '২৭ নং দক্ষিণ আগ্রাবাদ', short: '২৭ নং দ. আগ্রাবাদ', en: 'South Agrabad', spot: 'মনোরম জাম্বুরি পার্ক ও লেক, নৃবিজ্ঞান জাদুঘর', group: 'agrabad', cx: 125, cy: 390, d: 'M90,365 L155,365 L155,415 L90,415 Z' },
+    { id: 'w23', no: 23, name: '২৩ নং উত্তর পাঠানটুলী', label: '২৩ নং উত্তর পাঠানটুলী', short: '২৩ নং উ. পাঠানটুলী', en: 'North Pathantooly', spot: 'দেওয়ানহাট মোড়, ফ্লাইওভার ও মনসুরাবাদ', group: 'agrabad', d: 'M 115,248 L 175,228 L 165,282 L 160,338 L 110,308 Z' },
+    { id: 'w25', no: 25, name: '২৫ নং রামপুর', label: '২৫ নং রামপুর', short: '২৫ নং রামপুর', en: 'Rampur', spot: 'পোর্ট কানেক্টিং রোড, সবুজবাগ ও শান্তিবাগ আবাসিক', group: 'agrabad', d: 'M 48,258 L 115,248 L 110,308 L 42,312 C 41,292 44,274 48,258 Z' },
+    { id: 'w28', no: 28, name: '২৮ নং পাঠানটুলী', label: '২৮ নং পাঠানটুলী', short: '২৮ নং পাঠানটুলী', en: 'Pathantooly', spot: 'ডবলমুরিং থানা মোড় ও কদমতলী বাস টার্মিনাল', group: 'agrabad', d: 'M 110,308 L 160,338 L 155,398 L 105,372 Z' },
+    { id: 'w24', no: 24, name: '২৪ নং উত্তর আগ্রাবাদ', label: '২৪ নং উত্তর আগ্রাবাদ', short: '২৪ নং উ. আগ্রাবাদ', en: 'North Agrabad', spot: 'আগ্রাবাদ বাণিজ্যিক ব্যাংক পাড়া ও বাদামতলী মোড়', group: 'agrabad', d: 'M 105,372 L 155,398 L 150,448 L 96,438 Z' },
+    { id: 'w26', no: 26, name: '২৬ নং উত্তর হালিশহর', label: '২৬ নং উত্তর হালিশহর', short: '২৬ নং উ. হালিশহর', en: 'North Halishahar', spot: 'হালিশহর আর্টিলারি সেন্টার ও আবাহনী খেলার মাঠ', group: 'agrabad', d: 'M 42,312 L 110,308 L 105,372 L 35,378 C 34,354 37,332 42,312 Z' },
+    { id: 'w27', no: 27, name: '২৭ নং দক্ষিণ আগ্রাবাদ', label: '২৭ নং দক্ষিণ আগ্রাবাদ', short: '২৭ নং দ. আগ্রাবাদ', en: 'South Agrabad', spot: 'মনোরম জাম্বুরি পার্ক ও লেক, নৃবিজ্ঞান জাদুঘর', group: 'agrabad', d: 'M 96,438 L 150,448 L 144,498 L 88,492 Z' },
 
     // ৬. বন্দর, উপকূল ও পতেঙ্গা সমুদ্র সৈকত অঞ্চল (Port & Patenga)
-    { id: 'w36', no: 36, name: '৩৬ নং গোসাইলডাঙ্গা', label: '৩৬ নং গোসাইলডাঙ্গা', short: '৩৬ নং গোসাইলডাঙ্গা', en: 'Gosaildanga', spot: 'চট্টগ্রাম কাস্টমস হাউস, বন্দর ভবন এলাকা ও বারিক বিল্ডিং মোড়', group: 'port', cx: 140, cy: 445, d: 'M105,420 L180,420 L175,475 L105,470 Z' },
-    { id: 'w37', no: 37, name: '৩৭ নং উত্তর মধ্যম হালিশহর', label: '৩৭ নং উত্তর মধ্যম হালিশহর', short: '৩৭ নং উ.ম. হালিশহর', en: 'North Mid Halishahar', spot: 'আনন্দবাজার সমুদ্র সৈকত ও হালিশহর হাউজিং কে-ব্লক', group: 'port', cx: 65, cy: 445, d: 'M30,420 L100,420 L100,470 L30,470 Z' },
-    { id: 'w38', no: 38, name: '৩৮ নং দক্ষিণ মধ্যম হালিশহর', label: '৩৮ নং দক্ষিণ মধ্যম হালিশহর', short: '৩৮ নং দ.ম. হালিশহর', en: 'South Mid Halishahar', spot: 'পোর্ট কন্টেইনার টার্মিনাল ইয়ার্ড ও বন্দর সংযোগ', group: 'port', cx: 75, cy: 500, d: 'M35,475 L115,475 L110,530 L35,530 Z' },
-    { id: 'w39', no: 39, name: '৩৯ নং দক্ষিণ হালিশহর', label: '৩৯ নং দক্ষিণ হালিশহর', short: '৩৯ নং দ. হালিশহর', en: 'South Halishahar', spot: 'চট্টগ্রাম ইপিজেড (CEPZ), মাইজপাড়া ও কাঠগড় মোড়', group: 'port', cx: 120, cy: 535, d: 'M70,505 L170,505 L165,560 L70,560 Z' },
-    { id: 'w40', no: 40, name: '৪০ নং উত্তর পতেঙ্গা', label: '৪০ নং উত্তর পতেঙ্গা', short: '৪০ নং উ. পতেঙ্গা', en: 'North Patenga', spot: 'শাহ আমানত আন্তর্জাতিক বিমানবন্দর, ড্রাই ডক ও বোট ক্লাব', group: 'port', cx: 165, cy: 575, d: 'M115,555 L215,555 L210,600 L115,600 Z' },
-    { id: 'w41', no: 41, name: '৪১ নং দক্ষিণ পতেঙ্গা', label: '৪১ নং দক্ষিণ পতেঙ্গা', short: '৪১ নং দ. পতেঙ্গা', en: 'South Patenga', spot: 'পতেঙ্গা সমুদ্র সৈকত (Patenga Sea Beach), নেভাল রোড ও টানেল মোহনা', group: 'port', cx: 210, cy: 615, d: 'M155,595 L270,595 L260,635 L155,635 Z' }
+    { id: 'w36', no: 36, name: '৩৬ নং গোসাইলডাঙ্গা', label: '৩৬ নং গোসাইলডাঙ্গা', short: '৩৬ নং গোসাইলডাঙ্গা', en: 'Gosaildanga', spot: 'চট্টগ্রাম কাস্টমস হাউস, বন্দর ভবন এলাকা ও বারিক বিল্ডিং মোড়', group: 'port', d: 'M 150,448 L 205,398 L 240,448 C 224,482 195,502 144,498 Z' },
+    { id: 'w37', no: 37, name: '৩৭ নং উত্তর মধ্যম হালিশহর', label: '৩৭ নং উত্তর মধ্যম হালিশহর', short: '৩৭ নং উ.ম. হালিশহর', en: 'North Mid Halishahar', spot: 'আনন্দবাজার সমুদ্র সৈকত ও হালিশহর হাউজিং কে-ব্লক', group: 'port', d: 'M 35,378 L 105,372 L 96,438 L 88,492 L 30,478 C 28,442 31,408 35,378 Z' },
+    { id: 'w38', no: 38, name: '৩৮ নং দক্ষিণ মধ্যম হালিশহর', label: '৩৮ নং দক্ষিণ মধ্যম হালিশহর', short: '৩৮ নং দ.ম. হালিশহর', en: 'South Mid Halishahar', spot: 'পোর্ট কন্টেইনার টার্মিনাল ইয়ার্ড ও বন্দর সংযোগ', group: 'port', d: 'M 30,478 L 88,492 L 144,498 L 136,552 L 40,548 C 33,522 30,498 30,478 Z' },
+    { id: 'w39', no: 39, name: '৩৯ নং দক্ষিণ হালিশহর', label: '৩৯ নং দক্ষিণ হালিশহর', short: '৩৯ নং দ. হালিশহর', en: 'South Halishahar', spot: 'চট্টগ্রাম ইপিজেড (CEPZ), মাইজপাড়া ও কাঠগড় মোড়', group: 'port', d: 'M 40,548 L 136,552 L 174,548 C 188,568 184,598 168,618 L 66,612 C 50,590 42,568 40,548 Z' },
+    { id: 'w40', no: 40, name: '৪০ নং উত্তর পতেঙ্গা', label: '৪০ নং উত্তর পতেঙ্গা', short: '৪০ নং উ. পতেঙ্গা', en: 'North Patenga', spot: 'শাহ আমানত আন্তর্জাতিক বিমানবন্দর, ড্রাই ডক ও বোট ক্লাব', group: 'port', d: 'M 66,612 L 168,618 C 184,598 208,582 234,572 C 246,608 238,642 218,668 L 102,668 C 82,650 72,632 66,612 Z' },
+    { id: 'w41', no: 41, name: '৪১ নং দক্ষিণ পতেঙ্গা', label: '৪১ নং দক্ষিণ পতেঙ্গা', short: '৪১ নং দ. পতেঙ্গা', en: 'South Patenga', spot: 'পতেঙ্গা সমুদ্র সৈকত (Patenga Sea Beach), নেভাল রোড ও টানেল মোহনা', group: 'port', d: 'M 102,668 L 218,668 C 242,678 262,698 252,718 C 232,735 182,738 142,718 C 118,702 105,682 102,668 Z' }
   ];
 
   const cityWardGroups = [
@@ -2099,22 +2100,52 @@ document.addEventListener('DOMContentLoaded', () => {
     renderPassportChecklistAndMap();
   };
 
+  window.showCtgWardHover = function(wardId) {
+    const bar = document.getElementById('ctgMapHoverBar');
+    const textEl = document.getElementById('ctgMapHoverText');
+    if (!bar || !textEl) return;
+    const w = ctgCityWards.find(item => item.id === wardId);
+    if (!w) return;
+    const isVis = checkedCityWardIds.has(w.id);
+    bar.classList.add('active');
+    textEl.innerHTML = `<strong>${w.name}</strong> · <span>${w.spot}</span> <span class="${isVis ? 'hover-vis' : 'hover-unvis'}">${isVis ? '(✓ ঘোরা হয়েছে)' : '(ক্লিক করে যুক্ত করুন)'}</span>`;
+  };
+
+  window.showCtgZoneHover = function(zoneId) {
+    const bar = document.getElementById('ctgMapHoverBar');
+    const textEl = document.getElementById('ctgMapHoverText');
+    if (!bar || !textEl) return;
+    const z = passportGroups[0].items.find(item => item.id === zoneId);
+    if (!z) return;
+    const isVis = checkedPassportIds.has(z.id);
+    bar.classList.add('active');
+    textEl.innerHTML = `<strong>${z.label}</strong> <span class="${isVis ? 'hover-vis' : 'hover-unvis'}">${isVis ? '(✓ ঘোরা হয়েছে)' : '(ক্লিক করে যুক্ত করুন)'}</span>`;
+  };
+
+  window.resetCtgMapHover = function() {
+    const bar = document.getElementById('ctgMapHoverBar');
+    const textEl = document.getElementById('ctgMapHoverText');
+    if (!bar || !textEl) return;
+    bar.classList.remove('active');
+    textEl.textContent = currentPassportMode === 'city'
+      ? 'মানচিত্রের যেকোনো ওয়ার্ডে মাউস রাখুন... (ক্লিক করে ঘোরা চিহ্নিত করুন)'
+      : 'মানচিত্রের যেকোনো অঞ্চলে মাউস রাখুন... (ক্লিক করে ঘোরা চিহ্নিত করুন)';
+  };
+
   function renderPassportChecklistAndMap() {
     const container = document.getElementById('passportChecklistContainer');
     const svgMap = document.getElementById('ctgPassportSvgMap');
     if (!container || !svgMap) return;
 
     if (currentPassportMode === 'city') {
-      // 1. Render Chittagong City Corporation 41 Wards Interactive Map
-      svgMap.setAttribute('viewBox', '0 0 460 645');
+      // 1. Render Chittagong City Corporation 41 Wards Interactive Map (Pure Map Polygons)
+      svgMap.setAttribute('viewBox', '0 0 460 750');
       svgMap.innerHTML = ctgCityWards.map(w => {
         const isVis = checkedCityWardIds.has(w.id);
         return `
-          <g class="svg-zone-node ${isVis ? 'visited' : ''}" onclick="togglePassportItem('${w.id}')">
-            <title>${w.name} (${w.spot}) - ${isVis ? 'ঘোরা হয়েছে ✓' : 'ক্লিক করে সবুজ করুন'}</title>
+          <g class="svg-zone-node ${isVis ? 'visited' : ''}" onclick="togglePassportItem('${w.id}')" onmouseenter="showCtgWardHover('${w.id}')" role="button" aria-label="${w.name}">
+            <title>${w.name}: ${w.spot} - ${isVis ? 'ঘোরা হয়েছে ✓' : 'ক্লিক করে সবুজ করুন'}</title>
             <path d="${w.d}"/>
-            <circle cx="${w.cx}" cy="${w.cy}" r="11" class="w-badge-bg"/>
-            <text x="${w.cx}" y="${w.cy}" class="w-badge-num">${toBanglaDigits(w.no)}</text>
           </g>
         `;
       }).join('');
@@ -2154,7 +2185,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const isVis = checkedPassportIds.has(z.id);
         const dPath = ctgRealZonePaths[z.id] || '';
         return `
-          <g class="svg-zone-node ${isVis ? 'visited' : ''}" onclick="togglePassportItem('${z.id}')">
+          <g class="svg-zone-node ${isVis ? 'visited' : ''}" onclick="togglePassportItem('${z.id}')" onmouseenter="showCtgZoneHover('${z.id}')" role="button" aria-label="${z.label}">
             <title>${z.short} (${isVis ? 'ঘোরা হয়েছে ✓' : 'ক্লিক করে সবুজ করুন'})</title>
             <path d="${dPath}"/>
           </g>
@@ -2507,10 +2538,10 @@ document.addEventListener('DOMContentLoaded', () => {
     ctx.fillText(isCity ? 'আমার ঘোরা চট্টগ্রাম মহানগরের ৪১ ওয়ার্ড' : 'আমার ঘোরা চট্টগ্রামের অঞ্চল ম্যাপ', 102, 514);
 
     if (isCity) {
-      // Draw 41 City Wards on Canvas
+      // Draw 41 City Wards on Canvas (Clean Vector Map without clutter)
       ctx.save();
-      ctx.translate(76, 522);
-      ctx.scale(0.96, 0.96);
+      ctx.translate(76, 520);
+      ctx.scale(0.96, 0.88);
       ctx.lineJoin = 'round';
 
       ctgCityWards.forEach(w => {
@@ -2521,21 +2552,6 @@ document.addEventListener('DOMContentLoaded', () => {
         ctx.lineWidth = 1.35;
         ctx.fill(p2d);
         ctx.stroke(p2d);
-
-        // Ward badge circle & number
-        ctx.beginPath();
-        ctx.arc(w.cx, w.cy, 11, 0, Math.PI * 2);
-        ctx.fillStyle = isVis ? '#064E3B' : '#FFFFFF';
-        ctx.fill();
-        ctx.strokeStyle = isVis ? '#10B981' : '#94A3B8';
-        ctx.lineWidth = 1;
-        ctx.stroke();
-
-        ctx.fillStyle = isVis ? '#FFFFFF' : '#0F172A';
-        ctx.font = '700 10px "IBM Plex Mono", monospace';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(toBanglaDigits(w.no), w.cx, w.cy);
       });
       ctx.restore();
     } else {

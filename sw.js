@@ -5,7 +5,7 @@
  * - Stale-While-Revalidate for static CSS, JS, fonts, and icons (blazing fast load)
  */
 
-const CACHE_VERSION = 'ctg-portal-v2.8.0';
+const CACHE_VERSION = 'ctg-portal-v2.9.0';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const DYNAMIC_CACHE = `${CACHE_VERSION}-dynamic`;
 

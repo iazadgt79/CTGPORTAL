@@ -48,7 +48,7 @@
 </noscript>
 <!-- Leaflet Map CSS -->
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="css/style.css?v=2.8.0">
+<link rel="stylesheet" href="css/style.css?v=2.9.0">
 
 <!-- Schema.org JSON-LD Structured Data -->
 <script type="application/ld+json">
@@ -433,10 +433,15 @@
               </div>
             </div>
 
-            <!-- Interactive Real Geographic SVG Map of Chattogram (16 Regions) -->
+            <!-- Interactive Real Geographic SVG Map of Chattogram -->
             <div class="p-map-box">
-              <div class="p-map-caption"><b>চট্টগ্রাম জেলার মানচিত্র:</b> যেকোনো অঞ্চলে ক্লিক করলেই সবুজ হয়ে যাবে!</div>
-              <svg id="ctgPassportSvgMap" viewBox="0 0 380 490" xmlns="http://www.w3.org/2000/svg" aria-label="চট্টগ্রামের ১৬ অঞ্চলের মানচিত্র">
+              <div class="p-map-caption"><b>চট্টগ্রাম মহানগরের মানচিত্র:</b> যেকোনো ওয়ার্ডে ক্লিক করলেই সবুজ হয়ে যাবে!</div>
+              <!-- Live Clean Hover Info Bar (No card clutter, shows on mouse hover) -->
+              <div class="p-map-hover-bar" id="ctgMapHoverBar">
+                <span class="hover-icon">📍</span>
+                <span class="hover-text" id="ctgMapHoverText">মানচিত্রের যেকোনো ওয়ার্ডে মাউস রাখুন...</span>
+              </div>
+              <svg id="ctgPassportSvgMap" viewBox="0 0 460 750" xmlns="http://www.w3.org/2000/svg" aria-label="চট্টগ্রামের মানচিত্র" onmouseleave="resetCtgMapHover()">
                 <!-- Dynamically populated & bound in js/app.js -->
               </svg>
               <div class="p-map-legend">
@@ -2403,10 +2408,10 @@
 <script src="vendor/leaflet/leaflet.js" defer></script>
 
 <!-- Modular Scripts (Deferred for instant mobile paint, version-tagged for instant cache invalidation) -->
-<script src="js/data.js?v=2.8.0" defer></script>
-<script src="js/i18n.js?v=2.8.0" defer></script>
-<script src="js/app.js?v=2.8.0" defer></script>
-<script src="js/engage.js?v=2.8.0" defer></script>
+<script src="js/data.js?v=2.9.0" defer></script>
+<script src="js/i18n.js?v=2.9.0" defer></script>
+<script src="js/app.js?v=2.9.0" defer></script>
+<script src="js/engage.js?v=2.9.0" defer></script>
 
 </body>
 </html>
