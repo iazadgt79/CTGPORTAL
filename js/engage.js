@@ -324,6 +324,17 @@ document.addEventListener('DOMContentLoaded', () => {
         ctx.fillStyle = isVis ? '#10B981' : '#F87171';
         ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1.2;
         ctx.fill(p); ctx.stroke(p);
+
+        if (w.lx && w.ly) {
+          ctx.save();
+          ctx.font = '700 11px "Hind Siliguri", sans-serif';
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 3; ctx.lineJoin = 'round';
+          ctx.strokeText(B(w.no), w.lx, w.ly);
+          ctx.fillStyle = isVis ? '#064E3B' : '#0F172A';
+          ctx.fillText(B(w.no), w.lx, w.ly);
+          ctx.restore();
+        }
       });
       ctx.restore();
     } else {

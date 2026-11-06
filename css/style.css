@@ -1533,35 +1533,71 @@ footer{background:var(--ink-navy-deep); color:var(--hill-sand); padding:60px 0 2
   filter:drop-shadow(0 2px 8px rgba(0,0,0,0.22));
 }
 
+/* Clean readable ward number label directly on map */
+.w-map-label {
+  font-family: var(--font-sans, "Hind Siliguri", sans-serif);
+  font-size: 11px;
+  font-weight: 700;
+  fill: #0F172A;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+  user-select: none;
+  paint-order: stroke fill;
+  stroke: #FFFFFF;
+  stroke-width: 2.6px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: all 0.18s ease;
+}
+.svg-zone-node.visited .w-map-label {
+  fill: #064E3B;
+  stroke: #FFFFFF;
+  stroke-width: 2.6px;
+}
+.svg-zone-node:hover .w-map-label {
+  fill: #FFFFFF;
+  stroke: #0F2438;
+  stroke-width: 2.8px;
+}
+
 /* Dynamic Live Hover Pill above Map */
 .p-map-hover-bar {
-  background: #F1F5F9;
-  border: 1px solid #CBD5E1;
-  border-radius: 8px;
-  padding: 8px 12px;
-  margin: 6px auto 10px auto;
-  font-size: 0.82rem;
+  background: #F8FAFC;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 6px auto 12px auto;
+  font-size: 0.92rem;
   color: #1E293B;
   display: flex;
   align-items: center;
-  gap: 8px;
-  min-height: 38px;
+  gap: 10px;
+  min-height: 44px;
   text-align: left;
   transition: all 0.2s ease;
 }
 .p-map-hover-bar .hover-icon {
-  font-size: 1rem;
+  font-size: 1.25rem;
   flex-shrink: 0;
 }
 .p-map-hover-bar .hover-text {
   flex: 1;
-  line-height: 1.35;
+  line-height: 1.4;
+  font-size: 0.9rem;
+}
+.p-map-hover-bar strong {
+  font-weight: 700;
+  color: #0F2438;
 }
 .p-map-hover-bar.active {
-  background: #ECFDF5;
+  background: #F0FDF4;
   border-color: #10B981;
   color: #064E3B;
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.12);
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.16);
+}
+.p-map-hover-bar.active strong {
+  color: #065F46;
 }
 .p-map-hover-bar .hover-vis {
   color: #059669;
