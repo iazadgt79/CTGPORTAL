@@ -313,10 +313,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Map Box on White Card
     if (isCity && api.cityWards) {
-      const mapScale = 1.45;
-      const mapW = 460 * mapScale;
+      const mapScale = 1.05;
       ctx.save();
-      ctx.translate((W - mapW) / 2, 785);
+      ctx.translate(289, 746);
       ctx.scale(mapScale, mapScale);
       ctx.lineJoin = 'round';
       api.cityWards.forEach(w => {
