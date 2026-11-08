@@ -46,9 +46,8 @@
 <noscript>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Tiro+Bangla&family=IBM+Plex+Mono:wght@500;600&display=swap">
 </noscript>
-<!-- Leaflet Map CSS -->
-<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="css/style.css?v=2.9.3">
+<!-- Core Stylesheet (Cache-busted, Optimized) -->
+<link rel="stylesheet" href="css/style.css?v=2.9.4">
 
 <!-- Schema.org JSON-LD Structured Data -->
 <script type="application/ld+json">
@@ -91,7 +90,7 @@
 <header class="topbar">
   <div class="topbar-unified-wrap wrap-wide">
     <a href="index.html" class="brand" title="চট্টগ্রাম পোর্টাল">
-      <img src="icons/ctg-portal-main-logo.png" alt="CTG PORTAL" class="brand-logo-img">
+      <img src="icons/ctg-portal-main-logo.png" alt="CTG PORTAL" class="brand-logo-img" width="145" height="40" decoding="async">
     </a>
     <div style="display:flex; align-items:center; gap:8px;">
       <button type="button" class="topbar-pwa-btn" id="pwaInstallBtn" onclick="triggerPWAInstall()" style="display:none;" title="চট্টগ্রাম পোর্টাল অ্যাপ ইনস্টল করুন">অ্যাপ ইনস্টল</button>
@@ -2243,7 +2242,7 @@
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <img src="icons/ctg-portal-main-logo.png" alt="CTG PORTAL" style="height:44px; margin-bottom:12px; filter:brightness(1.05);" />
+        <img src="icons/ctg-portal-main-logo.png" alt="CTG PORTAL" width="145" height="44" loading="lazy" decoding="async" style="height:44px; width:auto; margin-bottom:12px; filter:brightness(1.05);" />
         <p style="max-width:260px;">কর্ণফুলীর তীরে গড়ে ওঠা বাণিজ্যিক রাজধানীর পূর্ণাঙ্গ ডিজিটাল তথ্যভাণ্ডার — পর্যটন, শিক্ষা, ব্যবসা ও জরুরি সেবা এক পোর্টালে।</p>
       </div>
       <div>
@@ -2404,14 +2403,11 @@
   </form>
 </div>
 
-<!-- Leaflet Map JS -->
-<script src="vendor/leaflet/leaflet.js" defer></script>
-
 <!-- Modular Scripts (Deferred for instant mobile paint, version-tagged for instant cache invalidation) -->
-<script src="js/data.js?v=2.9.3" defer></script>
-<script src="js/i18n.js?v=2.9.3" defer></script>
-<script src="js/app.js?v=2.9.3" defer></script>
-<script src="js/engage.js?v=2.9.3" defer></script>
+<script src="js/data.js?v=2.9.4" defer></script>
+<script src="js/i18n.js?v=2.9.4" defer></script>
+<script src="js/app.js?v=2.9.4" defer></script>
+<script src="js/engage.js?v=2.9.4" defer></script>
 
 </body>
 </html>

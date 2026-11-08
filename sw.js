@@ -5,7 +5,7 @@
  * - Stale-While-Revalidate for static CSS, JS, fonts, and icons (blazing fast load)
  */
 
-const CACHE_VERSION = 'ctg-portal-v2.9.3';
+const CACHE_VERSION = 'ctg-portal-v2.9.4';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const DYNAMIC_CACHE = `${CACHE_VERSION}-dynamic`;
 
@@ -13,18 +13,16 @@ const PRECACHE_URLS = [
   './',
   './index.html',
   './emergency.html',
-  './css/style.css?v=2.8.0',
-  './js/data.js?v=2.8.0',
-  './js/i18n.js?v=2.8.0',
-  './js/app.js?v=2.8.0',
-  './js/engage.js?v=2.8.0',
+  './css/style.css?v=2.9.4',
+  './js/data.js?v=2.9.4',
+  './js/i18n.js?v=2.9.4',
+  './js/app.js?v=2.9.4',
+  './js/engage.js?v=2.9.4',
   './manifest.json',
   './icons/ctg-portal-favicon.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable.png',
-  './vendor/leaflet/leaflet.css',
-  './vendor/leaflet/leaflet.js',
   'https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Tiro+Bangla&family=IBM+Plex+Mono:wght@500;600&display=swap'
 ];
 
@@ -85,10 +83,22 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Strategy 2: Stale-While-Revalidate for CSS, JS, Images, Fonts
+  // Strategy 2: Stale-While-Revalidate for CSS, JS, Images, Fonts (Instant Sub-10ms Load on Repeat Visits)
   event.respondWith(
     caches.match(request).then((cachedResponse) => {
-      const fetchPromise = fetch(request)
+      if (cachedResponse) {
+        // Background revalidation
+        fetch(request)
+          .then((networkResponse) => {
+            if (networkResponse && networkResponse.status === 200) {
+              const responseClone = networkResponse.clone();
+              caches.open(DYNAMIC_CACHE).then((cache) => cache.put(request, responseClone));
+            }
+          })
+          .catch(() => {});
+        return cachedResponse;
+      }
+      return fetch(request)
         .then((networkResponse) => {
           if (networkResponse && networkResponse.status === 200) {
             const responseClone = networkResponse.clone();
@@ -97,10 +107,8 @@ self.addEventListener('fetch', (event) => {
           return networkResponse;
         })
         .catch(() => {
-          // Network fail, already handled by cachedResponse if available
+          return caches.match(request, { ignoreSearch: true });
         });
-
-      return cachedResponse || fetchPromise;
     })
   );
 });

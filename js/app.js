@@ -491,17 +491,60 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // On-demand lazy-loader for Leaflet CSS & JS (saves ~160KB from initial page load)
+  let isLeafletLoading = false;
+  function loadLeafletAndInitMap() {
+    if (ctgMap) return;
+    if (typeof L !== 'undefined') {
+      initInteractiveMap();
+      return;
+    }
+    if (isLeafletLoading) return;
+    isLeafletLoading = true;
+
+    // 1. Inject Leaflet CSS dynamically
+    if (!document.getElementById('leafletCssDynamic')) {
+      const link = document.createElement('link');
+      link.id = 'leafletCssDynamic';
+      link.rel = 'stylesheet';
+      link.href = 'vendor/leaflet/leaflet.css';
+      document.head.appendChild(link);
+    }
+
+    // 2. Inject Leaflet JS dynamically
+    if (!document.getElementById('leafletJsDynamic')) {
+      const script = document.createElement('script');
+      script.id = 'leafletJsDynamic';
+      script.src = 'vendor/leaflet/leaflet.js';
+      script.onload = () => {
+        isLeafletLoading = false;
+        initInteractiveMap();
+      };
+      script.onerror = () => {
+        isLeafletLoading = false;
+        console.warn('Failed to load Leaflet script dynamically');
+      };
+      document.body.appendChild(script);
+    }
+  }
+
   // Initialize Map when visible or on scroll
   const mapSection = document.getElementById('citymap');
   if (mapSection) {
     const mapObserver = new IntersectionObserver((entries) => {
       if (entries[0].isIntersecting && !ctgMap) {
-        initInteractiveMap();
+        loadLeafletAndInitMap();
         mapObserver.disconnect();
       }
-    }, { threshold: 0.1 });
+    }, { rootMargin: '300px 0px', threshold: 0.05 });
     mapObserver.observe(mapSection);
   }
+
+  document.querySelectorAll('a[href*="#citymap"]').forEach(a => {
+    a.addEventListener('click', () => {
+      loadLeafletAndInitMap();
+    }, { passive: true });
+  });
 
   // ---------- Blood Bank Directory with Group Filters ----------
   const bloodBankList = [
