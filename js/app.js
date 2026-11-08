@@ -441,21 +441,46 @@ document.addEventListener('DOMContentLoaded', () => {
     const mapEl = document.getElementById('ctgInteractiveMap');
     if (!mapEl || typeof L === 'undefined') return;
 
+    // Explicitly configure Leaflet Default Icon paths to prevent 404s
+    if (L.Icon && L.Icon.Default) {
+      delete L.Icon.Default.prototype._getIconUrl;
+      L.Icon.Default.mergeOptions({
+        iconRetinaUrl: 'vendor/leaflet/images/marker-icon-2x.png',
+        iconUrl: 'vendor/leaflet/images/marker-icon.png',
+        shadowUrl: 'vendor/leaflet/images/marker-shadow.png'
+      });
+    }
+
     ctgMap = L.map('ctgInteractiveMap', {
       center: [22.3475, 91.8123],
       zoom: 11,
       scrollWheelZoom: false
     });
 
-    // CARTO Voyager basemap (OSM data) — production-friendly CDN tiles instead of the
-    // volunteer-run tile.openstreetmap.org servers, which forbid heavy-traffic usage.
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-      subdomains: 'abcd',
+    // 1. OpenStreetMap Standard Layer (100% Free, zero API key required, official Bengali road and area names)
+    const osmLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
     }).addTo(ctgMap);
 
+    // 2. Esri World Street Map (Alternative high-performance CDN layer, clean styling, zero API key required)
+    const esriLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19,
+      attribution: 'Tiles &copy; <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a>'
+    });
+
+    // Layer control to let visitors choose map view
+    L.control.layers({
+      "স্ট্যান্ডার্ড ম্যাপ (বাংলা)": osmLayer,
+      "স্যাটেলাইট/স্ট্রিট (Esri)": esriLayer
+    }, null, { position: 'topright' }).addTo(ctgMap);
+
     renderMapMarkers('all');
+
+    // Ensure map tiles and container recalculate size once visible
+    setTimeout(() => {
+      if (ctgMap) ctgMap.invalidateSize();
+    }, 250);
 
     // Map Category Filter Pills
     document.querySelectorAll('.map-pill').forEach(pill => {
@@ -494,7 +519,10 @@ document.addEventListener('DOMContentLoaded', () => {
   // On-demand lazy-loader for Leaflet CSS & JS (saves ~160KB from initial page load)
   let isLeafletLoading = false;
   function loadLeafletAndInitMap() {
-    if (ctgMap) return;
+    if (ctgMap) {
+      setTimeout(() => ctgMap.invalidateSize(), 100);
+      return;
+    }
     if (typeof L !== 'undefined') {
       initInteractiveMap();
       return;

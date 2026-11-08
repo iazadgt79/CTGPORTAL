@@ -5,7 +5,7 @@
  * - Stale-While-Revalidate for static CSS, JS, fonts, and icons (blazing fast load)
  */
 
-const CACHE_VERSION = 'ctg-portal-v2.9.4';
+const CACHE_VERSION = 'ctg-portal-v2.9.5';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const DYNAMIC_CACHE = `${CACHE_VERSION}-dynamic`;
 
@@ -13,11 +13,11 @@ const PRECACHE_URLS = [
   './',
   './index.html',
   './emergency.html',
-  './css/style.css?v=2.9.4',
-  './js/data.js?v=2.9.4',
-  './js/i18n.js?v=2.9.4',
-  './js/app.js?v=2.9.4',
-  './js/engage.js?v=2.9.4',
+  './css/style.css?v=2.9.5',
+  './js/data.js?v=2.9.5',
+  './js/i18n.js?v=2.9.5',
+  './js/app.js?v=2.9.5',
+  './js/engage.js?v=2.9.5',
   './manifest.json',
   './icons/ctg-portal-favicon.png',
   './icons/icon-192.png',
@@ -60,6 +60,14 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
+
+  // Bypass Service Worker for external map tiles (OpenStreetMap, Esri)
+  // Allows direct streaming from global CDNs with native browser caching
+  if (url.hostname.includes('tile.openstreetmap.org') || 
+      url.hostname.includes('arcgisonline.com') || 
+      url.hostname.includes('cartocdn.com')) {
+    return;
+  }
 
   // Strategy 1: Network-First for HTML navigation & JSON data
   if (request.mode === 'navigate' || request.headers.get('accept')?.includes('text/html') || url.pathname.endsWith('.json')) {
