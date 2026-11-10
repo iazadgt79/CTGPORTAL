@@ -2778,6 +2778,261 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   passportChangeListeners.forEach(fn => { try { fn(); } catch (e) {} });
 
+// =========================================================================
+  // NEW FEATURE: Floating Quick Emergency SOS Modal
+  // =========================================================================
+  const sosBackdrop = document.getElementById('sosModalBackdrop');
+  window.toggleSosModal = function() {
+    if (!sosBackdrop) return;
+    sosBackdrop.classList.toggle('open');
+    if (sosBackdrop.classList.contains('open')) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+  };
+
+  window.closeSosModal = function(e) {
+    if (e.target === sosBackdrop) {
+      window.toggleSosModal();
+    }
+  };
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && sosBackdrop && sosBackdrop.classList.contains('open')) {
+      window.toggleSosModal();
+    }
+  });
+
+  // =========================================================================
+  // NEW FEATURE: Authentic Food Spots Tracker
+  // =========================================================================
+  const foodSpotsData = [
+    {
+      name: "মেজবান হাইলা (দেওয়ানহাট)",
+      cat: "mezban",
+      type: "ঐতিহ্যবাহী মেজবান",
+      loc: "দেওয়ানহাট ফায়ার সার্ভিস মোড়, আগ্রাবাদ সংযোগ",
+      specialty: "খাঁটি চাটগাঁইয়া মেজবানি মাংস, ঝাল চনার ডাল ও নলির নলা",
+      price: "২৫০–৪০০ ৳",
+      map: "https://maps.google.com/?q=Mezban+Haila+Chittagong"
+    },
+    {
+      name: "মেজবান বাড়ি (জিইসি মোড়)",
+      cat: "mezban",
+      type: "ঐতিহ্যবাহী মেজবান",
+      loc: "জিইসি মোড়, ও আর নিজাম রোড, নাসিরাবাদ",
+      specialty: "পরিচ্ছন্ন পারিবারিক পরিবেশে খাঁটি মেজবানি ভোজ ও কালাভুনা",
+      price: "৩০০–৫০০ ৳",
+      map: "https://maps.google.com/?q=Mezban+Bari+GEC+Chittagong"
+    },
+    {
+      name: "জামান হোটেল মেজবানি (চকবাজার)",
+      cat: "mezban",
+      type: "ঐতিহ্যবাহী মেজবান",
+      loc: "চকবাজার মোড় ও জিইসি শাখা",
+      specialty: "দশকের পুরোনো ঐতিহ্য, খাঁটি মেজবানি গরুর মাংস ও সাদা ভাত",
+      price: "২২০–৩৫০ ৳",
+      map: "https://maps.google.com/?q=Zaman+Hotel+Mezbani+Chowkbazar"
+    },
+    {
+      name: "হোটেল তাসফিয়া (কালাভুনা কিংবদন্তি)",
+      cat: "kalabhuna",
+      type: "কালাভুনা স্পেশাল",
+      loc: "স্টেশন রোড ও চকবাজার ব্রাঞ্চ",
+      specialty: "কালো মশলায় ভাজা সুস্বাদু চাটগাঁইয়া কালাভুনা ও পরোটা",
+      price: "২৬০–৪৫০ ৳",
+      map: "https://maps.google.com/?q=Hotel+Tasfia+Chittagong"
+    },
+    {
+      name: "মেজ্জান খাইয়ম (আগ্রাবাদ)",
+      cat: "kalabhuna",
+      type: "কালাভুনা ও মেজবান",
+      loc: "আগ্রাবাদ এক্সেস রোড, ছোটপুল",
+      specialty: "স্পেশাল কালো ভুনা, খাসির আখনি বিরিয়ানি ও মেজবানি সুপ",
+      price: "২৮০–৪৫০ ৳",
+      map: "https://maps.google.com/?q=Mejjan+Khaiyum+Agrabad"
+    },
+    {
+      name: "ঐতিহাসিক গনি বেকারি (১৯১০)",
+      cat: "bakery",
+      type: "শতবর্ষী বেকারি",
+      loc: "গনি বেকারি মোড়, চন্দনপুরা / আন্দরকিল্লা",
+      specialty: "চাটগাঁইয়া ঐতিহ্যবাহী আদি 'বেলা বিস্কুট' ও খাস্তা বিস্কুট",
+      price: "৫০–১৫০ ৳",
+      map: "https://maps.google.com/?q=Gani+Bakery+Chittagong"
+    },
+    {
+      name: "আল-মাহবুব রেস্তোরাঁ (আন্দরকিল্লা)",
+      cat: "bakery",
+      type: "ঐতিহ্যবাহী নাশতা",
+      loc: "আন্দরকিল্লা শাহী জামে মসজিদ সংলগ্ন",
+      specialty: "খাসির চর্বি দিয়ে ভুনা মুগ ডাল, নেহারি ও তাওয়া গরম রুটি",
+      price: "৮০–১৮০ ৳",
+      map: "https://maps.google.com/?q=Al+Mahbub+Restaurant+Andarkilla"
+    },
+    {
+      name: "পতেঙ্গা সি-বিচ ক্র্যাব ও ফ্রাই কর্নার",
+      cat: "street",
+      type: "স্ট্রিটফুড ও সি-ফুড",
+      loc: "পতেঙ্গা সমুদ্র সৈকত নেভাল ওয়াকওয়ে",
+      specialty: "তাজা ভাজা কাঁকড়া (Crab Fry), রূপচাঁদা ফ্রাই ও পেঁয়াজু-কাঁকড়া",
+      price: "১০০–৩৫০ ৳",
+      map: "https://maps.google.com/?q=Patenga+Sea+Beach+Chittagong"
+    },
+    {
+      name: "হালিম ও কাবাব জোন (কাজীর দেউড়ি)",
+      cat: "street",
+      type: "সন্ধ্যার স্ট্রিটফুড",
+      loc: "কাজীর দেউড়ি স্টেডিয়াম মার্কেট রোড",
+      specialty: "স্পেশাল শাহি হালিম, শিক কাবাব, লুচি ও মাটন চাপ",
+      price: "১০০–২২০ ৳",
+      map: "https://maps.google.com/?q=Kazir+Dewri+Stadium+Chittagong"
+    },
+    {
+      name: "প্যারাগন ও বোম্বে মিষ্টিমুখ",
+      cat: "bakery",
+      type: "মিষ্টান্ন ও ডেজার্ট",
+      loc: "চকবাজার ও আন্দরকিল্লা মোড়",
+      specialty: "চাটগাঁইয়া খাঁটি ছানার মিষ্টি, ক্ষীরকদম ও মালাই চমচম",
+      price: "১২০–৩০০ ৳",
+      map: "https://maps.google.com/?q=Paragon+Sweets+Chittagong"
+    }
+  ];
+
+  function renderFoodSpots(cat = 'all') {
+    const grid = document.getElementById('foodSpotsGrid');
+    if (!grid) return;
+    const filtered = foodSpotsData.filter(s => cat === 'all' || s.cat === cat);
+    grid.innerHTML = filtered.map(s => `
+      <div class="food-spot-card">
+        <div>
+          <span class="spot-type-tag">${escapeHTML(s.type)}</span>
+          <div class="spot-name">${escapeHTML(s.name)}</div>
+          <div class="spot-loc">📍 ${escapeHTML(s.loc)}</div>
+          <div class="spot-specialty">🍲 <b>স্পেশাল:</b> ${escapeHTML(s.specialty)}</div>
+        </div>
+        <div class="spot-card-footer">
+          <span class="spot-price">খরচ: ${escapeHTML(s.price)}</span>
+          <a href="${s.map}" target="_blank" rel="noopener" class="spot-map-btn">গুগল ম্যাপে যান ↗</a>
+        </div>
+      </div>
+    `).join('');
+  }
+  renderFoodSpots('all');
+
+  document.querySelectorAll('.food-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.food-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderFoodSpots(btn.dataset.foodcat);
+    });
+  });
+
+  // =========================================================================
+  // NEW FEATURE: Searchable Chatgaiya Dialect Lexicon (৫০+ সমৃদ্ধ শব্দভাণ্ডার)
+  // =========================================================================
+  const dialectWords = [
+    { word: "হনডে (Honde)", meaning: "কোথায়", ex: "অনা এতিয়া হনডে যারগই? (আপনি এখন কোথায় যাচ্ছেন?)", cat: "daily" },
+    { word: "গম আছনি (Gom Asni)", meaning: "ভালো আছেন / কেমন আছেন?", ex: "অনারা বেগ্গুন গম আছনি? (আপনারা সবাই ভালো আছেন?)", cat: "greeting" },
+    { word: "অনা / অনারা (Ona / Onara)", meaning: "আপনি / আপনারা (সম্মানসূচক)", ex: "অনারা আঁরার বাড়িত বেড়াইতে আইয়্যেন।", cat: "greeting" },
+    { word: "জবর গম (Zobor Gom)", meaning: "খুবই ভালো / চমৎকার", ex: "মেজবানের গোশতখান জবর গম অইয়ে!", cat: "emotion" },
+    { word: "এক্কানা (Ekkana)", meaning: "একটু / সামান্য পরিমাণ", ex: "এক্কানা থামেন, আঁই আইয়ের।", cat: "daily" },
+    { word: "কাইজ্জা (Kaijja)", meaning: "ঝগড়া / তর্ক-বিতর্ক", ex: "অযথা কাইজ্জা করি লাভ নাই।", cat: "emotion" },
+    { word: "বাইন (Bain)", meaning: "ছোট ভাই", ex: "আঁই আর আঁর বাইন বেড়াইতে যাইয়ুম।", cat: "daily" },
+    { word: "বইনি (Boini)", meaning: "বোন", ex: "বইনি ঘরের কামকাজত সাহায্য গরে।", cat: "daily" },
+    { word: "পুত (Poot)", meaning: "ছেলে / পুত্র সন্তান", ex: "বাপের পুত হাছার পুত।", cat: "daily" },
+    { word: "ঝিই (Zhii)", meaning: "মেয়ে / কন্যা", ex: "তার একটা সুন্দর ঝিই আছে।", cat: "daily" },
+    { word: "হালা ভুনা (Hala Bhuna)", meaning: "কালা ভুনা (কালো করে ভাজা মশলাদার মাংস)", ex: "চাটগাঁইয়া হালা ভুনা খাইলে মুখে স্বাদ লাইগ্যা থাহে।", cat: "food" },
+    { word: "মেজ্জান (Mejjan)", meaning: "মেজবান (সামাজিক মিলনমেলা ও প্রীতিভোজ)", ex: "আইজকা পাড়ায় বড় মেজ্জান অইব।", cat: "food" },
+    { word: "বেলা বিস্কুট (Bela Biscuit)", meaning: "চাটগাঁর বিখ্যাত শতবর্ষী ক্রিস্পি বিস্কুট", ex: "চা এর লগে বেলা বিস্কুট ছাড়া নাস্তা অয় না।", cat: "food" },
+    { word: "মদুমহি (Modumohi)", meaning: "মিষ্টি কুমড়া", ex: "মদুমহি দি ইলিশ মাছের ঝোল রাঁধো।", cat: "food" },
+    { word: "হোদু (Hodu)", meaning: "লাউ", ex: "হোদু দি চনার ডাল রান্ধিলে জবর স্বাদ।", cat: "food" },
+    { word: "আঁই (Aai)", meaning: "আমি", ex: "আঁই চাটগাঁর পোলা।", cat: "daily" },
+    { word: "আঁরা (Aara)", meaning: "আমরা", ex: "আঁরা বেগ্গুন একসাথে পতেঙ্গা যাইয়ুম।", cat: "daily" },
+    { word: "তুঁই (Tui)", meaning: "তুমি", ex: "তুঁই ভাত খাইসনি রে?", cat: "daily" },
+    { word: "এতিয়া (Etiya)", meaning: "এখন / এই সময়ে", ex: "এতিয়া বৃষ্টি পড়ের, ছাতা লও।", cat: "daily" },
+    { word: "এডে (Ede)", meaning: "এখানে", ex: "এডে বইয়ো, ঠাণ্ডা বাতাস লাগের।", cat: "daily" },
+    { word: "ওডে (Ode)", meaning: "সেখানে / ওখানে", ex: "ওডে বহুত ভিড়, যাইয়ো না।", cat: "daily" },
+    { word: "হাইসিল (Haisil)", meaning: "খেয়েছিলাম", ex: "কালকা রাইতে কালাভুনা হাইসিল।", cat: "daily" },
+    { word: "খাইয়ুম (Khaiyum)", meaning: "খাবো", ex: "দুপুরে মেজবানি ভাত খাইয়ুম।", cat: "daily" },
+    { word: "যাইয়ুম (Zaiyum)", meaning: "যাবো", ex: "কালি আঁই ফটিকছড়ি যাইয়ুম।", cat: "daily" },
+    { word: "আইয়্যেন (Aiyen)", meaning: "আসবেন (সম্মানসূচক আমন্ত্রণ)", ex: "সময় অইলে আঁরার বাড়িত আইয়্যেন।", cat: "greeting" },
+    { word: "বইরজা (Boirza)", meaning: "দুপুরে খাওয়ার পর হালকা ভাতঘুম / বিশ্রাম", ex: "ভাত খাই এক্কানা বইরজা মারি লই।", cat: "daily" },
+    { word: "অঁলা (Onla)", meaning: "সহজ-সরল / একটু বোকাটে", ex: "পোলাডা জবর অঁলা, কারেও কিছু কয় না।", cat: "emotion" },
+    { word: "বেঁয়াড়া (Beyara)", meaning: "একগুঁয়ে / অবাধ্য", ex: "বেঁয়াড়া পোলা কারোর হথা শুনে না।", cat: "emotion" },
+    { word: "ফরানা (Forana)", meaning: "পড়াশোনা / বিদ্যাভ্যাস", ex: "মন দি ফরানা গর, পরীক্ষা সামনত।", cat: "daily" },
+    { word: "হাছা হথা (Hasa Hotha)", meaning: "সত্য কথা", ex: "হাছা হথা কইলে মানষে বিশ্বাস গরে।", cat: "emotion" },
+    { word: "মিছা হথা (Misa Hotha)", meaning: "মিথ্যা কথা", ex: "মিছা হথা কওয়া মহা পাপ।", cat: "emotion" },
+    { word: "আঁধার ঘোর (Aadhar Ghor)", meaning: "ঘুটঘুটে অন্ধকার", ex: "রাইতের বেলা আঁধার ঘোরত পথ চেনা দায়।", cat: "daily" },
+    { word: "ধইর (Dhoir)", meaning: "ধৈর্য ধরো / থামো", ex: "এক্কানা ধইর, আঁই সব ঠিক গরি দিতাসি।", cat: "emotion" },
+    { word: "কাইনো (Kaino)", meaning: "কোথাও / কখনও", ex: "এন দৃশ্য কাইনো দেখসনি জীবনে?", cat: "daily" },
+    { word: "আজর (Ajor)", meaning: "অবসর / কাজের ফুরসত", ex: "আজর সময়ত বই পড়িলে মন গম থাহে।", cat: "daily" },
+    { word: "সাম্পান (Sampan)", meaning: "কর্ণফুলীর ঐতিহ্যবাহী কাঠের নৌকা", ex: "ওরে সাম্পানওয়ালা, তোরে কি দিয়া ডাকিয়াম রে?", cat: "daily" },
+    { word: "ফাইল্লা (Failla)", meaning: "রান্নার হাঁড়ি / পাতিল", ex: "ফাইল্লা ভর্তি গোশত চড়াও চুলাত।", cat: "food" },
+    { word: "দোর (Dor)", meaning: "দরজা", ex: "দোরখান লাগায় দেও, বাতাস আইয়ের।", cat: "daily" },
+    { word: "উডান (Udan)", meaning: "বাড়ির উঠোন", ex: "উডানত রোদে বৈসা ধান শুকায়।", cat: "daily" },
+    { word: "বাত্তি (Batti)", meaning: "বাতি / প্রদীপ / আলো", ex: "সন্ধ্যা অইলে বাত্তি জ্বালাও।", cat: "daily" },
+    { word: "তশরীফ আনন (Toshreef Anon)", meaning: "পদার্পণ করা / শুভাগমন", ex: "হুজুর আঁরার বাড়িত তশরীফ আইন্নে।", cat: "greeting" },
+    { word: "কদু পাতা (Kodu Pata)", meaning: "লাউ শাক", ex: "কদু পাতা ভাজি চাটগাঁর প্রিয় খাবার।", cat: "food" },
+    { word: "মাইজ্যা (Maijja)", meaning: "মেজ / মেজো ভাই বা বোন", ex: "আঁর মাইজ্যা ভাই চিটাগাং ভার্সিটিত পড়ে।", cat: "daily" },
+    { word: "বদ্দা (Bodda)", meaning: "বড় ভাই (শ্রদ্ধাপূর্ণ সম্বোধন)", ex: "বদ্দা, কেমন আছেন? গম আছনি?", cat: "greeting" },
+    { word: "জেডা (Jeda)", meaning: "চাচা / জ্যাঠা", ex: "জেডা হাইল্লা বাজারে গেসিল।", cat: "daily" },
+    // Proverbs
+    { word: "যারে দি আঁই ভাত খাই, তারে দি আঁই গান গাই", meaning: "যার উপকারে আমি জীবন ধারণ করি, তার সুনাম করাই কর্তব্য।", ex: "কৃতজ্ঞতা প্রকাশের শাশ্বত চাটগাঁইয়া প্রবাদ।", cat: "proverb" },
+    { word: "বাপে পুতে রঙ্গে, বাইনে বইনিরে ভাঙ্গে", meaning: "বাপ-বেটার স্বভাব এক রকম হয়, ভাই-বোন একে অপরের পাশে থাকে।", ex: "পারিবারিক সম্পর্কের চিরন্তন রূপ।", cat: "proverb" },
+    { word: "বেড়া যদি ক্ষেত খায়, ক্ষেত রক্ষা করে কায়?", meaning: "রক্ষকই যদি ভক্ষক হয়ে দাঁড়ায়, তবে আর রক্ষার উপায় থাকে না।", ex: "অবিচার ও সামাজিক দায়িত্বহীনতার বিরুদ্ধে প্রবাদ।", cat: "proverb" },
+    { word: "এক্কানা গম কথা সোনার চেয়ে দামী", meaning: "একটি ভালো মিষ্টি কথা বিপদের সময় সোনার চেয়েও বেশি সান্ত্বনা দেয়।", ex: "মানুষের সাথে ভালো ব্যবহারের শিক্ষা।", cat: "proverb" },
+    { word: "সমুদ্দুরত নামিলে গা ভিজে", meaning: "কোনো বড় কাজে হাত দিলে তার চ্যালেঞ্জ ও কষ্ট মেনে নিতেই হয়।", ex: "কর্মে উদ্যমী করার অনুপ্রেরণামূলক প্রবাদ।", cat: "proverb" }
+  ];
+
+  function renderLexicon(filterText = '', cat = 'all') {
+    const grid = document.getElementById('lexiconGrid');
+    const countEl = document.getElementById('lexiconCount');
+    if (!grid) return;
+
+    const q = filterText.toLowerCase().trim();
+    const filtered = dialectWords.filter(item => {
+      const matchCat = (cat === 'all' || item.cat === cat);
+      const matchText = !q || item.word.toLowerCase().includes(q) || item.meaning.toLowerCase().includes(q) || item.ex.toLowerCase().includes(q);
+      return matchCat && matchText;
+    });
+
+    if (countEl) countEl.textContent = toBanglaDigits(filtered.length) + 'টি শব্দ';
+
+    if (filtered.length === 0) {
+      grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:30px; color:var(--text-muted);">কোনো শব্দ খুঁজে পাওয়া যায়নি। অন্য বানান চেষ্টা করুন।</div>';
+      return;
+    }
+
+    grid.innerHTML = filtered.map(w => `
+      <div class="lexicon-card">
+        <div class="lex-word">${escapeHTML(w.word)}</div>
+        <div class="lex-meaning"><b>অর্থ:</b> ${escapeHTML(w.meaning)}</div>
+        <div class="lex-ex">"${escapeHTML(w.ex)}"</div>
+      </div>
+    `).join('');
+  }
+  renderLexicon('', 'all');
+
+  const lexSearchInput = document.getElementById('lexiconSearchInput');
+  let activeLexCat = 'all';
+
+  if (lexSearchInput) {
+    lexSearchInput.addEventListener('input', (e) => {
+      renderLexicon(e.target.value, activeLexCat);
+    });
+  }
+
+  document.querySelectorAll('.lex-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.lex-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeLexCat = btn.dataset.lexcat;
+      renderLexicon(lexSearchInput ? lexSearchInput.value : '', activeLexCat);
+    });
+  });
+
   // ---------- Progressive Web App (PWA) Service Worker ----------
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {

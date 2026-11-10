@@ -47,7 +47,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Tiro+Bangla&family=IBM+Plex+Mono:wght@500;600&display=swap">
 </noscript>
 <!-- Core Stylesheet (Cache-busted, Optimized) -->
-<link rel="stylesheet" href="css/style.css?v=2.9.5">
+<link rel="stylesheet" href="css/style.css?v=2.9.6">
 
 <!-- Schema.org JSON-LD Structured Data -->
 <script type="application/ld+json">
@@ -93,6 +93,8 @@
       <img src="icons/ctg-portal-main-logo.png" alt="CTG PORTAL" class="brand-logo-img" width="145" height="40" decoding="async">
     </a>
     <div style="display:flex; align-items:center; gap:8px;">
+      <button type="button" class="topbar-tool-btn" id="langBtn" title="ভাষা পরিবর্তন / Switch Language">EN</button>
+      <button type="button" class="topbar-tool-btn" id="themeBtn" title="ডার্ক / লাইট মোড পরিবর্তন" aria-label="Theme Switcher">🌙</button>
       <button type="button" class="topbar-pwa-btn" id="pwaInstallBtn" onclick="triggerPWAInstall()" style="display:none;" title="চট্টগ্রাম পোর্টাল অ্যাপ ইনস্টল করুন">অ্যাপ ইনস্টল</button>
       <button class="navtoggle-btn" id="navToggle" aria-label="মেনু"><span></span><span></span><span></span></button>
     </div>
@@ -355,6 +357,83 @@
       <div class="commute-result-box" id="commuteResultBox">
         <!-- Populated dynamically via calculateCommuteRoute() in app.js -->
       </div>
+
+      <!-- বঙ্গবন্ধু শেখ মুজিবুর রহমান টানেল ও কর্ণফুলী ট্রানজিট ড্যাশবোর্ড -->
+      <div class="tunnel-transit-box reveal" id="tunnelTransitBox">
+        <div class="tunnel-header">
+          <div class="tunnel-header-left">
+            <span class="tunnel-badge">কর্ণফুলী আন্ডারওয়াটার এক্সপ্রেসওয়ে</span>
+            <h3 class="tunnel-title">বঙ্গবন্ধু শেখ মুজিবুর রহমান টানেল ট্রানজিট গাইড</h3>
+            <p class="tunnel-desc">পতেঙ্গা থেকে আনোয়ারা সংযোগ · দৈর্ঘ্য ৩.৩২ কিমি · ২ টিউব ৪ লেইন · ২৪/৭ সচল</p>
+          </div>
+          <div class="tunnel-header-right">
+            <a href="tel:01700700000" class="tunnel-sos-pill">🚨 টানেল কন্ট্রোল রুম ও রেসকিউ</a>
+          </div>
+        </div>
+
+        <!-- টোল রেট গ্রিড -->
+        <div class="tunnel-toll-grid">
+          <div class="tunnel-toll-card">
+            <div class="toll-icon">🚗</div>
+            <div class="toll-veh">কার ও জিপ</div>
+            <div class="toll-fare">৳ ২০০</div>
+            <div class="toll-note">ব্যক্তিগত হালকা গাড়ি</div>
+          </div>
+          <div class="tunnel-toll-card">
+            <div class="toll-icon">🚐</div>
+            <div class="toll-veh">মাইক্রোবাস ও পিকআপ</div>
+            <div class="toll-fare">৳ ২৫০</div>
+            <div class="toll-note">সর্বোচ্চ ৮-১২ আসন</div>
+          </div>
+          <div class="tunnel-toll-card">
+            <div class="toll-icon">🚌</div>
+            <div class="toll-veh">মিনিবাস (৩১ আসন পর্যন্ত)</div>
+            <div class="toll-fare">৳ ৩০০</div>
+            <div class="toll-note">মাঝারি যাত্রীবাহী বাস</div>
+          </div>
+          <div class="tunnel-toll-card">
+            <div class="toll-icon">🚍</div>
+            <div class="toll-veh">বড় বাস (৩২+ আসন)</div>
+            <div class="toll-fare">৳ ৪০০</div>
+            <div class="toll-note">আন্তঃজেলা ও ট্যুরিস্ট বাস</div>
+          </div>
+          <div class="tunnel-toll-card">
+            <div class="toll-icon">🚚</div>
+            <div class="toll-veh">ট্রাক (১০ টন পর্যন্ত)</div>
+            <div class="toll-fare">৳ ৫০০</div>
+            <div class="toll-note">মাঝারি পণ্যবাহী যান</div>
+          </div>
+          <div class="tunnel-toll-card">
+            <div class="toll-icon">🚛</div>
+            <div class="toll-veh">ট্রেইলার ও ভারী লরি</div>
+            <div class="toll-fare">৳ ১,০০০</div>
+            <div class="toll-note">ওভারডাইমেনশন বাদে</div>
+          </div>
+        </div>
+
+        <!-- গুরুত্বপূর্ণ নিয়মাবলী ও ট্রানজিট পয়েন্ট -->
+        <div class="tunnel-rules-row">
+          <div class="tunnel-rule-box allow">
+            <div class="rule-title">✓ অনুমোদিত ও জরুরি নিয়মাবলী</div>
+            <ul>
+              <li>সর্বোচ্চ গতিসীমা: <b>৬০ কিমি/ঘণ্টা</b> (গতি বজায় রাখুন)।</li>
+              <li>টানেলের ভেতরে কোনো অবস্থাতেই লেন পরিবর্তন (Overtake) বা থামা যাবে না।</li>
+              <li>টানেলে প্রবেশের আগে গাড়ির হেডলাইট লো-বিমে অন রাখুন।</li>
+              <li>টানেল অতিক্রম করতে সময় লাগে মাত্র <b>৩ থেকে ৩.৫ মিনিট</b>।</li>
+            </ul>
+          </div>
+          <div class="tunnel-rule-box forbid">
+            <div class="rule-title">✕ সম্পূর্ণ নিষিদ্ধ যানবাহন</div>
+            <ul>
+              <li>মোটরসাইকেল ও স্কুটার সম্পূর্ণ নিষিদ্ধ।</li>
+              <li>সিএনজি অটোরিকশা, টেম্পো ও ইজিবাইক নিষিদ্ধ।</li>
+              <li>পথচারী ও সাইকেল আরোহী প্রবেশ নিষিদ্ধ।</li>
+              <li>খোলা ভ্যানে ময়লা বা দাহ্য পদার্থ বহনকারী যান নিষিদ্ধ।</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -493,6 +572,31 @@
       <p class="section-desc">১০টি চাটগাঁইয়া শব্দ ও বাক্যের সঠিক মানে বলুন, তারপর খেতাবসহ ফলাফল বন্ধুদের সাথে শেয়ার করুন।</p>
     </div>
     <div class="quiz-shell reveal" id="ctgQuizShell"></div>
+
+    <!-- চাটগাঁইয়া ভাষার সংক্ষিপ্ত অভিধান (Searchable Dialect Lexicon) -->
+    <div class="ctg-lexicon-box reveal" id="ctgLexiconBox">
+      <div class="lexicon-head">
+        <div>
+          <span class="section-stamp" style="font-size:.72rem;">চাটগাঁইয়া শব্দভাণ্ডার · DIALECT LEXICON</span>
+          <h3 style="margin:4px 0 6px; font-size:1.35rem; color:var(--text-primary);">চাটগাঁইয়া ভাষার ডিজিটাল অভিধান</h3>
+          <p style="margin:0; font-size:.85rem; color:var(--text-muted);">যেকোনো চাটগাঁইয়া শব্দ বা প্রবাদ লিখে তাৎক্ষণিক অর্থ খুঁজুন</p>
+        </div>
+      </div>
+      <div class="lexicon-search-bar">
+        <input type="text" id="lexiconSearchInput" placeholder="শব্দ লিখুন (যেমন: হনডে, গম আছনি, কাইজ্জা, বাইন, পুত, মেজ্জান)..." aria-label="চাটগাঁইয়া শব্দ খুঁজুন">
+        <span class="lexicon-count" id="lexiconCount">৫০+ শব্দ</span>
+      </div>
+      <div class="lexicon-pills" id="lexiconPills">
+        <button type="button" class="lex-pill active" data-lexcat="all">সব শব্দ (৫০)</button>
+        <button type="button" class="lex-pill" data-lexcat="greeting">সম্ভাষণ ও সৌজন্য</button>
+        <button type="button" class="lex-pill" data-lexcat="emotion">অনুভূতি ও স্বভাব</button>
+        <button type="button" class="lex-pill" data-lexcat="food">খাবার ও রান্না</button>
+        <button type="button" class="lex-pill" data-lexcat="daily">দৈনন্দিন কথা</button>
+        <button type="button" class="lex-pill" data-lexcat="proverb">প্রবাদ ও প্রবচন</button>
+      </div>
+      <div class="lexicon-grid" id="lexiconGrid"></div>
+    </div>
+
   </div>
 </section>
 
@@ -867,6 +971,26 @@
       <span class="chip">রোদেলা বিকেল (কাজীর দেউড়ি · ৳৳)</span>
       <span class="chip">হালিম ও কাবাব জোন (কাজীর দেউড়ি)</span>
     </div>
+
+    <!-- খাঁটি চাটগাঁইয়া স্পট ট্র্যাকার -->
+    <div class="food-tracker-box reveal" id="foodTrackerBox">
+      <div class="food-tracker-head">
+        <div>
+          <span class="section-stamp" style="font-size:.72rem;">খাঁটি চাটগাঁইয়া স্বাদ · VERIFIED SPOTS</span>
+          <h3 style="margin:4px 0 6px; font-size:1.35rem; color:var(--text-primary);">সেরা ও ঐতিহ্যবাহী খাবারের স্পট ট্র্যাকার</h3>
+          <p style="margin:0; font-size:.85rem; color:var(--text-muted);">মেজবান, কালাভুনা, বেলা বিস্কুট ও বিখ্যাত স্পটের ঠিকানা ও আনুমানিক খরচ</p>
+        </div>
+      </div>
+      <div class="food-filter-pills" id="foodFilterPills">
+        <button type="button" class="food-pill active" data-foodcat="all">সব সেরা স্পট (১০)</button>
+        <button type="button" class="food-pill" data-foodcat="mezban">ঐতিহ্যবাহী মেজবান</button>
+        <button type="button" class="food-pill" data-foodcat="kalabhuna">কালাভুনা স্পেশাল</button>
+        <button type="button" class="food-pill" data-foodcat="bakery">শতবর্ষী বেকারি ও নাশতা</button>
+        <button type="button" class="food-pill" data-foodcat="street">স্ট্রিটফুড ও সি-ফুড</button>
+      </div>
+      <div class="food-spots-grid" id="foodSpotsGrid"></div>
+    </div>
+
   </div>
 </section>
 
@@ -2404,10 +2528,81 @@
 </div>
 
 <!-- Modular Scripts (Deferred for instant mobile paint, version-tagged for instant cache invalidation) -->
-<script src="js/data.js?v=2.9.5" defer></script>
-<script src="js/i18n.js?v=2.9.5" defer></script>
-<script src="js/app.js?v=2.9.5" defer></script>
-<script src="js/engage.js?v=2.9.5" defer></script>
+<script src="js/data.js?v=2.9.6" defer></script>
+<script src="js/i18n.js?v=2.9.6" defer></script>
+<script src="js/app.js?v=2.9.6" defer></script>
+<script src="js/engage.js?v=2.9.6" defer></script>
+
+
+<!-- ভাসমান কুইক এসওএস ডায়াল বাটন (Floating Quick Emergency SOS Widget) -->
+<div class="floating-sos-wrap" id="floatingSosWrap">
+  <button type="button" class="floating-sos-btn" id="floatingSosBtn" onclick="toggleSosModal()" title="জরুরি এসওএস ও হটলাইন" aria-label="জরুরি এসওএস ডায়াল">
+    <span class="sos-pulse-ring"></span>
+    <span class="sos-icon">🚨</span>
+    <span class="sos-label">জরুরি এসওএস</span>
+  </button>
+</div>
+
+<!-- কুইক এসওএস ডায়ালার মডাল -->
+<div class="sos-modal-backdrop" id="sosModalBackdrop" onclick="closeSosModal(event)">
+  <div class="sos-modal-card" role="dialog" aria-modal="true" aria-labelledby="sosModalTitle">
+    <div class="sos-modal-header">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-size:1.6rem;">🚨</span>
+        <div>
+          <h3 id="sosModalTitle" style="margin:0; font-size:1.15rem; color:#DC2626;">চট্টগ্রাম জরুরি এসওএস ডায়ালার</h3>
+          <p style="margin:2px 0 0; font-size:.8rem; color:var(--text-muted);">১-ট্যাপে সরাসরি কল করুন (২৪/৭ সার্বক্ষণিক খোলা)</p>
+        </div>
+      </div>
+      <button type="button" class="sos-close-btn" onclick="toggleSosModal()" aria-label="বন্ধ করুন">✕</button>
+    </div>
+    <div class="sos-hotline-grid">
+      <a href="tel:999" class="sos-call-card">
+        <div class="sos-card-info">
+          <span class="sos-card-badge">টোল-ফ্রি জাতীয় সেবা</span>
+          <div class="sos-card-name">জাতীয় জরুরি সেবা (৯৯৯)</div>
+          <div class="sos-card-sub">পুলিশ · অ্যাম্বুলেন্স · ফায়ার সার্ভিস</div>
+        </div>
+        <div class="sos-card-btn">📞 কল ৯৯৯</div>
+      </a>
+      <a href="tel:01712254444" class="sos-call-card">
+        <div class="sos-card-info">
+          <span class="sos-card-badge">প্রধান সরকারি হাসপাতাল</span>
+          <div class="sos-card-name">চমেক হাসপাতাল জরুরি বিভাগ</div>
+          <div class="sos-card-sub">পাঁচলাইশ · সার্বক্ষণিক ক্যাজুয়াল্টি সেবা</div>
+        </div>
+        <div class="sos-card-btn">📞 ০১৭১২-২৫৪৪৪৪</div>
+      </a>
+      <a href="tel:01730036644" class="sos-call-card">
+        <div class="sos-card-info">
+          <span class="sos-card-badge">আগ্রাবাদ সদর দফতর</span>
+          <div class="sos-card-name">ফায়ার সার্ভিস নিয়ন্ত্রণ কক্ষ</div>
+          <div class="sos-card-sub">অগ্নি নির্বাপণ ও উদ্ধার অভিযান</div>
+        </div>
+        <div class="sos-card-btn">📞 ০১৭৩০০৩৬৬৪৪</div>
+      </a>
+      <a href="tel:01713373256" class="sos-call-card">
+        <div class="sos-card-info">
+          <span class="sos-card-badge">সিএমপি কোতোয়ালী</span>
+          <div class="sos-card-name">সিএমপি পুলিশ কন্ট্রোল রুম</div>
+          <div class="sos-card-sub">আইনশৃঙ্খলা ও বন্দরনগরী নিরাপত্তা</div>
+        </div>
+        <div class="sos-card-btn">📞 ০১৭১৩৩-৭৩২৫৬</div>
+      </a>
+      <a href="tel:01711200215" class="sos-call-card">
+        <div class="sos-card-info">
+          <span class="sos-card-badge">স্বাস্থ্য অধিদপ্তর</span>
+          <div class="sos-card-name">সিভিল সার্জন কার্যালয় চট্টগ্রাম</div>
+          <div class="sos-card-sub">মহামারি ও জেলা জরুরি স্বাস্থ্য সেবা</div>
+        </div>
+        <div class="sos-card-btn">📞 ০১৭১১-২০০২১৫</div>
+      </a>
+    </div>
+    <div class="sos-modal-footer">
+      <a href="emergency.html" class="sos-full-dir-btn">সম্পূর্ণ জরুরি সেবা ডিরেক্টরি দেখুন (১০০+ নম্বর) ↗</a>
+    </div>
+  </div>
+</div>
 
 </body>
 </html>

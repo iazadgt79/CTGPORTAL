@@ -44,7 +44,7 @@
 <noscript>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Tiro+Bangla&family=IBM+Plex+Mono:wght@500;600&display=swap">
 </noscript>
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=2.9.6">
 
 <!-- Schema.org JSON-LD Emergency Directory -->
 <script type="application/ld+json">
@@ -223,6 +223,7 @@
     <div class="top-actions">
       <a href="index.html" class="back-btn">← মূল পোর্টালে ফিরুন</a>
       <button class="theme-btn" id="themeBtn">ডার্ক মোড</button>
+      <button class="theme-btn" id="langBtn" onclick="alert('বাংলা সংস্করণ সক্রিয়');">EN / বাং</button>
     </div>
   </div>
 </header>
@@ -981,5 +982,15 @@
   }
 </script>
 
+<script>
+  // Register Service Worker for offline emergency cache
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js')
+        .then(reg => console.log('[PWA] Emergency Service Worker active:', reg.scope))
+        .catch(err => console.warn('[PWA] SW register error:', err));
+    });
+  }
+</script>
 </body>
 </html>

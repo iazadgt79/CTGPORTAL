@@ -2378,3 +2378,515 @@ button, a, input, select, textarea {
     padding-top: max(8px, env(safe-area-inset-top, 0px));
   }
 }
+
+/* =========================================================================
+   NEW UPGRADE: Topbar Controls, Floating SOS, Bangabandhu Tunnel,
+   Authentic Food Tracker, and Dialect Lexicon
+   ========================================================================= */
+
+/* Topbar Language & Theme Pill Buttons */
+.topbar-tool-btn {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text-inverse);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: all 0.2s ease;
+  line-height: 1;
+}
+.topbar-tool-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.45);
+  transform: translateY(-1px);
+}
+[data-theme="dark"] .topbar-tool-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+/* Floating Quick Emergency SOS FAB */
+.floating-sos-wrap {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 220;
+}
+.floating-sos-btn {
+  position: relative;
+  background: linear-gradient(135deg, #DC2626, #991B1B);
+  color: #ffffff;
+  border: 2px solid #FCA5A5;
+  border-radius: 36px;
+  padding: 10px 18px;
+  font-family: var(--sans);
+  font-size: .9rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 8px 24px rgba(220, 38, 38, 0.45);
+  transition: all .25s ease;
+}
+.floating-sos-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 12px 28px rgba(220, 38, 38, 0.65);
+}
+.sos-pulse-ring {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border: 2px solid #EF4444;
+  border-radius: 40px;
+  animation: sosPulse 2s infinite;
+  pointer-events: none;
+}
+@keyframes sosPulse {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  50% { transform: scale(1.18); opacity: 0; }
+  100% { transform: scale(0.95); opacity: 0; }
+}
+
+/* SOS Modal */
+.sos-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(4px);
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.sos-modal-backdrop.open {
+  display: flex;
+}
+.sos-modal-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+  animation: modalPop .25s ease-out;
+  padding: 24px;
+}
+.sos-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.sos-close-btn {
+  background: rgba(0,0,0,0.06);
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+}
+[data-theme="dark"] .sos-close-btn {
+  background: rgba(255,255,255,0.1);
+}
+.sos-hotline-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sos-call-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  text-decoration: none;
+  color: inherit;
+  transition: all .2s ease;
+}
+.sos-call-card:hover {
+  transform: translateX(4px);
+  border-color: #DC2626;
+  background: rgba(220, 38, 38, 0.05);
+}
+.sos-card-badge {
+  font-size: .68rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: rgba(220, 38, 38, 0.12);
+  color: #DC2626;
+  display: inline-block;
+  margin-bottom: 3px;
+}
+.sos-card-name {
+  font-size: .95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.sos-card-sub {
+  font-size: .75rem;
+  color: var(--text-muted);
+}
+.sos-card-btn {
+  background: #DC2626;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: .8rem;
+  padding: 8px 14px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.sos-full-dir-btn {
+  display: block;
+  text-align: center;
+  margin-top: 16px;
+  padding: 10px;
+  background: rgba(15, 36, 56, 0.08);
+  border-radius: 10px;
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--cargo-rust);
+  text-decoration: none;
+}
+[data-theme="dark"] .sos-full-dir-btn {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Bangabandhu Tunnel & Transit Box */
+.tunnel-transit-box {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 28px;
+  margin-top: 36px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+}
+.tunnel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.tunnel-badge {
+  display: inline-block;
+  background: rgba(31, 92, 88, 0.12);
+  color: var(--karnaphuli-teal);
+  font-size: .72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(31, 92, 88, 0.25);
+  margin-bottom: 6px;
+}
+.tunnel-title {
+  margin: 0;
+  font-size: 1.35rem;
+  color: var(--text-primary);
+}
+.tunnel-desc {
+  margin: 4px 0 0;
+  font-size: .88rem;
+  color: var(--text-muted);
+}
+.tunnel-sos-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(220, 38, 38, 0.1);
+  color: #DC2626;
+  border: 1px solid rgba(220, 38, 38, 0.3);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: .82rem;
+  text-decoration: none;
+}
+.tunnel-toll-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.tunnel-toll-card {
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  transition: all .2s ease;
+}
+.tunnel-toll-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--karnaphuli-teal);
+}
+.toll-icon { font-size: 1.6rem; margin-bottom: 6px; }
+.toll-veh { font-size: .82rem; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
+.toll-fare { font-size: 1.25rem; font-weight: 800; color: var(--cargo-rust); font-family: var(--mono); }
+.toll-note { font-size: .7rem; color: var(--text-muted); margin-top: 4px; }
+
+.tunnel-rules-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 768px) {
+  .tunnel-rules-row { grid-template-columns: 1fr; }
+  .floating-sos-wrap { bottom: 16px; left: 16px; }
+}
+.tunnel-rule-box {
+  padding: 18px 20px;
+  border-radius: 12px;
+  font-size: .84rem;
+}
+.tunnel-rule-box.allow {
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+.tunnel-rule-box.forbid {
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+.rule-title {
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.tunnel-rule-box.allow .rule-title { color: #047857; }
+.tunnel-rule-box.forbid .rule-title { color: #B91C1C; }
+.tunnel-rule-box ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.tunnel-rule-box li {
+  margin-bottom: 6px;
+  line-height: 1.45;
+}
+
+/* Food Spots Tracker */
+.food-tracker-box {
+  margin-top: 36px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 28px;
+}
+.food-tracker-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.food-filter-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.food-pill {
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  color: var(--text-primary);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: .82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+.food-pill.active, .food-pill:hover {
+  background: var(--cargo-rust);
+  color: #ffffff;
+  border-color: var(--cargo-rust);
+}
+.food-spots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+.food-spot-card {
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all .2s ease;
+}
+.food-spot-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--cargo-rust);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+}
+.spot-type-tag {
+  display: inline-block;
+  font-size: .68rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: rgba(184, 80, 66, 0.12);
+  color: var(--cargo-rust);
+  margin-bottom: 6px;
+}
+.spot-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--text-primary);
+}
+.spot-loc {
+  font-size: .8rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.spot-specialty {
+  font-size: .82rem;
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+.spot-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.spot-price {
+  font-family: var(--mono);
+  font-size: .8rem;
+  font-weight: 700;
+  color: var(--signal-amber);
+}
+.spot-map-btn {
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--karnaphuli-teal);
+  text-decoration: none;
+}
+
+/* Dialect Lexicon */
+.ctg-lexicon-box {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 28px;
+  margin-top: 36px;
+}
+.lexicon-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg-alt);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 16px;
+  margin: 18px 0;
+  transition: border-color .2s;
+}
+.lexicon-search-bar:focus-within {
+  border-color: var(--karnaphuli-teal);
+}
+.lexicon-search-bar input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  font-size: .95rem;
+  font-family: var(--sans);
+  color: var(--text-primary);
+  outline: none;
+}
+.lexicon-count {
+  font-size: .75rem;
+  font-weight: 700;
+  font-family: var(--mono);
+  color: var(--karnaphuli-teal);
+  background: rgba(31, 92, 88, 0.12);
+  padding: 3px 8px;
+  border-radius: 10px;
+}
+.lexicon-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.lex-pill {
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  color: var(--text-primary);
+  padding: 5px 12px;
+  border-radius: 16px;
+  font-size: .8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+.lex-pill.active, .lex-pill:hover {
+  background: var(--karnaphuli-teal);
+  color: #ffffff;
+  border-color: var(--karnaphuli-teal);
+}
+.lexicon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+  max-height: 520px;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+.lexicon-card {
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  transition: all .2s ease;
+}
+.lexicon-card:hover {
+  border-color: var(--karnaphuli-teal);
+  transform: translateY(-2px);
+}
+.lex-word {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--cargo-rust);
+  margin-bottom: 2px;
+}
+.lex-meaning {
+  font-size: .88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+.lex-ex {
+  font-size: .78rem;
+  color: var(--text-muted);
+  font-style: italic;
+  line-height: 1.35;
+}
