@@ -1894,11 +1894,11 @@ footer{background:var(--ink-navy-deep); color:var(--hill-sand); padding:60px 0 2
   background: #174744;
 }
 
-/* Passport Extras: Badges, Next Destinations, Seasonal Challenge */
+/* Passport Extras: Next Destinations, Seasonal Challenge */
 .passport-extras {
   margin-top: 32px;
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: 1fr 1fr;
   gap: 20px;
 }
 @media (max-width: 900px) {

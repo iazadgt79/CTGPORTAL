@@ -1,7 +1,7 @@
 /**
  * CTG PORTAL — Engagement Features (js/engage.js)
  * - Passport challenge links (state encoded in URL, no server needed) + friend comparison
- * - Achievement badges, next-destination suggestions, seasonal challenge
+ * - Next-destination suggestions, seasonal challenge
  * - Instagram/Facebook story-size poster (1080x1920)
  * - "আপনি কতটা চাটগাঁইয়া?" dialect quiz
  * - Annual event countdown
@@ -146,30 +146,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ===================================================================
-  // 3. BADGES / NEXT DESTINATIONS / SEASONAL CHALLENGE
+  // 3. NEXT DESTINATIONS / SEASONAL CHALLENGE
   // ===================================================================
-  const BADGES = [
-    { id: 'hills', title: 'পাহাড়ি যোদ্ধা', desc: 'সব পাহাড় ও টিলা', items: ['n_chandranath', 'n_batali', 'n_dchill', 'n_crb_hill', 'n_tigerpass'] },
-    { id: 'falls', title: 'ঝর্ণা শিকারি', desc: 'সব ঝর্ণা ট্রেইল', items: ['n_khoiyachora', 'n_napittachora', 'n_sahasradhara', 'n_suptadhara', 'n_jhorjhori'] },
-    { id: 'beach', title: 'সৈকত প্রেমী', desc: 'সব সমুদ্র সৈকত', items: ['n_patenga', 'n_parki', 'n_guliakhali', 'n_banshkhali_beach'] },
-    { id: 'lake', title: 'লেকের মাঝি', desc: 'সব লেক', items: ['n_foyslake', 'n_mohamaya', 'n_bhatiari'] },
-    { id: 'forest', title: 'বনের বন্ধু', desc: 'ইকোপার্ক ও অভয়ারণ্য', items: ['n_sitakunda_eco', 'n_banshkhali_eco', 'n_hazarikhil', 'n_butterfly'] },
-    { id: 'river', title: 'কর্ণফুলীর সন্তান', desc: 'নদী, সাম্পান, ব্রিজ ও টানেল', items: ['h_sampan', 'h_kalurghat', 'h_tunnel', 'n_karnaphuli_naval'] },
-    { id: 'mela', title: 'মেলার মানুষ', desc: 'বলি খেলা ও বিজয় মেলা', items: ['h_bolikhela', 'h_bijoymela'] },
-    { id: 'food', title: 'মেজবান মাস্টার', desc: 'সব চাটগাঁইয়া স্বাদ', items: ['f_mezban', 'f_kalabhuna', 'f_crab', 'f_shutki'] },
-    { id: 'north', title: 'উত্তর চট্টগ্রাম বিজয়ী', desc: 'উত্তরের ৬ উপজেলা', items: ['z_mirsarai', 'z_sitakunda', 'z_fatikchhari', 'z_hathazari', 'z_raozan', 'z_rangunia'] },
-    { id: 'south', title: 'দক্ষিণ চট্টগ্রাম বিজয়ী', desc: 'দক্ষিণের ৮ উপজেলা', items: ['z_boalkhali', 'z_karnaphuli', 'z_anwara', 'z_patiya', 'z_chandanaish', 'z_satkania', 'z_banshkhali', 'z_lohagara'] },
-    { id: 'island', title: 'দ্বীপের অভিযাত্রী', desc: 'সন্দ্বীপ ভ্রমণ', items: ['z_sandwip'] },
-    { id: 'campus', title: 'শাটলের যাত্রী', desc: 'চবি শাটল ও সিআরবি আড্ডা', items: ['h_shuttle', 'h_crb'] }
-  ];
-
-  function badgeProgress(set) {
-    return BADGES.map(b => {
-      const done = b.items.filter(id => set.has(id)).length;
-      return { ...b, done, total: b.items.length, earned: done === b.items.length };
-    });
-  }
-
   function getSeasonalChallenge(date = new Date()) {
     const m = date.getMonth() + 1;
     if (m >= 6 && m <= 9) {
@@ -185,19 +163,15 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function suggestNextDestinations(set, count = 3) {
-    const progress = badgeProgress(set).filter(b => !b.earned && b.done > 0)
-      .sort((a, b) => (b.done / b.total) - (a.done / a.total));
     const picks = [];
     const add = (id, reason) => {
       if (picks.length >= count || set.has(id) || picks.some(p => p.id === id)) return;
       const it = api.allItems.find(i => i.id === id);
       if (it) picks.push({ ...it, reason });
     };
-    // 1st: items that complete a nearly-finished badge
-    progress.forEach(b => b.items.forEach(id => add(id, `"${b.title}" ব্যাজ পেতে বাকি`)));
-    // 2nd: popular unvisited spots
-    api.allItems.filter(i => i.popular).forEach(i => add(i.id, 'সবার প্রিয় জায়গা'));
-    // 3rd: anything left
+    // 1st: popular unvisited spots
+    api.allItems.filter(i => i.popular).forEach(i => add(i.id, 'জনপ্রিয় দর্শনীয় স্থান'));
+    // 2nd: remaining unvisited spots
     api.allItems.forEach(i => add(i.id, 'নতুন অভিজ্ঞতা'));
     return picks;
   }
@@ -206,8 +180,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const box = document.getElementById('passportExtras');
     if (!box) return;
     const set = api.getChecked();
-    const badges = badgeProgress(set);
-    const earned = badges.filter(b => b.earned).length;
     const season = getSeasonalChallenge();
     const seasonDone = season.items.filter(id => set.has(id)).length;
     const seasonPct = Math.round((seasonDone / season.items.length) * 100);
@@ -216,45 +188,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
     box.innerHTML = `
       <div class="px-panel">
-        <div class="px-title">ব্যাজ ও অর্জন <span>${B(earned)}/${B(BADGES.length)}</span></div>
-        <div class="px-badge-grid">
-          ${badges.map(b => `
-            <div class="px-badge ${b.earned ? 'earned' : ''}" title="${esc(b.desc)}">
-              <div class="px-badge-medal">${b.earned ? '✓' : B(b.done) + '/' + B(b.total)}</div>
-              <div class="px-badge-name">${esc(b.title)}</div>
-              <div class="px-badge-desc">${esc(b.desc)}</div>
-            </div>`).join('')}
+        <div class="px-title">${esc(season.title)} <span>${B(seasonDone)}/${B(season.items.length)}</span></div>
+        <p class="px-desc">${esc(season.desc)}</p>
+        <div class="px-progress"><i style="width:${seasonPct}%"></i></div>
+        <div class="px-chip-row">
+          ${season.items.map(id => {
+            const it = itemById(id);
+            if (!it) return '';
+            return `<button type="button" class="px-chip ${set.has(id) ? 'done' : ''}" onclick="togglePassportItem('${id}')">${set.has(id) ? '✓ ' : ''}${esc(it.short)}</button>`;
+          }).join('')}
         </div>
       </div>
 
-      <div class="px-side">
-        <div class="px-panel">
-          <div class="px-title">${esc(season.title)} <span>${B(seasonDone)}/${B(season.items.length)}</span></div>
-          <p class="px-desc">${esc(season.desc)}</p>
-          <div class="px-progress"><i style="width:${seasonPct}%"></i></div>
-          <div class="px-chip-row">
-            ${season.items.map(id => {
-              const it = itemById(id);
-              if (!it) return '';
-              return `<button type="button" class="px-chip ${set.has(id) ? 'done' : ''}" onclick="togglePassportItem('${id}')">${set.has(id) ? '✓ ' : ''}${esc(it.short)}</button>`;
-            }).join('')}
-          </div>
-        </div>
-
-        <div class="px-panel">
-          <div class="px-title">আপনার পরবর্তী গন্তব্য</div>
-          ${next.length ? next.map(it => `
-            <div class="px-next">
-              <div>
-                <div class="px-next-name">${esc(it.label)}</div>
-                <div class="px-next-reason">${esc(it.reason)}</div>
-              </div>
-              <div class="px-next-actions">
-                <button type="button" class="px-mini-btn" onclick="askCtgBot('${esc(it.short)} কীভাবে যাব')">কীভাবে যাব</button>
-                <button type="button" class="px-mini-btn done" onclick="togglePassportItem('${it.id}')">ঘুরেছি</button>
-              </div>
-            </div>`).join('') : '<p class="px-desc">অভিনন্দন! আপনি চট্টগ্রামের সব জায়গা ঘুরে ফেলেছেন।</p>'}
-        </div>
+      <div class="px-panel">
+        <div class="px-title">আপনার পরবর্তী গন্তব্য</div>
+        ${next.length ? next.map(it => `
+          <div class="px-next">
+            <div>
+              <div class="px-next-name">${esc(it.label)}</div>
+              <div class="px-next-reason">${esc(it.reason)}</div>
+            </div>
+            <div class="px-next-actions">
+              <button type="button" class="px-mini-btn" onclick="askCtgBot('${esc(it.short)} কীভাবে যাব')">কীভাবে যাব</button>
+              <button type="button" class="px-mini-btn done" onclick="togglePassportItem('${it.id}')">ঘুরেছি</button>
+            </div>
+          </div>`).join('') : '<p class="px-desc">অভিনন্দন! আপনি চট্টগ্রামের সব জায়গা ঘুরে ফেলেছেন।</p>'}
       </div>`;
   }
 
@@ -386,14 +344,15 @@ document.addEventListener('DOMContentLoaded', () => {
         ctx.fillText('শহরের প্রথম ওয়ার্ডে পা রাখতে ম্যাপে টিক দিন!', W / 2, badgeY + 10);
       }
     } else {
-      const earned = badgeProgress(set).filter(b => b.earned).slice(0, 6);
-      if (earned.length) {
+      const visitedSpots = api.allItems.filter(i => set.has(i.id)).slice(0, 6);
+      if (visitedSpots.length) {
         ctx.fillStyle = '#0F2438'; ctx.font = '700 26px "Hind Siliguri", sans-serif';
-        ctx.fillText('অর্জিত ব্যাজ', W / 2, badgeY - 24);
+        ctx.fillText('ঘোরা জনপ্রিয় স্থান ও উপজেলা', W / 2, badgeY - 24);
         ctx.font = '600 22px "Hind Siliguri", sans-serif';
-        const widths = earned.map(b => ctx.measureText(b.title).width + 36);
+        const titles = visitedSpots.map(s => s.short);
+        const widths = titles.map(t => ctx.measureText(t).width + 36);
         const rows = [[]]; let rowW = 0;
-        earned.forEach((b, i) => {
+        titles.forEach((t, i) => {
           if (rowW + widths[i] > 900 && rows[rows.length - 1].length) { rows.push([]); rowW = 0; }
           rows[rows.length - 1].push(i); rowW += widths[i] + 12;
         });
@@ -404,13 +363,13 @@ document.addEventListener('DOMContentLoaded', () => {
             const y = badgeY + ri * 54;
             ctx.fillStyle = '#ECFDF5'; ctx.fillRect(x, y, widths[i], 42);
             ctx.strokeStyle = '#10B981'; ctx.lineWidth = 1.5; ctx.strokeRect(x, y, widths[i], 42);
-            ctx.fillStyle = '#065F46'; ctx.fillText(earned[i].title, x + widths[i] / 2, y + 29);
+            ctx.fillStyle = '#065F46'; ctx.fillText(titles[i], x + widths[i] / 2, y + 29);
             x += widths[i] + 12;
           });
         });
       } else {
         ctx.fillStyle = '#64748B'; ctx.font = '500 26px "Hind Siliguri", sans-serif';
-        ctx.fillText('প্রথম ব্যাজ জিততে আরও ঘুরে বেড়ান!', W / 2, badgeY + 10);
+        ctx.fillText('পাসপোর্টে পছন্দের জায়গায় টিক দিয়ে যাত্রা শুরু করুন!', W / 2, badgeY + 10);
       }
     }
 
