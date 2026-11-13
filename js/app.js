@@ -1471,6 +1471,10 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const ctgChatHistory = [];
+  let pendingRouteDest = null;
+  const OUT_OF_CITY_OR_FIXED_HUB = new Set([
+    'sitakunda', 'mirsarai', 'cu', 'cuet', 'banshkhali', 'patiya', 'boalkhali', 'parki', 'dc_park', 'foyslake'
+  ]);
   function pushChatHistory(role, text) {
     const clean = String(text || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 550);
     if (!clean) return;
@@ -1718,6 +1722,18 @@ document.addEventListener('DOMContentLoaded', () => {
       const dHits = extractPlaceMatches(dirMatch[2], kb);
       if (oHits.length >= 1 && dHits.length >= 1) return true;
     }
+
+    // Complete pending destination follow-up ("আগ্রাবাদ থেকে", "হালিশহর") or ask origin for city go-queries ("আমি লালখান বাজার যাব")
+    const singleHits = extractPlaceMatches(qClean, kb);
+    if (pendingRouteDest && singleHits.length === 1 && singleHits[0].key !== pendingRouteDest.key) {
+      return true;
+    }
+    const hasGoWithoutOrigin = singleHits.length === 1 && !dirMatch &&
+      /(যাবো|যাব|যাই|যেতে চাই|যাওয়ার উপায়|কেমনে|কিভাবে|কীভাবে)/.test(qClean) &&
+      !/(হনডে|হন্ডে|কোথায়|কোথায়|where|ইতিহাস|টোল)/.test(qClean) &&
+      !OUT_OF_CITY_OR_FIXED_HUB.has(singleHits[0].key);
+    if (hasGoWithoutOrigin) return true;
+
     return false;
   }
 
@@ -2266,19 +2282,65 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
 
-      if ((isRouteIntent && matchedNodes.length >= 1) || matchedNodes.length >= 2) {
+      const isOriginFollowUpReply = Boolean(
+        pendingRouteDest &&
+        !hasExplicitSeparator &&
+        matchedNodes.length === 1 &&
+        matchedNodes[0].key !== pendingRouteDest.key &&
+        (/(থেকে|হতে|আছি|রওনা|এখান)\s*$/.test(qClean) || !/(যাব|যাবো|যেতে|যাই|কেমনে|কিভাবে|কীভাবে)/.test(qClean))
+      );
+
+      if (isOriginFollowUpReply || (isRouteIntent && matchedNodes.length >= 1) || matchedNodes.length >= 2) {
         let fromKey = 'station';
         let toKey = 'patenga';
         let fromCustomWord = '';
         let toCustomWord = '';
-        if (matchedNodes.length >= 2) {
+        if (isOriginFollowUpReply) {
+          fromKey = matchedNodes[0].key;
+          fromCustomWord = matchedNodes[0].word;
+          toKey = pendingRouteDest.key;
+          toCustomWord = pendingRouteDest.word;
+          pendingRouteDest = null;
+        } else if (matchedNodes.length >= 2) {
           fromKey = matchedNodes[0].key;
           toKey = matchedNodes[1].key;
           fromCustomWord = matchedNodes[0].word;
           toCustomWord = matchedNodes[1].word;
+          pendingRouteDest = null;
         } else {
           toKey = matchedNodes[0].key;
           toCustomWord = matchedNodes[0].word;
+          const needsOriginClarification = !hasExplicitSeparator &&
+            !OUT_OF_CITY_OR_FIXED_HUB.has(toKey) &&
+            !/(হনডে|হন্ডে|কোথায়|কোথায়|where)/.test(qClean);
+
+          if (needsOriginClarification) {
+            pendingRouteDest = { key: toKey, word: toCustomWord };
+            const destShort = (nodeMeta[toKey]?.name || toCustomWord).split('/')[0].trim();
+            const originCandidates = [
+              { key: 'station', label: 'বটতলী স্টেশন' },
+              { key: 'agrabad', label: 'আগ্রাবাদ' },
+              { key: 'newmarket', label: 'নিউ মার্কেট' },
+              { key: 'muradpur', label: 'বহদ্দারহাট / মুরাদপুর' },
+              { key: 'gec', label: 'জিইসি' },
+              { key: 'patenga', label: 'পতেঙ্গা' }
+            ].filter(c => c.key !== toKey).slice(0, 4);
+            const chips = originCandidates.map(c => `${c.label} থেকে ${destShort}`);
+
+            return {
+              html: wrapChatgaiyaTone(`
+                <div><b>আপনি চট্টগ্রামের কোন এলাকা বা মোড় থেকে ${escapeHTML(destShort)} যাবেন?</b></div>
+                <div style="margin-top:6px; font-size:.85rem; line-height:1.55;">
+                  রওনার জায়গার নাম লিখুন (যেমন: <i>"আগ্রাবাদ থেকে"</i> বা <i>"হালিশহর"</i>), অথবা নিচের যেকোনো একটি মোড় সিলেক্ট করুন — সাথে সাথে সঠিক বাস/রিকশা/সিএনজি রুট ও ভাড়া বলে দিচ্ছি:
+                </div>
+                ${renderFollowUps(chips)}
+                <div class="chat-msg-actions">
+                  <button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('route', 'station->${toKey}')">রুট ক্যালকুলেটরে দেখুন ↗</button>
+                </div>
+              `)
+            };
+          }
+          pendingRouteDest = null;
           fromKey = (toKey === 'station') ? 'gec' : 'station';
         }
 
