@@ -760,11 +760,52 @@ document.addEventListener('DOMContentLoaded', () => {
     crb:          { name: "সিআরবি শিরীষতলা ও বাটালি হিল", lat: 22.3481, lng: 91.8214, hub: "newmarket" },
     cuet:         { name: "চুয়েট (CUET) ও কাপ্তাই রুট", lat: 22.4633, lng: 91.9714, hub: "muradpur" },
     banshkhali:   { name: "বাঁশখালী ইকোপার্ক / সমুদ্র সৈকত", lat: 22.0250, lng: 91.9350, hub: "notun_bridge" },
-    dc_park:      { name: "ডিসি পার্ক ফৌজদারহাট ও ভাটিয়ারী লেক", lat: 22.3855, lng: 91.7588, hub: "ak_khan" }
+    dc_park:      { name: "ডিসি পার্ক ফৌজদারহাট ও ভাটিয়ারী লেক", lat: 22.3855, lng: 91.7588, hub: "ak_khan" },
+    patharghata:  { name: "পাথরঘাটা / ফিশারীঘাট / ফিরিঙ্গিবাজার", lat: 22.3283, lng: 91.8398, hub: "newmarket" },
+    halishahar:   { name: "হালিশহর / বড়পোল / নয়ানোবাজার", lat: 22.3372, lng: 91.7875, hub: "agrabad" },
+    jamalkhan:    { name: "জামালখান / চেরাগী পাহাড় / কাজীর দেউড়ি", lat: 22.3455, lng: 91.8350, hub: "chawkbazar" },
+    patiya:       { name: "পটিয়া সদর (দক্ষিণ চট্টগ্রাম)", lat: 22.2950, lng: 91.9790, hub: "notun_bridge" },
+    boalkhali:    { name: "বোয়ালখালী (কালুরঘাট সেতু পেরিয়ে)", lat: 22.3765, lng: 91.9225, hub: "muradpur" }
   };
 
   // Curated Direct & Authentic Chattogram Commute Routes
   const curatedRoutes = {
+    "patenga->patharghata": {
+      distKm: 15.8,
+      timeNormal: "৪০–৫৫ মিনিট (এক্সপ্রেসওয়েতে ২৫ মিনিট)",
+      busFare: "৩০ – ৪০ টাকা (বাস) + রিকশা ২০ ৳",
+      busSteps: "পতেঙ্গা সৈকত মোড় থেকে সরাসরি <b>৬ নং সিটি বাস</b> (পতেঙ্গা–ইপিজেড–আগ্রাবাদ–নিউ মার্কেট–লালদিঘি) ধরুন এবং <b>লালদিঘি / কোতোয়ালী মোড়ে</b> নামুন। সেখান থেকে রিকশায় (২০–৩০ টাকা) বা ৫–৭ মিনিট হেঁটেই পাথরঘাটা / অভয়মিত্র ঘাটে পৌঁছাবেন। (অথবা <b>১০ নং বাসে</b> টাইগারপাস/নিউ মার্কেট এসে রিকশা নিন।)",
+      busTip: "বিকেলে পতেঙ্গা মোড়ে ভিড় হলে সিমেন্ট ক্রসিং বা ইপিজেড থেকে ৬ নং বাসে সহজেই সিট পাবেন।",
+      cngFare: "২৫০ – ৩২০ টাকা (রিজার্ভ)",
+      cngSteps: "পতেঙ্গা থেকে বন্দর রোড–আগ্রাবাদ–মাঝিরঘাট বা সদরঘাট হয়ে সরাসরি পাথরঘাটা / ফিরিঙ্গিবাজারে আসা যায়।",
+      cngTip: "এক্সপ্রেসওয়ে র‍্যাম্প ব্যবহার করলে মাত্র ২০ মিনিটে লালখান বাজার / নিউ মার্কেট দিকে আসা যায় (টোল প্রযোজ্য)।",
+      smartTitle: "সরাসরি ৬ নং সিটি বাস রুট",
+      smartSteps: "কোনো বাস পরিবর্তন ছাড়াই পতেঙ্গা থেকে ৬ নং বাসে কোতোয়ালী/লালদিঘি এসে মাত্র ৫ মিনিটে পাথরঘাটা যাওয়া সবচেয়ে সাশ্রয়ী ও সহজ পথ।"
+    },
+    "patharghata->patenga": {
+      distKm: 15.8,
+      timeNormal: "৪০–৫৫ মিনিট",
+      busFare: "৩০ – ৪০ টাকা (বাস) + রিকশা ২০ ৳",
+      busSteps: "পাথরঘাটা থেকে রিকশায় (২০–৩০ টাকা) বা ৫–৭ মিনিট হেঁটে <b>লালদিঘি / কোতোয়ালী / নিউ মার্কেট মোড়ে</b> আসুন। সেখান থেকে সরাসরি <b>৬ নং সিটি বাসে</b> (নিউ মার্কেট–আগ্রাবাদ–ইপিজেড–পতেঙ্গা) উঠে এক বাসেই পতেঙ্গা সমুদ্র সৈকতে নামতে পারবেন।",
+      busTip: "সকাল বা দুপুরের দিকে নিউ মার্কেট/কোতোয়ালী থেকেই ৬ নং বাসে সহজে সিট পাবেন।",
+      cngFare: "২৫০ – ৩২০ টাকা (রিজার্ভ)",
+      cngSteps: "পাথরঘাটা বা ফিরিঙ্গিবাজার থেকে মাঝিরঘাট–আগ্রাবাদ–বন্দর রোড হয়ে সরাসরি পতেঙ্গা যাওয়া যায়।",
+      cngTip: "এক্সপ্রেসওয়ে র‍্যাম্প ধরতে চাইলে টাইগারপাস বা লালখান বাজার দিয়ে উঠতে পারেন।",
+      smartTitle: "সরাসরি ৬ নং সিটি বাস রুট",
+      smartSteps: "লালদিঘি বা নিউ মার্কেট থেকে সরাসরি ৬ নং বাসেই পতেঙ্গা পৌঁছানো সবচেয়ে সাশ্রয়ী ও ঝামেলামুক্ত।"
+    },
+    "patenga->newmarket": {
+      distKm: 15.0,
+      timeNormal: "৪০–৫০ মিনিট",
+      busFare: "৩০ – ৪০ টাকা",
+      busSteps: "পতেঙ্গা মোড় থেকে সরাসরি <b>৬ নং সিটি বাস</b> (পতেঙ্গা–ইপিজেড–আগ্রাবাদ–নিউ মার্কেট–লালদিঘি) ধরুন। এক বাসেই নিউ মার্কেট বা লালদিঘি মোড়ে নামতে পারবেন।",
+      busTip: "বিকল্প হিসেবে ১০ নং বাসে আগ্রাবাদ বা টাইগারপাস নেমে রিকশা/টেম্পু নেওয়া যায়।",
+      cngFare: "২৪০ – ৩০০ টাকা (রিজার্ভ)",
+      cngSteps: "বন্দর রোড–বারেক বিল্ডিং–আগ্রাবাদ–দেওয়ানহাট হয়ে নিউ মার্কেট/কোতোয়ালী।",
+      cngTip: "অতিরিক্ত যানজটে এলিভেটেড এক্সপ্রেসওয়ে ব্যবহার করতে পারেন।",
+      smartTitle: "সরাসরি ৬ নং সিটি বাস",
+      smartSteps: "নিউ মার্কেট–কোতোয়ালী রুটে ৬ নং সিটি বাস সবচেয়ে নিয়মিত ও সরাসরি চলে।"
+    },
     "station->patenga": {
       distKm: 15.5,
       timeNormal: "৪০–৫৫ মিনিট (এক্সপ্রেসওয়েতে ২৫ মিনিট)",
@@ -914,20 +955,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Smart algorithmic route synthesis for any pair of Chattogram nodes
-    const rawDist = Math.max(2.2, haversineKm(fromNode.lat, fromNode.lng, toNode.lat, toNode.lng));
+    const rawDist = Math.max(0.8, haversineKm(fromNode.lat, fromNode.lng, toNode.lat, toNode.lng));
     const distKm = Math.round(rawDist * 10) / 10;
-    const minTime = Math.max(12, Math.round(distKm * 2.4));
-    const maxTime = Math.round(minTime * 1.35);
+    const minTime = Math.max(6, Math.round(distKm * 2.4));
+    const maxTime = Math.round(minTime * 1.4);
 
-    const minBus = Math.max(10, Math.round((distKm * 2.45) / 5) * 5);
-    const maxBus = minBus + 15;
-    const minCng = Math.max(80, Math.round((50 + distKm * 15) / 10) * 10);
+    const minBus = distKm < 2.0 ? 20 : Math.max(10, Math.round((distKm * 2.45) / 5) * 5);
+    const maxBus = distKm < 2.0 ? 40 : (minBus + 15);
+    const minCng = Math.max(70, Math.round((50 + distKm * 15) / 10) * 10);
     const maxCng = Math.round((minCng * 1.25) / 10) * 10;
 
     // Determine best transit instruction based on destination zone
     let busGuide = "";
     let smartGuide = "";
-    if (toKey === "mirsarai" || toKey === "sitakunda" || toKey === "dc_park") {
+    if (distKm < 2.0) {
+      busGuide = `<b>${fromNode.name}</b> ও <b>${toNode.name}</b> খুবই কাছাকাছি অবস্থিত (~${distKm} কিমি)। সহজেই <b>রিকশায় (২০–৪০ টাকা)</b> অথবা ১০–১৫ মিনিট হেঁটেই পৌঁছাতে পারবেন।`;
+      smartGuide = "স্বল্প দূরত্বে শহরের অভ্যন্তরীণ সড়কে রিকশা বা পায়ে হাঁটা সবচেয়ে দ্রুত ও সাশ্রয়ী।";
+    } else if (toKey === "mirsarai" || toKey === "sitakunda" || toKey === "dc_park") {
       busGuide = `প্রথমে <b>${fromNode.name}</b> থেকে সিটি বাস বা টেম্পুতে <b>অলংকার / এ কে খান মোড়</b> আসুন। সেখান থেকে ঢাকা-চট্টগ্রাম মহাসড়কের লোকাল বাস বা চয়েস/উত্তরা বাসে সরাসরি <b>${toNode.name}</b> নামুন।`;
       smartGuide = "ঢাকা-চট্টগ্রাম মহাসড়কে যাওয়ার জন্য অলংকার বা এ কে খান মোড়ই প্রধান বাস হাব। পোর্ট কানেক্টিং রোড বা জাকির হোসেন রোড হয়ে এ কে খান গেলে জ্যাম কম পাবেন।";
     } else if (toKey === "cu") {
@@ -936,6 +980,12 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (toKey === "cuet") {
       busGuide = `প্রথমে <b>${fromNode.name}</b> থেকে বহদ্দারহাট বা কাপ্তাই রাস্তার মাথায় আসুন। সেখান থেকে কাপ্তাইগামী বিরতিহীন বাস বা লোকাল সিএনজিতে সরাসরি <b>চুয়েট (CUET) গেট</b>।`;
       smartGuide = "কাপ্তাই রাস্তার মাথা থেকে চুয়েট পর্যন্ত রাস্তা প্রশস্ত; তবে বিকেলে মদুনাঘাট ব্রিজ এলাকায় হালকা ভিড় থাকতে পারে।";
+    } else if (toKey === "patiya") {
+      busGuide = `<b>${fromNode.name}</b> থেকে প্রথমে <b>নতুন ব্রিজ (শাহ আমানত সেতু)</b> অথবা বহদ্দারহাট বাস টার্মিনালে আসুন। সেখান থেকে পটিয়া–দোহাজারী বা কক্সবাজারগামী মিনিবাসে ৩০–৪০ মিনিটে সরাসরি পটিয়া সদর।`;
+      smartGuide = "নতুন ব্রিজ থেকে পটিয়ার উদ্দেশ্যে মিনিবাস ও শেয়ারিং গাড়ি সারাদিন নিয়মিত ছাড়ে।";
+    } else if (toKey === "boalkhali") {
+      busGuide = `<b>${fromNode.name}</b> থেকে বহদ্দারহাট হয়ে <b>কাপ্তাই রাস্তার মাথা / কালুরঘাট সেতু</b> আসুন। কালুরঘাট সেতু পার হয়ে সিএনজি বা লোকাল গাড়িতে সরাসরি বোয়ালখালী সদর।`;
+      smartGuide = "সকাল বা বিকেলে কালুরঘাট সেতুর মুখে গাড়ির সারি থাকতে পারে; বিকল্প হিসেবে নতুন ব্রিজ–পটিয়া ক্রসিং হয়েও যাওয়া যায়।";
     } else if (toKey === "banshkhali" || toKey === "parki") {
       busGuide = `<b>${fromNode.name}</b> থেকে বাস বা টেম্পুতে <b>নতুন ব্রিজ (শাহ আমানত সেতু)</b> অথবা পতেঙ্গা টানেল মুখে যান। নতুন ব্রিজ থেকে আনোয়ারা/বাঁশখালী রুটের বাস ও সিএনজি সারাদিন পাওয়া যায়।`;
       smartGuide = "প্রাইভেট কার বা মাইক্রোবাস থাকলে পতেঙ্গা হয়ে কর্ণফুলী টানেল রুট ব্যবহার করলে আনোয়ারা ও পারকি বিচে সবচেয়ে দ্রুত পৌঁছানো যায়।";
@@ -1304,12 +1354,19 @@ document.addEventListener('DOMContentLoaded', () => {
       const parts = target.split('->');
       const fromSelect = document.getElementById('routeFromSelect');
       const toSelect = document.getElementById('routeToSelect');
+      const pickSelectVal = (sel, k) => {
+        if (!sel) return;
+        const hasOpt = Array.from(sel.options).some(o => o.value === k);
+        if (hasOpt) { sel.value = k; return; }
+        const hub = nodeMeta[k]?.hub;
+        if (hub && Array.from(sel.options).some(o => o.value === hub)) sel.value = hub;
+      };
       if (fromSelect && toSelect) {
         if (parts.length === 2) {
-          fromSelect.value = parts[0];
-          toSelect.value = parts[1];
+          pickSelectVal(fromSelect, parts[0]);
+          pickSelectVal(toSelect, parts[1]);
         } else {
-          toSelect.value = target;
+          pickSelectVal(toSelect, target);
         }
         calculateCommuteRoute();
       }
@@ -1421,28 +1478,33 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Helper to detect destination & origin keys from natural language
   const nodeAliases = [
-    { key: 'patenga', words: ['পতেঙ্গা', 'patenga', 'সী বিচ', 'সি বিচ', 'sea beach', 'নেভাল', 'naval', 'ইপিজেড', 'epz', 'সিমেন্ট ক্রসিং', 'কাঠগড়', 'কাঠগড়', 'বন্দর'] },
-    { key: 'parki', words: ['পারকি', 'parki', 'আনোয়ারা', 'আনোয়ারা', 'anwara', 'টানেল', 'tunnel'] },
-    { key: 'foyslake', words: ['ফয়স লেক', "ফয়'স লেক", 'ফয়স লেক', 'foys lake', 'foy', 'চিড়িয়াখানা', 'zoo', 'সি ওয়ার্ল্ড'] },
-    { key: 'sitakunda', words: ['সীতাকুণ্ড', 'sitakunda', 'চন্দ্রনাথ', 'chandranath', 'গুলিয়াখালী', 'গুলিয়াখালী', 'guliakhali', 'কুমিরা'] },
-    { key: 'mirsarai', words: ['মিরসরাই', 'মীরসরাই', 'mirsarai', 'খৈয়াছড়া', 'খৈয়াছড়া', 'khoiyachora', 'মহামায়া', 'মহামায়া', 'mohamaya'] },
-    { key: 'cu', words: ['চবি', 'চট্টগ্রাম বিশ্ববিদ্যালয়', 'চট্টগ্রাম বিশ্ববিদ্যালয়', 'cu ', 'chittagong university', 'শাটল', 'ফতেয়াবাদ', 'ফতেয়াবাদ'] },
-    { key: 'cuet', words: ['চুয়েট', 'চুয়েট', 'cuet', 'রাউজান', 'রাঙ্গুনিয়া', 'রাঙ্গুনিয়া', 'কাপ্তাই'] },
+    { key: 'patenga', words: ['পতেঙ্গা', 'patenga', 'সী বিচ', 'সি বিচ', 'sea beach', 'নেভাল', 'naval', 'ইপিজেড', 'epz', 'সিমেন্ট ক্রসিং', 'কাঠগড়', 'বন্দর'] },
+    { key: 'parki', words: ['পারকি', 'parki', 'আনোয়ারা', 'anwara', 'টানেল', 'tunnel'] },
+    { key: 'foyslake', words: ['ফয়স লেক', "ফয়'স লেক", 'foys lake', 'foy', 'চিড়িয়াখানা', 'zoo', 'সি ওয়ার্ল্ড'] },
+    { key: 'sitakunda', words: ['সীতাকুণ্ড', 'sitakunda', 'চন্দ্রনাথ', 'chandranath', 'গুলিয়াখালী', 'guliakhali', 'কুমিরা'] },
+    { key: 'mirsarai', words: ['মিরসরাই', 'মীরসরাই', 'mirsarai', 'খৈয়াছড়া', 'khoiyachora', 'মহামায়া', 'mohamaya'] },
+    { key: 'cu', words: ['চবি', 'চট্টগ্রাম বিশ্ববিদ্যালয়', 'cu ', 'chittagong university', 'শাটল', 'ফতেয়াবাদ'] },
+    { key: 'cuet', words: ['চুয়েট', 'cuet', 'রাউজান', 'রাঙ্গুনিয়া', 'কাপ্তাই'] },
     { key: 'cmch', words: ['চমেক', 'মেডিকেল', 'cmch', 'chamek'] },
-    { key: 'airport', words: ['বিমানবন্দর', 'এয়ারপোর্ট', 'এয়ারপোর্ট', 'airport', 'ফ্লাইট'] },
-    { key: 'crb', words: ['সিআরবি', 'crb', 'শিরীষতলা', 'বাটালী', 'বাটালি', 'ওয়ার সিমেট্রি', 'ওয়্যার সিমেট্রি'] },
-    { key: 'banshkhali', words: ['বাঁশখালী', 'banshkhali', 'বাহারছড়া', 'বাহারছড়া'] },
-    { key: 'dc_park', words: ['ডিসি পার্ক', 'dc park', 'ফৌজদারহাট', 'ভাটিয়ারী', 'ভাটিয়ারী', 'bhatiari'] },
-    { key: 'station', words: ['স্টেশন', 'বটতলী', 'station', 'রেলওয়ে', 'রেলওয়ে', 'রেলস্টেশন', 'কদমতলী'] },
-    { key: 'newmarket', words: ['নিউ মার্কেট', 'নিউমার্কেট', 'new market', 'কোতোয়ালী', 'কোতোয়ালী', 'আন্দরকিল্লা', 'লালদিঘি', 'পাথরঘাটা', 'ফিরিঙ্গিবাজার', 'ফিরিঙ্গি বাজার', 'রিয়াজউদ্দিন', 'রিয়াজউদ্দিন', 'টেরিবাজার', 'বক্সিরহাট', 'সদরঘাট', 'patharghata', 'kotwali'] },
-    { key: 'chawkbazar', words: ['চকবাজার', 'জামালখান', 'কাজীর দেউড়ি', 'কাজীর দেউড়ি', 'প্যারেড মাঠ', 'বাকলিয়া', 'বাকলিয়া', 'চন্দনপুরা', 'chawkbazar', 'jamalkhan', 'bakalia'] },
-    { key: 'lalkhan', words: ['লালখান বাজার', 'লালখান', 'টাইগারপাস', 'ওয়াসা', 'ওয়াসা', 'দামপাড়া', 'দামপাড়া', 'lalkhan', 'tigerpass'] },
-    { key: 'oxygen', words: ['অক্সিজেন', 'বায়েজিদ', 'বায়েজিদ', 'বালুছড়া', 'হাটহাজারী', 'oxygen', 'baizid'] },
+    { key: 'airport', words: ['বিমানবন্দর', 'এয়ারপোর্ট', 'airport', 'ফ্লাইট'] },
+    { key: 'crb', words: ['সিআরবি', 'crb', 'শিরীষতলা', 'বাটালী', 'বাটালি', 'ওয়ার সিমেট্রি'] },
+    { key: 'banshkhali', words: ['বাঁশখালী', 'banshkhali', 'বাহারছড়া'] },
+    { key: 'dc_park', words: ['ডিসি পার্ক', 'dc park', 'ফৌজদারহাট', 'ভাটিয়ারী', 'bhatiari'] },
+    { key: 'station', words: ['স্টেশন', 'বটতলী', 'রেলস্টেশন', 'স্টেশন রোড', 'station', 'রেলওয়ে', 'কদমতলী'] },
+    { key: 'patharghata', words: ['পাথরঘাটা', 'ফিশারীঘাট', 'ফিরিঙ্গিবাজার', 'ফিরিঙ্গি বাজার', 'অভয়মিত্র ঘাট', 'patharghata', 'firingi bazar'] },
+    { key: 'newmarket', words: ['নিউ মার্কেট', 'নিউমার্কেট', 'new market', 'কোতোয়ালী', 'আন্দরকিল্লা', 'লালদিঘি', 'রিয়াজউদ্দিন', 'টেরিবাজার', 'বক্সিরহাট', 'সদরঘাট', 'kotwali'] },
+    { key: 'jamalkhan', words: ['জামালখান', 'চেরাগী', 'কাজীর দেউড়ি', 'আসকার দিঘি', 'jamalkhan', 'cheragi'] },
+    { key: 'chawkbazar', words: ['চকবাজার', 'প্যারেড মাঠ', 'বাকলিয়া', 'চন্দনপুরা', 'chawkbazar', 'bakalia'] },
+    { key: 'lalkhan', words: ['লালখান বাজার', 'লালখান', 'টাইগারপাস', 'ওয়াসা', 'দামপাড়া', 'lalkhan', 'tigerpass'] },
+    { key: 'oxygen', words: ['অক্সিজেন', 'বায়েজিদ', 'বালুছড়া', 'হাটহাজারী', 'oxygen', 'baizid'] },
     { key: 'gec', words: ['জিইসি', 'gec', '২ নং গেট', 'দুই নম্বর গেট', 'নাসিরাবাদ', 'খুলশী', 'khulshi', 'পাঁচলাইশ', 'প্রবর্তক'] },
-    { key: 'ak_khan', words: ['অলংকার', 'এ কে খান', 'ak khan', 'alankar', 'পাহাড়তলী', 'পাহাড়তলী', 'সিটি গেট', 'সাগরিকা', 'কাট্টলী', 'কর্নেলহাট'] },
+    { key: 'ak_khan', words: ['অলংকার', 'অলঙ্কার', 'এ কে খান', 'ak khan', 'alankar', 'পাহাড়তলী', 'সিটি গেট', 'সাগরিকা', 'কাট্টলী', 'কর্নেলহাট'] },
     { key: 'muradpur', words: ['মুরাদপুর', 'বহদ্দারহাট', 'muradpur', 'bahaddarhat', 'চান্দগাঁও', 'কালুরঘাট', 'মোহরা', 'শুলকবহর', 'ষোলশহর', 'chandgaon', 'kalurghat'] },
-    { key: 'agrabad', words: ['আগ্রাবাদ', 'agrabad', 'বাদামতলী', 'চৌমুহনী', 'হালিশহর', 'বড়পোল', 'বড়পোল', 'halishahar', 'নয়াবাজার', 'নয়াবাজার', 'দেওয়ানহাট', 'দেওয়ানহাট'] },
-    { key: 'notun_bridge', words: ['নতুন ব্রিজ', 'শাহ আমানত সেতু', 'notun bridge', 'মইজ্জারটেক', 'পটিয়া', 'পটিয়া', 'বোয়ালখালী', 'বোয়ালখালী', 'চন্দনাইশ', 'কর্ণফুলী'] }
+    { key: 'halishahar', words: ['হালিশহর', 'বড়পোল', 'নয়াবাজার', 'হালিশহর বি ব্লক', 'হালিশহর কে ব্লক', 'halishahar'] },
+    { key: 'agrabad', words: ['আগ্রাবাদ', 'agrabad', 'বাদামতলী', 'চৌমুহনী', 'দেওয়ানহাট', 'গোসাইলডাঙ্গা'] },
+    { key: 'patiya', words: ['পটিয়া', 'patiya'] },
+    { key: 'boalkhali', words: ['বোয়ালখালী', 'boalkhali'] },
+    { key: 'notun_bridge', words: ['নতুন ব্রিজ', 'শাহ আমানত সেতু', 'notun bridge', 'মইজ্জারটেক', 'চন্দনাইশ', 'কর্ণফুলী'] }
   ];
 
   // Comprehensive Knowledge Repositories for Chatbot Intelligence
@@ -1595,9 +1657,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function generateCtgBotResponse(rawQuery) {
     const kb = window.ctgBotKB;
-    const dialectExpanded = kb ? kb.translateDialectTokens(rawQuery) : rawQuery.toLowerCase();
+    const normRaw = kb ? kb.normalizeBanglaUnicode(rawQuery) : String(rawQuery || '').normalize('NFC');
+    const dialectExpanded = kb ? kb.translateDialectTokens(normRaw) : normRaw.toLowerCase();
     const q = dialectExpanded.toLowerCase().trim();
-    const isChatgaiya = kb ? kb.isChatgaiyaInput(rawQuery) : false;
+    const qClean = normRaw.toLowerCase().trim();
+    const isChatgaiya = kb ? kb.isChatgaiyaInput(normRaw) : false;
 
     const wrapChatgaiyaTone = (html) => {
       if (!isChatgaiya) return html;
@@ -1613,20 +1677,20 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // Normalizing Chittagonian Dialect / Banglish for routes & food
-    const isDialectHowGo = /(যাইয়ুম|যাইয়ুম|যামু|যাইতে|জাইয়ুম|জাইতাম|হনডে যাই|হন্ডে যাই|কেমনে|কদ্দুর|কতেক ভাড়া|kivabe jabo|jabo kivabe|kemne jamu)/.test(q);
-    const isDialectWhereFood = /(কোঁদে পাইয়ুম|কোথায় পাইয়ুম|খাইতাম চাই|খামু কই|হাইয়ুম|খাইয়ুম|গম ভাত|kothay pabo|valuk khabar)/.test(q);
-    const isRouteIntent = /(ভাড়া|ভাড়া|কীভাবে|কিভাবে|কেমনে|যাবো|যাব|যাওয়া|রুট|বাস|সিএনজি|থেকে.*যাব|kivabe|jabo|vara|fare|route|bus|cng)/.test(q) || isDialectHowGo;
+    const isDialectHowGo = /(যাইয়ুম|যাইয়ুম|যামু|যাইতে|জাইয়ুম|জাইতাম|হনডে|হন্ডে|কেমনে|কদ্দুর|কতেক ভাড়া|kivabe jabo|jabo kivabe|kemne jamu)/.test(qClean);
+    const isDialectWhereFood = /(কোঁদে পাইয়ুম|কোথায় পাইয়ুম|খাইতাম চাই|খামু কই|হাইয়ুম|খাইয়ুম|গম ভাত|kothay pabo|valuk khabar)/.test(qClean);
+    const isRouteIntent = /(ভাড়া|ভাড়া|কীভাবে|কিভাবে|কেমনে|যাবো|যাব|যাওয়া|রুট|বাস|সিএনজি|থেকে.*যাব|হনডে|kivabe|jabo|vara|fare|route|bus|cng)/.test(qClean) || isDialectHowGo;
 
     // 1. Train Schedules, Ticket Fares & Shuttles
-    if (/(ট্রেন|শাটল|সুবর্ণ|সোনার বাংলা|কক্সবাজার এক্সপ্রেস|পর্যটক এক্সপ্রেস|পাহাড়িকা|পাহাড়িকা|উদয়ন|উদয়ন|মহানগর|রেলওয়ে স্টেশন|রেলওয়ে স্টেশন|train|shuttle)/.test(q)) {
+    if (/(ট্রেন|শাটল|সুবর্ণ|সোনার বাংলা|কক্সবাজার এক্সপ্রেস|পর্যটক এক্সপ্রেস|পাহাড়িকা|উদয়ন|মহানগর|রেলওয়ে স্টেশন|train|shuttle)/.test(qClean)) {
       let matchedTrains = ctgTrainData;
-      if (q.includes("কক্সবাজার")) {
+      if (qClean.includes("কক্সবাজার")) {
         matchedTrains = ctgTrainData.filter(t => t.dest.includes("কক্সবাজার"));
-      } else if (q.includes("ঢাকা") || q.includes("সুবর্ণ") || q.includes("সোনার বাংলা")) {
+      } else if (qClean.includes("ঢাকা") || qClean.includes("সুবর্ণ") || qClean.includes("সোনার বাংলা")) {
         matchedTrains = ctgTrainData.filter(t => t.dest.includes("ঢাকা"));
-      } else if (q.includes("সিলেট") || q.includes("পাহাড়িকা") || q.includes("পাহাড়িকা") || q.includes("উদয়ন") || q.includes("উদয়ন")) {
+      } else if (qClean.includes("সিলেট") || qClean.includes("পাহাড়িকা") || qClean.includes("উদয়ন")) {
         matchedTrains = ctgTrainData.filter(t => t.dest.includes("সিলেট"));
-      } else if (q.includes("শাটল") || q.includes("চবি")) {
+      } else if (qClean.includes("শাটল") || qClean.includes("চবি")) {
         matchedTrains = ctgTrainData.filter(t => t.name.includes("শাটল"));
       }
 
@@ -1651,14 +1715,18 @@ document.addEventListener('DOMContentLoaded', () => {
             <button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('scroll', '#jatayat')">ট্রেনের সম্পূর্ণ তালিকা দেখুন ↗</button>
             <button type="button" class="chat-nav-btn" onclick="navigateFromBot('route', 'station->patenga')">স্টেশন থেকে পতেঙ্গা রুট ↗</button>
           </div>
-        `),
-        autoNavigate: () => scrollToSectionWithHighlight('#jatayat')
+        `)
       };
     }
 
     // 2. Specific Police Thana Emergency Guidance
-    const thanaMatch = ctgThanaData.find(t => q.includes(t.name.replace(" থানা", "").toLowerCase()) || (t.area && q.includes(t.area.split(",")[0].trim().toLowerCase())));
-    if (thanaMatch && (q.includes("থানা") || q.includes("ওসি") || q.includes("পুলিশ") || q.includes("নম্বর") || q.includes("ফোন") || q.includes("oc") || q.includes("thana"))) {
+    const normLookup = (s) => (kb && kb.normalizeBanglaUnicode ? kb.normalizeBanglaUnicode(s) : s).toLowerCase();
+    const thanaMatch = ctgThanaData.find(t => {
+      const tKey = normLookup(t.name.replace(/\s*থানা\s*/g, "").trim());
+      const tArea0 = t.area ? normLookup(t.area.split(",")[0].trim()) : "";
+      return (tKey && qClean.includes(tKey)) || (tArea0 && qClean.includes(tArea0));
+    });
+    if (thanaMatch && (qClean.includes("থানা") || qClean.includes("ওসি") || qClean.includes("পুলিশ") || qClean.includes("নম্বর") || qClean.includes("ফোন") || qClean.includes("oc") || qClean.includes("thana"))) {
       return {
         html: wrapChatgaiyaTone(`
           <div><b>${thanaMatch.name} — পুলিশ সহায়তা নির্দেশিকা:</b></div>
@@ -1676,12 +1744,106 @@ document.addEventListener('DOMContentLoaded', () => {
       };
     }
 
-    // 3. 1-Day Tour Itinerary Planner
-    if (/(ট্যুর প্ল্যান|ভ্রমণ প্ল্যান|১ দিন|একদিন|ডে ট্যুর|itinerary|tour plan|day tour|ঘুরব|ঘুরবো)/.test(q)) {
+    // 3. Specific City Ward Lookup (41 CCC Wards — must run BEFORE generic route check)
+    if (kb) {
+      const wardHit = kb.lookupWard(normRaw);
+      if (wardHit) {
+        return {
+          html: wrapChatgaiyaTone(`
+            <div><b>${kb.toBnDigits(wardHit.no)} নং ওয়ার্ড — ${wardHit.name} (চট্টগ্রাম সিটি কর্পোরেশন)</b></div>
+            <div style="margin-top:6px; font-size:.85rem; line-height:1.55;">
+              • <b>অন্তর্ভুক্ত প্রধান এলাকা:</b> ${wardHit.aliases.join(', ')}<br>
+              • <b>ওয়ার্ড সংক্রান্ত নাগরিক সেবা:</b> জন্ম নিবন্ধন, নাগরিক সনদ ও হোল্ডিং ট্যাক্স সেবার জন্য সংশ্লিষ্ট ওয়ার্ড কাউন্সিলর কার্যালয় অথবা চসিক হেল্পলাইন <a href="tel:16107" style="color:var(--cargo-rust);font-weight:700;">16107</a>-এ যোগাযোগ করুন।
+            </div>
+          `),
+          followUps: ['৪১টি ওয়ার্ডের তালিকা', 'পাসপোর্ট অফিস কোথায়?', `${wardHit.aliases[0]} যাব কেমনে`]
+        };
+      }
+    }
+
+    // 4. Hospital / Medical / Doctor / Illness queries (BEFORE Route so "জ্বর হলে কোন হাসপাতালে যাব" hits here, but skip explicit "A থেকে B" route queries like "বটতলী থেকে চমেক")
+    const isExplicitFromToHospital = /(থেকে|হতে|->|\bto\b)/.test(qClean) && !/(কোন\s+হাসপাতাল|নম্বর|ফোন|হটলাইন|অ্যাম্বুলেন্স|ডাক্তার|জ্বর|অসুস্থ|রোগী|চিকিৎসা|জরুরি)/.test(qClean);
+    if (!isExplicitFromToHospital && /(হাসপাতাল|চমেক|এভারকেয়ার|পার্কভিউ|ইম্পেরিয়াল|ম্যাক্স|ডাক্তার|অ্যাম্বুলেন্স|জ্বর|অসুস্থ|রোগী|চিকিৎসা|hospital|ambulance|doctor|cmch|medical)/.test(qClean)) {
+      return {
+        html: wrapChatgaiyaTone(`
+          <div><b>চট্টগ্রামের শীর্ষ হাসপাতাল ও জরুরি হটলাইন:</b></div>
+          <div style="margin-top:6px; font-size:.85rem; line-height:1.55;">
+            • <b>চমেক হাসপাতাল (পাঁচলাইশ):</b> <a href="tel:031619400" style="color:var(--cargo-rust);font-weight:700;">০৩১-৬১৯৪০০</a> (২৪/৭ জরুরি বিভাগ)<br>
+            • <b>এভারকেয়ার হসপিটাল:</b> <a href="tel:10663" style="color:var(--cargo-rust);font-weight:700;">10663</a><br>
+            • <b>ইম্পেরিয়াল হসপিটাল:</b> <a href="tel:10659" style="color:var(--cargo-rust);font-weight:700;">10659</a><br>
+            • <b>পার্কভিউ হসপিটাল:</b> <a href="tel:01976022222" style="color:var(--cargo-rust);font-weight:700;">০১৯৭৬-০২২২২২</a>
+          </div>
+          <div class="chat-msg-actions">
+            <button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('scroll', '#hospital')">হাসপাতাল ডিরেক্টরিতে যান ↗</button>
+            <button type="button" class="chat-nav-btn" onclick="navigateFromBot('route', 'station->cmch')">চমেক যাওয়ার রুট ↗</button>
+          </div>
+        `)
+      };
+    }
+
+    // 5. Blood Bank / Blood Group queries (BEFORE Route)
+    const bloodMatch = rawQuery.match(/\b(AB\+|AB-|A\+|A-|B\+|B-|O\+|O-)\b/i);
+    if (bloodMatch || /(রক্ত|ব্লাড|ডোনার|সন্ধানী|রেড ক্রিসেন্ট|কোয়ান্টাম|বাঁধন|blood|donor)/.test(qClean)) {
+      const grp = bloodMatch ? bloodMatch[1].toUpperCase() : 'all';
+      return {
+        html: wrapChatgaiyaTone(`
+          <div><b>চট্টগ্রাম জরুরি ব্লাড ব্যাংক ও ডোনার নেটওয়ার্ক${grp !== 'all' ? ' (' + grp + ')' : ''}:</b></div>
+          <div style="margin-top:6px; font-size:.85rem; line-height:1.55;">
+            • <b>সন্ধানী (চমেক):</b> <a href="tel:01712254444" style="color:var(--cargo-rust);font-weight:700;">০১৭১২-২৫৪৪৪৪</a><br>
+            • <b>রেড ক্রিসেন্ট (আন্দরকিল্লা):</b> <a href="tel:031611099" style="color:var(--cargo-rust);font-weight:700;">০৩১-৬১১০৯৯</a><br>
+            • <b>কোয়ান্টাম ল্যাব (জামালখান):</b> <a href="tel:01714010869" style="color:var(--cargo-rust);font-weight:700;">০১৭১৪-০১০৮৬৯</a>
+          </div>
+          <div class="chat-msg-actions">
+            <button type="button" class="chat-nav-btn" onclick="navigateFromBot('blood', '#blood-directory', '${grp}')">ব্লাড ব্যাংক সেকশনে যান ↗</button>
+          </div>
+        `)
+      };
+    }
+
+    // 6. General Police / Fire / 999 / Emergency queries (BEFORE Route)
+    if (/(পুলিশ|থানা|ফায়ার|৯৯৯|999|জরুরি|হটলাইন|র‍্যাব|কোস্টগার্ড|police|fire|emergency)/.test(qClean)) {
+      return {
+        html: wrapChatgaiyaTone(`
+          <div><b>চট্টগ্রাম ২৪/৭ জরুরি সহায়তা ও হটলাইন:</b></div>
+          <div style="margin-top:6px; font-size:.85rem; line-height:1.55;">
+            • <b>জাতীয় জরুরি সেবা:</b> <a href="tel:999" style="color:var(--emergency-red);font-weight:700;">999</a> (টোল-ফ্রি পুলিশ, অ্যাম্বুলেন্স, ফায়ার)<br>
+            • <b>সিএমপি সেন্ট্রাল পুলিশ কন্ট্রোল:</b> <a href="tel:01713373256" style="color:var(--cargo-rust);font-weight:700;">০১৭১৩-৩৭৩২৫৬</a><br>
+            • <b>আগ্রাবাদ ফায়ার কন্ট্রোল রুম:</b> <a href="tel:01730002444" style="color:var(--cargo-rust);font-weight:700;">০১৭৩০-০০২৪৪৪</a>
+          </div>
+          <div class="chat-msg-actions">
+            <button type="button" class="chat-nav-btn" onclick="navigateFromBot('scroll', '#jaruri')">জরুরি সেকশন দেখুন ↗</button>
+            <a href="/emergency" class="chat-nav-btn teal">সম্পূর্ণ জরুরি ডিরেক্টরি ↗</a>
+          </div>
+        `)
+      };
+    }
+
+    // 7. Civic Offices / Passport / Utilities queries (BEFORE Route so "পাসপোর্ট করতে কোথায় যাব" hits Passport!)
+    if (kb && /(পাসপোর্ট|বিআরটিএ|ড্রাইভিং লাইসেন্স|জন্ম নিবন্ধন|ওয়াসা|বিদ্যুৎ|বিপিডিবি|গ্যাস|চসিক|passport|brta|wasa)/.test(qClean)) {
+      const civicHit = kb.searchKnowledgeBase(normRaw);
+      if (civicHit) {
+        const entry = civicHit.entry;
+        const actionBtnHtml = entry.action
+          ? (entry.action.type === 'link'
+              ? `<a href="${entry.action.target}" class="chat-nav-btn teal">${entry.action.label}</a>`
+              : `<button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('${entry.action.type}', '${entry.action.target}')">${entry.action.label}</button>`)
+          : '';
+        return {
+          html: wrapChatgaiyaTone(`
+            <div><b>${entry.title}</b> <span style="font-size:.72rem; color:var(--cargo-rust); font-weight:600;">(${entry.badge})</span></div>
+            <div style="margin-top:6px; font-size:.85rem; line-height:1.55;">${entry.answerHtml}</div>
+            ${actionBtnHtml ? `<div class="chat-msg-actions">${actionBtnHtml}</div>` : ''}
+          `)
+        };
+      }
+    }
+
+    // 8. 1-Day Tour Itinerary Planner
+    if (/(ট্যুর প্ল্যান|ভ্রমণ প্ল্যান|১ দিন|একদিন|ডে ট্যুর|itinerary|tour plan|day tour|ঘুরব|ঘুরবো)/.test(qClean)) {
       let planKey = 'sitakunda';
-      if (q.includes('মিরসরাই') || q.includes('খৈয়াছড়া') || q.includes('খৈয়াছড়া') || q.includes('মহামায়া') || q.includes('মহামায়া')) planKey = 'mirsarai';
-      else if (q.includes('পতেঙ্গা') || q.includes('পারকি') || q.includes('টানেল') || q.includes('আনোয়ারা') || q.includes('আনোয়ারা')) planKey = 'patenga';
-      else if (q.includes('সিটি') || q.includes('শহর') || q.includes('সিআরবি') || q.includes('ফয়স')) planKey = 'city';
+      if (qClean.includes('মিরসরাই') || qClean.includes('খৈয়াছড়া') || qClean.includes('মহামায়া')) planKey = 'mirsarai';
+      else if (qClean.includes('পতেঙ্গা') || qClean.includes('পারকি') || qClean.includes('টানেল') || qClean.includes('আনোয়ারা')) planKey = 'patenga';
+      else if (qClean.includes('সিটি') || qClean.includes('শহর') || qClean.includes('সিআরবি') || qClean.includes('ফয়স')) planKey = 'city';
 
       const plan = ctgDayTourPlans[planKey];
       const stepsHtml = plan.steps.map(s => `<li style="margin-bottom:4px;">${s}</li>`).join('');
@@ -1695,44 +1857,12 @@ document.addEventListener('DOMContentLoaded', () => {
             <button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('scroll', '#upazila')">১৫ উপজেলার বিস্তারিত গাইড ↗</button>
             <button type="button" class="chat-nav-btn" onclick="navigateFromBot('scroll', '#ctg-passport')">পাসপোর্টে স্কোর চেক করুন ↗</button>
           </div>
-        `),
-        autoNavigate: () => scrollToSectionWithHighlight('#upazila')
+        `)
       };
     }
 
-    // 4. Deep Info on Popular Places (Only if NOT explicitly asking for bus/cng route or tunnel toll)
-    const isTollOrHistory = /(টোল|ইতিহাস|নামকরণ|মুক্তিযুদ্ধ|বন্দর|toll|history)/.test(q);
-    if (!isRouteIntent && !isTollOrHistory) {
-      for (const [key, info] of Object.entries(ctgDeepPlaceInfo)) {
-        const matchWords = [key, info.name.toLowerCase(), info.name.replace(" সমুদ্র সৈকত", "").toLowerCase(), info.name.replace(" লেক", "").toLowerCase()];
-        const matchedDirect = matchWords.some(w => q.includes(w));
-        const matchedFuzzy = kb && kb.fuzzyScore(rawQuery, matchWords) >= 5;
-        if (matchedDirect || matchedFuzzy) {
-          return {
-            html: wrapChatgaiyaTone(`
-              <div><b>${info.name} — সম্পূর্ণ ভ্রমণ তথ্য:</b></div>
-              <div style="margin-top:6px; font-size:.85rem; line-height:1.55;">
-                • <b>সময়সূচি:</b> ${info.hours}<br>
-                • <b>টিকিট মূল্য:</b> ${info.ticket}<br>
-                • <b>জনপ্রিয় খাবার:</b> ${info.food}<br>
-                • <b>থাকার ব্যবস্থা:</b> ${info.stay}<br>
-                • <b>যাওয়ার সহজ রুট:</b> ${info.route}
-              </div>
-              <div class="chat-msg-actions">
-                <button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('modal', '${key}')">পূর্ণাঙ্গ ইতিহাস ও বিবরণ দেখুন ↗</button>
-                <button type="button" class="chat-nav-btn" onclick="jumpToRouteForPlace('${key}')">লোকাল বাস ও সিএনজি ভাড়া ↗</button>
-              </div>
-            `),
-            autoNavigate: () => {
-              if (typeof openPlace === 'function') openPlace(key);
-            }
-          };
-        }
-      }
-    }
-
-    // 5. Check for Waterlogging / Tide / Rain / Flood queries
-    if (/(জলাবদ্ধতা|জোয়ার|জোয়ার|ভাটা|পানি উঠেছে|বৃষ্টি|waterlog|tide|flood)/.test(q)) {
+    // 9. Waterlogging / Tide / Rain / Flood queries
+    if (/(জলাবদ্ধতা|জোয়ার|ভাটা|পানি উঠেছে|বৃষ্টি|waterlog|tide|flood)/.test(qClean)) {
       const isAlert = rainSimActive || liveRainMm >= 5;
       return {
         html: wrapChatgaiyaTone(`
@@ -1744,25 +1874,38 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="chat-msg-actions">
             <button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('scroll', '#tideRadarBox')">লাইভ জলাবদ্ধতা রাডারে যান ↗</button>
           </div>
-        `),
-        autoNavigate: () => scrollToSectionWithHighlight('#route-planner')
+        `)
       };
     }
 
-    // 6. Check for Commute / Route / Bus / CNG / Fare queries
-    const matchedNodes = [];
+    // 10. Commute / Route / Bus / CNG / Fare queries
+    // Find ALL non-overlapping place mentions across all nodeAliases, ordered by appearance
+    const rawMentions = [];
     nodeAliases.forEach(item => {
-      for (const w of item.words) {
-        const idx = q.indexOf(w);
-        if (idx !== -1) {
-          matchedNodes.push({ key: item.key, index: idx, word: w });
-          break;
+      item.words.forEach(w => {
+        let searchFrom = 0;
+        while (searchFrom < qClean.length) {
+          const idx = qClean.indexOf(w, searchFrom);
+          if (idx === -1) break;
+          rawMentions.push({ key: item.key, start: idx, end: idx + w.length, len: w.length, word: w });
+          searchFrom = idx + w.length;
+        }
+      });
+    });
+    // Longest match wins at overlapping positions
+    rawMentions.sort((a, b) => (a.start - b.start) || (b.len - a.len));
+    const matchedNodes = [];
+    rawMentions.forEach(m => {
+      const overlaps = matchedNodes.some(prev => m.start < prev.end && m.end > prev.start);
+      if (!overlaps) {
+        if (matchedNodes.length === 0 || matchedNodes[matchedNodes.length - 1].key !== m.key) {
+          matchedNodes.push(m);
         }
       }
     });
-    matchedNodes.sort((a, b) => a.index - b.index);
 
-    if ((isRouteIntent || matchedNodes.length >= 2) && !q.includes('টোল')) {
+    // IMPORTANT: Never default to station->patenga if ZERO place nodes matched!
+    if ((isRouteIntent && matchedNodes.length >= 1 || matchedNodes.length >= 2) && !qClean.includes('টোল')) {
       let fromKey = 'station';
       let toKey = 'patenga';
       let fromCustomWord = '';
@@ -1772,7 +1915,7 @@ document.addEventListener('DOMContentLoaded', () => {
         toKey = matchedNodes[1].key;
         fromCustomWord = matchedNodes[0].word;
         toCustomWord = matchedNodes[1].word;
-      } else if (matchedNodes.length === 1) {
+      } else {
         toKey = matchedNodes[0].key;
         toCustomWord = matchedNodes[0].word;
         fromKey = (toKey === 'station') ? 'gec' : 'station';
@@ -1793,79 +1936,47 @@ document.addEventListener('DOMContentLoaded', () => {
           <div><b>${escapeHTML(fromName)} ➔ ${escapeHTML(toName)} রুট ও ন্যায্য ভাড়া:</b></div>
           <div style="margin-top:6px; font-size:.85rem; line-height:1.55;">
             • <b>দূরত্ব ও সময়:</b> ~${route.distKm} কিমি (${route.timeNormal})<br>
-            • <b>লোকাল বাস/টেম্পু ভাড়া:</b> ৳ ${route.busFare}<br>
+            • <b>লোকাল বাস/রিকশা ভাড়া:</b> ৳ ${route.busFare}<br>
             • <b>রিজার্ভ সিএনজি ন্যায্য ভাড়া:</b> ৳ ${route.cngFare}<br>
             • <b>নির্দেশনা:</b> ${route.busSteps}
           </div>
           <div class="chat-msg-actions">
             <button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('route', '${fromKey}->${toKey}')">রুট ক্যালকুলেটরে দেখুন ↗</button>
           </div>
-        `),
-        autoNavigate: () => navigateFromBot('route', `${fromKey}->${toKey}`)
+        `)
       };
     }
 
-    // 7. Check for Blood Bank / Blood Group queries
-    const bloodMatch = rawQuery.match(/\b(AB\+|AB-|A\+|A-|B\+|B-|O\+|O-)\b/i);
-    if (bloodMatch || /(রক্ত|ব্লাড|ডোনার|সন্ধানী|রেড ক্রিসেন্ট|কোয়ান্টাম|বাঁধন|blood|donor)/.test(q)) {
-      const grp = bloodMatch ? bloodMatch[1].toUpperCase() : 'all';
-      return {
-        html: wrapChatgaiyaTone(`
-          <div><b>চট্টগ্রাম জরুরি ব্লাড ব্যাংক ও ডোনার নেটওয়ার্ক${grp !== 'all' ? ' (' + grp + ')' : ''}:</b></div>
-          <div style="margin-top:6px; font-size:.85rem; line-height:1.55;">
-            • <b>সন্ধানী (চমেক):</b> <a href="tel:01712254444" style="color:var(--cargo-rust);font-weight:700;">০১৭১২-২৫৪৪৪৪</a><br>
-            • <b>রেড ক্রিসেন্ট (আন্দরকিল্লা):</b> <a href="tel:031611099" style="color:var(--cargo-rust);font-weight:700;">০৩১-৬১১০৯৯</a><br>
-            • <b>কোয়ান্টাম ল্যাব (জামালখান):</b> <a href="tel:01714010869" style="color:var(--cargo-rust);font-weight:700;">০১৭১৪-০১০৮৬৯</a>
-          </div>
-          <div class="chat-msg-actions">
-            <button type="button" class="chat-nav-btn" onclick="navigateFromBot('blood', '#blood-directory', '${grp}')">ব্লাড ব্যাংক সেকশনে যান ↗</button>
-          </div>
-        `),
-        autoNavigate: () => navigateFromBot('blood', '#blood-directory', grp)
-      };
+    // 11. Deep Info on Popular Places (Only if NOT asking for tunnel toll or history)
+    const isTollOrHistory = /(টোল|ইতিহাস|নামকরণ|মুক্তিযুদ্ধ|বন্দর|toll|history)/.test(qClean);
+    if (!isRouteIntent && !isTollOrHistory) {
+      for (const [key, info] of Object.entries(ctgDeepPlaceInfo)) {
+        const matchWords = [key, info.name.toLowerCase(), info.name.replace(" সমুদ্র সৈকত", "").toLowerCase(), info.name.replace(" লেক", "").toLowerCase()];
+        const matchedDirect = matchWords.some(w => qClean.includes(w));
+        const matchedFuzzy = kb && kb.fuzzyScore(normRaw, matchWords) >= 5;
+        if (matchedDirect || matchedFuzzy) {
+          return {
+            html: wrapChatgaiyaTone(`
+              <div><b>${info.name} — সম্পূর্ণ ভ্রমণ তথ্য:</b></div>
+              <div style="margin-top:6px; font-size:.85rem; line-height:1.55;">
+                • <b>সময়সূচি:</b> ${info.hours}<br>
+                • <b>টিকিট মূল্য:</b> ${info.ticket}<br>
+                • <b>জনপ্রিয় খাবার:</b> ${info.food}<br>
+                • <b>থাকার ব্যবস্থা:</b> ${info.stay}<br>
+                • <b>যাওয়ার সহজ রুট:</b> ${info.route}
+              </div>
+              <div class="chat-msg-actions">
+                <button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('modal', '${key}')">পূর্ণাঙ্গ ইতিহাস ও বিবরণ দেখুন ↗</button>
+                <button type="button" class="chat-nav-btn" onclick="jumpToRouteForPlace('${key}')">লোকাল বাস ও সিএনজি ভাড়া ↗</button>
+              </div>
+            `)
+          };
+        }
+      }
     }
 
-    // 8. Check for Hospital / Medical / Doctor / Ambulance queries
-    if (/(হাসপাতাল|চমেক|এভারকেয়ার|এভারকেয়ার|পার্কভিউ|ইম্পেরিয়াল|ইম্পেরিয়াল|ম্যাক্স|ডাক্তার|অ্যাম্বুলেন্স|hospital|ambulance|doctor|cmch|medical)/.test(q)) {
-      return {
-        html: wrapChatgaiyaTone(`
-          <div><b>চট্টগ্রামের শীর্ষ হাসপাতাল ও জরুরি হটলাইন:</b></div>
-          <div style="margin-top:6px; font-size:.85rem; line-height:1.55;">
-            • <b>চমেক হাসপাতাল (পাঁচলাইশ):</b> <a href="tel:031619400" style="color:var(--cargo-rust);font-weight:700;">০৩১-৬১৯৪০০</a> (২৪/৭ জরুরি বিভাগ)<br>
-            • <b>এভারকেয়ার হসপিটাল:</b> <a href="tel:10663" style="color:var(--cargo-rust);font-weight:700;">10663</a><br>
-            • <b>ইম্পেরিয়াল হসপিটাল:</b> <a href="tel:10659" style="color:var(--cargo-rust);font-weight:700;">10659</a><br>
-            • <b>পার্কভিউ হসপিটাল:</b> <a href="tel:01976022222" style="color:var(--cargo-rust);font-weight:700;">০১৯৭৬-০২২২২২</a>
-          </div>
-          <div class="chat-msg-actions">
-            <button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('scroll', '#hospital')">হাসপাতাল ডিরেক্টরিতে যান ↗</button>
-            <button type="button" class="chat-nav-btn" onclick="navigateFromBot('route', 'station->cmch')">চমেক যাওয়ার রুট ↗</button>
-          </div>
-        `),
-        autoNavigate: () => scrollToSectionWithHighlight('#hospital')
-      };
-    }
-
-    // 9. Check for General Police / Fire / 999 / Emergency queries
-    if (/(পুলিশ|থানা|ফায়ার|ফায়ার|৯৯৯|999|জরুরি|হটলাইন|র‍্যাব|কোস্টগার্ড|police|fire|emergency)/.test(q)) {
-      return {
-        html: wrapChatgaiyaTone(`
-          <div><b>চট্টগ্রাম ২৪/৭ জরুরি সহায়তা ও হটলাইন:</b></div>
-          <div style="margin-top:6px; font-size:.85rem; line-height:1.55;">
-            • <b>জাতীয় জরুরি সেবা:</b> <a href="tel:999" style="color:var(--emergency-red);font-weight:700;">999</a> (টোল-ফ্রি পুলিশ, অ্যাম্বুলেন্স, ফায়ার)<br>
-            • <b>সিএমপি সেন্ট্রাল পুলিশ কন্ট্রোল:</b> <a href="tel:01713373256" style="color:var(--cargo-rust);font-weight:700;">০১৭১৩-৩৭৩২৫৬</a><br>
-            • <b>আগ্রাবাদ ফায়ার কন্ট্রোল রুম:</b> <a href="tel:01730002444" style="color:var(--cargo-rust);font-weight:700;">০১৭৩০-০০২৪৪৪</a>
-          </div>
-          <div class="chat-msg-actions">
-            <button type="button" class="chat-nav-btn" onclick="navigateFromBot('scroll', '#jaruri')">জরুরি সেকশন দেখুন ↗</button>
-            <a href="/emergency" class="chat-nav-btn teal">সম্পূর্ণ জরুরি ডিরেক্টরি ↗</a>
-          </div>
-        `),
-        autoNavigate: () => scrollToSectionWithHighlight('#jaruri')
-      };
-    }
-
-    // 10. Check for Food / Mezban / Kala Bhuna / Restaurant queries
-    if (/(মেজবান|কালাভুনা|খাবার|রেস্টুরেন্ট|রেস্তোরাঁ|ক্যাফে|শুঁটকি|দুর্রুস|হালিম|বিরিয়ানি|ফুচকা|বেলা বিস্কুট|mezban|mejban|kalabhuna|food|restaurant|cafe)/.test(q) || isDialectWhereFood) {
+    // 12. Food / Mezban / Kala Bhuna / Restaurant queries
+    if (/(মেজবান|কালাভুনা|খাবার|রেস্টুরেন্ট|রেস্তোরাঁ|ক্যাফে|শুঁটকি|দুর্রুস|হালিম|বিরিয়ানি|ফুচকা|বেলা বিস্কুট|mezban|mejban|kalabhuna|food|restaurant|cafe)/.test(qClean) || isDialectWhereFood) {
       return {
         html: wrapChatgaiyaTone(`
           <div><b>চট্টগ্রামের ঐতিহ্যবাহী খাবার ও সেরা রেস্তোরাঁ:</b></div>
@@ -1876,13 +1987,12 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="chat-msg-actions">
             <button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('scroll', '#khabar')">খাবার ও রেস্তোরাঁ সেকশনে যান ↗</button>
           </div>
-        `),
-        autoNavigate: () => scrollToSectionWithHighlight('#khabar')
+        `)
       };
     }
 
-    // 11. Check for Hotel / Resort / Accommodation queries
-    if (/(হোটেল|রিসোর্ট|থাকার|আবাসন|রেডিসন|পেনিনসুলা|ওয়েল পার্ক|hotel|resort|radisson|peninsula|stay|room)/.test(q)) {
+    // 13. Hotel / Resort / Accommodation queries
+    if (/(হোটেল|রিসোর্ট|থাকার|আবাসন|রেডিসন|পেনিনসুলা|ওয়েল পার্ক|hotel|resort|radisson|peninsula|stay|room)/.test(qClean)) {
       return {
         html: wrapChatgaiyaTone(`
           <div><b>চট্টগ্রামের হোটেল ও রিসোর্ট নির্দেশিকা:</b></div>
@@ -1894,14 +2004,13 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="chat-msg-actions">
             <button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('scroll', '#hotel')">হোটেল ভাড়া ও বুকিং সেকশনে যান ↗</button>
           </div>
-        `),
-        autoNavigate: () => scrollToSectionWithHighlight('#hotel')
+        `)
       };
     }
 
-    // 11.5 Comprehensive Offline Knowledge Base (History, Dialect, Wards, 15 Upazilas, Tunnel, Port, Culture, Civic)
+    // 14. Comprehensive Offline Knowledge Base (History, Dialect, Wards, 15 Upazilas, Tunnel, Port, Culture, Civic)
     if (kb) {
-      const kbHit = kb.searchKnowledgeBase(rawQuery);
+      const kbHit = kb.searchKnowledgeBase(normRaw);
       if (kbHit) {
         const entry = kbHit.entry;
         let actionBtnHtml = '';
@@ -1923,7 +2032,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // 12. Fuzzy Search across searchIndex (103 indexed places, upazilas, universities, legends, offices)
+    // 15. Fuzzy Search across searchIndex (103 indexed places, upazilas, universities, legends, offices)
     if (typeof searchIndex !== 'undefined') {
       const words = q.replace(/[?।,!]/g, ' ').split(/\s+/).filter(w => w.length >= 2);
       let bestItem = null;
@@ -1932,12 +2041,12 @@ document.addEventListener('DOMContentLoaded', () => {
       searchIndex.forEach(item => {
         const hay = (item.title + ' ' + item.desc + ' ' + item.type + ' ' + (item.keywords || '')).toLowerCase();
         let score = 0;
-        if (hay.includes(q)) score += 12;
+        if (hay.includes(qClean)) score += 12;
         words.forEach(w => {
           if (hay.includes(w)) score += 3;
         });
         if (kb) {
-          score += Math.floor(kb.fuzzyScore(rawQuery, [item.title, item.type, item.keywords || '']) / 2);
+          score += Math.floor(kb.fuzzyScore(normRaw, [item.title, item.type, item.keywords || '']) / 2);
         }
         if (score > bestScore) {
           bestScore = score;
@@ -1964,24 +2073,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 : ''
               }
             </div>
-          `),
-          autoNavigate: () => {
-            if (isModal) {
-              openPlace(bestItem.modalId);
-            } else {
-              scrollToSectionWithHighlight(targetSec);
-            }
-          }
+          `)
         };
       }
     }
 
-    // 13. General Overview / Fallback with Rich Topic Suggestions
+    // 16. General Overview / Fallback with Rich Topic Suggestions
     return {
       html: wrapChatgaiyaTone(`
-        <div>আপনার প্রশ্নের জন্য ধন্যবাদ! আমি চট্টগ্রামের <b>ইতিহাস ও মুক্তিযুদ্ধ, কর্ণফুলী টানেল টোল, ১৫ উপজেলা, শহরের ওয়ার্ড, চাটগাঁইয়া ভাষা, পাসপোর্ট/ইউটিলিটি, ট্রেন, রুট ও মেজবানি খাবার</b> নিয়ে সাহায্য করতে পারি।</div>
+        <div>আপনার প্রশ্নের জন্য ধন্যবাদ! আমি চট্টগ্রামের <b>ইতিহাস ও মুক্তিযুদ্ধ, কর্ণফুলী টানেল টোল, ১৫ উপজেলা, শহরের ৪১ ওয়ার্ড, চাটগাঁইয়া ভাষা, পাসপোর্ট/ইউটিলিটি, ট্রেন, রুট ও মেজবানি খাবার</b> নিয়ে সাহায্য করতে পারি।</div>
         <div style="margin-top:6px;">নিচের জনপ্রিয় বিষয়গুলোতে ক্লিক করে দেখুন:</div>
-        ${renderFollowUps(['চট্টগ্রামের ইতিহাস', 'কর্ণফুলী টানেল টোল', 'চাটগাঁইয়া ভাষা শেখাও', '১৫ উপজেলার তালিকা', 'পাসপোর্ট অফিস কোথায়?'])}
+        ${renderFollowUps(['পতেঙ্গা থেকে পাথরঘাটা যাব কেমনে?', 'চট্টগ্রামের ইতিহাস', 'কর্ণফুলী টানেল টোল', 'পাথরঘাটা কোন ওয়ার্ডে?', 'পাসপোর্ট অফিস কোথায়?'])}
         <div class="chat-msg-actions">
           <button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('scroll', '#ctg-passport')">চট্টগ্রাম পাসপোর্ট</button>
           <button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('scroll', '#route-planner')">রুট ও ভাড়া</button>

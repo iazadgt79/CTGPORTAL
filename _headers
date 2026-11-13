@@ -5,7 +5,7 @@
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: geolocation=(self), microphone=(), camera=()
+  Permissions-Policy: geolocation=(self), microphone=(self), camera=()
 
 # HTML documents: immediate revalidation on git push
 /*.html
@@ -14,12 +14,12 @@
 /
   Cache-Control: public, max-age=0, must-revalidate
 
-# Static CSS & JS
+# Static CSS & JS (1 hour + SWR; always version-tagged on deploy)
 /css/*
-  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 
 /js/*
-  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 
 # Vendored third-party libraries (Leaflet)
 /vendor/*

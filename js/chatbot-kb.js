@@ -47,14 +47,24 @@ window.ctgBotKB = (function () {
     ['পাইয়ুম', 'পাবো']
   ];
 
-  function normalizeText(str) {
+  function normalizeBanglaUnicode(str) {
     if (!str) return '';
-    let s = String(str).toLowerCase().trim();
-    // Unify similar Bengali characters for typo resilience
-    s = s
+    return String(str)
+      .normalize('NFC')
       .replace(/য়/g, 'য়')
       .replace(/ড়/g, 'ড়')
       .replace(/ঢ়/g, 'ঢ়')
+      .replace(/য\u09BC/g, 'য়')
+      .replace(/ড\u09BC/g, 'ড়')
+      .replace(/ঢ\u09BC/g, 'ঢ়')
+      .replace(/\u200C|\u200D/g, '');
+  }
+
+  function normalizeText(str) {
+    if (!str) return '';
+    let s = normalizeBanglaUnicode(str).toLowerCase().trim();
+    // Unify similar Bengali characters for typo resilience
+    s = s
       .replace(/ী/g, 'ি')
       .replace(/ূ/g, 'ু')
       .replace(/ৌ/g, 'ো')
@@ -69,12 +79,12 @@ window.ctgBotKB = (function () {
   }
 
   function isChatgaiyaInput(raw) {
-    const q = (raw || '').toLowerCase();
+    const q = normalizeBanglaUnicode(raw || '').toLowerCase();
     return /(হনডে|হন্ডে|যাইয়ুম|জাইয়ুম|জাইতাম|যাইতাম|কতেক|কদ্দুর|গম আছ|বদ্দা|আঁই|আঁরে|হথা|কেনে আছ|পাইয়ুম|খাইয়ুম|হাইয়ুম|হিয়ানে|ইয়ানে|আইজকা|এক্কানা)/.test(q);
   }
 
   function translateDialectTokens(raw) {
-    let translated = (raw || '').toLowerCase();
+    let translated = normalizeBanglaUnicode(raw || '').toLowerCase();
     for (const [dialect, standard] of dialectMap) {
       if (translated.includes(dialect)) {
         translated += ' ' + standard;
@@ -150,7 +160,7 @@ window.ctgBotKB = (function () {
     },
     {
       id: 'chatgaiya_lang',
-      keywords: ['চাটগাঁইয়া ভাষা', 'চট্টগ্রামের ভাষা', 'আঞ্চলিক ভাষা', 'উপভাষা', 'প্রবাদ', 'বদ্দা মানে', 'গম মানে', 'হনডে', 'chatgaiya', 'dialect', 'bhasha'],
+      keywords: ['চাটগাঁইয়া ভাষা', 'চট্টগ্রামের ভাষা', 'আঞ্চলিক ভাষা', 'উপভাষা', 'প্রবাদ', 'বদ্দা মানে', 'গম মানে', 'হনডে মানে', 'চাটগাঁইয়া শেখাও', 'chatgaiya', 'dialect', 'bhasha'],
       title: 'চাটগাঁইয়া ভাষা, শব্দভাণ্ডার ও প্রবাদ',
       badge: 'চাটগাঁইয়া অভিধান',
       answerHtml: `
@@ -435,14 +445,37 @@ window.ctgBotKB = (function () {
       `
     },
     {
-      id: 'up_fatikchhari_boalkhali',
-      keywords: ['ফটিকছড়ি', 'ফটিকছড়ি', 'বোয়ালখালী', 'বোয়ালখালী', 'মেধস মুনি', 'fatikchhari', 'boalkhali'],
-      title: 'ফটিকছড়ি ও বোয়ালখালী উপজেলা',
-      badge: 'উপজেলা গাইড',
+      id: 'up_fatikchhari',
+      keywords: ['ফটিকছড়ি', 'ফটিকছড়ি', 'মাইজভাণ্ডার', 'হাজারীখিল', 'fatikchhari'],
+      title: 'ফটিকছড়ি উপজেলা — চা বাগান, মাইজভাণ্ডার ও হাজারীখিল',
+      badge: 'উপজেলা ও রুট গাইড',
       answerHtml: `
-        <div>• <b>ফটিকছড়ি:</b> দেশের অন্যতম চা-বাগান সমৃদ্ধ এলাকা, হাজারীখিল বন্যপ্রাণ অভয়ারণ্য ও বিশ্ববিখ্যাত মাইজভাণ্ডার দরবার শরীফ।<br>
-        • <b>বোয়ালখালী:</b> ঐতিহাসিক কালুরঘাট সেতু পেরিয়ে কড়লডেঙ্গা পাহাড় ও চণ্ডীতীর্থ মেধস মুনির আশ্রম।</div>
-      `
+        <div>• <b>বিখ্যাত:</b> দেশের অন্যতম বৃহৎ চা-বাগান সমৃদ্ধ এলাকা, হাজারীখিল বন্যপ্রাণ অভয়ারণ্য ও বিশ্ববিখ্যাত মাইজভাণ্ডার দরবার শরীফ।<br>
+        • <b>যাওয়ার উপায়:</b> চট্টগ্রাম শহরের <b>অক্সিজেন মোড়</b> অথবা মুরাদপুর থেকে ফটিকছড়ি/নাজিরহাট/বিবিরহাটগামী বাস ও বিরতিহীন সার্ভিস (সময় ১–১.৫ ঘণ্টা, ভাড়া ৮০–১২০ টাকা)।</div>
+      `,
+      action: { type: 'scroll', target: '#upazila', label: 'উপজেলা সেকশন দেখুন ↗' }
+    },
+    {
+      id: 'up_boalkhali',
+      keywords: ['বোয়ালখালী', 'বোয়ালখালী', 'মেধস মুনি', 'কড়লডেঙ্গা', 'boalkhali'],
+      title: 'বোয়ালখালী উপজেলা — কড়লডেঙ্গা পাহাড় ও মেধস মুনির আশ্রম',
+      badge: 'উপজেলা ও রুট গাইড',
+      answerHtml: `
+        <div>• <b>বিখ্যাত:</b> ঐতিহাসিক কালুরঘাট সেতু পেরিয়ে কড়লডেঙ্গা পাহাড় ও চণ্ডীতীর্থ মেধস মুনির আশ্রম।<br>
+        • <b>যাওয়ার উপায়:</b> বহদ্দারহাট / কাপ্তাই রাস্তার মাথা বা কালুরঘাট সেতু হয়ে সিএনজি বা লোকাল গাড়িতে বোয়ালখালী (শহর থেকে দূরত্ব ~১৮–২২ কিমি, সময় ৪৫–৬০ মিনিট)।</div>
+      `,
+      action: { type: 'scroll', target: '#upazila', label: 'উপজেলা সেকশন দেখুন ↗' }
+    },
+    {
+      id: 'up_hathazari',
+      keywords: ['হাটহাজারী', 'নাজিরহাট', 'মীরেরখিল', 'হালদা হাটহাজারী', 'hathazari'],
+      title: 'হাটহাজারী উপজেলা — চবি, হালদা ও মাদ্রাসা ঐতিহ্য',
+      badge: 'উপজেলা ও রুট গাইড',
+      answerHtml: `
+        <div>• <b>বিখ্যাত:</b> চট্টগ্রাম বিশ্ববিদ্যালয় (চবি), প্রাকৃতিক মৎস্য প্রজনন ক্ষেত্র হালদা নদী ও ঐতিহাসিক শিক্ষাকেন্দ্র।<br>
+        • <b>যাওয়ার উপায়:</b> অক্সিজেন মোড় বা মুরাদপুর থেকে সরাসরি ৩ নং বাস, দ্রুতযান বা সিএনজিতে ৩০–৪৫ মিনিটে হাটহাজারী সদর (বাস ভাড়া ২৫–৪০ টাকা)।</div>
+      `,
+      action: { type: 'scroll', target: '#upazila', label: 'উপজেলা সেকশন দেখুন ↗' }
     },
     {
       id: 'up_south_ctg',
@@ -494,6 +527,86 @@ window.ctgBotKB = (function () {
     }
   ];
 
+  // Official 41 Chattogram City Corporation Wards Directory
+  const cccWards = [
+    { no: 1, name: 'দক্ষিণ পাহাড়তলী', aliases: ['দক্ষিণ পাহাড়তলী', 'ফতেয়াবাদ', 'চবি গেট'] },
+    { no: 2, name: 'জালালাবাদ', aliases: ['জালালাবাদ', 'অক্সিজেন', 'বায়েজিদ', 'বায়েজিদ', 'বালুছড়া'] },
+    { no: 3, name: 'পাঁচলাইশ', aliases: ['পাঁচলাইশ', 'হামজারবাগ', 'বিবিরহাট'] },
+    { no: 4, name: 'চান্দগাঁও', aliases: ['চান্দগাঁও', 'বহদ্দারহাট', 'কালুরঘাট'] },
+    { no: 5, name: 'মোহরা', aliases: ['মোহরা', 'কাপ্তাই রাস্তার মাথা'] },
+    { no: 6, name: 'পূর্ব ষোলশহর', aliases: ['পূর্ব ষোলশহর', 'বাকলিয়া রাস্তা'] },
+    { no: 7, name: 'পশ্চিম ষোলশহর', aliases: ['পশ্চিম ষোলশহর', 'মুরাদপুর', 'রৌফাবাদ', 'আমিন জুট মিল'] },
+    { no: 8, name: 'শুলকবহর', aliases: ['শুলকবহর', '২ নং গেট', 'প্রবর্তক', 'চমেক', 'কাতালগঞ্জ', 'নাসিরাবাদ'] },
+    { no: 9, name: 'উত্তর পাহাড়তলী', aliases: ['উত্তর পাহাড়তলী', 'এ কে খান', 'কর্নেলহাট', 'ফয়স লেক'] },
+    { no: 10, name: 'উত্তর কাট্টলী', aliases: ['উত্তর কাট্টলী', 'সিটি গেট'] },
+    { no: 11, name: 'দক্ষিণ কাট্টলী', aliases: ['দক্ষিণ কাট্টলী', 'সাগরিকা', 'কাট্টলী'] },
+    { no: 12, name: 'সরাইপাড়া', aliases: ['সরাইপাড়া', 'অলংকার', 'অলঙ্কার', 'পাহাড়তলী বাজার'] },
+    { no: 13, name: 'পাহাড়তলী', aliases: ['পাহাড়তলী', 'খুলশী', 'ওয়ার্লেস', 'অ্যাম্বুলেন্স মোড়'] },
+    { no: 14, name: 'লালখান বাজার', aliases: ['লালখান বাজার', 'লালখান', 'টাইগারপাস', 'বাটালি হিল'] },
+    { no: 15, name: 'বাঘমনিরাম', aliases: ['বাঘমনিরাম', 'জিইসি', 'দামপাড়া', 'কাজীর দেউড়ি', 'ওয়াসা', 'সিআরবি'] },
+    { no: 16, name: 'চকবাজার', aliases: ['চকবাজার', 'প্যারেড মাঠ', 'চট্টগ্রাম কলেজ', 'মহসিন কলেজ'] },
+    { no: 17, name: 'পশ্চিম বাকলিয়া', aliases: ['পশ্চিম বাকলিয়া', 'রাহাত্তারপুল', 'চাক্তাই সংলগ্ন'] },
+    { no: 18, name: 'পূর্ব বাকলিয়া', aliases: ['পূর্ব বাকলিয়া', 'বাকলিয়া', 'মিয়াখান নগর'] },
+    { no: 19, name: 'দক্ষিণ বাকলিয়া', aliases: ['দক্ষিণ বাকলিয়া', 'নতুন ব্রিজ', 'চাক্তাই'] },
+    { no: 20, name: 'দেওয়ান বাজার', aliases: ['দেওয়ান বাজার', 'দেওয়ান বাজার', 'চন্দনপুরা'] },
+    { no: 21, name: 'জামালখান', aliases: ['জামালখান', 'চেরাগী পাহাড়', 'প্রেস ক্লাব', 'মোমিন রোড'] },
+    { no: 22, name: 'এনায়েত বাজার', aliases: ['এনায়েত বাজার', 'জুবিলী রোড', 'বাটালি রোড'] },
+    { no: 23, name: 'উত্তর পাঠানটুলী', aliases: ['উত্তর পাঠানটুলী', 'দেওয়ানহাট', 'দেওয়ানহাট'] },
+    { no: 24, name: 'উত্তর আগ্রাবাদ', aliases: ['উত্তর আগ্রাবাদ', 'মনসুরাবাদ', 'চৌমুহনী', 'হালিশহর হাউজিং'] },
+    { no: 25, name: 'রামপুর', aliases: ['রামপুর', 'নয়াবাজার', 'বড়পোল'] },
+    { no: 26, name: 'উত্তর হালিশহর', aliases: ['উত্তর হালিশহর', 'হালিশহর বি ব্লক', 'হালিশহর কে ব্লক'] },
+    { no: 27, name: 'দক্ষিণ আগ্রাবাদ', aliases: ['দক্ষিণ আগ্রাবাদ', 'আগ্রাবাদ', 'বাদামতলী', 'সিডিএ'] },
+    { no: 28, name: 'পাঠানটুলী', aliases: ['পাঠানটুলী', 'মোগলটুলী', 'কদমতলী'] },
+    { no: 29, name: 'পশ্চিম মাদারবাড়ী', aliases: ['পশ্চিম মাদারবাড়ী', 'মাদারবাড়ী'] },
+    { no: 30, name: 'পূর্ব মাদারবাড়ী', aliases: ['পূর্ব মাদারবাড়ী', 'বটতলী', 'রেলস্টেশন', 'সদরঘাট'] },
+    { no: 31, name: 'আলকরণ', aliases: ['আলকরণ', 'নিউ মার্কেট', 'রিয়াজউদ্দিন বাজার', 'জলসা মার্কেট'] },
+    { no: 32, name: 'আন্দরকিল্লা', aliases: ['আন্দরকিল্লা', 'লালদিঘি', 'কোতোয়ালী', 'পরীর পাহাড়'] },
+    { no: 33, name: 'ফিরিঙ্গিবাজার', aliases: ['ফিরিঙ্গিবাজার', 'ফিরিঙ্গি বাজার', 'ব্রিজঘাট', 'অভয়মিত্র ঘাট'] },
+    { no: 34, name: 'পাথরঘাটা', aliases: ['পাথরঘাটা', 'ফিশারীঘাট', 'বয়রাগী পাড়া', 'ইকবাল রোড', 'বান্ডেল রোড'] },
+    { no: 35, name: 'বক্সিরহাট', aliases: ['বক্সিরহাট', 'খাতুনগঞ্জ', 'আছাদগঞ্জ', 'তেরি বাজার', 'টেরিবাজার'] },
+    { no: 36, name: 'গোসাইলডাঙ্গা', aliases: ['গোসাইলডাঙ্গা', 'বারেক বিল্ডিং', 'ফকিরহাট'] },
+    { no: 37, name: 'উত্তর মধ্যম হালিশহর', aliases: ['উত্তর মধ্যম হালিশহর', 'হালিশহর', 'বন্দরটিলা'] },
+    { no: 38, name: 'দক্ষিণ মধ্যম হালিশহর', aliases: ['দক্ষিণ মধ্যম হালিশহর', 'সল্টগোলা', 'বন্দর'] },
+    { no: 39, name: 'দক্ষিণ হালিশহর', aliases: ['দক্ষিণ হালিশহর', 'ইপিজেড', 'সিইপিজেড', 'আকমল আলী'] },
+    { no: 40, name: 'উত্তর পতেঙ্গা', aliases: ['উত্তর পতেঙ্গা', 'কাঠগড়', 'সিমেন্ট ক্রসিং', 'স্টিল মিল'] },
+    { no: 41, name: 'দক্ষিণ পতেঙ্গা', aliases: ['দক্ষিণ পতেঙ্গা', 'পতেঙ্গা', 'বিমানবন্দর', 'নেভাল', 'টানেল মুখ'] }
+  ];
+
+  function toBnDigits(n) {
+    return String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+  }
+
+  function toEnDigits(str) {
+    return String(str).replace(/[০-৯]/g, d => String('০১২৩৪৫৬৭৮৯'.indexOf(d)));
+  }
+
+  function lookupWard(rawQuery) {
+    const qEn = toEnDigits(normalizeBanglaUnicode(rawQuery)).toLowerCase();
+    const isWardIntent = /(ওয়ার্ড|ওয়ার্ড|ward|কাউন্সিলর)/.test(qEn);
+    if (!isWardIntent) return null;
+
+    const numMatch = qEn.match(/\b([1-9]|[1-3][0-9]|4[01])\b/);
+    if (numMatch) {
+      const no = parseInt(numMatch[1], 10);
+      const found = cccWards.find(w => w.no === no);
+      if (found) return found;
+    }
+
+    const qNorm = normalizeText(rawQuery);
+    let bestWard = null;
+    let bestLen = 0;
+    for (const w of cccWards) {
+      for (const al of w.aliases) {
+        const aNorm = normalizeText(al);
+        if (qNorm.includes(aNorm) && aNorm.length > bestLen) {
+          bestLen = aNorm.length;
+          bestWard = w;
+        }
+      }
+    }
+    return bestWard;
+  }
+
   function searchKnowledgeBase(rawQuery) {
     let bestEntry = null;
     let bestScore = 0;
@@ -514,10 +627,13 @@ window.ctgBotKB = (function () {
   }
 
   return {
+    normalizeBanglaUnicode,
     normalizeText,
     isChatgaiyaInput,
     translateDialectTokens,
     fuzzyScore,
+    lookupWard,
+    toBnDigits,
     searchKnowledgeBase
   };
 })();
