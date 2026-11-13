@@ -5,7 +5,7 @@
  * - Stale-While-Revalidate for static CSS, JS, fonts, and icons (blazing fast load)
  */
 
-const CACHE_VERSION = 'ctg-portal-v2.9.9';
+const CACHE_VERSION = 'ctg-portal-v3.0.0';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const DYNAMIC_CACHE = `${CACHE_VERSION}-dynamic`;
 
@@ -13,13 +13,14 @@ const PRECACHE_URLS = [
   './',
   './index.html',
   './emergency.html',
-  './css/style.css?v=2.9.9',
-  './js/data.js?v=2.9.9',
-  './js/i18n.js?v=2.9.9',
-  './js/app.js?v=2.9.9',
-  './js/engage.js?v=2.9.9',
+  './css/style.css?v=3.0.0',
+  './js/data.js?v=3.0.0',
+  './js/i18n.js?v=3.0.0',
+  './js/app.js?v=3.0.0',
+  './js/engage.js?v=3.0.0',
   './manifest.json',
   './icons/ctg-portal-favicon.png',
+  './icons/ctg-portal-og-banner.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable.png',

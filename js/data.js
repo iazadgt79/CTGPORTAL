@@ -147,17 +147,17 @@ const placeData = {
           <div class="tab-panel active" data-panel="parki-city"><div class="m-route-box">
             <div><b>রুট:</b> শহর ➜ পতেঙ্গা ➜ বঙ্গবন্ধু শেখ মুজিবুর রহমান টানেল ➜ আনোয়ারা চাতরী চৌমুহনী ➜ পারকি বিচ</div>
             <div><b>দূরত্ব ও সময়:</b> প্রায় ২৫ কিমি · ৩৫–৪৫ মিনিট (টানেল হয়ে)</div>
-            <div><b>যানবাহন ও ভাড়া:</b> প্রাইভেট কার / সিএনজি রিজার্ভ ৭০০–১০০০ টাকা (টানেল টোলসহ)।</div>
+            <div><b>যানবাহন ও ভাড়া:</b> প্রাইভেট কার রিজার্ভ ৮০০–১২০০ টাকা (টানেল টোলসহ) অথবা নতুন ব্রিজ হয়ে সিএনজি ৬০০–৮০০ টাকা।</div>
           </div></div>
           <div class="tab-panel" data-panel="parki-nm"><div class="m-route-box">
             <div><b>রুট:</b> নিউ মার্কেট ➜ আগ্রাবাদ ➜ টানেল সংযোগ রোড ➜ কর্ণফুলী টানেল ➜ বারশত ইউনিয়ন ➜ পারকি</div>
             <div><b>দূরত্ব ও সময়:</b> প্রায় ২২ কিমি · ৩০–৪০ মিনিট</div>
-            <div><b>যানবাহন ও ভাড়া:</b> সিএনজি ৬০০–৮৫০ টাকা, আনোয়ারাগামী বাসে ৫০–৭০ টাকা।</div>
+            <div><b>যানবাহন ও ভাড়া:</b> সিএনজি ৬০০–৮৫০ টাকা (নতুন ব্রিজ হয়ে), আনোয়ারাগামী বাসে ৫০–৭০ টাকা।</div>
           </div></div>
           <div class="tab-panel" data-panel="parki-pat"><div class="m-route-box">
             <div><b>রুট:</b> পতেঙ্গা উত্তর প্রান্ত ➜ কর্ণফুলী টানেল (৩.৩ কিমি) ➜ আনোয়ারা প্রান্ত ➜ পারকি সৈকত</div>
             <div><b>দূরত্ব ও সময়:</b> প্রায় ৯ কিমি · ১৫–২০ মিনিট</div>
-            <div><b>যানবাহন ও ভাড়া:</b> সিএনজি ২০০–৩০০ টাকা, টানেল শাটল বাস ৩০–৪০ টাকা।</div>
+            <div><b>যানবাহন ও ভাড়া:</b> টানেল শাটল বাস ৩০–৪০ টাকা, প্রাইভেট কার ৪০০–৫০০ টাকা (টানেলে সিএনজি ও মোটরসাইকেল সম্পূর্ণ নিষিদ্ধ)।</div>
           </div></div>
         </div>
       </div>
@@ -607,7 +607,7 @@ const placeData = {
           <tr><td>নির্মাণ সাল</td><td>১৯২৪ (আসাম-বেঙ্গল রেলওয়ে)</td></tr>
           <tr><td>উপযুক্ত ভ্রমণ</td><td>পরিবার, বন্ধু, দম্পতি, শিশু, কর্পোরেট পিকনিক</td></tr>
         </table>
-        <a href="https://maps.google.com/?q=Foys+Lake+Chittagong" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে ফয়স লেক দেখুন ↗</a>
+        <a href="https://maps.google.com/?q=Foys+Lake+Chittagong" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে ফয়'স লেক দেখুন ↗</a>
       </div>
       <div class="m-section">
         <h4>পরিচিতি</h4>
@@ -2846,7 +2846,7 @@ const searchIndex = [
   { title: "সীতাকুণ্ড বোটানিক্যাল গার্ডেন ও ইকো পার্ক", category: "place", type: "ইকো পার্ক", desc: "১,৯৯৮ একর আয়তনের দেশের প্রথম ইকোপার্ক ও অর্কিড হাউস", actionType: "modal", modalId: "sitakunda_ecopark", keywords: "sitakunda botanical garden eco park সীতাকুণ্ড বোটানিক্যাল গার্ডেন ইকো পার্ক" },
   { title: "বাঁশখালী ইকো পার্ক ও ঝুলন্ত সেতু", category: "place", type: "ইকো পার্ক", desc: "বামের ছড়া লেক, সুদীর্ঘ ঝুলন্ত সেতু ও বোটিং", actionType: "modal", modalId: "banshkhali_ecopark", keywords: "banshkhali eco park hanging bridge বাঁশখালী ইকো পার্ক ঝুলন্ত সেতু বামের ছড়া" },
   { title: "হাজারীখীল বন্যপ্রাণ অভয়ারণ্য", category: "place", type: "বন্যপ্রাণ অভয়ারণ্য", desc: "ফটিকছড়ি, ট্রি-টপ অ্যাডভেঞ্চার ট্রেইল, জিপলাইন ও ক্যাম্পিং", actionType: "modal", modalId: "hazarikhil", keywords: "hazarikhil wildlife sanctuary fatikchhari tree top trail হাজারীখীল বন্যপ্রাণ অভয়ারণ্য ফটিকছড়ি ট্রি টপ ট্রেইল" },
-  { title: "ফয়স লেক ও সি ওয়ার্ল্ড (Foy's Lake)", category: "place", type: "লেক ও পার্ক", desc: "পাহাড়ঘেরা কৃত্রিম হ্রদ, ওয়াটার পার্ক ও রিসোর্ট (খুলশী)", actionType: "modal", modalId: "foyslake", keywords: "foys lake foyslake ফয়স লেক খুলশী বোটিং ওয়াটার পার্ক" },
+  { title: "ফয়'স লেক ও সি ওয়ার্ল্ড (Foy's Lake)", category: "place", type: "লেক ও পার্ক", desc: "পাহাড়ঘেরা কৃত্রিম হ্রদ, ওয়াটার পার্ক ও রিসোর্ট (খুলশী)", actionType: "modal", modalId: "foyslake", keywords: "foys lake foyslake ফয়'স লেক খুলশী বোটিং ওয়াটার পার্ক" },
   { title: "চট্টগ্রাম চিড়িয়াখানা (খুলশী)", category: "place", type: "চিড়িয়াখানা", desc: "ফয়'স লেক সংলগ্ন, দুর্লভ সাদা বাঘ, সিংহ ও বিশালাকার এভিয়ারি", actionType: "modal", modalId: "ctg_zoo", keywords: "chittagong zoo khulshi white tiger চট্টগ্রাম চিড়িয়াখানা খুলশী সাদা বাঘ ফয়স লেক" },
   { title: "ডিসি পার্ক (ফৌজদারহাট টিউলিপ বাগান)", category: "place", type: "ফুলের বাগান ও পার্ক", desc: "১৯৪ একর উপকূলীয় পার্ক, আন্তর্জাতিক টিউলিপ ও ফুল মেলা", actionType: "modal", modalId: "dc_park", keywords: "dc park faujdarhat tulip flower festival ডিসি পার্ক ফৌজদারহাট টিউলিপ ফুল বাগান" },
   { title: "বাটারফ্লাই পার্ক বাংলাদেশ (পতেঙ্গা)", category: "place", type: "প্রজাপতি পার্ক", desc: "দেশের ১ম ক্রান্তীয় প্রজাপতি পার্ক, ব্রিডিং সেন্টার ও কৃত্রিম ঝর্ণা", actionType: "modal", modalId: "butterfly_park", keywords: "butterfly park patenga বাটারফ্লাই পার্ক প্রজাপতি পার্ক পতেঙ্গা নেভাল" },
@@ -2907,8 +2907,8 @@ const searchIndex = [
   { title: "The Peninsula Chittagong", category: "business", type: "৪-তারকা হোটেল", desc: "জিইসি সার্কেল, ৪-তারকা প্রিমিয়াম বিজনেস হোটেল (০৩১-২৮৫০৮৬০)", actionType: "scroll", target: "#hotel", keywords: "peninsula hotel gec পেনিনসুলা হোটেল জিইসি আবাসন" },
   { title: "Hotel Agrabad (হোটেল আগ্রাবাদ)", category: "business", type: "লাক্সারি হোটেল", desc: "আগ্রাবাদ সিবিডি, ঐতিহ্যবাহী প্রিমিয়াম হোটেল ও পুল (০৩১-৭১৩৩৯১)", actionType: "scroll", target: "#hotel", keywords: "hotel agrabad hotel আগ্রাবাদ হোটেল আবাসন" },
   { title: "Well Park Residence (ওয়েল পার্ক)", category: "business", type: "বুটিক হোটেল", desc: "ও আর নিজাম রোড, জিইসি (০৩১-২৫৫৫৫৫৮)", actionType: "scroll", target: "#hotel", keywords: "well park residence hotel ওয়েল পার্ক হোটেল জিইসি" },
-  { title: "Foy's Lake Resort (ফয়স লেক রিসোর্ট)", category: "place", type: "লেক রিসোর্ট", desc: "খুলশী, লেকভিউ নেচার রিসোর্ট ও ওয়াটার ভিলা (০১৯১৩-৫৩১৪৯৮)", actionType: "scroll", target: "#hotel", keywords: "foys lake resort bungalow ফয়স লেক রিসোর্ট বাংলো অবকাশ" },
-  { title: "Parki Beach Resort (পারকি বিচ রিসোর্ট)", category: "place", type: "বিচ রিসোর্ট", desc: "পারকি সমুদ্র সৈকত, আনোয়ারা (০১৮১৬-৭৮৯৪৫৬)", actionType: "scroll", target: "#hotel", keywords: "parki resort beach আনোয়ারা পারকি রিসোর্ট" },
+  { title: "Foy's Lake Resort (ফয়'স লেক রিসোর্ট)", category: "place", type: "লেক রিসোর্ট", desc: "খুলশী, লেকভিউ নেচার রিসোর্ট ও ওয়াটার ভিলা (০১৯১৩-৫৩১৪৯৮)", actionType: "scroll", target: "#hotel", keywords: "foys lake resort bungalow ফয়'স লেক রিসোর্ট বাংলো অবকাশ" },
+  { title: "Parki Beach Resort (পারকি বিচ রিসোর্ট)", category: "place", type: "বিচ রিসোর্ট", desc: "পারকি সমুদ্র সৈকত, আনোয়ারা (ঝাউবনঘেরা কোস্টাল কটেজ)", actionType: "scroll", target: "#hotel", keywords: "parki resort beach আনোয়ারা পারকি রিসোর্ট" },
 
   // 15 Upazilas of Chattogram
   { title: "সীতাকুণ্ড উপজেলা ভ্রমণ গাইড", category: "place", type: "উপজেলা", desc: "চন্দ্রনাথ পাহাড়, ইকোপার্ক, গুলিয়াখালী বিচ ও বাঁশবাড়িয়া", actionType: "scroll", target: "#upazila", keywords: "sitakunda upazila chandranath guliakhali সীতাকুণ্ড গুলিয়াখালী চন্দ্রনাথ উপজেলা" },
