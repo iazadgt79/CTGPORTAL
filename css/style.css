@@ -1097,6 +1097,16 @@ footer{background:var(--ink-navy-deep); color:var(--hill-sand); padding:60px 0 2
   border-bottom-left-radius:3px;
   box-shadow:0 3px 10px rgba(0,0,0,0.03);
 }
+.chat-msg.typing{
+  font-style:italic;
+  color:var(--text-soft);
+  opacity:.85;
+  animation:ctgTypingPulse 1.2s ease-in-out infinite;
+}
+@keyframes ctgTypingPulse{
+  0%,100%{opacity:.55}
+  50%{opacity:1}
+}
 .chat-msg.user{
   align-self:flex-end;
   background:var(--karnaphuli-teal);

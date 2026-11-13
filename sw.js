@@ -5,7 +5,7 @@
  * - Stale-While-Revalidate for static CSS, JS, fonts, and icons (blazing fast load)
  */
 
-const CACHE_VERSION = 'ctg-portal-v3.3.0';
+const CACHE_VERSION = 'ctg-portal-v3.4.0';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const DYNAMIC_CACHE = `${CACHE_VERSION}-dynamic`;
 
@@ -13,12 +13,12 @@ const PRECACHE_URLS = [
   './',
   './index.html',
   './emergency.html',
-  './css/style.css?v=3.3.0',
-  './js/data.js?v=3.3.0',
-  './js/i18n.js?v=3.3.0',
-  './js/chatbot-kb.js?v=3.3.0',
-  './js/app.js?v=3.3.0',
-  './js/engage.js?v=3.3.0',
+  './css/style.css?v=3.4.0',
+  './js/data.js?v=3.4.0',
+  './js/i18n.js?v=3.4.0',
+  './js/chatbot-kb.js?v=3.4.0',
+  './js/app.js?v=3.4.0',
+  './js/engage.js?v=3.4.0',
   './manifest.json',
   './icons/ctg-portal-favicon.png',
   './icons/ctg-portal-og-banner.png',
@@ -62,6 +62,7 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
+  if (url.pathname.startsWith('/api/')) return;
 
   // Bypass Service Worker for external map tiles (OpenStreetMap, Esri)
   // Allows direct streaming from global CDNs with native browser caching

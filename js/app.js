@@ -1470,17 +1470,38 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
+  const ctgChatHistory = [];
+  function pushChatHistory(role, text) {
+    const clean = String(text || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 550);
+    if (!clean) return;
+    ctgChatHistory.push({ role, text: clean });
+    if (ctgChatHistory.length > 6) ctgChatHistory.splice(0, ctgChatHistory.length - 6);
+  }
+
+  function renderFollowUps(followUps) {
+    if (!Array.isArray(followUps) || followUps.length === 0) return '';
+    const chips = followUps.map(f =>
+      `<button type="button" class="chat-q-chip" onclick="askCtgBot('${escapeHTML(f).replace(/'/g, "\\'")}')">${escapeHTML(f)}</button>`
+    ).join('');
+    return `<div class="chat-followup-row">${chips}</div>`;
+  }
+
   window.askCtgBot = function(questionText) {
     if (!chatWindow.classList.contains('open')) {
       toggleCtgChatbot(true);
     }
-    appendChatMessage(escapeHTML(questionText), 'user');
+    const qStr = String(questionText || '').trim();
+    if (!qStr) return;
+    appendChatMessage(escapeHTML(qStr), 'user');
+    if (typeof askCtgBotHybrid === 'function') {
+      askCtgBotHybrid(qStr);
+      return;
+    }
     setTimeout(() => {
-      const response = generateCtgBotResponse(questionText);
+      const response = generateCtgBotResponse(qStr);
       appendChatMessage(response.html, 'bot');
-      if (response.autoNavigate) {
-        response.autoNavigate();
-      }
+      pushChatHistory('user', qStr);
+      pushChatHistory('model', response.html);
     }, 220);
   };
 
@@ -1579,6 +1600,229 @@ document.addEventListener('DOMContentLoaded', () => {
     31: 'newmarket', 32: 'andarkilla', 33: 'patharghata', 34: 'patharghata', 35: 'khatunganj',
     36: 'agrabad', 37: 'halishahar', 38: 'halishahar', 39: 'epz', 40: 'patenga', 41: 'patenga'
   };
+
+  /** Extract matched Chattogram place nodes (exact aliases -> 41 wards -> fuzzy). */
+  function extractPlaceMatches(segText, kbRef = window.ctgBotKB) {
+    const sClean = String(segText || '').trim();
+    if (!sClean) return [];
+    const hits = [];
+    nodeAliases.forEach(item => {
+      item.words.forEach(w => {
+        let searchFrom = 0;
+        while (searchFrom < sClean.length) {
+          const idx = sClean.indexOf(w, searchFrom);
+          if (idx === -1) break;
+          hits.push({ key: item.key, start: idx, end: idx + w.length, len: w.length, word: w });
+          searchFrom = idx + w.length;
+        }
+      });
+    });
+    hits.sort((a, b) => (a.start - b.start) || (b.len - a.len));
+    const out = [];
+    hits.forEach(m => {
+      const overlaps = out.some(prev => m.start < prev.end && m.end > prev.start);
+      if (!overlaps && (out.length === 0 || out[out.length - 1].key !== m.key)) {
+        out.push(m);
+      }
+    });
+    if (out.length > 0) return out;
+
+    if (kbRef && Array.isArray(kbRef.cccWards)) {
+      for (const ward of kbRef.cccWards) {
+        const allTerms = [ward.name, ...(ward.aliases || [])];
+        for (const rawTerm of allTerms) {
+          const term = kbRef.normalizeBanglaUnicode(rawTerm).toLowerCase().trim();
+          if (term.length >= 3 && sClean.includes(term)) {
+            const mappedHub = wardToHubMap[ward.no] || 'newmarket';
+            return [{ key: mappedHub, start: sClean.indexOf(term), end: sClean.indexOf(term) + term.length, len: term.length, word: rawTerm }];
+          }
+        }
+      }
+    }
+
+    if (kbRef && typeof kbRef.fuzzyScore === 'function') {
+      const tokens = sClean.replace(/[?।,!]/g, ' ').split(/\s+/).filter(w => w.length >= 3);
+      let best = null;
+      let bestScore = 0;
+      nodeAliases.forEach(item => {
+        tokens.forEach(tok => {
+          const sc = kbRef.fuzzyScore(tok, item.words);
+          if (sc > bestScore) {
+            bestScore = sc;
+            best = { key: item.key, start: sClean.indexOf(tok), end: sClean.indexOf(tok) + tok.length, len: tok.length, word: tok };
+          }
+        });
+      });
+      if (best && bestScore >= 6) return [best];
+    }
+    return [];
+  }
+
+  const ALLOWED_SCROLL_TARGETS = new Set([
+    '#bhromon', '#route-planner', '#jatayat', '#khabar', '#hotel',
+    '#hospital', '#jaruri', '#blood-directory', '#upazila', '#ctg-passport', '#tideRadarBox'
+  ]);
+
+  function validateBotAction(action) {
+    if (!action || !action.type || action.type === 'none' || !action.target) return null;
+    const label = escapeHTML(action.label || 'বিস্তারিত দেখুন ↗');
+    const target = String(action.target).trim();
+    if (action.type === 'modal' && typeof placeData !== 'undefined' && Object.prototype.hasOwnProperty.call(placeData, target)) {
+      return `<button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('modal', '${escapeHTML(target)}')">${label}</button>`;
+    }
+    if (action.type === 'scroll' && ALLOWED_SCROLL_TARGETS.has(target)) {
+      return `<button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('scroll', '${escapeHTML(target)}')">${label}</button>`;
+    }
+    if (action.type === 'link' && target === '/emergency') {
+      return `<a href="/emergency" class="chat-nav-btn teal">${label}</a>`;
+    }
+    if (action.type === 'route') {
+      const parts = target.split('->');
+      if (parts.length === 2 && nodeMeta[parts[0]] && nodeMeta[parts[1]]) {
+        return `<button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('route', '${escapeHTML(parts[0])}->${escapeHTML(parts[1])}')">${label}</button>`;
+      }
+    }
+    return null;
+  }
+
+  function formatAiReplyHtml(data) {
+    const safeBody = escapeHTML(String(data.reply || ''))
+      .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+      .replace(/\n{2,}/g, '<br><br>')
+      .replace(/\n/g, '<br>');
+    const actionBtn = validateBotAction(data.action);
+    const followUpHtml = renderFollowUps(data.followUps);
+    return `
+      <div>${safeBody}</div>
+      ${followUpHtml}
+      ${actionBtn ? `<div class="chat-msg-actions">${actionBtn}</div>` : ''}
+    `;
+  }
+
+  function shouldUseDeterministicOffline(rawQuery) {
+    const kb = window.ctgBotKB;
+    const normRaw = kb ? kb.normalizeBanglaUnicode(rawQuery) : String(rawQuery || '').normalize('NFC');
+    const qClean = normRaw.toLowerCase().trim();
+    // Deictic follow-ups ("ওখানে", "সেখান থেকে") must go to AI so multi-turn context resolves them
+    if (/(ওখানে|সেখানে|ওখান থেকে|সেখান থেকে|ওইখানে|তারপর|এরপর|ওটার|এটার)/.test(qClean)) return false;
+
+    if (/(৯৯৯|999|অ্যাম্বুলেন্স|ফায়ার সার্ভিস|জরুরি নম্বর|থানার নম্বর|থানা ফোন)/.test(qClean)) return true;
+    if (/\b(AB\+|AB-|A\+|A-|B\+|B-|O\+|O-)\b/i.test(rawQuery) && /(রক্ত|ব্লাড|ডোনার|blood)/i.test(qClean)) return true;
+    if (/(কোন ওয়ার্ড|কত নং ওয়ার্ড|নং ওয়ার্ড|ওয়ার্ডে)/.test(qClean) && kb && kb.lookupWard(normRaw)) return true;
+    if (/(ট্রেন|সুবর্ণ|সোনার বাংলা|কক্সবাজার এক্সপ্রেস|পর্যটক এক্সপ্রেস|পাহাড়িকা|উদয়ন)/.test(qClean)) return true;
+    if (qClean.includes('টোল') && /(টানেল|tunnel|কর্ণফুলী)/.test(qClean)) return true;
+
+    const dirMatch = qClean.match(/(.+?)\s+(?:থেকে|হতে|->|➔|\bto\b)\s+(.+)/);
+    if (dirMatch) {
+      const oHits = extractPlaceMatches(dirMatch[1], kb);
+      const dHits = extractPlaceMatches(dirMatch[2], kb);
+      if (oHits.length >= 1 && dHits.length >= 1) return true;
+    }
+    return false;
+  }
+
+  function buildCtgRagContext(rawQuery) {
+    const kb = window.ctgBotKB;
+    const normRaw = kb ? kb.normalizeBanglaUnicode(rawQuery) : String(rawQuery || '').normalize('NFC');
+    const qClean = normRaw.toLowerCase().trim();
+    const lines = [];
+
+    try {
+      const nowStr = new Date().toLocaleString('bn-BD', { timeZone: 'Asia/Dhaka', hour: '2-digit', minute: '2-digit', weekday: 'long' });
+      lines.push(`সময় ও আবহাওয়া: ${nowStr}, তাপমাত্রা ${liveTempC}°C, বৃষ্টি ${liveRainMm}mm`);
+    } catch (_) {}
+
+    if (kb && typeof kb.getTopKnowledgeEntries === 'function') {
+      const topKb = kb.getTopKnowledgeEntries(normRaw, 3);
+      if (topKb.length) {
+        lines.push('প্রাসঙ্গিক পোর্টাল তথ্য:');
+        topKb.forEach(item => lines.push(`- ${item.title}: ${item.text.slice(0, 380)}`));
+      }
+    }
+
+    if (typeof searchIndex !== 'undefined') {
+      const tokens = qClean.replace(/[?।,!]/g, ' ').split(/\s+/).filter(w => w.length >= 2);
+      const topPlaces = searchIndex
+        .map(it => {
+          const hay = `${it.title} ${it.desc} ${it.type} ${it.keywords || ''}`.toLowerCase();
+          let score = 0;
+          tokens.forEach(t => { if (hay.includes(t)) score += 3; });
+          if (it.actionType === 'modal') score += 1;
+          return { it, score };
+        })
+        .filter(x => x.score >= 2)
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 4);
+
+      if (topPlaces.length) {
+        lines.push('পোর্টাল ডিরেক্টরি:');
+        topPlaces.forEach(({ it }) => lines.push(`- ${it.title} (${it.type}): ${it.desc.slice(0, 140)}`));
+      } else {
+        lines.push('জনপ্রিয় ভ্রমণ স্পট: পতেঙ্গা সমুদ্র সৈকত (সৈকত ও সূর্যাস্ত), পারকি সৈকত (আনোয়ারা/টানেল), সিআরবি শিরীষতলা ও বাটালি হিল (শহরের সবুজ প্রকৃতি), ফয়স লেক (অ্যামিউজমেন্ট ও লেক), ডিসি পার্ক (ফৌজদারহাট), চন্দ্রনাথ পাহাড় ও গুলিয়াখালী (সীতাকুণ্ড), মহামায়া ও খৈয়াছড়া ঝর্ণা (মিরসরাই)।');
+      }
+    }
+
+    lines.push('যাচাইকৃত জরুরি নম্বর: জাতীয় জরুরি 999, সিএমপি পুলিশ কন্ট্রোল ০১৭১৩-৩৭৩২৫৬, আগ্রাবাদ ফায়ার কন্ট্রোল ০১৭৩০-০০২৪৪৪, চমেক জরুরি ০৩১-৬১৯৪০০, সন্ধানী রক্ত ০১৭১২-২৫৪৪৪৪।');
+    lines.push(`VALID_ROUTE_KEYS: ${Object.keys(nodeMeta).join(', ')}`);
+    return lines.join('\n').slice(0, 3400);
+  }
+
+  async function askCtgBotHybrid(questionText) {
+    if (shouldUseDeterministicOffline(questionText) || !location.protocol.startsWith('http')) {
+      setTimeout(() => {
+        const res = generateCtgBotResponse(questionText);
+        appendChatMessage(res.html, 'bot');
+        pushChatHistory('user', questionText);
+        pushChatHistory('model', res.html);
+      }, 220);
+      return;
+    }
+
+    let typingEl = null;
+    if (chatMessages) {
+      typingEl = document.createElement('div');
+      typingEl.className = 'chat-msg bot typing';
+      typingEl.textContent = 'চাটগাঁইয়া স্মার্ট গাইড ভাবছে...';
+      chatMessages.appendChild(typingEl);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    const cleanupTyping = () => {
+      if (typingEl && typingEl.parentNode) typingEl.parentNode.removeChild(typingEl);
+    };
+
+    try {
+      const contextStr = buildCtgRagContext(questionText);
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: questionText,
+          history: ctgChatHistory.slice(-6),
+          context: contextStr
+        })
+      });
+
+      const data = await res.json().catch(() => null);
+      cleanupTyping();
+
+      if (res.ok && data && !data.fallback && data.reply) {
+        const html = formatAiReplyHtml(data);
+        appendChatMessage(html, 'bot');
+        pushChatHistory('user', questionText);
+        pushChatHistory('model', data.reply);
+        return;
+      }
+    } catch (_) {
+      cleanupTyping();
+    }
+
+    // Seamless fallback to verified deterministic offline engine
+    const fallbackRes = generateCtgBotResponse(questionText);
+    appendChatMessage(fallbackRes.html, 'bot');
+    pushChatHistory('user', questionText);
+    pushChatHistory('model', fallbackRes.html);
+  }
 
   // Comprehensive Knowledge Repositories for Chatbot Intelligence
   const ctgTrainData = [
@@ -1739,14 +1983,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const wrapChatgaiyaTone = (html) => {
       if (!isChatgaiya) return html;
       return `<div style="font-size:.76rem; color:var(--karnaphuli-teal); font-weight:600; margin-bottom:4px;">বদ্দা, চাটগাঁইয়া গাইডের উত্তর:</div>${html}`;
-    };
-
-    const renderFollowUps = (followUps) => {
-      if (!Array.isArray(followUps) || followUps.length === 0) return '';
-      const chips = followUps.map(f =>
-        `<button type="button" class="chat-q-chip" onclick="askCtgBot('${escapeHTML(f).replace(/'/g, "\\'")}')">${escapeHTML(f)}</button>`
-      ).join('');
-      return `<div class="chat-followup-row">${chips}</div>`;
     };
 
     // Normalizing Chittagonian Dialect / Banglish for routes & food
@@ -1911,24 +2147,53 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // 8. 1-Day Tour Itinerary Planner
-    if (/(ট্যুর প্ল্যান|ভ্রমণ প্ল্যান|১ দিন|একদিন|ডে ট্যুর|itinerary|tour plan|day tour|ঘুরব|ঘুরবো)/.test(qClean)) {
-      let planKey = 'sitakunda';
-      if (qClean.includes('মিরসরাই') || qClean.includes('খৈয়াছড়া') || qClean.includes('মহামায়া')) planKey = 'mirsarai';
-      else if (qClean.includes('পতেঙ্গা') || qClean.includes('পারকি') || qClean.includes('টানেল') || qClean.includes('আনোয়ারা')) planKey = 'patenga';
-      else if (qClean.includes('সিটি') || qClean.includes('শহর') || qClean.includes('সিআরবি') || qClean.includes('ফয়স')) planKey = 'city';
+    // 8. 1-Day Tour Itinerary & Casual Hangout Ideas ("আমি আজকে বেড়াতে যেতে চাই")
+    const hasExplicitPlaceCount = extractPlaceMatches(qClean, kb).length;
+    if (/(ট্যুর প্ল্যান|ভ্রমণ প্ল্যান|১ দিন|একদিন|ডে ট্যুর|itinerary|tour plan|day tour|ঘুরব|ঘুরবো)/.test(qClean) ||
+        (/(বেড়াতে|বেড়াতে|ঘুরতে|ঘুরাইতে|বেড়াইতে|ভ্রমণ|ভ্রমনে|কোথায় যাওয়া যায়|কই যাব|picnic|hangout)/.test(qClean) && hasExplicitPlaceCount === 0)) {
+      if (/(মিরসরাই|খৈয়াছড়া|মহামায়া|সীতাকুণ্ড|পতেঙ্গা|পারকি|টানেল|আনোয়ারা|সিটি|শহর|সিআরবি|ফয়স|ট্যুর প্ল্যান|১ দিন|একদিন|ডে ট্যুর)/.test(qClean)) {
+        let planKey = 'sitakunda';
+        if (qClean.includes('মিরসরাই') || qClean.includes('খৈয়াছড়া') || qClean.includes('মহামায়া')) planKey = 'mirsarai';
+        else if (qClean.includes('পতেঙ্গা') || qClean.includes('পারকি') || qClean.includes('টানেল') || qClean.includes('আনোয়ারা')) planKey = 'patenga';
+        else if (qClean.includes('সিটি') || qClean.includes('শহর') || qClean.includes('সিআরবি') || qClean.includes('ফয়স')) planKey = 'city';
 
-      const plan = ctgDayTourPlans[planKey];
-      const stepsHtml = plan.steps.map(s => `<li style="margin-bottom:4px;">${s}</li>`).join('');
+        const plan = ctgDayTourPlans[planKey];
+        const stepsHtml = plan.steps.map(s => `<li style="margin-bottom:4px;">${s}</li>`).join('');
+
+        return {
+          html: wrapChatgaiyaTone(`
+            <div><b>${plan.title}:</b></div>
+            <ul style="margin:8px 0 8px 18px; font-size:.84rem; line-height:1.5;">${stepsHtml}</ul>
+            <div style="font-size:.8rem; color:var(--cargo-rust);"><b>টিপ:</b> ${plan.tip}</div>
+            <div class="chat-msg-actions">
+              <button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('scroll', '#upazila')">১৫ উপজেলার বিস্তারিত গাইড ↗</button>
+              <button type="button" class="chat-nav-btn" onclick="navigateFromBot('scroll', '#ctg-passport')">পাসপোর্টে স্কোর চেক করুন ↗</button>
+            </div>
+          `)
+        };
+      }
+
+      const bdHour = parseInt(new Date().toLocaleString('en-US', { timeZone: 'Asia/Dhaka', hour: 'numeric', hour12: false }), 10) || 14;
+      const isAfternoon = bdHour >= 14 && bdHour < 18;
+      const weatherNote = (liveRainMm >= 2)
+        ? `বৃষ্টি (${liveRainMm}mm) থাকায় খোলা সৈকতের বদলে <b>জামালখান/চকবাজার ক্যাফে, আগ্রাবাদ বা সিআরবি</b> ঘুরে দেখা আরামদায়ক হবে।`
+        : isAfternoon
+          ? `এখন বিকেল হওয়ার পথে — <b>পতেঙ্গা সমুদ্র সৈকতের সূর্যাস্ত, সিআরবি শিরীষতলা/বাটালি হিল, বা ডিসি পার্ক (ফৌজদারহাট)</b> এই সময়ের জন্য সেরা!`
+          : `সারাদিনের জন্য চাইলে <b>সীতাকুণ্ড (চন্দ্রনাথ ও গুলিয়াখালী)</b> বা <b>কর্ণফুলী টানেল হয়ে পারকি বিচ</b>, আর শহরের ভেতরে <b>ফয়'স লেক ও সিআরবি</b> দারুণ উপভোগ্য।`;
 
       return {
         html: wrapChatgaiyaTone(`
-          <div><b>${plan.title}:</b></div>
-          <ul style="margin:8px 0 8px 18px; font-size:.84rem; line-height:1.5;">${stepsHtml}</ul>
-          <div style="font-size:.8rem; color:var(--cargo-rust);"><b>টিপ:</b> ${plan.tip}</div>
+          <div><b>আজকে চট্টগ্রামে বেড়ানোর সেরা সাজেশন:</b></div>
+          <div style="margin-top:6px; font-size:.85rem; line-height:1.55;">
+            ${weatherNote}<br><br>
+            • <b>সমুদ্র ও সূর্যাস্ত:</b> পতেঙ্গা সমুদ্র সৈকত অথবা কর্ণফুলী টানেল পেরিয়ে পারকি বিচ<br>
+            • <b>সবুজ প্রকৃতি ও আড্ডা:</b> সিআরবি শিরীষতলা ও বাটালি হিল (শহরের প্রাণকেন্দ্রে)<br>
+            • <b>পরিবার ও শিশুদের জন্য:</b> ফয়'স লেক / চিড়িয়াখানা বা ডিসি পার্ক (ফৌজদারহাট)
+          </div>
+          ${renderFollowUps(['সিটি ১ দিনের ট্যুর প্ল্যান', 'পতেঙ্গা ও পারকি ডে-ট্যুর', 'জামালখান থেকে সিআরবি যাব কেমনে'])}
           <div class="chat-msg-actions">
-            <button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('scroll', '#upazila')">১৫ উপজেলার বিস্তারিত গাইড ↗</button>
-            <button type="button" class="chat-nav-btn" onclick="navigateFromBot('scroll', '#ctg-passport')">পাসপোর্টে স্কোর চেক করুন ↗</button>
+            <button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('scroll', '#bhromon')">সব পর্যটন স্পট দেখুন ↗</button>
+            <button type="button" class="chat-nav-btn" onclick="navigateFromBot('scroll', '#upazila')">১৫ উপজেলা গাইড ↗</button>
           </div>
         `)
       };
@@ -1951,70 +2216,12 @@ document.addEventListener('DOMContentLoaded', () => {
       };
     }
 
-    // 10. Commute / Route / Bus / CNG / Fare queries
-    const extractPlaceMatches = (segText) => {
-      const sClean = String(segText || '').trim();
-      if (!sClean) return [];
-      const hits = [];
-      nodeAliases.forEach(item => {
-        item.words.forEach(w => {
-          let searchFrom = 0;
-          while (searchFrom < sClean.length) {
-            const idx = sClean.indexOf(w, searchFrom);
-            if (idx === -1) break;
-            hits.push({ key: item.key, start: idx, end: idx + w.length, len: w.length, word: w });
-            searchFrom = idx + w.length;
-          }
-        });
-      });
-      hits.sort((a, b) => (a.start - b.start) || (b.len - a.len));
-      const out = [];
-      hits.forEach(m => {
-        const overlaps = out.some(prev => m.start < prev.end && m.end > prev.start);
-        if (!overlaps && (out.length === 0 || out[out.length - 1].key !== m.key)) {
-          out.push(m);
-        }
-      });
-      if (out.length > 0) return out;
-
-      // Fallback 1: Map any CCC 41-ward neighborhood/mohalla alias to its nearest transit hub
-      if (kb && Array.isArray(kb.cccWards)) {
-        for (const ward of kb.cccWards) {
-          const allTerms = [ward.name, ...(ward.aliases || [])];
-          for (const rawTerm of allTerms) {
-            const term = kb.normalizeBanglaUnicode(rawTerm).toLowerCase().trim();
-            if (term.length >= 3 && sClean.includes(term)) {
-              const mappedHub = wardToHubMap[ward.no] || 'newmarket';
-              return [{ key: mappedHub, start: sClean.indexOf(term), end: sClean.indexOf(term) + term.length, len: term.length, word: rawTerm }];
-            }
-          }
-        }
-      }
-
-      // Fallback 2: Fuzzy match minor Bangla/Banglish spelling typos against nodeAliases
-      if (kb && typeof kb.fuzzyScore === 'function') {
-        const tokens = sClean.replace(/[?।,!]/g, ' ').split(/\s+/).filter(w => w.length >= 3);
-        let best = null;
-        let bestScore = 0;
-        nodeAliases.forEach(item => {
-          tokens.forEach(tok => {
-            const sc = kb.fuzzyScore(tok, item.words);
-            if (sc > bestScore) {
-              bestScore = sc;
-              best = { key: item.key, start: sClean.indexOf(tok), end: sClean.indexOf(tok) + tok.length, len: tok.length, word: tok };
-            }
-          });
-        });
-        if (best && bestScore >= 6) return [best];
-      }
-      return [];
-    };
-
+    // 10. Commute / Route / Bus / CNG / Fare queries (uses shared extractPlaceMatches)
     const dirMatch = qClean.match(/(.+?)\s+(?:থেকে|হতে|->|➔|\bto\b)\s+(.+)/);
     const hasExplicitSeparator = Boolean(dirMatch);
     const matchedNodes = hasExplicitSeparator
-      ? [...extractPlaceMatches(dirMatch[1]), ...extractPlaceMatches(dirMatch[2])]
-      : extractPlaceMatches(qClean);
+      ? [...extractPlaceMatches(dirMatch[1], kb), ...extractPlaceMatches(dirMatch[2], kb)]
+      : extractPlaceMatches(qClean, kb);
 
     // IMPORTANT: Never default to station->patenga if ZERO place nodes matched,
     // and NEVER flip an explicit "origin থেকে <unknown>" into "station -> origin"!

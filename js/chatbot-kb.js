@@ -626,6 +626,19 @@ window.ctgBotKB = (function () {
     return null;
   }
 
+  function getTopKnowledgeEntries(rawQuery, limit = 3) {
+    return entries
+      .map(entry => ({ entry, score: fuzzyScore(rawQuery, entry.keywords) }))
+      .filter(item => item.score >= 3)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, limit)
+      .map(item => ({
+        id: item.entry.id,
+        title: item.entry.title,
+        text: String(item.entry.answerHtml || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+      }));
+  }
+
   return {
     cccWards,
     normalizeBanglaUnicode,
@@ -635,6 +648,7 @@ window.ctgBotKB = (function () {
     fuzzyScore,
     lookupWard,
     toBnDigits,
-    searchKnowledgeBase
+    searchKnowledgeBase,
+    getTopKnowledgeEntries
   };
 })();
