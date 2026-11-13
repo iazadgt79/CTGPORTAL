@@ -1421,25 +1421,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Helper to detect destination & origin keys from natural language
   const nodeAliases = [
-    { key: 'patenga', words: ['পতেঙ্গা', 'patenga', 'সী বিচ', 'সি বিচ', 'sea beach', 'নেভাল', 'naval'] },
+    { key: 'patenga', words: ['পতেঙ্গা', 'patenga', 'সী বিচ', 'সি বিচ', 'sea beach', 'নেভাল', 'naval', 'ইপিজেড', 'epz', 'সিমেন্ট ক্রসিং', 'কাঠগড়', 'কাঠগড়', 'বন্দর'] },
     { key: 'parki', words: ['পারকি', 'parki', 'আনোয়ারা', 'আনোয়ারা', 'anwara', 'টানেল', 'tunnel'] },
-    { key: 'foyslake', words: ['ফয়স লেক', "ফয়'স লেক", 'foys lake', 'foy', 'চিড়িয়াখানা', 'zoo', 'সি ওয়ার্ল্ড'] },
-    { key: 'sitakunda', words: ['সীতাকুণ্ড', 'sitakunda', 'চন্দ্রনাথ', 'chandranath', 'গুলিয়াখালী', 'গুলিয়াখালী', 'guliakhali'] },
-    { key: 'mirsarai', words: ['মিরসরাই', 'mirsarai', 'খৈয়াছড়া', 'খৈয়াছড়া', 'khoiyachora', 'মহামায়া', 'মহামায়া', 'mohamaya'] },
-    { key: 'cu', words: ['চবি', 'চট্টগ্রাম বিশ্ববিদ্যালয়', 'চট্টগ্রাম বিশ্ববিদ্যালয়', 'cu ', 'chittagong university', 'শাটল'] },
-    { key: 'cuet', words: ['চুয়েট', 'চুয়েট', 'cuet', 'রাউজান', 'কাপ্তাই'] },
+    { key: 'foyslake', words: ['ফয়স লেক', "ফয়'স লেক", 'ফয়স লেক', 'foys lake', 'foy', 'চিড়িয়াখানা', 'zoo', 'সি ওয়ার্ল্ড'] },
+    { key: 'sitakunda', words: ['সীতাকুণ্ড', 'sitakunda', 'চন্দ্রনাথ', 'chandranath', 'গুলিয়াখালী', 'গুলিয়াখালী', 'guliakhali', 'কুমিরা'] },
+    { key: 'mirsarai', words: ['মিরসরাই', 'মীরসরাই', 'mirsarai', 'খৈয়াছড়া', 'খৈয়াছড়া', 'khoiyachora', 'মহামায়া', 'মহামায়া', 'mohamaya'] },
+    { key: 'cu', words: ['চবি', 'চট্টগ্রাম বিশ্ববিদ্যালয়', 'চট্টগ্রাম বিশ্ববিদ্যালয়', 'cu ', 'chittagong university', 'শাটল', 'ফতেয়াবাদ', 'ফতেয়াবাদ'] },
+    { key: 'cuet', words: ['চুয়েট', 'চুয়েট', 'cuet', 'রাউজান', 'রাঙ্গুনিয়া', 'রাঙ্গুনিয়া', 'কাপ্তাই'] },
     { key: 'cmch', words: ['চমেক', 'মেডিকেল', 'cmch', 'chamek'] },
     { key: 'airport', words: ['বিমানবন্দর', 'এয়ারপোর্ট', 'এয়ারপোর্ট', 'airport', 'ফ্লাইট'] },
-    { key: 'crb', words: ['সিআরবি', 'crb', 'শিরীষতলা', 'বাটালী', 'বাটালি', 'ওয়ার সিমেট্রি'] },
-    { key: 'banshkhali', words: ['বাঁশখালী', 'banshkhali', 'বাহারছড়া'] },
+    { key: 'crb', words: ['সিআরবি', 'crb', 'শিরীষতলা', 'বাটালী', 'বাটালি', 'ওয়ার সিমেট্রি', 'ওয়্যার সিমেট্রি'] },
+    { key: 'banshkhali', words: ['বাঁশখালী', 'banshkhali', 'বাহারছড়া', 'বাহারছড়া'] },
     { key: 'dc_park', words: ['ডিসি পার্ক', 'dc park', 'ফৌজদারহাট', 'ভাটিয়ারী', 'ভাটিয়ারী', 'bhatiari'] },
-    { key: 'station', words: ['স্টেশন', 'বটতলী', 'station', 'রেলওয়ে', 'রেলস্টেশন'] },
-    { key: 'newmarket', words: ['নিউ মার্কেট', 'নিউমার্কেট', 'new market', 'কোতোয়ালী', 'আন্দরকিল্লা', 'লালদিঘি'] },
-    { key: 'gec', words: ['জিইসি', 'gec', '২ নং গেট', 'দুই নম্বর গেট'] },
-    { key: 'ak_khan', words: ['অলংকার', 'এ কে খান', 'ak khan', 'alankar'] },
-    { key: 'muradpur', words: ['মুরাদপুর', 'বহদ্দারহাট', 'muradpur', 'bahaddarhat'] },
-    { key: 'agrabad', words: ['আগ্রাবাদ', 'agrabad', 'বাদামতলী', 'চৌমুহনী'] },
-    { key: 'notun_bridge', words: ['নতুন ব্রিজ', 'শাহ আমানত সেতু', 'notun bridge'] }
+    { key: 'station', words: ['স্টেশন', 'বটতলী', 'station', 'রেলওয়ে', 'রেলওয়ে', 'রেলস্টেশন', 'কদমতলী'] },
+    { key: 'newmarket', words: ['নিউ মার্কেট', 'নিউমার্কেট', 'new market', 'কোতোয়ালী', 'কোতোয়ালী', 'আন্দরকিল্লা', 'লালদিঘি', 'পাথরঘাটা', 'ফিরিঙ্গিবাজার', 'ফিরিঙ্গি বাজার', 'রিয়াজউদ্দিন', 'রিয়াজউদ্দিন', 'টেরিবাজার', 'বক্সিরহাট', 'সদরঘাট', 'patharghata', 'kotwali'] },
+    { key: 'chawkbazar', words: ['চকবাজার', 'জামালখান', 'কাজীর দেউড়ি', 'কাজীর দেউড়ি', 'প্যারেড মাঠ', 'বাকলিয়া', 'বাকলিয়া', 'চন্দনপুরা', 'chawkbazar', 'jamalkhan', 'bakalia'] },
+    { key: 'lalkhan', words: ['লালখান বাজার', 'লালখান', 'টাইগারপাস', 'ওয়াসা', 'ওয়াসা', 'দামপাড়া', 'দামপাড়া', 'lalkhan', 'tigerpass'] },
+    { key: 'oxygen', words: ['অক্সিজেন', 'বায়েজিদ', 'বায়েজিদ', 'বালুছড়া', 'হাটহাজারী', 'oxygen', 'baizid'] },
+    { key: 'gec', words: ['জিইসি', 'gec', '২ নং গেট', 'দুই নম্বর গেট', 'নাসিরাবাদ', 'খুলশী', 'khulshi', 'পাঁচলাইশ', 'প্রবর্তক'] },
+    { key: 'ak_khan', words: ['অলংকার', 'এ কে খান', 'ak khan', 'alankar', 'পাহাড়তলী', 'পাহাড়তলী', 'সিটি গেট', 'সাগরিকা', 'কাট্টলী', 'কর্নেলহাট'] },
+    { key: 'muradpur', words: ['মুরাদপুর', 'বহদ্দারহাট', 'muradpur', 'bahaddarhat', 'চান্দগাঁও', 'কালুরঘাট', 'মোহরা', 'শুলকবহর', 'ষোলশহর', 'chandgaon', 'kalurghat'] },
+    { key: 'agrabad', words: ['আগ্রাবাদ', 'agrabad', 'বাদামতলী', 'চৌমুহনী', 'হালিশহর', 'বড়পোল', 'বড়পোল', 'halishahar', 'নয়াবাজার', 'নয়াবাজার', 'দেওয়ানহাট', 'দেওয়ানহাট'] },
+    { key: 'notun_bridge', words: ['নতুন ব্রিজ', 'শাহ আমানত সেতু', 'notun bridge', 'মইজ্জারটেক', 'পটিয়া', 'পটিয়া', 'বোয়ালখালী', 'বোয়ালখালী', 'চন্দনাইশ', 'কর্ণফুলী'] }
   ];
 
   // Comprehensive Knowledge Repositories for Chatbot Intelligence
@@ -1610,9 +1613,9 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // Normalizing Chittagonian Dialect / Banglish for routes & food
-    const isDialectHowGo = /(যাইয়ুম|যাইয়ুম|যামু|যাইতে চাই|জাইয়ুম|জাইতাম|হনডে যাই|হন্ডে যাই|কদ্দুর|কতেক ভাড়া|kivabe jabo|jabo kivabe|kemne jamu)/.test(q);
+    const isDialectHowGo = /(যাইয়ুম|যাইয়ুম|যামু|যাইতে|জাইয়ুম|জাইতাম|হনডে যাই|হন্ডে যাই|কেমনে|কদ্দুর|কতেক ভাড়া|kivabe jabo|jabo kivabe|kemne jamu)/.test(q);
     const isDialectWhereFood = /(কোঁদে পাইয়ুম|কোথায় পাইয়ুম|খাইতাম চাই|খামু কই|হাইয়ুম|খাইয়ুম|গম ভাত|kothay pabo|valuk khabar)/.test(q);
-    const isRouteIntent = /(ভাড়া|ভাড়া|কীভাবে যাব|কিভাবে যাব|যাবো|রুট|বাস|সিএনজি|কেমনে যাব|kivabe|jabo|vara|fare|route|bus|cng)/.test(q) || isDialectHowGo;
+    const isRouteIntent = /(ভাড়া|ভাড়া|কীভাবে|কিভাবে|কেমনে|যাবো|যাব|যাওয়া|রুট|বাস|সিএনজি|থেকে.*যাব|kivabe|jabo|vara|fare|route|bus|cng)/.test(q) || isDialectHowGo;
 
     // 1. Train Schedules, Ticket Fares & Shuttles
     if (/(ট্রেন|শাটল|সুবর্ণ|সোনার বাংলা|কক্সবাজার এক্সপ্রেস|পর্যটক এক্সপ্রেস|পাহাড়িকা|পাহাড়িকা|উদয়ন|উদয়ন|মহানগর|রেলওয়ে স্টেশন|রেলওয়ে স্টেশন|train|shuttle)/.test(q)) {
@@ -1752,7 +1755,7 @@ document.addEventListener('DOMContentLoaded', () => {
       for (const w of item.words) {
         const idx = q.indexOf(w);
         if (idx !== -1) {
-          matchedNodes.push({ key: item.key, index: idx });
+          matchedNodes.push({ key: item.key, index: idx, word: w });
           break;
         }
       }
@@ -1762,17 +1765,28 @@ document.addEventListener('DOMContentLoaded', () => {
     if ((isRouteIntent || matchedNodes.length >= 2) && !q.includes('টোল')) {
       let fromKey = 'station';
       let toKey = 'patenga';
+      let fromCustomWord = '';
+      let toCustomWord = '';
       if (matchedNodes.length >= 2) {
         fromKey = matchedNodes[0].key;
         toKey = matchedNodes[1].key;
+        fromCustomWord = matchedNodes[0].word;
+        toCustomWord = matchedNodes[1].word;
       } else if (matchedNodes.length === 1) {
         toKey = matchedNodes[0].key;
+        toCustomWord = matchedNodes[0].word;
         fromKey = (toKey === 'station') ? 'gec' : 'station';
       }
 
       const route = buildDynamicRoute(fromKey, toKey);
-      const fromName = nodeMeta[fromKey]?.name || fromKey;
-      const toName = nodeMeta[toKey]?.name || toKey;
+      const fromHubName = nodeMeta[fromKey]?.name || fromKey;
+      const toHubName = nodeMeta[toKey]?.name || toKey;
+      const formatLabel = (word, hubName) => {
+        if (!word || hubName.toLowerCase().includes(word.toLowerCase())) return hubName;
+        return `${word} (নিকটস্থ হাব: ${hubName})`;
+      };
+      const fromName = formatLabel(fromCustomWord, fromHubName);
+      const toName = formatLabel(toCustomWord, toHubName);
 
       return {
         html: wrapChatgaiyaTone(`
