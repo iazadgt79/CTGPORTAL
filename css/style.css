@@ -1210,6 +1210,37 @@ footer{background:var(--ink-navy-deep); color:var(--hill-sand); padding:60px 0 2
 .ctg-chat-send-btn:hover{
   background:var(--cargo-rust-bright);
 }
+.ctg-chat-voice-btn{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--text-main);
+  font-size:.92rem;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  transition:all .2s;
+}
+.ctg-chat-voice-btn:hover{
+  border-color:var(--karnaphuli-teal);
+  background:rgba(31,92,88,0.08);
+}
+.ctg-chat-voice-btn.listening{
+  background:var(--emergency-red);
+  color:#fff;
+  border-color:var(--emergency-red);
+  animation:tidePulse 1.2s infinite;
+}
+.chat-followup-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  margin-top:8px;
+}
 
 /* Section highlight pulse when navigated from Chatbot */
 .chatbot-section-highlight{

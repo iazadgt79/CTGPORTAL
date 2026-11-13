@@ -68,7 +68,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Tiro+Bangla&family=IBM+Plex+Mono:wght@500;600&display=swap">
 </noscript>
 <!-- Core Stylesheet (Cache-busted, Optimized) -->
-<link rel="stylesheet" href="css/style.css?v=3.0.0">
+<link rel="stylesheet" href="css/style.css?v=3.1.0">
 
 <!-- Schema.org JSON-LD Structured Data (Enhanced Knowledge Graph & Rich Snippets) -->
 <script type="application/ld+json">
@@ -2662,25 +2662,30 @@
   <div class="ctg-chat-messages" id="ctgChatMessages"></div>
 
   <div class="ctg-chat-quick-chips" id="ctgChatQuickChips">
-    <button type="button" class="chat-q-chip" onclick="askCtgBot('পতেঙ্গা কিভাবে যাবো ও ভাড়া কত?')">পতেঙ্গা রুট ও ভাড়া</button>
-    <button type="button" class="chat-q-chip" onclick="askCtgBot('চট্টগ্রামের সেরা মেজবান ও কালাভুনা কোথায় পাওয়া যায়?')">সেরা মেজবান কোথায়?</button>
-    <button type="button" class="chat-q-chip" onclick="askCtgBot('সীতাকুণ্ড ও চন্দ্রনাথ পাহাড় ভ্রমণ গাইড')">চন্দ্রনাথ ও সীতাকুণ্ড</button>
+    <button type="button" class="chat-q-chip" onclick="askCtgBot('চাটগাঁইয়া ভাষা শেখাও')">চাটগাঁইয়া ভাষা</button>
+    <button type="button" class="chat-q-chip" onclick="askCtgBot('কর্ণফুলী টানেল টোল হার কত?')">টানেল টোল</button>
+    <button type="button" class="chat-q-chip" onclick="askCtgBot('চট্টগ্রামের ইতিহাস ও নামকরণ')">ইতিহাস</button>
+    <button type="button" class="chat-q-chip" onclick="askCtgBot('পতেঙ্গা কিভাবে যাবো ও ভাড়া কত?')">পতেঙ্গা রুট</button>
+    <button type="button" class="chat-q-chip" onclick="askCtgBot('চট্টগ্রামের সেরা মেজবান ও কালাভুনা কোথায় পাওয়া যায়?')">সেরা মেজবান</button>
+    <button type="button" class="chat-q-chip" onclick="askCtgBot('চবি শাটল ট্রেন ও সময়সূচি')">চবি ও ট্রেন</button>
+    <button type="button" class="chat-q-chip" onclick="askCtgBot('১৫ উপজেলার তালিকা')">১৫ উপজেলা</button>
+    <button type="button" class="chat-q-chip" onclick="askCtgBot('পাসপোর্ট অফিস কোথায়?')">পাসপোর্ট ও সেবা</button>
     <button type="button" class="chat-q-chip" onclick="askCtgBot('জরুরি রক্ত ও হাসপাতাল নম্বর লাগবে')">রক্ত ও হাসপাতাল</button>
-    <button type="button" class="chat-q-chip" onclick="askCtgBot('এখন শহরে জলাবদ্ধতা বা জোয়ার আছে?')">জলাবদ্ধতা স্ট্যাটাস</button>
-    <button type="button" class="chat-q-chip" onclick="askCtgBot('চট্টগ্রামের সেরা হোটেল ও রিসোর্ট')">হোটেল ও রিসোর্ট</button>
   </div>
 
   <form class="ctg-chat-input-bar" onsubmit="handleCtgChatSubmit(event)">
-    <input type="text" id="ctgChatInput" placeholder="যেমন: পতেঙ্গা ভাড়া, চমেক নম্বর, মেজবান, পারকি বিচ..." autocomplete="off">
+    <input type="text" id="ctgChatInput" placeholder="চাটগাঁইয়া বা বাংলায় যেকোনো প্রশ্ন করুন..." autocomplete="off">
+    <button type="button" id="ctgChatVoiceBtn" class="ctg-chat-voice-btn" onclick="startCtgVoiceInput()" title="ভয়েস প্রশ্ন করুন" aria-label="ভয়েস ইনপুট">🎙️</button>
     <button type="submit" class="ctg-chat-send-btn" title="পাঠান">➤</button>
   </form>
 </div>
 
 <!-- Modular Scripts (Deferred for instant mobile paint, version-tagged for instant cache invalidation) -->
-<script src="js/data.js?v=3.0.0" defer></script>
-<script src="js/i18n.js?v=3.0.0" defer></script>
-<script src="js/app.js?v=3.0.0" defer></script>
-<script src="js/engage.js?v=3.0.0" defer></script>
+<script src="js/data.js?v=3.1.0" defer></script>
+<script src="js/i18n.js?v=3.1.0" defer></script>
+<script src="js/chatbot-kb.js?v=3.1.0" defer></script>
+<script src="js/app.js?v=3.1.0" defer></script>
+<script src="js/engage.js?v=3.1.0" defer></script>
 
 
 <!-- ভাসমান কুইক এসওএস ডায়াল বাটন (Floating Quick Emergency SOS Widget) -->
