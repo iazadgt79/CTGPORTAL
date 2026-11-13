@@ -765,11 +765,58 @@ document.addEventListener('DOMContentLoaded', () => {
     halishahar:   { name: "হালিশহর / বড়পোল / নয়ানোবাজার", lat: 22.3372, lng: 91.7875, hub: "agrabad" },
     jamalkhan:    { name: "জামালখান / চেরাগী পাহাড় / কাজীর দেউড়ি", lat: 22.3455, lng: 91.8350, hub: "chawkbazar" },
     patiya:       { name: "পটিয়া সদর (দক্ষিণ চট্টগ্রাম)", lat: 22.2950, lng: 91.9790, hub: "notun_bridge" },
-    boalkhali:    { name: "বোয়ালখালী (কালুরঘাট সেতু পেরিয়ে)", lat: 22.3765, lng: 91.9225, hub: "muradpur" }
+    boalkhali:    { name: "বোয়ালখালী (কালুরঘাট সেতু পেরিয়ে)", lat: 22.3765, lng: 91.9225, hub: "muradpur" },
+    khatunganj:   { name: "খাতুনগঞ্জ / চাক্তাই / আসাদগঞ্জ", lat: 22.3338, lng: 91.8452, hub: "newmarket" },
+    andarkilla:   { name: "আন্দরকিল্লা / লালদিঘি / টেরিবাজার", lat: 22.3395, lng: 91.8365, hub: "newmarket" },
+    madarbari:    { name: "মাদারবাড়ি / মাঝিরঘাট / সদরঘাট", lat: 22.3270, lng: 91.8255, hub: "newmarket" },
+    dewanhat:     { name: "দেওয়ানহাট / কদমতলী", lat: 22.3385, lng: 91.8155, hub: "agrabad" },
+    epz:          { name: "ইপিজেড / বন্দর / সল্টগোলা", lat: 22.2908, lng: 91.7812, hub: "patenga" },
+    nasirabad:    { name: "নাসিরাবাদ / ষোলশহর / ২ নং গেট", lat: 22.3652, lng: 91.8240, hub: "gec" },
+    probortok:    { name: "প্রবর্তক / পাঁচলাইশ / মেহেদীবাগ", lat: 22.3578, lng: 91.8295, hub: "gec" },
+    bakolia:      { name: "বাকলিয়া / কালামিয়া বাজার / রাহাত্তারপুল", lat: 22.3452, lng: 91.8555, hub: "notun_bridge" },
+    pahartali:    { name: "পাহাড়তলী / সাগরিকা / সিটি গেট", lat: 22.3698, lng: 91.7735, hub: "ak_khan" },
+    bayezid:      { name: "বায়েজিদ বোস্তামী মাজার / রুবি গেট", lat: 22.3878, lng: 91.8128, hub: "oxygen" },
+    kalurghat:    { name: "কালুরঘাট / মোহরা / কাপ্তাই রাস্তার মাথা", lat: 22.3935, lng: 91.8830, hub: "muradpur" }
   };
 
   // Curated Direct & Authentic Chattogram Commute Routes
   const curatedRoutes = {
+    "agrabad->khatunganj": {
+      distKm: 3.6,
+      timeNormal: "১৫–২৫ মিনিট",
+      busFare: "১০ – ১৫ টাকা (বাস/টেম্পু) + রিকশা ২০ ৳",
+      busSteps: "আগ্রাবাদ বা চৌমুহনী মোড় থেকে <b>৬ নং বা ৪/১০ নং সিটি বাসে</b> (আগ্রাবাদ–দেওয়ানহাট–নিউ মার্কেট–কোতোয়ালী মোড়) কোতোয়ালী/লালদিঘি বা জুবিলী রোড মোড়ে নামুন (ভাড়া ১০–১৫ টাকা)। সেখান থেকে রিকশায় (২০–৩০ টাকা) বা ৭–৮ মিনিট হেঁটে বক্সিরহাট / আসাদগঞ্জ হয়ে খাতুনগঞ্জ। অথবা আগ্রাবাদ–মাঝিরঘাট–সদরঘাট–ফিরিঙ্গিবাজার রুটের টেম্পু/রিকশা সরাসরি পাওয়া যায়।",
+      busTip: "সকাল ১১টা থেকে সন্ধ্যা পর্যন্ত খাতুনগঞ্জ ও চাক্তাই এলাকায় পণ্যবাহী ভ্যান-ট্রাকের কারণে রিকশা বা পায়ে হাঁটা সিএনজির চেয়ে দ্রুত হয়।",
+      cngFare: "৯০ – ১৩০ টাকা (রিজার্ভ)",
+      cngSteps: "আগ্রাবাদ থেকে মাঝিরঘাট–সদরঘাট–ফিরিঙ্গিবাজার–আসাদগঞ্জ হয়ে সরাসরি খাতুনগঞ্জ বা চাক্তাই যাওয়া যায় (নিউ মার্কেটের মূল সিগন্যাল এড়িয়ে)।",
+      cngTip: "মাঝিরঘাট রোড ধরলে জুবিলী রোড ও নিউ মার্কেট মোড়ের জ্যাম এড়ানো যায়।",
+      smartTitle: "মাঝিরঘাট–আসাদগঞ্জ বাণিজ্যিক করিডোর",
+      smartSteps: "ব্যক্তিগত গাড়ি বা সিএনজিতে গেলে দেওয়ানহাট হয়ে জ্যামে না পড়ে আগ্রাবাদ–বারেক বিল্ডিং–মাঝিরঘাট–সদরঘাট রোড ধরে আসাদগঞ্জ হয়ে খাতুনগঞ্জে প্রবেশ করুন।"
+    },
+    "khatunganj->agrabad": {
+      distKm: 3.6,
+      timeNormal: "১৫–২৫ মিনিট",
+      busFare: "১০ – ১৫ টাকা (বাস) + রিকশা ২০ ৳",
+      busSteps: "খাতুনগঞ্জ / চাক্তাই থেকে রিকশায় (২০–৩০ টাকা) বা ৫–৭ মিনিট হেঁটে <b>লালদিঘি / কোতোয়ালী মোড়</b> আসুন। সেখান থেকে সরাসরি <b>৬ নং সিটি বাস</b> বা আগ্রাবাদ রুটের বাসে (কোতোয়ালী–নিউ মার্কেট–কদমতলী–আগ্রাবাদ) ১০–১৫ টাকায় আগ্রাবাদ মোড়ে নামবেন।",
+      busTip: "বিকল্পে ফিরিঙ্গিবাজার–সদরঘাট–মাঝিরঘাট হয়ে টেম্পু বা রিকশায় বাদামতলী আসা যায়।",
+      cngFare: "৯০ – ১৩০ টাকা (রিজার্ভ)",
+      cngSteps: "আসাদগঞ্জ–ফিরিঙ্গিবাজার–সদরঘাট–মাঝিরঘাট হয়ে সরাসরি আগ্রাবাদ বা বাদামতলী।",
+      cngTip: "পাইকারি বাজারের ব্যস্ত সময়ে রিকশায় সদরঘাট/লালদিঘি পর্যন্ত বেরিয়ে বাস/সিএনজি ধরলে ভাড়া কম পড়বে।",
+      smartTitle: "মাঝিরঘাট সংযোগ রুট",
+      smartSteps: "সদরঘাট ও মাঝিরঘাট রোড ব্যবহার করলে নিউ মার্কেট–টাইগারপাসের সিগন্যাল এড়িয়ে দ্রুত আগ্রাবাদ পৌঁছানো যায়।"
+    },
+    "patenga->parki": {
+      distKm: 7.1,
+      timeNormal: "১৫–২৫ মিনিট (কর্ণফুলী টানেল হয়ে)",
+      busFare: "৫০ – ৮০ টাকা (টানেল পাড়ে মাইক্রো/বাস)",
+      busSteps: "<b>পতেঙ্গা প্রান্তের কর্ণফুলী টানেল হয়ে আনোয়ারা (পারকি) যাওয়াই সবচেয়ে কাছের পথ (~৭ কিমি)।</b> প্রাইভেট কার, মাইক্রোবাস বা টানেল রুটের গাড়িতে পতেঙ্গা থেকে সরাসরি টানেল পার হয়ে আনোয়ারা চাতরী চৌমুহনী–পারকি বিচ। (টানেলে মোটরসাইকেল ও সিএনজি নিষিদ্ধ — গণপরিবহন বা সিএনজিতে যেতে হলে <b>নতুন ব্রিজ / কর্ণফুলী</b> হয়ে ঘুরে আনোয়ারা বাস বা সিএনজি নিতে হবে।)",
+      busTip: "টানেলের ভেতরে তিন চাকার যান (সিএনজি/অটোরিকশা) ও মোটরসাইকেল চলাচল সম্পূর্ণ নিষিদ্ধ।",
+      cngFare: "১৬০ – ২২০ টাকা (টানেলে সিএনজি চলে না — নতুন ব্রিজ ঘুরে যেতে ৩৫০–৪৫০ ৳)",
+      cngSteps: "সিএনজি অটোরিকশা টানেলে প্রবেশের অনুমতি পায় না; তাই পতেঙ্গা থেকে সিএনজিতে পারকি যেতে চাইলে নৌকা/ট্রলারে ১৫ নং ঘাট পার হয়ে ওপার (গহিরা/বৈরাগ) থেকে সিএনজিতে পারকি বিচ যাওয়া সবচেয়ে সহজ (নৌকা ১০–২০ ৳ + ওপারের সিএনজি ৩০–৫০ ৳)।",
+      cngTip: "<b>১৫ নং ঘাট (পতেঙ্গা নৌবাহিনী ঘাট) হয়ে কর্ণফুলী নদী পার হয়ে ওপার থেকে সিএনজি/অটো নিলে</b> ৫০–৭০ টাকাতেই পারকি বিচে পৌঁছানো যায়!",
+      smartTitle: "টানেল ও ১৫ নং ঘাট (সর্টকাট)",
+      smartSteps: "গাড়ি থাকলে পতেঙ্গা থেকে কর্ণফুলী টানেল (টোল কার ২০০ ৳), আর হেঁটে/কম খরচে যেতে চাইলে পতেঙ্গা ১৫ নং ঘাট থেকে নৌকায় নদী পার হয়ে ওপারের সিএনজিতে পারকি বিচ!"
+    },
     "patenga->patharghata": {
       distKm: 15.8,
       timeNormal: "৪০–৫৫ মিনিট (এক্সপ্রেসওয়েতে ২৫ মিনিট)",
@@ -989,9 +1036,12 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (toKey === "banshkhali" || toKey === "parki") {
       busGuide = `<b>${fromNode.name}</b> থেকে বাস বা টেম্পুতে <b>নতুন ব্রিজ (শাহ আমানত সেতু)</b> অথবা পতেঙ্গা টানেল মুখে যান। নতুন ব্রিজ থেকে আনোয়ারা/বাঁশখালী রুটের বাস ও সিএনজি সারাদিন পাওয়া যায়।`;
       smartGuide = "প্রাইভেট কার বা মাইক্রোবাস থাকলে পতেঙ্গা হয়ে কর্ণফুলী টানেল রুট ব্যবহার করলে আনোয়ারা ও পারকি বিচে সবচেয়ে দ্রুত পৌঁছানো যায়।";
-    } else if (toKey === "patenga" || toKey === "airport") {
-      busGuide = `<b>${fromNode.name}</b> থেকে জিইসি/টাইগারপাস/আগ্রাবাদ হয়ে চলাচলকারী <b>১০ নং</b> বা <b>৬ নং সিটি বাসে</b> সরাসরি পতেঙ্গা / বিমানবন্দর মোড় যাওয়া যায়।`;
-      smartGuide = "লালখান বাজার বা টাইগারপাস থেকে শহীদ ওয়াসিম আকরাম এলিভেটেড এক্সপ্রেসওয়ে ব্যবহার করলে আগ্রাবাদ ও বন্দর ট্রাফিক এড়িয়ে ২০ মিনিটে পতেঙ্গা পৌঁছানো যায়।";
+    } else if (toKey === "patenga" || toKey === "airport" || toKey === "epz") {
+      busGuide = `<b>${fromNode.name}</b> থেকে নিউ মার্কেট / টাইগারপাস / আগ্রাবাদ হয়ে চলাচলকারী <b>৬ নং</b> বা <b>১০ নং সিটি বাসে</b> সরাসরি <b>${toNode.name}</b> এলাকায় নামুন।`;
+      smartGuide = "লালখান বাজার বা টাইগারপাস থেকে শহীদ ওয়াসিম আকরাম এলিভেটেড এক্সপ্রেসওয়ে ব্যবহার করলে আগ্রাবাদ ও বন্দর ট্রাফিক এড়িয়ে ২০ মিনিটে পতেঙ্গা–ইপিজেড পৌঁছানো যায়।";
+    } else if (["khatunganj", "andarkilla", "madarbari", "patharghata", "newmarket"].includes(toKey)) {
+      busGuide = `<b>${fromNode.name}</b> থেকে ১, ৪, ৬ বা ১০ নং সিটি বাস কিংবা টেম্পুতে <b>নিউ মার্কেট / কোতোয়ালী / লালদিঘি মোড়ে</b> আসুন। সেখান থেকে রিকশায় (২০–৩০ টাকা) বা ৫–৭ মিনিট হেঁটেই <b>${toNode.name}</b> এলাকায় পৌঁছাবেন।`;
+      smartGuide = "পুরাতন শহর (আন্দরকিল্লা–টেরিবাজার–খাতুনগঞ্জ–পাথরঘাটা) এলাকায় সরু সড়ক ও পাইকারি বাজারের ভিড় থাকায় লালদিঘি বা নিউ মার্কেট পর্যন্ত বাসে এসে বাকিটা রিকশায় যাওয়াই সবচেয়ে দ্রুত ও সাশ্রয়ী।";
     } else {
       busGuide = `<b>${fromNode.name}</b> থেকে প্রধান সংযোগ মোড় (জিইসি / মুরাদপুর / নিউ মার্কেট / আগ্রাবাদ) হয়ে চলাচলকারী সিটি বাস (১, ৩, ৪, ৬, ৮ বা ১০ নং রুট) অথবা টেম্পু/রাইডার যোগে সরাসরি <b>${toNode.name}</b> এলাকায় নামুন।`;
       smartGuide = "পিক আওয়ারে (সকাল ৯–১০টা ও বিকেল ৫–৭টা) মুরাদপুর–লালখান বাজার রুটে নিচের রাস্তার বদলে আখতারুজ্জামান ফ্লাইওভার ব্যবহার করলে ১৫–২০ মিনিট সময় বাঁচে।";
@@ -1478,7 +1528,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Helper to detect destination & origin keys from natural language
   const nodeAliases = [
-    { key: 'patenga', words: ['পতেঙ্গা', 'patenga', 'সী বিচ', 'সি বিচ', 'sea beach', 'নেভাল', 'naval', 'ইপিজেড', 'epz', 'সিমেন্ট ক্রসিং', 'কাঠগড়', 'বন্দর'] },
+    { key: 'patenga', words: ['পতেঙ্গা', 'patenga', 'সী বিচ', 'সি বিচ', 'sea beach', 'নেভাল', 'naval', 'কাঠগড়', 'বোট ক্লাব', '১৫ নং ঘাট'] },
+    { key: 'epz', words: ['ইপিজেড', 'epz', 'বন্দর', 'bandar', 'সল্টগোলা', 'saltgola', 'সিমেন্ট ক্রসিং', 'কাস্টমস', 'ফ্রি পোর্ট', 'ফ্রিপোর্ট', 'নিমতলা', 'মাইলের মাথা', 'কলসি দিঘির'] },
     { key: 'parki', words: ['পারকি', 'parki', 'আনোয়ারা', 'anwara', 'টানেল', 'tunnel'] },
     { key: 'foyslake', words: ['ফয়স লেক', "ফয়'স লেক", 'foys lake', 'foy', 'চিড়িয়াখানা', 'zoo', 'সি ওয়ার্ল্ড'] },
     { key: 'sitakunda', words: ['সীতাকুণ্ড', 'sitakunda', 'চন্দ্রনাথ', 'chandranath', 'গুলিয়াখালী', 'guliakhali', 'কুমিরা'] },
@@ -1490,22 +1541,44 @@ document.addEventListener('DOMContentLoaded', () => {
     { key: 'crb', words: ['সিআরবি', 'crb', 'শিরীষতলা', 'বাটালী', 'বাটালি', 'ওয়ার সিমেট্রি'] },
     { key: 'banshkhali', words: ['বাঁশখালী', 'banshkhali', 'বাহারছড়া'] },
     { key: 'dc_park', words: ['ডিসি পার্ক', 'dc park', 'ফৌজদারহাট', 'ভাটিয়ারী', 'bhatiari'] },
-    { key: 'station', words: ['স্টেশন', 'বটতলী', 'রেলস্টেশন', 'স্টেশন রোড', 'station', 'রেলওয়ে', 'কদমতলী'] },
-    { key: 'patharghata', words: ['পাথরঘাটা', 'ফিশারীঘাট', 'ফিরিঙ্গিবাজার', 'ফিরিঙ্গি বাজার', 'অভয়মিত্র ঘাট', 'patharghata', 'firingi bazar'] },
-    { key: 'newmarket', words: ['নিউ মার্কেট', 'নিউমার্কেট', 'new market', 'কোতোয়ালী', 'আন্দরকিল্লা', 'লালদিঘি', 'রিয়াজউদ্দিন', 'টেরিবাজার', 'বক্সিরহাট', 'সদরঘাট', 'kotwali'] },
-    { key: 'jamalkhan', words: ['জামালখান', 'চেরাগী', 'কাজীর দেউড়ি', 'আসকার দিঘি', 'jamalkhan', 'cheragi'] },
-    { key: 'chawkbazar', words: ['চকবাজার', 'প্যারেড মাঠ', 'বাকলিয়া', 'চন্দনপুরা', 'chawkbazar', 'bakalia'] },
-    { key: 'lalkhan', words: ['লালখান বাজার', 'লালখান', 'টাইগারপাস', 'ওয়াসা', 'দামপাড়া', 'lalkhan', 'tigerpass'] },
-    { key: 'oxygen', words: ['অক্সিজেন', 'বায়েজিদ', 'বালুছড়া', 'হাটহাজারী', 'oxygen', 'baizid'] },
-    { key: 'gec', words: ['জিইসি', 'gec', '২ নং গেট', 'দুই নম্বর গেট', 'নাসিরাবাদ', 'খুলশী', 'khulshi', 'পাঁচলাইশ', 'প্রবর্তক'] },
-    { key: 'ak_khan', words: ['অলংকার', 'অলঙ্কার', 'এ কে খান', 'ak khan', 'alankar', 'পাহাড়তলী', 'সিটি গেট', 'সাগরিকা', 'কাট্টলী', 'কর্নেলহাট'] },
-    { key: 'muradpur', words: ['মুরাদপুর', 'বহদ্দারহাট', 'muradpur', 'bahaddarhat', 'চান্দগাঁও', 'কালুরঘাট', 'মোহরা', 'শুলকবহর', 'ষোলশহর', 'chandgaon', 'kalurghat'] },
-    { key: 'halishahar', words: ['হালিশহর', 'বড়পোল', 'নয়াবাজার', 'হালিশহর বি ব্লক', 'হালিশহর কে ব্লক', 'halishahar'] },
-    { key: 'agrabad', words: ['আগ্রাবাদ', 'agrabad', 'বাদামতলী', 'চৌমুহনী', 'দেওয়ানহাট', 'গোসাইলডাঙ্গা'] },
+    { key: 'station', words: ['স্টেশন', 'বটতলী', 'রেলস্টেশন', 'স্টেশন রোড', 'station', 'রেলওয়ে'] },
+    { key: 'khatunganj', words: ['খাতুনগঞ্জ', 'খাতুনগনজ', 'চাক্তাই', 'আসাদগঞ্জ', 'বক্সিরহাট', 'বকশিরহাট', 'কোরবানিগঞ্জ', 'চামড়ার গুদাম', 'khatunganj', 'chaktai', 'asadganj'] },
+    { key: 'andarkilla', words: ['আন্দরকিল্লা', 'লালদিঘি', 'লালদীঘি', 'টেরিবাজার', 'টেরি বাজার', 'দিদার মার্কেট', 'চন্দনপুরা', 'সিরাজউদ্দৌলা', 'andarkilla', 'laldighi', 'terribazar'] },
+    { key: 'madarbari', words: ['মাদারবাড়ি', 'মাদারবাড়ি', 'সদরঘাট', 'মাঝিরঘাট', 'আইস ফ্যাক্টরি', 'madarbari', 'sadarghat', 'majhirghat'] },
+    { key: 'dewanhat', words: ['দেওয়ানহাট', 'দেওয়ানহাট', 'কদমতলী', 'শুভপুর', 'ধনিয়ালাপাড়া', 'মোগলটুলি', 'পোস্তারপাড়', 'dewanhat', 'kadamtali'] },
+    { key: 'patharghata', words: ['পাথরঘাটা', 'ফিশারীঘাট', 'ফিরিঙ্গিবাজার', 'ফিরিঙ্গি বাজার', 'অভয়মিত্র ঘাট', 'ইকবাল রোড', 'patharghata', 'firingi bazar'] },
+    { key: 'newmarket', words: ['নিউ মার্কেট', 'নিউমার্কেট', 'new market', 'কোতোয়ালী', 'রিয়াজউদ্দিন', 'জহুর হকার্স', 'kotwali'] },
+    { key: 'jamalkhan', words: ['জামালখান', 'চেরাগী', 'কাজীর দেউড়ি', 'আসকার দিঘি', 'রহমতগঞ্জ', 'এনায়েত বাজার', 'জুবিলী রোড', 'jamalkhan', 'cheragi', 'kazir dewri'] },
+    { key: 'chawkbazar', words: ['চকবাজার', 'প্যারেড মাঠ', 'গণি বেকারি', 'গুলজার', 'চট্টগ্রাম কলেজ', 'মহসিন কলেজ', 'chawkbazar'] },
+    { key: 'bakolia', words: ['বাকলিয়া', 'বাকলিয়া', 'কালামিয়া বাজার', 'রাহাত্তারপুল', 'মিয়াখান নগর', 'তুলাতলী', 'ডিসি রোড', 'bakolia'] },
+    { key: 'lalkhan', words: ['লালখান বাজার', 'লালখান', 'টাইগারপাস', 'ওয়াসা', 'দামপাড়া', 'বাঘঘোনা', 'মতিরঝর্ণা', 'lalkhan', 'tigerpass'] },
+    { key: 'bayezid', words: ['বায়েজিদ', 'রুবি গেট', 'নাসিরাবাদ হাউজিং', 'হিলভিউ', 'শান্তিনগর', 'bayezid', 'baizid'] },
+    { key: 'oxygen', words: ['অক্সিজেন', 'বালুছড়া', 'হাটহাজারী', 'কুলগাঁও', 'জালালাবাদ', 'oxygen'] },
+    { key: 'nasirabad', words: ['নাসিরাবাদ', 'ষোলশহর', '২ নং গেট', 'দুই নং গেট', 'দুই নম্বর গেট', 'বেবি সুপার', 'মিমি সুপার', 'আতুরার ডিপো', 'nasirabad', 'sholoshahar'] },
+    { key: 'probortok', words: ['প্রবর্তক', 'মেহেদীবাগ', 'পাঁচলাইশ', 'গোলপাহাড়', 'কাতালগঞ্জ', 'কাপাসগোলা', 'বাদুরতলা', 'ও আর নিজাম', 'probortok', 'mehedibag', 'panchlaish'] },
+    { key: 'gec', words: ['জিইসি', 'gec', 'খুলশী', 'khulshi', 'স্যানমার', 'ঝাউতলা', 'গরীবউল্লাহ শাহ'] },
+    { key: 'pahartali', words: ['পাহাড়তলী', 'সিটি গেট', 'সাগরিকা', 'কাট্টলী', 'কর্নেলহাট', 'ফিরোজশাহ', 'কৈবল্যধাম', 'pahartali', 'city gate', 'sagarika'] },
+    { key: 'ak_khan', words: ['অলংকার', 'অলঙ্কার', 'এ কে খান', 'ak khan', 'alankar'] },
+    { key: 'kalurghat', words: ['কালুরঘাট', 'কাপ্তাই রাস্তার মাথা', 'মোহরা', 'চান্দগাঁও', 'হামিদচর', 'kalurghat', 'mohra', 'chandgaon'] },
+    { key: 'muradpur', words: ['মুরাদপুর', 'বহদ্দারহাট', 'muradpur', 'bahaddarhat', 'শুলকবহর', 'বহদ্দারবাড়ি'] },
+    { key: 'halishahar', words: ['হালিশহর', 'বড়পোল', 'নয়াবাজার', 'আর্টিলারি', 'রামপুর', 'ঈদগাঁও', 'মনসুরাবাদ', 'হালিশহর বি ব্লক', 'হালিশহর কে ব্লক', 'halishahar'] },
+    { key: 'agrabad', words: ['আগ্রাবাদ', 'agrabad', 'বাদামতলী', 'চৌমুহনী', 'গোসাইলডাঙ্গা', 'ডবলমুরিং', 'ওয়াপদা'] },
     { key: 'patiya', words: ['পটিয়া', 'patiya'] },
     { key: 'boalkhali', words: ['বোয়ালখালী', 'boalkhali'] },
     { key: 'notun_bridge', words: ['নতুন ব্রিজ', 'শাহ আমানত সেতু', 'notun bridge', 'মইজ্জারটেক', 'চন্দনাইশ', 'কর্ণফুলী'] }
   ];
+
+  // Maps CCC 41 Wards to their closest transport hub node in nodeMeta
+  const wardToHubMap = {
+    1: 'cu', 2: 'oxygen', 3: 'probortok', 4: 'kalurghat', 5: 'kalurghat',
+    6: 'bakolia', 7: 'probortok', 8: 'muradpur', 9: 'pahartali', 10: 'pahartali',
+    11: 'pahartali', 12: 'pahartali', 13: 'gec', 14: 'lalkhan', 15: 'jamalkhan',
+    16: 'chawkbazar', 17: 'bakolia', 18: 'bakolia', 19: 'bakolia', 20: 'andarkilla',
+    21: 'jamalkhan', 22: 'jamalkhan', 23: 'dewanhat', 24: 'dewanhat', 25: 'halishahar',
+    26: 'halishahar', 27: 'agrabad', 28: 'agrabad', 29: 'madarbari', 30: 'madarbari',
+    31: 'newmarket', 32: 'andarkilla', 33: 'patharghata', 34: 'patharghata', 35: 'khatunganj',
+    36: 'agrabad', 37: 'halishahar', 38: 'halishahar', 39: 'epz', 40: 'patenga', 41: 'patenga'
+  };
 
   // Comprehensive Knowledge Repositories for Chatbot Intelligence
   const ctgTrainData = [
@@ -1879,72 +1952,154 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // 10. Commute / Route / Bus / CNG / Fare queries
-    // Find ALL non-overlapping place mentions across all nodeAliases, ordered by appearance
-    const rawMentions = [];
-    nodeAliases.forEach(item => {
-      item.words.forEach(w => {
-        let searchFrom = 0;
-        while (searchFrom < qClean.length) {
-          const idx = qClean.indexOf(w, searchFrom);
-          if (idx === -1) break;
-          rawMentions.push({ key: item.key, start: idx, end: idx + w.length, len: w.length, word: w });
-          searchFrom = idx + w.length;
+    const extractPlaceMatches = (segText) => {
+      const sClean = String(segText || '').trim();
+      if (!sClean) return [];
+      const hits = [];
+      nodeAliases.forEach(item => {
+        item.words.forEach(w => {
+          let searchFrom = 0;
+          while (searchFrom < sClean.length) {
+            const idx = sClean.indexOf(w, searchFrom);
+            if (idx === -1) break;
+            hits.push({ key: item.key, start: idx, end: idx + w.length, len: w.length, word: w });
+            searchFrom = idx + w.length;
+          }
+        });
+      });
+      hits.sort((a, b) => (a.start - b.start) || (b.len - a.len));
+      const out = [];
+      hits.forEach(m => {
+        const overlaps = out.some(prev => m.start < prev.end && m.end > prev.start);
+        if (!overlaps && (out.length === 0 || out[out.length - 1].key !== m.key)) {
+          out.push(m);
         }
       });
-    });
-    // Longest match wins at overlapping positions
-    rawMentions.sort((a, b) => (a.start - b.start) || (b.len - a.len));
-    const matchedNodes = [];
-    rawMentions.forEach(m => {
-      const overlaps = matchedNodes.some(prev => m.start < prev.end && m.end > prev.start);
-      if (!overlaps) {
-        if (matchedNodes.length === 0 || matchedNodes[matchedNodes.length - 1].key !== m.key) {
-          matchedNodes.push(m);
+      if (out.length > 0) return out;
+
+      // Fallback 1: Map any CCC 41-ward neighborhood/mohalla alias to its nearest transit hub
+      if (kb && Array.isArray(kb.cccWards)) {
+        for (const ward of kb.cccWards) {
+          const allTerms = [ward.name, ...(ward.aliases || [])];
+          for (const rawTerm of allTerms) {
+            const term = kb.normalizeBanglaUnicode(rawTerm).toLowerCase().trim();
+            if (term.length >= 3 && sClean.includes(term)) {
+              const mappedHub = wardToHubMap[ward.no] || 'newmarket';
+              return [{ key: mappedHub, start: sClean.indexOf(term), end: sClean.indexOf(term) + term.length, len: term.length, word: rawTerm }];
+            }
+          }
         }
       }
-    });
 
-    // IMPORTANT: Never default to station->patenga if ZERO place nodes matched!
-    if ((isRouteIntent && matchedNodes.length >= 1 || matchedNodes.length >= 2) && !qClean.includes('টোল')) {
-      let fromKey = 'station';
-      let toKey = 'patenga';
-      let fromCustomWord = '';
-      let toCustomWord = '';
-      if (matchedNodes.length >= 2) {
-        fromKey = matchedNodes[0].key;
-        toKey = matchedNodes[1].key;
-        fromCustomWord = matchedNodes[0].word;
-        toCustomWord = matchedNodes[1].word;
-      } else {
-        toKey = matchedNodes[0].key;
-        toCustomWord = matchedNodes[0].word;
-        fromKey = (toKey === 'station') ? 'gec' : 'station';
+      // Fallback 2: Fuzzy match minor Bangla/Banglish spelling typos against nodeAliases
+      if (kb && typeof kb.fuzzyScore === 'function') {
+        const tokens = sClean.replace(/[?।,!]/g, ' ').split(/\s+/).filter(w => w.length >= 3);
+        let best = null;
+        let bestScore = 0;
+        nodeAliases.forEach(item => {
+          tokens.forEach(tok => {
+            const sc = kb.fuzzyScore(tok, item.words);
+            if (sc > bestScore) {
+              bestScore = sc;
+              best = { key: item.key, start: sClean.indexOf(tok), end: sClean.indexOf(tok) + tok.length, len: tok.length, word: tok };
+            }
+          });
+        });
+        if (best && bestScore >= 6) return [best];
+      }
+      return [];
+    };
+
+    const dirMatch = qClean.match(/(.+?)\s+(?:থেকে|হতে|->|➔|\bto\b)\s+(.+)/);
+    const hasExplicitSeparator = Boolean(dirMatch);
+    const matchedNodes = hasExplicitSeparator
+      ? [...extractPlaceMatches(dirMatch[1]), ...extractPlaceMatches(dirMatch[2])]
+      : extractPlaceMatches(qClean);
+
+    // IMPORTANT: Never default to station->patenga if ZERO place nodes matched,
+    // and NEVER flip an explicit "origin থেকে <unknown>" into "station -> origin"!
+    if (!qClean.includes('টোল')) {
+      if (hasExplicitSeparator) {
+        const originSeg = dirMatch[1].replace(/(?:^|\s)(আমি|আমরা|আমার|এখন|আজ)(?=\s|$)/g, ' ').trim();
+        const destSeg = dirMatch[2].replace(/(যাব|যাওয়া|যাবো|যেতে|কেমনে|কিভাবে|কীভাবে|ভাড়া|ভাড়া|কত|রুট|গাড়ি|বাস|সিএনজি|\?|।)/g, ' ').trim();
+        const oHits = extractPlaceMatches(dirMatch[1]);
+        const dHits = extractPlaceMatches(dirMatch[2]);
+
+        if (oHits.length >= 1 && dHits.length === 0 && destSeg.length >= 2) {
+          const originLabel = nodeMeta[oHits[0].key]?.name || oHits[0].word;
+          return {
+            html: wrapChatgaiyaTone(`
+              <div><b>গন্তব্যটি সরাসরি রুট ম্যাপে পাওয়া যায়নি</b></div>
+              <div style="margin-top:6px; font-size:.85rem; line-height:1.55;">
+                • <b>শনাক্তকৃত রওনার স্থান:</b> ${escapeHTML(originLabel)}<br>
+                • <b>অশনাক্তকৃত গন্তব্য:</b> "${escapeHTML(destSeg)}"<br>
+                এই এলাকার জন্য সরাসরি অটোমেটেড রুট এখনও যুক্ত হয়নি। নিকটস্থ প্রধান এলাকা (যেমন: <b>খাতুনগঞ্জ, নিউ মার্কেট, চকবাজার, লালখান বাজার, হালিশহর</b>) লিখে পুনরায় চেষ্টা করুন অথবা রুট ক্যালকুলেটর ব্যবহার করুন।
+              </div>
+              <div class="chat-msg-actions">
+                <button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('scroll', '#jatayat')">রুট ক্যালকুলেটরে দেখুন ↗</button>
+              </div>
+            `)
+          };
+        }
+        if (dHits.length >= 1 && oHits.length === 0 && originSeg.length >= 2) {
+          const destLabel = nodeMeta[dHits[0].key]?.name || dHits[0].word;
+          return {
+            html: wrapChatgaiyaTone(`
+              <div><b>রওনার স্থানটি সরাসরি রুট ম্যাপে পাওয়া যায়নি</b></div>
+              <div style="margin-top:6px; font-size:.85rem; line-height:1.55;">
+                • <b>অশনাক্তকৃত রওনার স্থান:</b> "${escapeHTML(originSeg)}"<br>
+                • <b>শনাক্তকৃত গন্তব্য:</b> ${escapeHTML(destLabel)}<br>
+                নিকটস্থ প্রধান মোড়ের নাম (যেমন: <b>বটতলী, আগ্রাবাদ, জিইসি, অলংকার, মুরাদপুর</b>) উল্লেখ করে জিজ্ঞাসা করুন।
+              </div>
+              <div class="chat-msg-actions">
+                <button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('scroll', '#jatayat')">রুট ক্যালকুলেটরে দেখুন ↗</button>
+              </div>
+            `)
+          };
+        }
       }
 
-      const route = buildDynamicRoute(fromKey, toKey);
-      const fromHubName = nodeMeta[fromKey]?.name || fromKey;
-      const toHubName = nodeMeta[toKey]?.name || toKey;
-      const formatLabel = (word, hubName) => {
-        if (!word || hubName.toLowerCase().includes(word.toLowerCase())) return hubName;
-        return `${word} (নিকটস্থ হাব: ${hubName})`;
-      };
-      const fromName = formatLabel(fromCustomWord, fromHubName);
-      const toName = formatLabel(toCustomWord, toHubName);
+      if ((isRouteIntent && matchedNodes.length >= 1) || matchedNodes.length >= 2) {
+        let fromKey = 'station';
+        let toKey = 'patenga';
+        let fromCustomWord = '';
+        let toCustomWord = '';
+        if (matchedNodes.length >= 2) {
+          fromKey = matchedNodes[0].key;
+          toKey = matchedNodes[1].key;
+          fromCustomWord = matchedNodes[0].word;
+          toCustomWord = matchedNodes[1].word;
+        } else {
+          toKey = matchedNodes[0].key;
+          toCustomWord = matchedNodes[0].word;
+          fromKey = (toKey === 'station') ? 'gec' : 'station';
+        }
 
-      return {
-        html: wrapChatgaiyaTone(`
-          <div><b>${escapeHTML(fromName)} ➔ ${escapeHTML(toName)} রুট ও ন্যায্য ভাড়া:</b></div>
-          <div style="margin-top:6px; font-size:.85rem; line-height:1.55;">
-            • <b>দূরত্ব ও সময়:</b> ~${route.distKm} কিমি (${route.timeNormal})<br>
-            • <b>লোকাল বাস/রিকশা ভাড়া:</b> ৳ ${route.busFare}<br>
-            • <b>রিজার্ভ সিএনজি ন্যায্য ভাড়া:</b> ৳ ${route.cngFare}<br>
-            • <b>নির্দেশনা:</b> ${route.busSteps}
-          </div>
-          <div class="chat-msg-actions">
-            <button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('route', '${fromKey}->${toKey}')">রুট ক্যালকুলেটরে দেখুন ↗</button>
-          </div>
-        `)
-      };
+        const route = buildDynamicRoute(fromKey, toKey);
+        const fromHubName = nodeMeta[fromKey]?.name || fromKey;
+        const toHubName = nodeMeta[toKey]?.name || toKey;
+        const formatLabel = (word, hubName) => {
+          if (!word || hubName.toLowerCase().includes(word.toLowerCase())) return hubName;
+          return `${word} (নিকটস্থ হাব: ${hubName})`;
+        };
+        const fromName = formatLabel(fromCustomWord, fromHubName);
+        const toName = formatLabel(toCustomWord, toHubName);
+
+        return {
+          html: wrapChatgaiyaTone(`
+            <div><b>${escapeHTML(fromName)} ➔ ${escapeHTML(toName)} রুট ও ন্যায্য ভাড়া:</b></div>
+            <div style="margin-top:6px; font-size:.85rem; line-height:1.55;">
+              • <b>দূরত্ব ও সময়:</b> ~${route.distKm} কিমি (${route.timeNormal})<br>
+              • <b>লোকাল বাস/রিকশা ভাড়া:</b> ৳ ${route.busFare}<br>
+              • <b>রিজার্ভ সিএনজি ন্যায্য ভাড়া:</b> ৳ ${route.cngFare}<br>
+              • <b>নির্দেশনা:</b> ${route.busSteps}
+            </div>
+            <div class="chat-msg-actions">
+              <button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('route', '${fromKey}->${toKey}')">রুট ক্যালকুলেটরে দেখুন ↗</button>
+            </div>
+          `)
+        };
+      }
     }
 
     // 11. Deep Info on Popular Places (Only if NOT asking for tunnel toll or history)
