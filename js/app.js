@@ -208,10 +208,10 @@ document.addEventListener('DOMContentLoaded', () => {
       content += `
         <div class="verified-modal-bar" style="margin-top:24px; padding:16px 24px 20px; border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:rgba(0,0,0,0.02);">
           <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-            <button onclick="jumpToRouteForPlace('${id}')" class="commute-share-btn" style="padding:7px 14px; font-size:.82rem;">এখানে কীভাবে যাবেন ও ভাড়া কত?</button>
+            <button type="button" data-action="jumpToRouteForPlace" data-place-id="${escapeHTML(id)}" class="commute-share-btn" style="padding:7px 14px; font-size:.82rem;">এখানে কীভাবে যাবেন ও ভাড়া কত?</button>
             <span class="verified-badge">✓ সর্বশেষ তথ্য যাচাই: ২০২৬</span>
           </div>
-          <button onclick="openFeedback('${id}')" class="report-inline-btn" style="color:var(--cargo-rust); font-weight:600;">তথ্য ভুল বা পরিবর্তন হয়েছে? সংশোধন করুন </button>
+          <button type="button" data-action="openFeedback" data-feedback-target="${escapeHTML(id)}" class="report-inline-btn" style="color:var(--cargo-rust); font-weight:600;">তথ্য ভুল বা পরিবর্তন হয়েছে? সংশোধন করুন </button>
         </div>
       `;
     }
@@ -342,7 +342,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     searchResultsList.innerHTML = filtered.map(item => `
-      <div class="search-result-item" role="button" tabindex="0" onclick="handleResultClick('${escapeHTML(item.actionType)}', '${escapeHTML(item.target || '')}', '${escapeHTML(item.modalId || '')}')" onkeydown="if(event.key==='Enter')handleResultClick('${escapeHTML(item.actionType)}', '${escapeHTML(item.target || '')}', '${escapeHTML(item.modalId || '')}')">
+      <div class="search-result-item" role="button" tabindex="0" data-action="handleResultClick" data-action-type="${escapeHTML(item.actionType)}" data-target="${escapeHTML(item.target || '')}" data-modal-id="${escapeHTML(item.modalId || '')}">
         <div>
           <div class="res-title">${escapeHTML(item.title)}</div>
           <div class="res-desc">${escapeHTML(item.desc)}</div>
@@ -501,8 +501,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const filtered = mapLocations.filter(loc => (category === 'all' || loc.cat === category));
     filtered.forEach(loc => {
       const marker = L.marker([loc.lat, loc.lng]).addTo(ctgMap);
-      const actionHtml = loc.modalId ? 
-        `<button class="map-popup-btn" onclick="openPlace('${loc.modalId}')">বিস্তারিত তথ্য ↗</button>` : 
+      const actionHtml = loc.modalId ?
+        `<button type="button" class="map-popup-btn" data-action="openPlace" data-place-id="${escapeHTML(loc.modalId)}">বিস্তারিত তথ্য ↗</button>` :
         `<a href="https://maps.google.com/?q=${loc.lat},${loc.lng}" target="_blank" rel="noopener" class="map-popup-btn">গুগল ম্যাপে যান ↗</a>`;
 
       const popupHtml = `
@@ -656,7 +656,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
         <div style="display:flex; gap:8px; margin-top:14px;">
           <a href="tel:${item.hotline}" class="btn-call red" style="flex:1;">${item.phoneDisplay} কল</a>
-          <button class="btn-copy" onclick="copyNumber('${item.hotline}', '${escapeHTML(item.name)}')">কপি</button>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="${escapeHTML(item.hotline)}" data-copy-label="${escapeHTML(item.name)}">কপি</button>
         </div>
       </div>
     `).join('');
@@ -680,6 +680,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   window.openFeedback = function(targetName = '') {
     if (!feedbackModal) return;
+    document.getElementById('feedbackEmailNotice')?.remove();
     feedbackModal.classList.add('open');
     feedbackModal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -705,10 +706,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   window.handleFeedbackSubmit = function(e) {
     e.preventDefault();
-    const target = document.getElementById('fbTarget')?.value;
-    const type = document.getElementById('fbType')?.value;
-    const details = document.getElementById('fbDetails')?.value;
-    const contact = document.getElementById('fbContact')?.value;
+    const target = (document.getElementById('fbTarget')?.value || '').trim();
+    const type = document.getElementById('fbType')?.value || 'other';
+    const details = (document.getElementById('fbDetails')?.value || '').trim();
+    const contact = (document.getElementById('fbContact')?.value || '').trim();
 
     const feedbackEntry = {
       target,
@@ -721,22 +722,47 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       const stored = JSON.parse(localStorage.getItem('ctg_user_feedback') || '[]');
       stored.push(feedbackEntry);
-      localStorage.setItem('ctg_user_feedback', JSON.stringify(stored));
+      localStorage.setItem('ctg_user_feedback', JSON.stringify(stored.slice(-30)));
     } catch (err) {
       console.warn('Feedback save failed:', err);
     }
 
-    closeFeedback();
-    showToast(`ধন্যবাদ! "${target}" সম্পর্কিত আপনার তথ্য সংশোধন অনুরোধ জমা নেওয়া হয়েছে।`);
+    const subject = encodeURIComponent(`[CTG PORTAL সংশোধন] ${target || 'সাধারণ'}`);
+    const body = encodeURIComponent(
+      `স্থান/প্রতিষ্ঠান: ${target}\nধরন: ${type}\nবিস্তারিত:\n${details}\n\nযোগাযোগ: ${contact || 'উল্লেখ নেই'}\nসময়: ${feedbackEntry.timestamp}`
+    );
+    const mailtoHref = `mailto:ctgportal@gtouchbd.com?subject=${subject}&body=${body}`;
+
+    let statusEl = document.getElementById('feedbackEmailNotice');
+    if (!statusEl) {
+      const formEl = document.getElementById('feedbackForm');
+      if (formEl) {
+        statusEl = document.createElement('div');
+        statusEl.id = 'feedbackEmailNotice';
+        statusEl.style.cssText = 'margin-top:12px; padding:10px 12px; border-radius:6px; background:rgba(31,92,88,0.1); border:1px solid var(--karnaphuli-teal); font-size:.84rem; line-height:1.5;';
+        formEl.insertAdjacentElement('afterend', statusEl);
+      }
+    }
+    if (statusEl) {
+      statusEl.innerHTML = `
+        <b>নোটটি আপনার এই ব্রাউজারে সেভ হয়েছে</b> (স্বয়ংক্রিয়ভাবে কোনো সার্ভারে পাঠানো হয়নি)। অ্যাডমিনের কাছে সরাসরি পাঠাতে নিচের বাটনে ক্লিক করে আপনার ইমেইল অ্যাপ থেকে পাঠান:
+        <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="${mailtoHref}" class="chat-nav-btn teal" style="text-decoration:none;">ইমেইল অ্যাপে পাঠান ↗</a>
+          <button type="button" class="chat-nav-btn" data-action="closeFeedback">বন্ধ করুন</button>
+        </div>
+      `;
+    }
+    showToast(`"${target}" নোট ব্রাউজারে সেভ হয়েছে — অ্যাডমিনে পাঠাতে ইমেইল বাটন ব্যবহার করুন।`);
     document.getElementById('feedbackForm')?.reset();
   };
 
   // =========================================================================
-  // কর্ণফুলী জোয়ার-ভাটা, জলাবদ্ধতা রাডার ও স্মার্ট রুট/ভাড়া ক্যালকুলেটর
+  // কর্ণফুলী আনুমানিক জোয়ার-ভাটা, জলাবদ্ধতা মহড়া ও স্মার্ট রুট ক্যালকুলেটর
   // =========================================================================
   let rainSimActive = false;
-  let liveRainMm = 0;
-  let liveTempC = 28;
+  let liveRainMm = null;
+  let liveTempC = null;
+  let weatherLoaded = false;
 
   const nodeMeta = {
     station:      { name: "চট্টগ্রাম রেলওয়ে স্টেশন (বটতলী)", lat: 22.3331, lng: 91.8298, hub: "newmarket" },
@@ -1075,10 +1101,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const toName = nodeMeta[toKey]?.name || toKey;
     const route = buildDynamicRoute(fromKey, toKey);
 
-    const isFloodAlert = rainSimActive || liveRainMm >= 5;
+    const isFloodAlert = rainSimActive || (liveRainMm !== null && liveRainMm >= 5);
     const floodWarningHtml = isFloodAlert ? `
       <div style="margin-bottom:14px; padding:10px 14px; border-radius:8px; background:rgba(217,56,58,0.12); border:1px solid var(--emergency-red); color:var(--text-main); font-size:.86rem;">
-        <b>জোয়ার ও জলাবদ্ধতা সতর্কতা সক্রিয়:</b> বর্তমানে ভারী বৃষ্টি/জোয়ারের কারণে নিচু সড়কে (মুরাদপুর, বহদ্দারহাট, চকবাজার ও আগ্রাবাদ এক্সেস রোড) পানি জমতে পারে। যাতায়াতে <b>আখতারুজ্জামান ফ্লাইওভার</b> অথবা <b>এলিভেটেড এক্সপ্রেসওয়ে</b> ব্যবহার করুন এবং সিএনজি ভাড়া স্বাভাবিকের চেয়ে ২০–৩০% বেশি হতে পারে।
+        <b>${rainSimActive ? '[ডেমো মহড়া মোড] ' : ''}ভারী বৃষ্টি / জলাবদ্ধতা সতর্কতা:</b> নিচু সড়কে (মুরাদপুর, বহদ্দারহাট, চকবাজার ও আগ্রাবাদ এক্সেস রোড) পানি জমার ঝুঁকি থাকতে পারে। যাতায়াতে <b>আখতারুজ্জামান ফ্লাইওভার</b> অথবা <b>এলিভেটেড এক্সপ্রেসওয়ে</b> বিবেচনা করুন।
       </div>
     ` : '';
 
@@ -1140,8 +1166,8 @@ document.addEventListener('DOMContentLoaded', () => {
           ✓ বিআরটিএ ও চট্টগ্রাম স্থানীয় পরিবহন ভাড়ার সর্বশেষ হার অনুযায়ী প্রাক্কলিত।
         </div>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button type="button" class="commute-share-btn" onclick="shareCommuteRoute()">রুট ও ভাড়া কপি / শেয়ার করুন</button>
-          <button type="button" class="btn-copy" onclick="openFeedback('রুট ও ভাড়া ক্যালকুলেটর: ${escapeHTML(fromName)} থেকে ${escapeHTML(toName)}')">ভাড়া সংশোধন দিন</button>
+          <button type="button" class="commute-share-btn" data-action="shareCommuteRoute">রুট ও ভাড়া কপি / শেয়ার করুন</button>
+          <button type="button" class="btn-copy" data-action="openFeedback" data-feedback-target="রুট ও ভাড়া ক্যালকুলেটর: ${escapeHTML(fromName)} থেকে ${escapeHTML(toName)}">ভাড়া সংশোধন দিন</button>
         </div>
       </div>
     `;
@@ -1268,58 +1294,79 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!radarBox || !headline || !zonesStrip) return;
 
-    // Approximate semi-diurnal tidal cycle for Karnaphuli (Sadarghat/Patenga)
-    const now = new Date();
-    const hoursFloat = now.getHours() + now.getMinutes() / 60;
+    // Use Asia/Dhaka clock specifically so visitors in any timezone get Bangladesh local hour
+    let hoursFloat = 12;
+    try {
+      const parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Dhaka', hour: 'numeric', minute: 'numeric', hour12: false
+      }).formatToParts(new Date());
+      const hh = Number(parts.find(p => p.type === 'hour')?.value || 12) % 24;
+      const mm = Number(parts.find(p => p.type === 'minute')?.value || 0);
+      hoursFloat = hh + mm / 60;
+    } catch (_) {
+      const now = new Date();
+      hoursFloat = now.getUTCHours() + 6 + now.getUTCMinutes() / 60;
+    }
     const tidalPhase = Math.sin(((hoursFloat - 3.5) / 12.42) * 2 * Math.PI);
     const isHighTideWindow = tidalPhase > 0.35;
 
-    const isAlert = rainSimActive || liveRainMm >= 5;
+    const realRainAlert = weatherLoaded && liveRainMm !== null && liveRainMm >= 5;
+    const isAlert = rainSimActive || realRainAlert;
 
     if (weatherPill) {
-      weatherPill.textContent = isAlert
-        ? `চট্টগ্রাম: ভারী বর্ষণ (${rainSimActive ? '৪২ মিমি/ঘণ্টা' : liveRainMm + ' মিমি'}) · ${liveTempC}°C`
-        : `চট্টগ্রাম: ${liveTempC}°C · বৃষ্টিপাত নেই`;
+      if (rainSimActive) {
+        weatherPill.textContent = `ডেমো মহড়া: ৪২ মিমি/ঘণ্টা বর্ষণ${liveTempC !== null ? ' · ' + liveTempC + '°C' : ''}`;
+      } else if (weatherLoaded && liveTempC !== null) {
+        const rainText = (liveRainMm && liveRainMm > 0) ? `${liveRainMm} মিমি বৃষ্টি` : 'বৃষ্টিপাত রেকর্ড নেই';
+        weatherPill.textContent = `চট্টগ্রাম: ${liveTempC}°C · ${rainText}`;
+      } else {
+        weatherPill.textContent = 'চট্টগ্রাম: লাইভ আবহাওয়া পাওয়া যায়নি';
+      }
     }
 
     if (simBtn) {
       simBtn.classList.toggle('active', rainSimActive);
       simBtn.textContent = rainSimActive
-        ? '✓ স্বাভাবিক আবহাওয়া মোডে ফিরুন'
-        : '🌧️ জলাবদ্ধতা ঝুঁকি পূর্বাভাস মোড';
+        ? '✓ ডেমো মহড়া বন্ধ করুন'
+        : '🌧️ ডেমো: জলাবদ্ধতা মহড়া';
     }
 
-    if (isAlert) {
+    if (rainSimActive) {
       radarBox.classList.add('alert-mode');
       dot.className = 'tide-live-dot danger';
-      headline.innerHTML = `<b>সতর্কতা:</b> কর্ণফুলীতে ভরা জোয়ার + ভারী বর্ষণ — নিচু সড়কগুলোতে জলাবদ্ধতার ঝুঁকি!`;
-      subline.innerHTML = `চাক্তাই–খাতুনগঞ্জ খাল ও মহেশখালের জোয়ারের পানি নামতে বিলম্ব হচ্ছে। নিচের লাল চিহ্নিত সড়কগুলো এড়িয়ে <b>ফ্লাইওভার ও এলিভেটেড এক্সপ্রেসওয়ে</b> ব্যবহার করুন।`;
+      headline.innerHTML = `<span style="background:var(--emergency-red); color:#fff; padding:1px 7px; border-radius:4px; font-size:.75rem; margin-right:6px;">ডেমো / মহড়া মোড</span> ভারী বর্ষণ ও জোয়ারে সম্ভাব্য জলাবদ্ধতা ঝুঁকি (নমুনা দৃশ্য)`;
+      subline.innerHTML = `এটি কেবল <b>মহড়া (Demo)</b> — আসল আবহাওয়া সতর্কতা নয়। নিচু এলাকায় জলজট দেখা দিলে ফ্লাইওভার ও এলিভেটেড এক্সপ্রেসওয়ে বিকল্প হিসেবে সহায়ক।`;
+    } else if (realRainAlert) {
+      radarBox.classList.add('alert-mode');
+      dot.className = 'tide-live-dot danger';
+      headline.innerHTML = `<b>বৃষ্টিপাত সতর্কতা (Open-Meteo):</b> বর্তমানে ${liveRainMm} মিমি বৃষ্টিপাত রেকর্ড হয়েছে — নিচু সড়কে পানি জমতে পারে`;
+      subline.innerHTML = `ভারী বৃষ্টির সাথে গাণিতিক জোয়ার থাকলে চাক্তাই, মুরাদপুর বা আগ্রাবাদ নিচু এলাকায় জলাবদ্ধতা হতে পারে। রওনার আগে স্থানীয় রাস্তার অবস্থা যাচাই করুন।`;
     } else if (isHighTideWindow) {
       radarBox.classList.remove('alert-mode');
       dot.className = 'tide-live-dot warn';
-      headline.innerHTML = `<b>কর্ণফুলী নদী (সদরঘাট–পতেঙ্গা):</b> এখন জোয়ার চলছে — বৃষ্টি না থাকায় শহরের সকল সড়ক স্বাভাবিক`;
-      subline.innerHTML = `জোয়ারের উচ্চতা স্বাভাবিক সীমায় রয়েছে। আগ্রাবাদ, মুরাদপুর, বহদ্দারহাট ও চকবাজার রুটে যান চলাচল সম্পূর্ণ স্বাভাবিক।`;
+      headline.innerHTML = `<b>গাণিতিক জোয়ার-ভাটার আনুমানিক হিসাব (কর্ণফুলী):</b> সম্ভাব্য জোয়ারের সময় (ঢাকা সময়)`;
+      subline.innerHTML = `সতর্কতা: এটি ঘড়ির সময়ভিত্তিক <b>আনুমানিক গাণিতিক হিসাব</b>, অফিশিয়াল বন্দর/BIWTA লাইভ জোয়ার চার্ট বা সড়ক সেন্সর নয়। প্রকৃত রাস্তা পরিস্থিতি যাচাই করে রওনা দিন।`;
     } else {
       radarBox.classList.remove('alert-mode');
       dot.className = 'tide-live-dot';
-      headline.innerHTML = `<b>কর্ণফুলী নদী (সদরঘাট–পতেঙ্গা):</b> এখন ভাটা চলছে — জলাবদ্ধতার কোনো ঝুঁকি নেই, সড়ক স্বাভাবিক`;
-      subline.innerHTML = `ভাটার টানে শহরের খালগুলোর পানি নিষ্কাশন সচল রয়েছে। সকল প্রধান সড়ক, ফ্লাইওভার ও টানেল রুট যান চলাচলের জন্য উন্মুক্ত।`;
+      headline.innerHTML = `<b>গাণিতিক জোয়ার-ভাটার আনুমানিক হিসাব (কর্ণফুলী):</b> সম্ভাব্য ভাটার সময় (ঢাকা সময়)`;
+      subline.innerHTML = `সতর্কতা: এটি অফিশিয়াল বন্দর/BIWTA লাইভ সেন্সর বা ট্র্যাফিক রিপোর্ট নয় — কেবল সাধারণ আনুমানিক ধারণা। ভারী বৃষ্টি হলে স্থানীয়ভাবে জলজট হতে পারে।`;
     }
 
     const zones = isAlert ? [
-      { name: "মুরাদপুর – বহদ্দারহাট", badge: "হাঁটু পানি", cls: "danger", note: "ফ্লাইওভার ব্যবহার করুন" },
-      { name: "চকবাজার – কাপাসগোলা", badge: "জলাবদ্ধতা", cls: "danger", note: "বিকল্প: কাজীর দেউড়ি রুট" },
-      { name: "আগ্রাবাদ সিডিএ / এক্সেস রোড", badge: "গোড়ালি পানি", cls: "warn", note: "ধীরগতিতে যান চলাচল" },
-      { name: "প্রবর্তক – ২ নং গেট", badge: "জলাবদ্ধতা ঝুঁকি", cls: "warn", note: "বায়েজিদ/ফ্লাইওভার ধরুন" },
-      { name: "এলিভেটেড এক্সপ্রেসওয়ে", badge: "সম্পূর্ণ স্বাভাবিক", cls: "", note: "লালখান বাজার ➔ পতেঙ্গা" },
-      { name: "আখতারুজ্জামান ফ্লাইওভার", badge: "সম্পূর্ণ স্বাভাবিক", cls: "", note: "বহদ্দারহাট ➔ লালখান বাজার" }
+      { name: "মুরাদপুর – বহদ্দারহাট", badge: "জলজট প্রবণ এলাকা", cls: "danger", note: "ফ্লাইওভার বিকল্প ধরুন" },
+      { name: "চকবাজার – কাপাসগোলা", badge: "জলজট প্রবণ এলাকা", cls: "danger", note: "বিকল্প: কাজীর দেউড়ি রুট" },
+      { name: "আগ্রাবাদ সিডিএ / এক্সেস রোড", badge: "নিচু এলাকা", cls: "warn", note: "বৃষ্টির সময় সতর্ক থাকুন" },
+      { name: "প্রবর্তক – ২ নং গেট", badge: "নিচু এলাকা", cls: "warn", note: "ফ্লাইওভার নিচ এড়িয়ে চলুন" },
+      { name: "এলিভেটেড এক্সপ্রেসওয়ে", badge: "উড়াল সড়ক", cls: "", note: "লালখান বাজার ➔ পতেঙ্গা" },
+      { name: "আখতারুজ্জামান ফ্লাইওভার", badge: "উড়াল সড়ক", cls: "", note: "বহদ্দারহাট ➔ লালখান বাজার" }
     ] : [
-      { name: "মুরাদপুর – বহদ্দারহাট", badge: "স্বাভাবিক", cls: "", note: "যান চলাচল স্বাভাবিক" },
-      { name: "চকবাজার – কাপাসগোলা", badge: "স্বাভাবিক", cls: "", note: "কোনো জলাবদ্ধতা নেই" },
-      { name: "আগ্রাবাদ সিডিএ / এক্সেস রোড", badge: "স্বাভাবিক", cls: "", note: "যান চলাচল স্বাভাবিক" },
-      { name: "প্রবর্তক – ২ নং গেট – জিইসি", badge: "স্বাভাবিক", cls: "", note: "যান চলাচল স্বাভাবিক" },
-      { name: "এলিভেটেড এক্সপ্রেসওয়ে", badge: "স্বাভাবিক", cls: "", note: "২০ মিনিটে বিমানবন্দর" },
-      { name: "কর্ণফুলী টানেল রুট", badge: "স্বাভাবিক", cls: "", note: "পতেঙ্গা ➔ আনোয়ারা সচল" }
+      { name: "মুরাদপুর – বহদ্দারহাট", badge: "জলজট প্রবণ স্পট", cls: "", note: "ভারী বৃষ্টিতে জমে" },
+      { name: "চকবাজার – কাপাসগোলা", badge: "জলজট প্রবণ স্পট", cls: "", note: "বৃষ্টি হলে সতর্ক থাকুন" },
+      { name: "আগ্রাবাদ সিডিএ / এক্সেস রোড", badge: "জলজট প্রবণ স্পট", cls: "", note: "ভরা জোয়ারে সতর্কতা" },
+      { name: "প্রবর্তক – ২ নং গেট – জিইসি", badge: "প্রধান সংযোগ মোড়", cls: "", note: "অফিস সময়ে যানজট হতে পারে" },
+      { name: "এলিভেটেড এক্সপ্রেসওয়ে", badge: "উড়াল করিডোর", cls: "", note: "বিমানবন্দর ও পতেঙ্গা রুট" },
+      { name: "কর্ণফুলী টানেল রুট", badge: "টানেল করিডোর", cls: "", note: "গাড়ি ও বাস অনুমোদিত" }
     ];
 
     zonesStrip.innerHTML = zones.map(z => `
@@ -1337,9 +1384,9 @@ document.addEventListener('DOMContentLoaded', () => {
     renderTideAndWaterloggingRadar();
     calculateCommuteRoute();
     if (rainSimActive) {
-      showToast('🌧️ জলাবদ্ধতা ও জোয়ারের ঝুঁকি পূর্বাভাস মোড সক্রিয়');
+      showToast('🌧️ [ডেমো মহড়া] জলাবদ্ধতা সিমুলেশন চালু হয়েছে');
     } else {
-      showToast('✓ স্বাভাবিক আবহাওয়া ও ট্র্যাফিক মোড প্রদর্শিত হচ্ছে');
+      showToast('✓ ডেমো মহড়া বন্ধ হয়েছে');
     }
   };
 
@@ -1362,11 +1409,14 @@ document.addEventListener('DOMContentLoaded', () => {
         if (data && data.current) {
           if (typeof data.current.temperature_2m === 'number') {
             liveTempC = Math.round(data.current.temperature_2m);
+            weatherLoaded = true;
           }
           if (typeof data.current.rain === 'number') {
             liveRainMm = data.current.rain;
+            weatherLoaded = true;
           }
           renderTideAndWaterloggingRadar();
+          calculateCommuteRoute();
         }
       })
       .catch(() => {
@@ -1485,7 +1535,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function renderFollowUps(followUps) {
     if (!Array.isArray(followUps) || followUps.length === 0) return '';
     const chips = followUps.map(f =>
-      `<button type="button" class="chat-q-chip" onclick="askCtgBot('${escapeHTML(f).replace(/'/g, "\\'")}')">${escapeHTML(f)}</button>`
+      `<button type="button" class="chat-q-chip" data-action="askCtgBot" data-bot-query="${escapeHTML(f)}">${escapeHTML(f)}</button>`
     ).join('');
     return `<div class="chat-followup-row">${chips}</div>`;
   }
@@ -1672,10 +1722,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const label = escapeHTML(action.label || 'বিস্তারিত দেখুন ↗');
     const target = String(action.target).trim();
     if (action.type === 'modal' && typeof placeData !== 'undefined' && Object.prototype.hasOwnProperty.call(placeData, target)) {
-      return `<button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('modal', '${escapeHTML(target)}')">${label}</button>`;
+      return `<button type="button" class="chat-nav-btn teal" data-action="navigateFromBot" data-nav-type="modal" data-nav-target="${escapeHTML(target)}">${label}</button>`;
     }
     if (action.type === 'scroll' && ALLOWED_SCROLL_TARGETS.has(target)) {
-      return `<button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('scroll', '${escapeHTML(target)}')">${label}</button>`;
+      return `<button type="button" class="chat-nav-btn teal" data-action="navigateFromBot" data-nav-type="scroll" data-nav-target="${escapeHTML(target)}">${label}</button>`;
     }
     if (action.type === 'link' && target === '/emergency') {
       return `<a href="/emergency" class="chat-nav-btn teal">${label}</a>`;
@@ -1683,7 +1733,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (action.type === 'route') {
       const parts = target.split('->');
       if (parts.length === 2 && nodeMeta[parts[0]] && nodeMeta[parts[1]]) {
-        return `<button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('route', '${escapeHTML(parts[0])}->${escapeHTML(parts[1])}')">${label}</button>`;
+        return `<button type="button" class="chat-nav-btn teal" data-action="navigateFromBot" data-nav-type="route" data-nav-target="${escapeHTML(parts[0])}->${escapeHTML(parts[1])}">${label}</button>`;
       }
     }
     return null;
@@ -1737,23 +1787,17 @@ document.addEventListener('DOMContentLoaded', () => {
     return false;
   }
 
-  function buildCtgRagContext(rawQuery) {
+  function buildCtgRagPayload(rawQuery) {
     const kb = window.ctgBotKB;
     const normRaw = kb ? kb.normalizeBanglaUnicode(rawQuery) : String(rawQuery || '').normalize('NFC');
     const qClean = normRaw.toLowerCase().trim();
-    const lines = [];
-
-    try {
-      const nowStr = new Date().toLocaleString('bn-BD', { timeZone: 'Asia/Dhaka', hour: '2-digit', minute: '2-digit', weekday: 'long' });
-      lines.push(`সময় ও আবহাওয়া: ${nowStr}, তাপমাত্রা ${liveTempC}°C, বৃষ্টি ${liveRainMm}mm`);
-    } catch (_) {}
+    const snippets = [];
 
     if (kb && typeof kb.getTopKnowledgeEntries === 'function') {
-      const topKb = kb.getTopKnowledgeEntries(normRaw, 3);
-      if (topKb.length) {
-        lines.push('প্রাসঙ্গিক পোর্টাল তথ্য:');
-        topKb.forEach(item => lines.push(`- ${item.title}: ${item.text.slice(0, 380)}`));
-      }
+      const topKb = kb.getTopKnowledgeEntries(normRaw, 2);
+      topKb.forEach(item => {
+        snippets.push({ title: item.title, text: item.text.slice(0, 320) });
+      });
     }
 
     if (typeof searchIndex !== 'undefined') {
@@ -1768,19 +1812,20 @@ document.addEventListener('DOMContentLoaded', () => {
         })
         .filter(x => x.score >= 2)
         .sort((a, b) => b.score - a.score)
-        .slice(0, 4);
+        .slice(0, 2);
 
-      if (topPlaces.length) {
-        lines.push('পোর্টাল ডিরেক্টরি:');
-        topPlaces.forEach(({ it }) => lines.push(`- ${it.title} (${it.type}): ${it.desc.slice(0, 140)}`));
-      } else {
-        lines.push('জনপ্রিয় ভ্রমণ স্পট: পতেঙ্গা সমুদ্র সৈকত (সৈকত ও সূর্যাস্ত), পারকি সৈকত (আনোয়ারা/টানেল), সিআরবি শিরীষতলা ও বাটালি হিল (শহরের সবুজ প্রকৃতি), ফয়স লেক (অ্যামিউজমেন্ট ও লেক), ডিসি পার্ক (ফৌজদারহাট), চন্দ্রনাথ পাহাড় ও গুলিয়াখালী (সীতাকুণ্ড), মহামায়া ও খৈয়াছড়া ঝর্ণা (মিরসরাই)।');
-      }
+      topPlaces.forEach(({ it }) => {
+        snippets.push({ title: `${it.title} (${it.type})`, text: it.desc.slice(0, 180) });
+      });
     }
 
-    lines.push('যাচাইকৃত জরুরি নম্বর: জাতীয় জরুরি 999, সিএমপি পুলিশ কন্ট্রোল ০১৭১৩-৩৭৩২৫৬, আগ্রাবাদ ফায়ার কন্ট্রোল ০১৭৩০-০০২৪৪৪, চমেক জরুরি ০৩১-৬১৯৪০০, সন্ধানী রক্ত ০১৭১২-২৫৪৪৪৪।');
-    lines.push(`VALID_ROUTE_KEYS: ${Object.keys(nodeMeta).join(', ')}`);
-    return lines.join('\n').slice(0, 3400);
+    return {
+      weather: {
+        tempC: weatherLoaded ? liveTempC : null,
+        rainMm: weatherLoaded ? liveRainMm : null
+      },
+      ragSnippets: snippets.slice(0, 4)
+    };
   }
 
   async function askCtgBotHybrid(questionText) {
@@ -1808,14 +1853,15 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     try {
-      const contextStr = buildCtgRagContext(questionText);
+      const ragPayload = buildCtgRagPayload(questionText);
       const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           message: questionText,
           history: ctgChatHistory.slice(-6),
-          context: contextStr
+          weather: ragPayload.weather,
+          ragSnippets: ragPayload.ragSnippets
         })
       });
 
@@ -2037,8 +2083,8 @@ document.addEventListener('DOMContentLoaded', () => {
           <div style="margin-top:8px;">${rowsHtml}</div>
           <div class="chat-verify-note">সময়সূচি ও ভাড়া পরিবর্তন হতে পারে। টিকিট কাটার আগে eticket.railway.gov.bd তে মিলিয়ে নিন।</div>
           <div class="chat-msg-actions">
-            <button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('scroll', '#jatayat')">ট্রেনের সম্পূর্ণ তালিকা দেখুন ↗</button>
-            <button type="button" class="chat-nav-btn" onclick="navigateFromBot('route', 'station->patenga')">স্টেশন থেকে পতেঙ্গা রুট ↗</button>
+            <button type="button" class="chat-nav-btn teal" data-action="navigateFromBot" data-nav-type="scroll" data-nav-target="#jatayat">ট্রেনের সম্পূর্ণ তালিকা দেখুন ↗</button>
+            <button type="button" class="chat-nav-btn" data-action="navigateFromBot" data-nav-type="route" data-nav-target="station->patenga">স্টেশন থেকে পতেঙ্গা রুট ↗</button>
           </div>
         `)
       };
@@ -2099,8 +2145,8 @@ document.addEventListener('DOMContentLoaded', () => {
             • <b>পার্কভিউ হসপিটাল:</b> <a href="tel:01976022222" style="color:var(--cargo-rust);font-weight:700;">০১৯৭৬-০২২২২২</a>
           </div>
           <div class="chat-msg-actions">
-            <button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('scroll', '#hospital')">হাসপাতাল ডিরেক্টরিতে যান ↗</button>
-            <button type="button" class="chat-nav-btn" onclick="navigateFromBot('route', 'station->cmch')">চমেক যাওয়ার রুট ↗</button>
+            <button type="button" class="chat-nav-btn teal" data-action="navigateFromBot" data-nav-type="scroll" data-nav-target="#hospital">হাসপাতাল ডিরেক্টরিতে যান ↗</button>
+            <button type="button" class="chat-nav-btn" data-action="navigateFromBot" data-nav-type="route" data-nav-target="station->cmch">চমেক যাওয়ার রুট ↗</button>
           </div>
         `)
       };
@@ -2119,7 +2165,7 @@ document.addEventListener('DOMContentLoaded', () => {
             • <b>কোয়ান্টাম ল্যাব (জামালখান):</b> <a href="tel:01714010869" style="color:var(--cargo-rust);font-weight:700;">০১৭১৪-০১০৮৬৯</a>
           </div>
           <div class="chat-msg-actions">
-            <button type="button" class="chat-nav-btn" onclick="navigateFromBot('blood', '#blood-directory', '${grp}')">ব্লাড ব্যাংক সেকশনে যান ↗</button>
+            <button type="button" class="chat-nav-btn" data-action="navigateFromBot" data-nav-type="blood" data-nav-target="#blood-directory" data-nav-extra="${escapeHTML(grp)}">ব্লাড ব্যাংক সেকশনে যান ↗</button>
           </div>
         `)
       };
@@ -2136,7 +2182,7 @@ document.addEventListener('DOMContentLoaded', () => {
             • <b>আগ্রাবাদ ফায়ার কন্ট্রোল রুম:</b> <a href="tel:01730002444" style="color:var(--cargo-rust);font-weight:700;">০১৭৩০-০০২৪৪৪</a>
           </div>
           <div class="chat-msg-actions">
-            <button type="button" class="chat-nav-btn" onclick="navigateFromBot('scroll', '#jaruri')">জরুরি সেকশন দেখুন ↗</button>
+            <button type="button" class="chat-nav-btn" data-action="navigateFromBot" data-nav-type="scroll" data-nav-target="#jaruri">জরুরি সেকশন দেখুন ↗</button>
             <a href="/emergency" class="chat-nav-btn teal">সম্পূর্ণ জরুরি ডিরেক্টরি ↗</a>
           </div>
         `)
@@ -2151,7 +2197,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const actionBtnHtml = entry.action
           ? (entry.action.type === 'link'
               ? `<a href="${entry.action.target}" class="chat-nav-btn teal">${entry.action.label}</a>`
-              : `<button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('${entry.action.type}', '${entry.action.target}')">${entry.action.label}</button>`)
+              : `<button type="button" class="chat-nav-btn teal" data-action="navigateFromBot" data-nav-type="${escapeHTML(entry.action.type)}" data-nav-target="${escapeHTML(entry.action.target)}">${entry.action.label}</button>`)
           : '';
         return {
           html: wrapChatgaiyaTone(`
@@ -2182,8 +2228,8 @@ document.addEventListener('DOMContentLoaded', () => {
             <ul style="margin:8px 0 8px 18px; font-size:.84rem; line-height:1.5;">${stepsHtml}</ul>
             <div style="font-size:.8rem; color:var(--cargo-rust);"><b>টিপ:</b> ${plan.tip}</div>
             <div class="chat-msg-actions">
-              <button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('scroll', '#upazila')">১৫ উপজেলার বিস্তারিত গাইড ↗</button>
-              <button type="button" class="chat-nav-btn" onclick="navigateFromBot('scroll', '#ctg-passport')">পাসপোর্টে স্কোর চেক করুন ↗</button>
+              <button type="button" class="chat-nav-btn teal" data-action="navigateFromBot" data-nav-type="scroll" data-nav-target="#upazila">১৫ উপজেলার বিস্তারিত গাইড ↗</button>
+              <button type="button" class="chat-nav-btn" data-action="navigateFromBot" data-nav-type="scroll" data-nav-target="#ctg-passport">পাসপোর্টে স্কোর চেক করুন ↗</button>
             </div>
           `)
         };
@@ -2191,7 +2237,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const bdHour = parseInt(new Date().toLocaleString('en-US', { timeZone: 'Asia/Dhaka', hour: 'numeric', hour12: false }), 10) || 14;
       const isAfternoon = bdHour >= 14 && bdHour < 18;
-      const weatherNote = (liveRainMm >= 2)
+      const weatherNote = (weatherLoaded && liveRainMm !== null && liveRainMm >= 2)
         ? `বৃষ্টি (${liveRainMm}mm) থাকায় খোলা সৈকতের বদলে <b>জামালখান/চকবাজার ক্যাফে, আগ্রাবাদ বা সিআরবি</b> ঘুরে দেখা আরামদায়ক হবে।`
         : isAfternoon
           ? `এখন বিকেল হওয়ার পথে — <b>পতেঙ্গা সমুদ্র সৈকতের সূর্যাস্ত, সিআরবি শিরীষতলা/বাটালি হিল, বা ডিসি পার্ক (ফৌজদারহাট)</b> এই সময়ের জন্য সেরা!`
@@ -2208,8 +2254,8 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
           ${renderFollowUps(['সিটি ১ দিনের ট্যুর প্ল্যান', 'পতেঙ্গা ও পারকি ডে-ট্যুর', 'জামালখান থেকে সিআরবি যাব কেমনে'])}
           <div class="chat-msg-actions">
-            <button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('scroll', '#bhromon')">সব পর্যটন স্পট দেখুন ↗</button>
-            <button type="button" class="chat-nav-btn" onclick="navigateFromBot('scroll', '#upazila')">১৫ উপজেলা গাইড ↗</button>
+            <button type="button" class="chat-nav-btn teal" data-action="navigateFromBot" data-nav-type="scroll" data-nav-target="#bhromon">সব পর্যটন স্পট দেখুন ↗</button>
+            <button type="button" class="chat-nav-btn" data-action="navigateFromBot" data-nav-type="scroll" data-nav-target="#upazila">১৫ উপজেলা গাইড ↗</button>
           </div>
         `)
       };
@@ -2217,16 +2263,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 9. Waterlogging / Tide / Rain / Flood queries
     if (/(জলাবদ্ধতা|জোয়ার|ভাটা|পানি উঠেছে|বৃষ্টি|waterlog|tide|flood)/.test(qClean)) {
-      const isAlert = rainSimActive || liveRainMm >= 5;
+      const realRain = weatherLoaded && liveRainMm !== null && liveRainMm >= 5;
+      const isAlert = rainSimActive || realRain;
       return {
         html: wrapChatgaiyaTone(`
-          <div><b>কর্ণফুলী জোয়ার-ভাটা ও নগর জলাবদ্ধতা স্ট্যাটাস:</b></div>
-          <div style="margin-top:6px;">${isAlert
-            ? 'বর্তমানে ভারী বর্ষণ ও জোয়ারের কারণে <b>মুরাদপুর, বহদ্দারহাট, চকবাজার ও আগ্রাবাদ সিডিএ</b> এলাকায় জলাবদ্ধতার ঝুঁকি রয়েছে। যাতায়াতে <b>আখতারুজ্জামান ফ্লাইওভার</b> ও <b>এলিভেটেড এক্সপ্রেসওয়ে</b> ব্যবহার করুন।'
-            : 'বর্তমানে কর্ণফুলীর জোয়ার-ভাটা স্বাভাবিক রয়েছে এবং শহরে জলাবদ্ধতা নেই। মুরাদপুর, বহদ্দারহাট, আগ্রাবাদ ও চকবাজার রুটে যান চলাচল সম্পূর্ণ স্বাভাবিক।'
+          <div><b>কর্ণফুলী জোয়ার-ভাটা ও নগর জলাবদ্ধতা তথ্য:</b></div>
+          <div style="margin-top:6px;">${rainSimActive
+            ? '<b>[ডেমো মহড়া চালু আছে]</b> নমুনা দৃশ্যে ভারী বর্ষণের কারণে <b>মুরাদপুর, বহদ্দারহাট, চকবাজার ও আগ্রাবাদ সিডিএ</b> নিচু সড়ক ঝুঁকিপূর্ণ দেখানো হচ্ছে।'
+            : realRain
+              ? `বর্তমানে ${liveRainMm}mm বৃষ্টিপাত রেকর্ড হয়েছে — নিচু এলাকায় (<b>মুরাদপুর, বহদ্দারহাট, চকবাজার ও আগ্রাবাদ</b>) পানি জমার ঝুঁকি থাকতে পারে। যাতায়াতে ফ্লাইওভার ও এক্সপ্রেসওয়ে বিবেচনা করুন।`
+              : 'বর্তমানে ভারী বৃষ্টির সংকেত রেকর্ড হয়নি। তবে পোর্টালের জোয়ার-ভাটা কেবল আনুমানিক গাণিতিক হিসাব — ভারী বৃষ্টি বা জরুরি অবস্থায় স্থানীয় রাস্তার অবস্থা ও আবহাওয়া অফিস থেকে যাচাই করুন।'
           }</div>
           <div class="chat-msg-actions">
-            <button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('scroll', '#tideRadarBox')">লাইভ জলাবদ্ধতা রাডারে যান ↗</button>
+            <button type="button" class="chat-nav-btn teal" data-action="navigateFromBot" data-nav-type="scroll" data-nav-target="#tideRadarBox">জোয়ার-জলাবদ্ধতা সেকশন দেখুন ↗</button>
           </div>
         `)
       };
@@ -2259,7 +2308,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 এই এলাকার জন্য সরাসরি অটোমেটেড রুট এখনও যুক্ত হয়নি। নিকটস্থ প্রধান এলাকা (যেমন: <b>খাতুনগঞ্জ, নিউ মার্কেট, চকবাজার, লালখান বাজার, হালিশহর</b>) লিখে পুনরায় চেষ্টা করুন অথবা রুট ক্যালকুলেটর ব্যবহার করুন।
               </div>
               <div class="chat-msg-actions">
-                <button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('scroll', '#jatayat')">রুট ক্যালকুলেটরে দেখুন ↗</button>
+                <button type="button" class="chat-nav-btn teal" data-action="navigateFromBot" data-nav-type="scroll" data-nav-target="#jatayat">রুট ক্যালকুলেটরে দেখুন ↗</button>
               </div>
             `)
           };
@@ -2275,7 +2324,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 নিকটস্থ প্রধান মোড়ের নাম (যেমন: <b>বটতলী, আগ্রাবাদ, জিইসি, অলংকার, মুরাদপুর</b>) উল্লেখ করে জিজ্ঞাসা করুন।
               </div>
               <div class="chat-msg-actions">
-                <button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('scroll', '#jatayat')">রুট ক্যালকুলেটরে দেখুন ↗</button>
+                <button type="button" class="chat-nav-btn teal" data-action="navigateFromBot" data-nav-type="scroll" data-nav-target="#jatayat">রুট ক্যালকুলেটরে দেখুন ↗</button>
               </div>
             `)
           };
@@ -2335,7 +2384,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
                 ${renderFollowUps(chips)}
                 <div class="chat-msg-actions">
-                  <button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('route', 'station->${toKey}')">রুট ক্যালকুলেটরে দেখুন ↗</button>
+                  <button type="button" class="chat-nav-btn teal" data-action="navigateFromBot" data-nav-type="route" data-nav-target="station->${escapeHTML(toKey)}">রুট ক্যালকুলেটরে দেখুন ↗</button>
                 </div>
               `)
             };
@@ -2364,7 +2413,7 @@ document.addEventListener('DOMContentLoaded', () => {
               • <b>নির্দেশনা:</b> ${route.busSteps}
             </div>
             <div class="chat-msg-actions">
-              <button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('route', '${fromKey}->${toKey}')">রুট ক্যালকুলেটরে দেখুন ↗</button>
+              <button type="button" class="chat-nav-btn teal" data-action="navigateFromBot" data-nav-type="route" data-nav-target="${escapeHTML(fromKey)}->${escapeHTML(toKey)}">রুট ক্যালকুলেটরে দেখুন ↗</button>
             </div>
           `)
         };
@@ -2390,8 +2439,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 • <b>যাওয়ার সহজ রুট:</b> ${info.route}
               </div>
               <div class="chat-msg-actions">
-                <button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('modal', '${key}')">পূর্ণাঙ্গ ইতিহাস ও বিবরণ দেখুন ↗</button>
-                <button type="button" class="chat-nav-btn" onclick="jumpToRouteForPlace('${key}')">লোকাল বাস ও সিএনজি ভাড়া ↗</button>
+                <button type="button" class="chat-nav-btn teal" data-action="navigateFromBot" data-nav-type="modal" data-nav-target="${escapeHTML(key)}">পূর্ণাঙ্গ ইতিহাস ও বিবরণ দেখুন ↗</button>
+                <button type="button" class="chat-nav-btn" data-action="jumpToRouteForPlace" data-place-id="${escapeHTML(key)}">লোকাল বাস ও সিএনজি ভাড়া ↗</button>
               </div>
             `)
           };
@@ -2409,7 +2458,7 @@ document.addEventListener('DOMContentLoaded', () => {
             • <b>সেরা রেস্টুরেন্ট:</b> মেজবান হাট (জিইসি/চকবাজার), হান্ডি, জামান হোটেল, রয়েল হাট, বারকোড ক্যাফে ও পতেঙ্গার তাজা সি-ফুড।
           </div>
           <div class="chat-msg-actions">
-            <button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('scroll', '#khabar')">খাবার ও রেস্তোরাঁ সেকশনে যান ↗</button>
+            <button type="button" class="chat-nav-btn teal" data-action="navigateFromBot" data-nav-type="scroll" data-nav-target="#khabar">খাবার ও রেস্তোরাঁ সেকশনে যান ↗</button>
           </div>
         `)
       };
@@ -2426,7 +2475,7 @@ document.addEventListener('DOMContentLoaded', () => {
             • <b>ইকো-রিসোর্ট:</b> Foy's Lake Resort, Parki Beach Resort, Bhatiari Golf Resort।
           </div>
           <div class="chat-msg-actions">
-            <button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('scroll', '#hotel')">হোটেল ভাড়া ও বুকিং সেকশনে যান ↗</button>
+            <button type="button" class="chat-nav-btn teal" data-action="navigateFromBot" data-nav-type="scroll" data-nav-target="#hotel">হোটেল ভাড়া ও বুকিং সেকশনে যান ↗</button>
           </div>
         `)
       };
@@ -2442,7 +2491,7 @@ document.addEventListener('DOMContentLoaded', () => {
           if (entry.action.type === 'link') {
             actionBtnHtml = `<a href="${entry.action.target}" class="chat-nav-btn teal">${entry.action.label}</a>`;
           } else {
-            actionBtnHtml = `<button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('${entry.action.type}', '${entry.action.target}')">${entry.action.label}</button>`;
+            actionBtnHtml = `<button type="button" class="chat-nav-btn teal" data-action="navigateFromBot" data-nav-type="${escapeHTML(entry.action.type)}" data-nav-target="${escapeHTML(entry.action.target)}">${entry.action.label}</button>`;
           }
         }
         return {
@@ -2489,11 +2538,11 @@ document.addEventListener('DOMContentLoaded', () => {
             <div style="margin-top:6px; font-size:.85rem; line-height:1.55;">${escapeHTML(bestItem.desc)}। নিচের বাটনে ক্লিক করে সম্পূর্ণ তথ্য, ইতিহাস ও যাওয়ার উপায় দেখুন:</div>
             <div class="chat-msg-actions">
               ${isModal
-                ? `<button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('modal', '${bestItem.modalId}')">বিস্তারিত তথ্য দেখুন ↗</button>`
-                : `<button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('scroll', '${targetSec}')">পেজের ওই অংশে যান ↗</button>`
+                ? `<button type="button" class="chat-nav-btn teal" data-action="navigateFromBot" data-nav-type="modal" data-nav-target="${escapeHTML(bestItem.modalId)}">বিস্তারিত তথ্য দেখুন ↗</button>`
+                : `<button type="button" class="chat-nav-btn teal" data-action="navigateFromBot" data-nav-type="scroll" data-nav-target="${escapeHTML(targetSec)}">পেজের ওই অংশে যান ↗</button>`
               }
               ${routeKey
-                ? `<button type="button" class="chat-nav-btn" onclick="navigateFromBot('route', 'station->${routeKey}')">রুট ও ভাড়া দেখুন ↗</button>`
+                ? `<button type="button" class="chat-nav-btn" data-action="navigateFromBot" data-nav-type="route" data-nav-target="station->${escapeHTML(routeKey)}">রুট ও ভাড়া দেখুন ↗</button>`
                 : ''
               }
             </div>
@@ -2509,10 +2558,10 @@ document.addEventListener('DOMContentLoaded', () => {
         <div style="margin-top:6px;">নিচের জনপ্রিয় বিষয়গুলোতে ক্লিক করে দেখুন:</div>
         ${renderFollowUps(['পতেঙ্গা থেকে পাথরঘাটা যাব কেমনে?', 'চট্টগ্রামের ইতিহাস', 'কর্ণফুলী টানেল টোল', 'পাথরঘাটা কোন ওয়ার্ডে?', 'পাসপোর্ট অফিস কোথায়?'])}
         <div class="chat-msg-actions">
-          <button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('scroll', '#ctg-passport')">চট্টগ্রাম পাসপোর্ট</button>
-          <button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('scroll', '#route-planner')">রুট ও ভাড়া</button>
-          <button type="button" class="chat-nav-btn teal" onclick="navigateFromBot('scroll', '#bhromon')">পর্যটন</button>
-          <button type="button" class="chat-nav-btn" onclick="navigateFromBot('scroll', '#jaruri')">জরুরি সেবা</button>
+          <button type="button" class="chat-nav-btn teal" data-action="navigateFromBot" data-nav-type="scroll" data-nav-target="#ctg-passport">চট্টগ্রাম পাসপোর্ট</button>
+          <button type="button" class="chat-nav-btn teal" data-action="navigateFromBot" data-nav-type="scroll" data-nav-target="#route-planner">রুট ও ভাড়া</button>
+          <button type="button" class="chat-nav-btn teal" data-action="navigateFromBot" data-nav-type="scroll" data-nav-target="#bhromon">পর্যটন</button>
+          <button type="button" class="chat-nav-btn" data-action="navigateFromBot" data-nav-type="scroll" data-nav-target="#jaruri">জরুরি সেবা</button>
         </div>
       `)
     };
@@ -2826,7 +2875,7 @@ document.addEventListener('DOMContentLoaded', () => {
       svgMap.innerHTML = ctgCityWards.map(w => {
         const isVis = checkedCityWardIds.has(w.id);
         return `
-          <g class="svg-zone-node ${isVis ? 'visited' : ''}" onclick="togglePassportItem('${w.id}')" onmouseenter="showCtgWardHover('${w.id}')" ontouchstart="showCtgWardHover('${w.id}')" role="button" aria-label="${w.name}">
+          <g class="svg-zone-node ${isVis ? 'visited' : ''}" data-action="togglePassportItem" data-item-id="${escapeHTML(w.id)}" data-ward-hover="${escapeHTML(w.id)}" role="button" aria-label="${escapeHTML(w.name)}">
             <title>${w.name}: ${w.spot} - ${isVis ? 'ঘোরা হয়েছে ✓' : 'ক্লিক করে সবুজ করুন'}</title>
             <path d="${w.d}"/>
             <text x="${w.lx}" y="${w.ly}" class="w-map-label">${toBanglaDigits(w.no)}</text>
@@ -2847,7 +2896,7 @@ document.addEventListener('DOMContentLoaded', () => {
               ${grp.items.map(it => {
                 const checked = checkedCityWardIds.has(it.id);
                 return `
-                  <div class="p-check-item ${checked ? 'checked' : ''}" onclick="togglePassportItem('${it.id}')" role="checkbox" aria-checked="${checked}" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePassportItem('${it.id}');}">
+                  <div class="p-check-item ${checked ? 'checked' : ''}" data-action="togglePassportItem" data-item-id="${escapeHTML(it.id)}" role="checkbox" aria-checked="${checked}" tabindex="0">
                     <span class="p-check-box">${checked ? '✓' : ''}</span>
                     <span class="p-check-text">
                       <strong class="p-check-main">${it.label}</strong>
@@ -2869,7 +2918,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const isVis = checkedPassportIds.has(z.id);
         const dPath = ctgRealZonePaths[z.id] || '';
         return `
-          <g class="svg-zone-node ${isVis ? 'visited' : ''}" onclick="togglePassportItem('${z.id}')" onmouseenter="showCtgZoneHover('${z.id}')" role="button" aria-label="${z.label}">
+          <g class="svg-zone-node ${isVis ? 'visited' : ''}" data-action="togglePassportItem" data-item-id="${escapeHTML(z.id)}" data-zone-hover="${escapeHTML(z.id)}" role="button" aria-label="${escapeHTML(z.label)}">
             <title>${z.short} (${isVis ? 'ঘোরা হয়েছে ✓' : 'ক্লিক করে সবুজ করুন'})</title>
             <path d="${dPath}"/>
           </g>
@@ -2889,7 +2938,7 @@ document.addEventListener('DOMContentLoaded', () => {
               ${grp.items.map(it => {
                 const checked = checkedPassportIds.has(it.id);
                 return `
-                  <div class="p-check-item ${checked ? 'checked' : ''}" onclick="togglePassportItem('${it.id}')" role="checkbox" aria-checked="${checked}" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePassportItem('${it.id}');}">
+                  <div class="p-check-item ${checked ? 'checked' : ''}" data-action="togglePassportItem" data-item-id="${escapeHTML(it.id)}" role="checkbox" aria-checked="${checked}" tabindex="0">
                     <span class="p-check-box">${checked ? '✓' : ''}</span>
                     <span>${it.label}</span>
                   </div>
@@ -3653,6 +3702,99 @@ document.addEventListener('DOMContentLoaded', () => {
       renderLexicon(lexSearchInput ? lexSearchInput.value : '', activeLexCat);
     });
   });
+
+  // ---------- Global Delegated Event Listeners (strict CSP: zero inline on* handlers) ----------
+  function bindGlobalDelegatedActions() {
+    document.addEventListener('click', (e) => {
+      const target = e.target.closest('[data-action]');
+      if (!target) return;
+      const act = target.dataset.action;
+      if (act === 'openPlace') {
+        openPlace(target.dataset.placeId || '');
+      } else if (act === 'copyNumber') {
+        copyNumber(target.dataset.copyNum || '', target.dataset.copyLabel || '');
+      } else if (act === 'openSearchModal') {
+        openSearchModal();
+      } else if (act === 'quickSearch') {
+        quickSearch(target.dataset.query || '');
+      } else if (act === 'handleResultClick') {
+        handleResultClick(target.dataset.actionType || '', target.dataset.target || '', target.dataset.modalId || '');
+      } else if (act === 'jumpToRouteForPlace') {
+        jumpToRouteForPlace(target.dataset.placeId || '');
+      } else if (act === 'openFeedback') {
+        openFeedback(target.dataset.feedbackTarget || '');
+      } else if (act === 'closeFeedback') {
+        closeFeedback();
+      } else if (act === 'triggerPWAInstall') {
+        triggerPWAInstall();
+      } else if (act === 'toggleRainSimulation') {
+        toggleRainSimulation();
+      } else if (act === 'setCommuteRoute') {
+        setCommuteRoute(target.dataset.from || 'station', target.dataset.to || 'patenga', target);
+      } else if (act === 'swapCommuteLocations') {
+        swapCommuteLocations();
+      } else if (act === 'shareCommuteRoute') {
+        shareCommuteRoute();
+      } else if (act === 'switchPassportMode') {
+        switchPassportMode(target.dataset.mode || 'district');
+      } else if (act === 'presetCtgPassport') {
+        presetCtgPassport(target.dataset.preset || '');
+      } else if (act === 'togglePassportItem') {
+        togglePassportItem(target.dataset.itemId || '');
+      } else if (act === 'downloadPassportPoster') {
+        downloadPassportPoster();
+      } else if (act === 'downloadPassportStory') {
+        downloadPassportStory();
+      } else if (act === 'sharePassportScoreText') {
+        sharePassportScoreText();
+      } else if (act === 'toggleCtgChatbot') {
+        const st = target.dataset.state;
+        toggleCtgChatbot(st === 'true' ? true : st === 'false' ? false : undefined);
+      } else if (act === 'askCtgBot') {
+        askCtgBot(target.dataset.botQuery || '');
+      } else if (act === 'navigateFromBot') {
+        navigateFromBot(target.dataset.navType || '', target.dataset.navTarget || '', target.dataset.navExtra || '');
+      } else if (act === 'startCtgVoiceInput') {
+        startCtgVoiceInput();
+      } else if (act === 'toggleSosModal') {
+        toggleSosModal();
+      } else if (act === 'closeSosModal') {
+        closeSosModal(e);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const item = e.target.closest('[data-action="togglePassportItem"], [data-action="handleResultClick"], .clickable-card[data-action="openPlace"]');
+      if (!item || item.tagName === 'BUTTON' || item.tagName === 'A') return;
+      e.preventDefault();
+      item.click();
+    });
+
+    const svgMapEl = document.getElementById('passportDistrictSvgMap');
+    if (svgMapEl) {
+      const handleHover = (e) => {
+        const wardEl = e.target.closest('[data-ward-hover]');
+        if (wardEl && typeof showCtgWardHover === 'function') {
+          showCtgWardHover(wardEl.dataset.wardHover);
+          return;
+        }
+        const zoneEl = e.target.closest('[data-zone-hover]');
+        if (zoneEl && typeof showCtgZoneHover === 'function') {
+          showCtgZoneHover(zoneEl.dataset.zoneHover);
+        }
+      };
+      svgMapEl.addEventListener('mouseover', handleHover);
+      svgMapEl.addEventListener('touchstart', handleHover, { passive: true });
+    }
+
+    document.getElementById('routeFromSelect')?.addEventListener('change', calculateCommuteRoute);
+    document.getElementById('routeToSelect')?.addEventListener('change', calculateCommuteRoute);
+    document.getElementById('passportUserName')?.addEventListener('input', updateCtgPassportState);
+    document.getElementById('feedbackForm')?.addEventListener('submit', handleFeedbackSubmit);
+    document.getElementById('ctgChatForm')?.addEventListener('submit', handleCtgChatSubmit);
+  }
+  bindGlobalDelegatedActions();
 
   // ---------- Progressive Web App (PWA) Service Worker ----------
   if ('serviceWorker' in navigator) {

@@ -28,7 +28,6 @@
 <!-- Canonical & Multilingual Alternate Hreflang -->
 <link rel="canonical" href="https://ctgportal.gtouchbd.com/">
 <link rel="alternate" hreflang="bn" href="https://ctgportal.gtouchbd.com/">
-<link rel="alternate" hreflang="en" href="https://ctgportal.gtouchbd.com/">
 <link rel="alternate" hreflang="x-default" href="https://ctgportal.gtouchbd.com/">
 
 <!-- Favicon & Apple Touch Icons -->
@@ -62,13 +61,9 @@
 <!-- Google Fonts & Styles (Asynchronous & Optimized for Mobile Hotspots) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Tiro+Bangla&family=IBM+Plex+Mono:wght@500;600&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Tiro+Bangla&family=IBM+Plex+Mono:wght@500;600&display=swap" media="print" onload="this.media='all'">
-<noscript>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Tiro+Bangla&family=IBM+Plex+Mono:wght@500;600&display=swap">
-</noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Tiro+Bangla&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <!-- Core Stylesheet (Cache-busted, Optimized) -->
-<link rel="stylesheet" href="css/style.css?v=3.5.0">
+<link rel="stylesheet" href="css/style.css?v=3.6.0">
 
 <!-- Schema.org JSON-LD Structured Data (Enhanced Knowledge Graph & Rich Snippets) -->
 <script type="application/ld+json">
@@ -213,6 +208,7 @@
 </script>
 </head>
 <body data-theme="light">
+<a href="#main-content" class="skip-link">মূল বিষয়বস্তুতে যান</a>
 
 <!-- Header: Unified Clean Navigation with Logo -->
 <header class="topbar">
@@ -223,8 +219,8 @@
     <div style="display:flex; align-items:center; gap:8px;">
       <button type="button" class="topbar-tool-btn" id="langBtn" title="ভাষা পরিবর্তন / Switch Language">EN</button>
       <button type="button" class="topbar-tool-btn" id="themeBtn" title="ডার্ক / লাইট মোড পরিবর্তন" aria-label="Theme Switcher">🌙</button>
-      <button type="button" class="topbar-pwa-btn" id="pwaInstallBtn" onclick="triggerPWAInstall()" style="display:none;" title="চট্টগ্রাম পোর্টাল অ্যাপ ইনস্টল করুন">অ্যাপ ইনস্টল</button>
-      <button class="navtoggle-btn" id="navToggle" aria-label="মেনু"><span></span><span></span><span></span></button>
+      <button type="button" class="topbar-pwa-btn" id="pwaInstallBtn" data-action="triggerPWAInstall" style="display:none;" title="চট্টগ্রাম পোর্টাল অ্যাপ ইনস্টল করুন">অ্যাপ ইনস্টল</button>
+      <button type="button" class="navtoggle-btn" id="navToggle" aria-label="মেনু"><span></span><span></span><span></span></button>
     </div>
     <div class="topbar-nav" id="topbarNav">
       <nav class="mainnav" id="mainnav">
@@ -256,6 +252,7 @@
   </div>
 </header>
 
+<main id="main-content">
 <!-- HERO -->
 <section class="hero">
   <div class="hero-inner">
@@ -267,23 +264,24 @@
     <div class="hero-search-wrapper">
       <div class="hero-search-box">
         <div class="hero-search-icon"></div>
-        <input type="text" class="hero-search-input" id="heroSearchInput" data-i18n="hero_search_placeholder" placeholder="যেকোনো স্থান, হাসপাতাল, জরুরি সেবা বা খাবার খুঁজুন... (যেমন: পতেঙ্গা, চমেক, ৯৯৯, মেজবান, সিআরবি)" autocomplete="off">
-        <button class="hero-search-btn" id="heroSearchBtn" data-i18n="hero_search_btn">সার্চ</button>
+        <label for="heroSearchInput" class="sr-only">পোর্টাল অনুসন্ধান</label>
+        <input type="text" class="hero-search-input" id="heroSearchInput" aria-label="যেকোনো স্থান, হাসপাতাল বা জরুরি সেবা খুঁজুন" data-i18n="hero_search_placeholder" placeholder="যেকোনো স্থান, হাসপাতাল, জরুরি সেবা বা খাবার খুঁজুন... (যেমন: পতেঙ্গা, চমেক, ৯৯৯, মেজবান, সিআরবি)" autocomplete="off">
+        <button type="button" class="hero-search-btn" id="heroSearchBtn" data-i18n="hero_search_btn">সার্চ</button>
       </div>
       <div class="search-hints">
         <span data-i18n="quick_search_label">দ্রুত খুঁজুন:</span>
-        <span class="hint-tag" style="background:linear-gradient(135deg, #B5572E, #D9822B); border-color:var(--signal-amber); color:#ffffff; font-weight:700;" onclick="document.getElementById('ctg-passport').scrollIntoView({behavior:'smooth'})">চট্টগ্রাম পাসপোর্ট</span>
-        <span class="hint-tag" style="background:rgba(227,168,87,0.25); border-color:var(--signal-amber); color:#FFE8B6; font-weight:600;" onclick="document.getElementById('route-planner').scrollIntoView({behavior:'smooth'})">রুট ও ভাড়া ক্যালকুলেটর</span>
-        <span class="hint-tag" style="background:rgba(31,92,88,0.45); border-color:#8FD6CC; color:#ffffff; font-weight:600;" onclick="toggleCtgChatbot(true)">চাটগাঁইয়া গাইড</span>
-        <span class="hint-tag" onclick="quickSearch('পতেঙ্গা')">পতেঙ্গা</span>
-        <span class="hint-tag" onclick="quickSearch('সিআরবি')">সিআরবি শিরীষতলা</span>
-        <span class="hint-tag" onclick="quickSearch('পারকি')">পারকি বিচ</span>
-        <span class="hint-tag" onclick="quickSearch('চন্দ্রনাথ')">চন্দ্রনাথ পাহাড়</span>
-        <span class="hint-tag" onclick="quickSearch('চমেক')">চমেক হাসপাতাল</span>
-        <span class="hint-tag" onclick="window.location.href='/emergency'">জরুরি হটলাইন</span>
-        <span class="hint-tag" onclick="quickSearch('চুয়েট')">চুয়েট (CUET)</span>
-        <span class="hint-tag" onclick="quickSearch('টানেল')">কর্ণফুলী টানেল</span>
-        <span class="hint-tag" onclick="quickSearch('মেজবান')">মেজবানি মাংস</span>
+        <a href="#ctg-passport" class="hint-tag" style="background:linear-gradient(135deg, #B5572E, #D9822B); border-color:var(--signal-amber); color:#ffffff; font-weight:700;" >চট্টগ্রাম পাসপোর্ট</a>
+        <a href="#route-planner" class="hint-tag" style="background:rgba(227,168,87,0.25); border-color:var(--signal-amber); color:#FFE8B6; font-weight:600;" >রুট ও ভাড়া ক্যালকুলেটর</a>
+        <span class="hint-tag" style="background:rgba(31,92,88,0.45); border-color:#8FD6CC; color:#ffffff; font-weight:600;" data-action="toggleCtgChatbot" data-state="true">চাটগাঁইয়া গাইড</span>
+        <button type="button" class="hint-tag" data-action="quickSearch" data-query="পতেঙ্গা">পতেঙ্গা</button>
+        <button type="button" class="hint-tag" data-action="quickSearch" data-query="সিআরবি">সিআরবি শিরীষতলা</button>
+        <button type="button" class="hint-tag" data-action="quickSearch" data-query="পারকি">পারকি বিচ</button>
+        <button type="button" class="hint-tag" data-action="quickSearch" data-query="চন্দ্রনাথ">চন্দ্রনাথ পাহাড়</button>
+        <button type="button" class="hint-tag" data-action="quickSearch" data-query="চমেক">চমেক হাসপাতাল</button>
+        <a href="/emergency" class="hint-tag">জরুরি হটলাইন</a>
+        <button type="button" class="hint-tag" data-action="quickSearch" data-query="চুয়েট">চুয়েট (CUET)</button>
+        <button type="button" class="hint-tag" data-action="quickSearch" data-query="টানেল">কর্ণফুলী টানেল</button>
+        <button type="button" class="hint-tag" data-action="quickSearch" data-query="মেজবান">মেজবানি মাংস</button>
       </div>
     </div>
 
@@ -329,7 +327,7 @@
         </div>
         <div class="em-actions">
           <a href="tel:999" class="btn-call red" data-i18n="btn_call">কল করুন</a>
-          <button class="btn-copy" onclick="copyNumber('999', 'জাতীয় জরুরি সেবা (৯৯৯)')" data-i18n="btn_copy">কপি</button>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="999" data-copy-label="জাতীয় জরুরি সেবা (৯৯৯)" data-i18n="btn_copy">কপি</button>
         </div>
       </div>
 
@@ -344,7 +342,7 @@
         </div>
         <div class="em-actions">
           <a href="tel:333" class="btn-call" data-i18n="btn_call">কল করুন</a>
-          <button class="btn-copy" onclick="copyNumber('333', 'নাগরিক সেবা (৩৩৩)')" data-i18n="btn_copy">কপি</button>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="333" data-copy-label="নাগরিক সেবা (৩৩৩)" data-i18n="btn_copy">কপি</button>
         </div>
       </div>
 
@@ -359,7 +357,7 @@
         </div>
         <div class="em-actions">
           <a href="tel:01713373256" class="btn-call">কল করুন</a>
-          <button class="btn-copy" onclick="copyNumber('01713373256', 'সিএমপি কন্ট্রোল রুম')">কপি</button>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="01713373256" data-copy-label="সিএমপি কন্ট্রোল রুম">কপি</button>
         </div>
       </div>
 
@@ -374,7 +372,7 @@
         </div>
         <div class="em-actions">
           <a href="tel:01730002444" class="btn-call red">কল করুন</a>
-          <button class="btn-copy" onclick="copyNumber('01730002444', 'আগ্রাবাদ ফায়ার কন্ট্রোল')">কপি</button>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="01730002444" data-copy-label="আগ্রাবাদ ফায়ার কন্ট্রোল">কপি</button>
         </div>
       </div>
     </div>
@@ -398,7 +396,7 @@
     <div class="section-head reveal">
       <div class="section-stamp" style="border-color:var(--karnaphuli-teal); color:var(--karnaphuli-teal);">স্মার্ট কমিউট ও রাডার</div>
       <h2 class="section-title">কীভাবে যাবো ও ভাড়া কত? — রুট ও জলাবদ্ধতা রাডার</h2>
-      <p class="section-desc">চট্টগ্রামের যেকোনো মোড় থেকে পর্যটন স্পট, হাসপাতাল বা উপজেলায় যাওয়ার লোকাল বাস/টেম্পু রুট, সিএনজির ন্যায্য ভাড়া এবং কর্ণফুলীর জোয়ার-জলাবদ্ধতার লাইভ পূর্বাভাস।</p>
+      <p class="section-desc">চট্টগ্রামের যেকোনো মোড় থেকে পর্যটন স্পট, হাসপাতাল বা উপজেলায় যাওয়ার লোকাল বাস/টেম্পু রুট, সিএনজির ন্যায্য ভাড়া এবং কর্ণফুলীর গাণিতিক জোয়ার-ভাটার আনুমানিক হিসাব ও জলাবদ্ধতা মহড়া।</p>
     </div>
 
     <!-- ১. কর্ণফুলী জোয়ার-ভাটা ও জলাবদ্ধতা লাইভ রাডার বার -->
@@ -412,8 +410,8 @@
           </div>
         </div>
         <div class="tide-controls">
-          <span class="weather-pill" id="ctgWeatherPill">চট্টগ্রাম: ২৮°C</span>
-          <button type="button" class="tide-sim-btn" id="tideSimBtn" onclick="toggleRainSimulation()">🌧️ জলাবদ্ধতা ঝুঁকি পূর্বাভাস মোড</button>
+          <span class="weather-pill" id="ctgWeatherPill">চট্টগ্রাম আবহাওয়া যাচাই হচ্ছে...</span>
+          <button type="button" class="tide-sim-btn" id="tideSimBtn" data-action="toggleRainSimulation">🌧️ ডেমো: জলাবদ্ধতা মহড়া</button>
         </div>
       </div>
 
@@ -426,20 +424,20 @@
     <div class="commute-planner-card reveal">
       <div class="commute-Quick-bar">
         <span class="commute-quick-label">জনপ্রিয় রুট:</span>
-        <button type="button" class="commute-preset-pill active" onclick="setCommuteRoute('station', 'patenga', this)">বটতলী স্টেশন ➔ পতেঙ্গা</button>
-        <button type="button" class="commute-preset-pill" onclick="setCommuteRoute('ak_khan', 'cmch', this)">অলংকার/এ কে খান ➔ চমেক হাসপাতাল</button>
-        <button type="button" class="commute-preset-pill" onclick="setCommuteRoute('gec', 'parki', this)">জিইসি ➔ পারকি বিচ (টানেল)</button>
-        <button type="button" class="commute-preset-pill" onclick="setCommuteRoute('newmarket', 'cu', this)">নিউ মার্কেট ➔ চবি ক্যাম্পাস</button>
-        <button type="button" class="commute-preset-pill" onclick="setCommuteRoute('ak_khan', 'sitakunda', this)">এ কে খান ➔ চন্দ্রনাথ/সীতাকুণ্ড</button>
-        <button type="button" class="commute-preset-pill" onclick="setCommuteRoute('lalkhan', 'airport', this)">লালখান বাজার ➔ বিমানবন্দর (এক্সপ্রেসওয়ে)</button>
-        <button type="button" class="commute-preset-pill" onclick="setCommuteRoute('muradpur', 'foyslake', this)">মুরাদপুর/২ নং গেট ➔ ফয়'স লেক</button>
-        <button type="button" class="commute-preset-pill" onclick="setCommuteRoute('notun_bridge', 'banshkhali', this)">নতুন ব্রিজ ➔ আনোয়ারা/বাঁশখালী</button>
+        <button type="button" class="commute-preset-pill active" data-action="setCommuteRoute" data-from="station" data-to="patenga">বটতলী স্টেশন ➔ পতেঙ্গা</button>
+        <button type="button" class="commute-preset-pill" data-action="setCommuteRoute" data-from="ak_khan" data-to="cmch">অলংকার/এ কে খান ➔ চমেক হাসপাতাল</button>
+        <button type="button" class="commute-preset-pill" data-action="setCommuteRoute" data-from="gec" data-to="parki">জিইসি ➔ পারকি বিচ (টানেল)</button>
+        <button type="button" class="commute-preset-pill" data-action="setCommuteRoute" data-from="newmarket" data-to="cu">নিউ মার্কেট ➔ চবি ক্যাম্পাস</button>
+        <button type="button" class="commute-preset-pill" data-action="setCommuteRoute" data-from="ak_khan" data-to="sitakunda">এ কে খান ➔ চন্দ্রনাথ/সীতাকুণ্ড</button>
+        <button type="button" class="commute-preset-pill" data-action="setCommuteRoute" data-from="lalkhan" data-to="airport">লালখান বাজার ➔ বিমানবন্দর (এক্সপ্রেসওয়ে)</button>
+        <button type="button" class="commute-preset-pill" data-action="setCommuteRoute" data-from="muradpur" data-to="foyslake">মুরাদপুর/২ নং গেট ➔ ফয়'স লেক</button>
+        <button type="button" class="commute-preset-pill" data-action="setCommuteRoute" data-from="notun_bridge" data-to="banshkhali">নতুন ব্রিজ ➔ আনোয়ারা/বাঁশখালী</button>
       </div>
 
       <div class="commute-selector-row">
         <div class="commute-field">
           <label for="routeFromSelect">কোথা থেকে যাত্রা শুরু করবেন? (Origin)</label>
-          <select id="routeFromSelect" onchange="calculateCommuteRoute()">
+          <select id="routeFromSelect">
             <option value="station">চট্টগ্রাম রেলওয়ে স্টেশন (বটতলী / নিউ মার্কেট)</option>
             <option value="newmarket">নিউ মার্কেট / কোতোয়ালী মোড়</option>
             <option value="gec">জিইসি মোড় (GEC Circle) / ২ নং গেট</option>
@@ -455,11 +453,11 @@
           </select>
         </div>
 
-        <button type="button" class="commute-swap-btn" onclick="swapCommuteLocations()" title="স্থান অদলবদল করুন" aria-label="স্থান অদলবদল করুন">⇄</button>
+        <button type="button" class="commute-swap-btn" data-action="swapCommuteLocations" title="স্থান অদলবদল করুন" aria-label="স্থান অদলবদল করুন">⇄</button>
 
         <div class="commute-field">
           <label for="routeToSelect">কোথায় যাবেন? (Destination)</label>
-          <select id="routeToSelect" onchange="calculateCommuteRoute()">
+          <select id="routeToSelect">
             <option value="patenga">পতেঙ্গা সমুদ্র সৈকত ও নেভাল একাডেমি</option>
             <option value="cmch">চট্টগ্রাম মেডিকেল কলেজ হাসপাতাল (চমেক)</option>
             <option value="parki">পারকি সমুদ্র সৈকত ও কর্ণফুলী টানেল (আনোয়ারা)</option>
@@ -604,14 +602,14 @@
     <div class="passport-shell reveal">
       <!-- Passport Mode Toggle: City 41 Wards vs District 16 Zones -->
       <div class="passport-mode-nav" role="tablist" aria-label="পাসপোর্ট ক্যাটাগরি">
-        <button type="button" class="passport-mode-btn active" id="btnModeCity" onclick="switchPassportMode('city')" role="tab" aria-selected="true">
+        <button type="button" class="passport-mode-btn active" id="btnModeCity" data-action="switchPassportMode" data-mode="city" role="tab" aria-selected="true">
           <span class="mode-icon">🏙️</span>
           <span class="mode-info">
             <span class="mode-title">চট্টগ্রাম মহানগর পাসপোর্ট</span>
             <span class="mode-subtitle">চসিকের ৪১টি ওয়ার্ড ভ্রমণ ও মানচিত্র</span>
           </span>
         </button>
-        <button type="button" class="passport-mode-btn" id="btnModeDistrict" onclick="switchPassportMode('district')" role="tab" aria-selected="false">
+        <button type="button" class="passport-mode-btn" id="btnModeDistrict" data-action="switchPassportMode" data-mode="district" role="tab" aria-selected="false">
           <span class="mode-icon">📍</span>
           <span class="mode-info">
             <span class="mode-title">বৃহত্তর চট্টগ্রাম জেলা</span>
@@ -624,12 +622,13 @@
       <div class="passport-top-bar">
         <div class="passport-name-box">
           <label for="passportUserName">পাসপোর্টে আপনার নাম:</label>
-          <input type="text" id="passportUserName" placeholder="আপনার নাম লিখুন (যেমন: তানভীর আহমেদ)" maxlength="32" oninput="updateCtgPassportState()">
+          <label for="passportUserName" class="sr-only">পাসপোর্টের জন্য আপনার নাম</label>
+          <input type="text" id="passportUserName" aria-label="আপনার নাম" placeholder="আপনার নাম লিখুন (যেমন: তানভীর আহমেদ)" maxlength="32">
         </div>
         <div class="passport-top-actions">
-          <button type="button" class="passport-ctrl-btn" onclick="presetCtgPassport('popular')">জনপ্রিয় স্পট সিলেক্ট</button>
-          <button type="button" class="passport-ctrl-btn" onclick="presetCtgPassport('all')">সব সিলেক্ট (১০০%)</button>
-          <button type="button" class="passport-ctrl-btn reset" onclick="presetCtgPassport('none')">রিসেট</button>
+          <button type="button" class="passport-ctrl-btn" data-action="presetCtgPassport" data-preset="popular">জনপ্রিয় স্পট সিলেক্ট</button>
+          <button type="button" class="passport-ctrl-btn" data-action="presetCtgPassport" data-preset="all">সব সিলেক্ট (১০০%)</button>
+          <button type="button" class="passport-ctrl-btn reset" data-action="presetCtgPassport" data-preset="none">রিসেট</button>
         </div>
       </div>
 
@@ -688,13 +687,13 @@
 
           <!-- Download & Share Poster Buttons -->
           <div class="passport-download-bar">
-            <button type="button" class="passport-dl-btn" onclick="downloadPassportPoster()">
+            <button type="button" class="passport-dl-btn" data-action="downloadPassportPoster">
               পোস্টার ডাউনলোড (১০৮০×১৩৫০)
             </button>
-            <button type="button" class="passport-dl-btn alt" onclick="downloadPassportStory()">
+            <button type="button" class="passport-dl-btn alt" data-action="downloadPassportStory">
               স্টোরি সাইজ ডাউনলোড (১০৮০×১৯২০)
             </button>
-            <button type="button" class="passport-share-btn" onclick="sharePassportScoreText()">
+            <button type="button" class="passport-share-btn" data-action="sharePassportScoreText">
   
               বন্ধুকে চ্যালেঞ্জ লিংক পাঠান
             </button>
@@ -763,7 +762,7 @@
       <p class="section-desc">আরব, পর্তুগিজ, মুঘল আর ব্রিটিশ বণিকদের পদচারণায় মুখর ছিল এই বন্দর। প্রতিটি যুগ রেখে গেছে নিজস্ব ছাপ।</p>
     </div>
     <div class="timeline reveal">
-      <div class="tl-item"><div class="tl-year">প্রাচীন যুগ</div><h4>আরব বণিকদের বন্দর</h4><p>আরব ও পারস্যের বণিকরা প্রাচীনকাল থেকেই এই উপকূলে নোঙর ফেলতেন। কর্ণফুলী মোহনার প্রাকৃতিক গভীরতা একে দক্ষিণ এশিয়ার অন্যতম গুরুত্বপূর্ণ বন্দরে পরিণত করে।</p></div>
+      <div class="tl-item"><div class="tl-year">প্রাচীন যুগ</div><h3>আরব বণিকদের বন্দর</h3><p>আরব ও পারস্যের বণিকরা প্রাচীনকাল থেকেই এই উপকূলে নোঙর ফেলতেন। কর্ণফুলী মোহনার প্রাকৃতিক গভীরতা একে দক্ষিণ এশিয়ার অন্যতম গুরুত্বপূর্ণ বন্দরে পরিণত করে।</p></div>
       <div class="tl-item"><div class="tl-year">১৬শ শতক</div><h4>পোর্তো গ্রান্দে দে বেঙ্গালা</h4><p>পর্তুগিজ নাবিকরা এই বন্দরকে ডাকতেন "পোর্তো গ্রান্দে" বা বাংলার মহাবন্দর নামে।</p></div>
       <div class="tl-item"><div class="tl-year">মুঘল ও ঔপনিবেশিক যুগ</div><h4>মুঘল সংযুক্তি ও ব্রিটিশ বন্দর-উন্নয়ন</h4><p>১৬৬৬ সালে মুঘল সাম্রাজ্যের অন্তর্ভুক্ত হয় চট্টগ্রাম। ব্রিটিশ আমলে রেল যোগাযোগ ও আধুনিক বন্দর অবকাঠামো গড়ে ওঠে।</p></div>
       <div class="tl-item"><div class="tl-year">১৯৭১</div><h4>স্বাধীনতা সংগ্রামে অগ্রণী ভূমিকা</h4><p>১৯৭১ সালের ২৬ মার্চ কালুরঘাট বেতার কেন্দ্র থেকে স্বাধীনতার ঘোষণা প্রচারিত হয়।</p></div>
@@ -783,14 +782,14 @@
       <p class="section-desc">ঔপনিবেশিক স্থাপত্য থেকে যুদ্ধ-স্মৃতি — শহরজুড়ে ছড়িয়ে থাকা ইতিহাসের অনন্য সাক্ষী।</p>
     </div>
     <div class="chip-grid reveal">
-      <span class="chip clickable-chip" onclick="openPlace('courtbuilding')">চট্টগ্রাম কোর্ট বিল্ডিং</span>
-      <span class="chip clickable-chip" onclick="openPlace('crb')">সিআরবি (শিরীষতলা ও রেল ভবন)</span>
-      <span class="chip clickable-chip" onclick="openPlace('zia_museum')">জিয়া স্মৃতি জাদুঘর (সার্কিট হাউস)</span>
-      <span class="chip clickable-chip" onclick="openPlace('ethnological_museum')">জাতিতাত্ত্বিক জাদুঘর (আগ্রাবাদ)</span>
-      <span class="chip clickable-chip" onclick="openPlace('old_railway_building')">পুরাতন রেলওয়ে ভবন (বটতলী)</span>
-      <span class="chip clickable-chip" onclick="openPlace('courtbuilding')">পরীর পাহাড় (কোর্ট হিল ভিউপয়েন্ট)</span>
-      <span class="chip clickable-chip" onclick="openPlace('war_cemetery')">কমনওয়েলথ ওয়ার সিমেট্রি</span>
-      <span class="chip clickable-chip" onclick="openPlace('port')">ঐতিহাসিক চট্টগ্রাম বন্দর</span>
+      <span class="chip clickable-chip" data-action="openPlace" data-place-id="courtbuilding">চট্টগ্রাম কোর্ট বিল্ডিং</span>
+      <span class="chip clickable-chip" data-action="openPlace" data-place-id="crb">সিআরবি (শিরীষতলা ও রেল ভবন)</span>
+      <span class="chip clickable-chip" data-action="openPlace" data-place-id="zia_museum">জিয়া স্মৃতি জাদুঘর (সার্কিট হাউস)</span>
+      <span class="chip clickable-chip" data-action="openPlace" data-place-id="ethnological_museum">জাতিতাত্ত্বিক জাদুঘর (আগ্রাবাদ)</span>
+      <span class="chip clickable-chip" data-action="openPlace" data-place-id="old_railway_building">পুরাতন রেলওয়ে ভবন (বটতলী)</span>
+      <span class="chip clickable-chip" data-action="openPlace" data-place-id="courtbuilding">পরীর পাহাড় (কোর্ট হিল ভিউপয়েন্ট)</span>
+      <span class="chip clickable-chip" data-action="openPlace" data-place-id="war_cemetery">কমনওয়েলথ ওয়ার সিমেট্রি</span>
+      <span class="chip clickable-chip" data-action="openPlace" data-place-id="port">ঐতিহাসিক চট্টগ্রাম বন্দর</span>
     </div>
   </div>
 </section>
@@ -807,33 +806,33 @@
     </div>
     <div class="tabs-group reveal" data-group="dhormio">
       <div class="tab-bar">
-        <button class="tab-btn active" data-tab="islam">ইসলাম</button>
-        <button class="tab-btn" data-tab="hindu">হিন্দু</button>
-        <button class="tab-btn" data-tab="bouddho">বৌদ্ধ</button>
-        <button class="tab-btn" data-tab="christian">খ্রিস্টান</button>
+        <button type="button" class="tab-btn active" data-tab="islam">ইসলাম</button>
+        <button type="button" class="tab-btn" data-tab="hindu">হিন্দু</button>
+        <button type="button" class="tab-btn" data-tab="bouddho">বৌদ্ধ</button>
+        <button type="button" class="tab-btn" data-tab="christian">খ্রিস্টান</button>
       </div>
       <div class="tab-panel active" data-panel="islam"><div class="chip-grid">
-        <span class="chip clickable-chip" onclick="openPlace('bayazid')">বায়েজিদ বোস্তামীর মাজার</span>
-        <span class="chip clickable-chip" onclick="openPlace('andarkilla')">আন্দরকিল্লা শাহী জামে মসজিদ</span>
-        <span class="chip clickable-chip" onclick="openPlace('chandanpura')">চন্দনপুরা মসজিদ (তাজ মসজিদ)</span>
-        <span class="chip clickable-chip" onclick="openPlace('shah_amanat')">হযরত শাহ আমানত (রহ.) মাজার</span>
-        <span class="chip clickable-chip" onclick="openPlace('garibe_newaz')">গরিবে নেওয়াজ মাজার (হালিশহর)</span>
-        <span class="chip clickable-chip" onclick="openPlace('maizbhandar')">মাইজভান্ডার দরবার শরিফ (ফটিকছড়ি)</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="bayazid">বায়েজিদ বোস্তামীর মাজার</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="andarkilla">আন্দরকিল্লা শাহী জামে মসজিদ</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="chandanpura">চন্দনপুরা মসজিদ (তাজ মসজিদ)</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="shah_amanat">হযরত শাহ আমানত (রহ.) মাজার</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="garibe_newaz">গরিবে নেওয়াজ মাজার (হালিশহর)</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="maizbhandar">মাইজভান্ডার দরবার শরিফ (ফটিকছড়ি)</span>
       </div></div>
       <div class="tab-panel" data-panel="hindu"><div class="chip-grid">
-        <span class="chip clickable-chip" onclick="openPlace('chandranath')">চন্দ্রনাথ মন্দির (সীতাকুণ্ড)</span>
-        <span class="chip clickable-chip" onclick="openPlace('kaibalyadham')">কৈবল্যধাম আশ্রম (পাহাড়তলী)</span>
-        <span class="chip clickable-chip" onclick="openPlace('chatteswari')">চট্টেশ্বরী কালী মন্দির</span>
-        <span class="chip clickable-chip" onclick="openPlace('medhas_muni')">মেধস মুনির আশ্রম (বোয়ালখালী)</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="chandranath">চন্দ্রনাথ মন্দির (সীতাকুণ্ড)</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="kaibalyadham">কৈবল্যধাম আশ্রম (পাহাড়তলী)</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="chatteswari">চট্টেশ্বরী কালী মন্দির</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="medhas_muni">মেধস মুনির আশ্রম (বোয়ালখালী)</span>
       </div></div>
       <div class="tab-panel" data-panel="bouddho"><div class="chip-grid">
-        <span class="chip clickable-chip" onclick="openPlace('nandankanan_temple')">নন্দনকানন বৌদ্ধ মন্দির</span>
-        <span class="chip clickable-chip" onclick="openPlace('kattali_bihar')">কাট্টলী শান্তিধাম বিহার</span>
-        <span class="chip clickable-chip" onclick="openPlace('mohamuni_bihar')">মহামুনি বৌদ্ধ বিহার (রাউজান)</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="nandankanan_temple">নন্দনকানন বৌদ্ধ মন্দির</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="kattali_bihar">কাট্টলী শান্তিধাম বিহার</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="mohamuni_bihar">মহামুনি বৌদ্ধ বিহার (রাউজান)</span>
       </div></div>
       <div class="tab-panel" data-panel="christian"><div class="chip-grid">
-        <span class="chip clickable-chip" onclick="openPlace('holy_rosary_cathedral')">ক্যাথেড্রাল অব আওয়ার লেডি অব দ্য হোলি রোজারি (পাথরঘাটা)</span>
-        <span class="chip clickable-chip" onclick="openPlace('st_marys_church')">জামালখান সেন্ট মেরিজ ক্যাথলিক চার্চ</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="holy_rosary_cathedral">ক্যাথেড্রাল অব আওয়ার লেডি অব দ্য হোলি রোজারি (পাথরঘাটা)</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="st_marys_church">জামালখান সেন্ট মেরিজ ক্যাথলিক চার্চ</span>
       </div></div>
     </div>
   </div>
@@ -852,65 +851,65 @@
 
     <h3 class="subhead reveal">হাইলাইটস</h3>
     <div class="grid grid-3 reveal">
-      <div class="card clickable-card" onclick="openPlace('patenga')"><span class="card-num">০১</span><h4>পতেঙ্গা সমুদ্র সৈকত</h4><p>কর্ণফুলী নদীর মোহনায় অবস্থিত, যেখান থেকে দেখা যায় কার্গো জাহাজের যাতায়াত।</p><span class="tag">সৈকত · বিস্তারিত দেখুন ↗</span></div>
-      <div class="card clickable-card" onclick="openPlace('foyslake')"><span class="card-num">০২</span><h4>ফয়'স লেক ও রিসোর্ট</h4><p>পাহাড়ে ঘেরা কৃত্রিম হ্রদ, বোটিং আর ওয়াটার অ্যামিউজমেন্ট পার্কের জন্য পরিচিত।</p><span class="tag">লেক · বিস্তারিত দেখুন ↗</span></div>
-      <div class="card clickable-card" onclick="openPlace('khoiyachora')"><span class="card-num">০৩</span><h4>খৈয়াছড়া ঝর্ণা, মিরসরাই</h4><p>নয়টি ধাপের অপূর্ব পাহাড়ি ক্যাসকেড — ট্রেকারদের অন্যতম প্রিয় গন্তব্য।</p><span class="tag">ঝর্ণা · বিস্তারিত দেখুন ↗</span></div>
-      <div class="card clickable-card" onclick="openPlace('parkibeach')"><span class="card-num">০৪</span><h4>পারকি সমুদ্র সৈকত</h4><p>আনোয়ারার ঝাউবনঘেরা শান্ত সৈকত এবং কর্ণফুলী টানেল সংযোগ।</p><span class="tag">সৈকত · বিস্তারিত দেখুন ↗</span></div>
-      <div class="card clickable-card" onclick="openPlace('chandranath')"><span class="card-num">০৫</span><h4>চন্দ্রনাথ পাহাড়, সীতাকুণ্ড</h4><p>১,১৫২ ফুট উঁচু পাহাড় চূড়ার প্রাচীন মন্দির ও অ্যাডভেঞ্চার ট্রেইল।</p><span class="tag">পাহাড় · তীর্থ ↗</span></div>
-      <div class="card clickable-card" onclick="openPlace('crb')"><span class="card-num">০৬</span><h4>সিআরবি (শিরীষতলা)</h4><p>শতবর্ষী বৃক্ষের ছায়াঘেরা পাহাড় ও চট্টগ্রামের সাংস্কৃতিক প্রাণকেন্দ্র।</p><span class="tag">প্রকৃতি · সংস্কৃতি ↗</span></div>
+      <div class="card clickable-card" data-action="openPlace" data-place-id="patenga"><span class="card-num">০১</span><h4>পতেঙ্গা সমুদ্র সৈকত</h4><p>কর্ণফুলী নদীর মোহনায় অবস্থিত, যেখান থেকে দেখা যায় কার্গো জাহাজের যাতায়াত।</p><span class="tag">সৈকত · বিস্তারিত দেখুন ↗</span></div>
+      <div class="card clickable-card" data-action="openPlace" data-place-id="foyslake"><span class="card-num">০২</span><h4>ফয়'স লেক ও রিসোর্ট</h4><p>পাহাড়ে ঘেরা কৃত্রিম হ্রদ, বোটিং আর ওয়াটার অ্যামিউজমেন্ট পার্কের জন্য পরিচিত।</p><span class="tag">লেক · বিস্তারিত দেখুন ↗</span></div>
+      <div class="card clickable-card" data-action="openPlace" data-place-id="khoiyachora"><span class="card-num">০৩</span><h4>খৈয়াছড়া ঝর্ণা, মিরসরাই</h4><p>নয়টি ধাপের অপূর্ব পাহাড়ি ক্যাসকেড — ট্রেকারদের অন্যতম প্রিয় গন্তব্য।</p><span class="tag">ঝর্ণা · বিস্তারিত দেখুন ↗</span></div>
+      <div class="card clickable-card" data-action="openPlace" data-place-id="parkibeach"><span class="card-num">০৪</span><h4>পারকি সমুদ্র সৈকত</h4><p>আনোয়ারার ঝাউবনঘেরা শান্ত সৈকত এবং কর্ণফুলী টানেল সংযোগ।</p><span class="tag">সৈকত · বিস্তারিত দেখুন ↗</span></div>
+      <div class="card clickable-card" data-action="openPlace" data-place-id="chandranath"><span class="card-num">০৫</span><h4>চন্দ্রনাথ পাহাড়, সীতাকুণ্ড</h4><p>১,১৫২ ফুট উঁচু পাহাড় চূড়ার প্রাচীন মন্দির ও অ্যাডভেঞ্চার ট্রেইল।</p><span class="tag">পাহাড় · তীর্থ ↗</span></div>
+      <div class="card clickable-card" data-action="openPlace" data-place-id="crb"><span class="card-num">০৬</span><h4>সিআরবি (শিরীষতলা)</h4><p>শতবর্ষী বৃক্ষের ছায়াঘেরা পাহাড় ও চট্টগ্রামের সাংস্কৃতিক প্রাণকেন্দ্র।</p><span class="tag">প্রকৃতি · সংস্কৃতি ↗</span></div>
     </div>
 
     <div class="tabs-group reveal" data-group="porjoton" style="margin-top:44px;">
       <div class="tab-bar">
-        <button class="tab-btn active" data-tab="beach">সমুদ্র সৈকত</button>
-        <button class="tab-btn" data-tab="lake">লেক</button>
-        <button class="tab-btn" data-tab="hill">পাহাড়</button>
-        <button class="tab-btn" data-tab="waterfall">ঝর্ণা</button>
-        <button class="tab-btn" data-tab="ecopark">ইকো পার্ক</button>
-        <button class="tab-btn" data-tab="nature">প্রকৃতি</button>
-        <button class="tab-btn" data-tab="entertainment">বিনোদন</button>
+        <button type="button" class="tab-btn active" data-tab="beach">সমুদ্র সৈকত</button>
+        <button type="button" class="tab-btn" data-tab="lake">লেক</button>
+        <button type="button" class="tab-btn" data-tab="hill">পাহাড়</button>
+        <button type="button" class="tab-btn" data-tab="waterfall">ঝর্ণা</button>
+        <button type="button" class="tab-btn" data-tab="ecopark">ইকো পার্ক</button>
+        <button type="button" class="tab-btn" data-tab="nature">প্রকৃতি</button>
+        <button type="button" class="tab-btn" data-tab="entertainment">বিনোদন</button>
       </div>
       <div class="tab-panel active" data-panel="beach"><div class="chip-grid">
-        <span class="chip clickable-chip" onclick="openPlace('patenga')">পতেঙ্গা সমুদ্র সৈকত</span>
-        <span class="chip clickable-chip" onclick="openPlace('parkibeach')">পারকি বিচ (আনোয়ারা)</span>
-        <span class="chip clickable-chip" onclick="openPlace('guliakhali')">গুলিয়াখালী সি বিচ (সীতাকুণ্ড)</span>
-        <span class="chip clickable-chip" onclick="openPlace('banshkhali_beach')">বাঁশখালী সমুদ্র সৈকত</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="patenga">পতেঙ্গা সমুদ্র সৈকত</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="parkibeach">পারকি বিচ (আনোয়ারা)</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="guliakhali">গুলিয়াখালী সি বিচ (সীতাকুণ্ড)</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="banshkhali_beach">বাঁশখালী সমুদ্র সৈকত</span>
       </div></div>
       <div class="tab-panel" data-panel="lake"><div class="chip-grid">
-        <span class="chip clickable-chip" onclick="openPlace('foyslake')">ফয়'স লেক</span>
-        <span class="chip clickable-chip" onclick="openPlace('bhatiari')">ভাটিয়ারী লেক</span>
-        <span class="chip clickable-chip" onclick="openPlace('mohamaya_lake')">মহামায়া লেক (মিরসরাই)</span>
-        <span class="chip clickable-chip" onclick="openPlace('karnaphuli_naval')">কর্ণফুলী নদী তীর ও নেভাল একাডেমি</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="foyslake">ফয়'স লেক</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="bhatiari">ভাটিয়ারী লেক</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="mohamaya_lake">মহামায়া লেক (মিরসরাই)</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="karnaphuli_naval">কর্ণফুলী নদী তীর ও নেভাল একাডেমি</span>
       </div></div>
       <div class="tab-panel" data-panel="hill"><div class="chip-grid">
-        <span class="chip clickable-chip" onclick="openPlace('batali')">বাটালি হিল (শহরের সর্বোচ্চ চূড়া)</span>
-        <span class="chip clickable-chip" onclick="openPlace('chandranath')">চন্দ্রনাথ পাহাড় (সীতাকুণ্ড)</span>
-        <span class="chip clickable-chip" onclick="openPlace('dchill')">ডিসি হিল (নজরুল চত্বর)</span>
-        <span class="chip clickable-chip" onclick="openPlace('crb')">সিআরবি পাহাড়ি এলাকা</span>
-        <span class="chip clickable-chip" onclick="openPlace('tigerpass_hill')">টাইগার পাস টিলা ও ড্রাইভওয়ে</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="batali">বাটালি হিল (শহরের সর্বোচ্চ চূড়া)</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="chandranath">চন্দ্রনাথ পাহাড় (সীতাকুণ্ড)</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="dchill">ডিসি হিল (নজরুল চত্বর)</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="crb">সিআরবি পাহাড়ি এলাকা</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="tigerpass_hill">টাইগার পাস টিলা ও ড্রাইভওয়ে</span>
       </div></div>
       <div class="tab-panel" data-panel="waterfall"><div class="chip-grid">
-        <span class="chip clickable-chip" onclick="openPlace('khoiyachora')">খৈয়াছড়া ঝর্ণা</span>
-        <span class="chip clickable-chip" onclick="openPlace('napittachora')">নাপিত্তাছড়া ঝর্ণা (মিরসরাই)</span>
-        <span class="chip clickable-chip" onclick="openPlace('sahasradhara')">সহস্রধারা ঝর্ণা (সীতাকুণ্ড)</span>
-        <span class="chip clickable-chip" onclick="openPlace('suptadhara')">সুপ্তধারা ঝর্ণা (ইকোপার্ক)</span>
-        <span class="chip clickable-chip" onclick="openPlace('jhorjhori')">ঝরঝরি ঝর্ণা ট্রেইল (পন্থিছিলা)</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="khoiyachora">খৈয়াছড়া ঝর্ণা</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="napittachora">নাপিত্তাছড়া ঝর্ণা (মিরসরাই)</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="sahasradhara">সহস্রধারা ঝর্ণা (সীতাকুণ্ড)</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="suptadhara">সুপ্তধারা ঝর্ণা (ইকোপার্ক)</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="jhorjhori">ঝরঝরি ঝর্ণা ট্রেইল (পন্থিছিলা)</span>
       </div></div>
       <div class="tab-panel" data-panel="ecopark"><div class="chip-grid">
-        <span class="chip clickable-chip" onclick="openPlace('sitakunda_ecopark')">সীতাকুণ্ড বোটানিক্যাল গার্ডেন ও ইকো পার্ক</span>
-        <span class="chip clickable-chip" onclick="openPlace('banshkhali_ecopark')">বাঁশখালী ইকো পার্ক ও ঝুলন্ত সেতু</span>
-        <span class="chip clickable-chip" onclick="openPlace('hazarikhil')">হাজারীখীল বন্যপ্রাণ অভয়ারণ্য ও ট্রেইল</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="sitakunda_ecopark">সীতাকুণ্ড বোটানিক্যাল গার্ডেন ও ইকো পার্ক</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="banshkhali_ecopark">বাঁশখালী ইকো পার্ক ও ঝুলন্ত সেতু</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="hazarikhil">হাজারীখীল বন্যপ্রাণ অভয়ারণ্য ও ট্রেইল</span>
       </div></div>
       <div class="tab-panel" data-panel="nature"><div class="chip-grid">
-        <span class="chip clickable-chip" onclick="openPlace('bhatiari')">ভাটিয়ারী সানসেট পয়েন্ট ও ক্যাফে</span>
-        <span class="chip clickable-chip" onclick="openPlace('crb')">সিআরবি শিরীষতলা প্রকৃতি</span>
-        <span class="chip clickable-chip" onclick="openPlace('naval_road')">নেভাল রোড ও মোহনা ভিউ</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="bhatiari">ভাটিয়ারী সানসেট পয়েন্ট ও ক্যাফে</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="crb">সিআরবি শিরীষতলা প্রকৃতি</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="naval_road">নেভাল রোড ও মোহনা ভিউ</span>
       </div></div>
       <div class="tab-panel" data-panel="entertainment"><div class="chip-grid">
-        <span class="chip clickable-chip" onclick="openPlace('foyslake')">ফয়'স লেক অ্যামিউজমেন্ট ওয়ার্ল্ড ও সি ওয়ার্ল্ড</span>
-        <span class="chip clickable-chip" onclick="openPlace('ctg_zoo')">চট্টগ্রাম চিড়িয়াখানা (খুলশী)</span>
-        <span class="chip clickable-chip" onclick="openPlace('dc_park')">ডিসি পার্ক (ফৌজদারহাট টিউলিপ বাগান)</span>
-        <span class="chip clickable-chip" onclick="openPlace('butterfly_park')">বাটারফ্লাই পার্ক (পতেঙ্গা)</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="foyslake">ফয়'স লেক অ্যামিউজমেন্ট ওয়ার্ল্ড ও সি ওয়ার্ল্ড</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="ctg_zoo">চট্টগ্রাম চিড়িয়াখানা (খুলশী)</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="dc_park">ডিসি পার্ক (ফৌজদারহাট টিউলিপ বাগান)</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="butterfly_park">বাটারফ্লাই পার্ক (পতেঙ্গা)</span>
       </div></div>
     </div>
   </div>
@@ -929,11 +928,11 @@
 
     <div class="map-section-wrap reveal">
       <div class="map-filter-bar">
-        <button class="map-pill active" data-mapfilter="all">সব স্থান</button>
-        <button class="map-pill" data-mapfilter="tourism">পর্যটন ও সৈকত</button>
-        <button class="map-pill" data-mapfilter="hospital">প্রধান হাসপাতাল</button>
-        <button class="map-pill" data-mapfilter="heritage">ঐতিহাসিক ও ধর্মীয়</button>
-        <button class="map-pill" data-mapfilter="transport">যাতায়াত ও হাব</button>
+        <button type="button" class="map-pill active" data-mapfilter="all">সব স্থান</button>
+        <button type="button" class="map-pill" data-mapfilter="tourism">পর্যটন ও সৈকত</button>
+        <button type="button" class="map-pill" data-mapfilter="hospital">প্রধান হাসপাতাল</button>
+        <button type="button" class="map-pill" data-mapfilter="heritage">ঐতিহাসিক ও ধর্মীয়</button>
+        <button type="button" class="map-pill" data-mapfilter="transport">যাতায়াত ও হাব</button>
       </div>
       <div id="ctgInteractiveMap"></div>
     </div>
@@ -952,20 +951,20 @@
     </div>
     <div class="tabs-group reveal" data-group="shiksha">
       <div class="tab-bar">
-        <button class="tab-btn active" data-tab="public-u">পাবলিক বিশ্ববিদ্যালয়</button>
-        <button class="tab-btn" data-tab="private-u">প্রাইভেট বিশ্ববিদ্যালয়</button>
-        <button class="tab-btn" data-tab="medical">মেডিকেল কলেজ</button>
-        <button class="tab-btn" data-tab="college">কলেজ</button>
-        <button class="tab-btn" data-tab="school">স্কুল</button>
+        <button type="button" class="tab-btn active" data-tab="public-u">পাবলিক বিশ্ববিদ্যালয়</button>
+        <button type="button" class="tab-btn" data-tab="private-u">প্রাইভেট বিশ্ববিদ্যালয়</button>
+        <button type="button" class="tab-btn" data-tab="medical">মেডিকেল কলেজ</button>
+        <button type="button" class="tab-btn" data-tab="college">কলেজ</button>
+        <button type="button" class="tab-btn" data-tab="school">স্কুল</button>
       </div>
       <div class="tab-panel active" data-panel="public-u"><div class="chip-grid">
-        <span class="chip clickable-chip" onclick="openPlace('cu')">চট্টগ্রাম বিশ্ববিদ্যালয় (CU)</span>
-        <span class="chip clickable-chip" onclick="openPlace('cuet')">চুয়েট (CUET)</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="cu">চট্টগ্রাম বিশ্ববিদ্যালয় (CU)</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="cuet">চুয়েট (CUET)</span>
         <span class="chip">চট্টগ্রাম ভেটেরিনারি বিশ্ববিদ্যালয় (CVASU)</span>
         <span class="chip">চট্টগ্রাম মেডিকেল বিশ্ববিদ্যালয় (CMU)</span>
       </div></div>
       <div class="tab-panel" data-panel="private-u"><div class="chip-grid">
-        <span class="chip clickable-chip" onclick="openPlace('ustc')">USTC</span>
+        <span class="chip clickable-chip" data-action="openPlace" data-place-id="ustc">USTC</span>
         <span class="chip">IIUC (আন্তর্জাতিক ইসলামী বিশ্ববিদ্যালয়)</span>
         <span class="chip">Premier University</span>
         <span class="chip">East Delta University</span>
@@ -1008,8 +1007,8 @@
       <p class="section-desc">শহরের প্রাণকেন্দ্র জুড়ে ছড়িয়ে থাকা পাইকারি-খুচরা বাণিজ্যের ঐতিহ্যবাহী এলাকা।</p>
     </div>
     <div class="chip-grid reveal">
-      <span class="chip clickable-chip" onclick="openPlace('agrabad')">আগ্রাবাদ কমার্শিয়াল এরিয়া</span>
-      <span class="chip clickable-chip" onclick="openPlace('khatungonj')">খাতুনগঞ্জ (দেশের বৃহত্তম পাইকারি মোকাম)</span>
+      <span class="chip clickable-chip" data-action="openPlace" data-place-id="agrabad">আগ্রাবাদ কমার্শিয়াল এরিয়া</span>
+      <span class="chip clickable-chip" data-action="openPlace" data-place-id="khatungonj">খাতুনগঞ্জ (দেশের বৃহত্তম পাইকারি মোকাম)</span>
       <span class="chip">জিইসি মোড়</span>
       <span class="chip">চৌমুহনী</span>
       <span class="chip">রিয়াজউদ্দিন বাজার</span>
@@ -1036,14 +1035,14 @@
       <p class="section-desc">বন্দরকে ঘিরে গড়ে ওঠা শিল্পাঞ্চল — জাহাজভাঙা, ইস্পাত থেকে রপ্তানিমুখী শিল্পের এক বিশাল বলয়।</p>
     </div>
     <div class="stat-strip reveal">
-      <div class="stat clickable-card" onclick="openPlace('port')" style="cursor:pointer;"><div class="stat-num">বন্দর ↗</div><div class="stat-label">চট্টগ্রাম সমুদ্রবন্দর — বিস্তারিত দেখুন</div></div>
-      <div class="stat clickable-card" onclick="openPlace('tunnel')" style="cursor:pointer;"><div class="stat-num">টানেল ↗</div><div class="stat-label">বঙ্গবন্ধু শেখ মুজিবুর রহমান টানেল</div></div>
+      <div class="stat clickable-card" data-action="openPlace" data-place-id="port" style="cursor:pointer;"><div class="stat-num">বন্দর ↗</div><div class="stat-label">চট্টগ্রাম সমুদ্রবন্দর — বিস্তারিত দেখুন</div></div>
+      <div class="stat clickable-card" data-action="openPlace" data-place-id="tunnel" style="cursor:pointer;"><div class="stat-num">টানেল ↗</div><div class="stat-label">বঙ্গবন্ধু শেখ মুজিবুর রহমান টানেল</div></div>
       <div class="stat"><div class="stat-num">BSRM</div><div class="stat-label">শীর্ষস্থানীয় ইস্পাত প্রস্তুতকারী</div></div>
       <div class="stat"><div class="stat-num">KSRM</div><div class="stat-label">জাতীয় অবকাঠামো ইস্পাত শিল্প</div></div>
     </div>
     <div class="chip-grid reveal">
-      <span class="chip clickable-chip" onclick="openPlace('port')">চট্টগ্রাম সমুদ্র বন্দর</span>
-      <span class="chip clickable-chip" onclick="openPlace('tunnel')">কর্ণফুলী টানেল</span>
+      <span class="chip clickable-chip" data-action="openPlace" data-place-id="port">চট্টগ্রাম সমুদ্র বন্দর</span>
+      <span class="chip clickable-chip" data-action="openPlace" data-place-id="tunnel">কর্ণফুলী টানেল</span>
       <span class="chip">চট্টগ্রাম ইপিজেড</span>
       <span class="chip">কর্ণফুলী ইপিজেড</span>
       <span class="chip">সীতাকুণ্ড শিপ ব্রেকিং ইয়ার্ড</span>
@@ -1070,7 +1069,7 @@
     <div class="food-scroll">
       <div class="food-card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-          <h4 style="margin:0;">মেজবানি মাংস</h4>
+          <h3 style="margin:0;">মেজবানি মাংস</h3>
           <span style="font-family:var(--mono); font-size:.72rem; color:var(--cargo-rust); font-weight:700;">৳৳ · ২৫০-৪০০ ৳</span>
         </div>
         <p>চাটগাঁইয়া ভোজের ঐতিহ্যবাহী গরুর মাংসের মশলাদার পদ, সাদা ভাত আর চনার ডাল সহযোগে পরিবেশন করা হয়।</p>
@@ -1199,7 +1198,7 @@
         </div>
         <div class="info-card-footer">
           <a href="tel:031619400" class="info-hotline-btn">জরুরি কল</a>
-          <button class="btn-copy" onclick="copyNumber('031619400', 'চমেক জরুরি বিভাগ')">নম্বর কপি</button>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="031619400" data-copy-label="চমেক জরুরি বিভাগ">নম্বর কপি</button>
         </div>
       </div>
 
@@ -1221,7 +1220,7 @@
         </div>
         <div class="info-card-footer">
           <a href="tel:10663" class="info-hotline-btn">10663 কল</a>
-          <button class="btn-copy" onclick="copyNumber('10663', 'এভারকেয়ার হসপিটাল চট্টগ্রাম')">কপি</button>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="10663" data-copy-label="এভারকেয়ার হসপিটাল চট্টগ্রাম">কপি</button>
         </div>
       </div>
 
@@ -1243,7 +1242,7 @@
         </div>
         <div class="info-card-footer">
           <a href="tel:01976022222" class="info-hotline-btn">জরুরি কল</a>
-          <button class="btn-copy" onclick="copyNumber('01976022222', 'পার্কভিউ হসপিটাল')">কপি</button>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="01976022222" data-copy-label="পার্কভিউ হসপিটাল">কপি</button>
         </div>
       </div>
 
@@ -1265,7 +1264,7 @@
         </div>
         <div class="info-card-footer">
           <a href="tel:10659" class="info-hotline-btn">10659 কল</a>
-          <button class="btn-copy" onclick="copyNumber('10659', 'ইম্পেরিয়াল হসপিটাল')">কপি</button>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="10659" data-copy-label="ইম্পেরিয়াল হসপিটাল">কপি</button>
         </div>
       </div>
 
@@ -1287,7 +1286,7 @@
         </div>
         <div class="info-card-footer">
           <a href="tel:01713005555" class="info-hotline-btn">কল করুন</a>
-          <button class="btn-copy" onclick="copyNumber('01713005555', 'ম্যাক্স হসপিটাল')">কপি</button>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="01713005555" data-copy-label="ম্যাক্স হসপিটাল">কপি</button>
         </div>
       </div>
 
@@ -1309,7 +1308,7 @@
         </div>
         <div class="info-card-footer">
           <a href="tel:01822819178" class="info-hotline-btn">কল করুন</a>
-          <button class="btn-copy" onclick="copyNumber('01822819178', 'ন্যাশনাল হসপিটাল')">কপি</button>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="01822819178" data-copy-label="ন্যাশনাল হসপিটাল">কপি</button>
         </div>
       </div>
     </div>
@@ -1325,15 +1324,15 @@
       </div>
 
       <div class="blood-pills-wrap">
-        <button class="blood-pill active" data-bgrp="all">সকল ব্লাড ব্যাংক</button>
-        <button class="blood-pill" data-bgrp="A+">A+ পজিটিভ</button>
-        <button class="blood-pill" data-bgrp="A-">A- নেগেটিভ</button>
-        <button class="blood-pill" data-bgrp="B+">B+ পজিটিভ</button>
-        <button class="blood-pill" data-bgrp="B-">B- নেগেটিভ</button>
-        <button class="blood-pill" data-bgrp="O+">O+ পজিটিভ</button>
-        <button class="blood-pill" data-bgrp="O-">O- নেগেটিভ</button>
-        <button class="blood-pill" data-bgrp="AB+">AB+ পজিটিভ</button>
-        <button class="blood-pill" data-bgrp="AB-">AB- নেগেটিভ</button>
+        <button type="button" class="blood-pill active" data-bgrp="all">সকল ব্লাড ব্যাংক</button>
+        <button type="button" class="blood-pill" data-bgrp="A+">A+ পজিটিভ</button>
+        <button type="button" class="blood-pill" data-bgrp="A-">A- নেগেটিভ</button>
+        <button type="button" class="blood-pill" data-bgrp="B+">B+ পজিটিভ</button>
+        <button type="button" class="blood-pill" data-bgrp="B-">B- নেগেটিভ</button>
+        <button type="button" class="blood-pill" data-bgrp="O+">O+ পজিটিভ</button>
+        <button type="button" class="blood-pill" data-bgrp="O-">O- নেগেটিভ</button>
+        <button type="button" class="blood-pill" data-bgrp="AB+">AB+ পজিটিভ</button>
+        <button type="button" class="blood-pill" data-bgrp="AB-">AB- নেগেটিভ</button>
       </div>
 
       <div class="blood-card-grid" id="bloodBankGrid">
@@ -1373,7 +1372,7 @@
         </div>
         <div class="info-card-footer">
           <a href="tel:031619996" class="info-hotline-btn">০৩১-৬১৯৯৯৬</a>
-          <button class="btn-copy" onclick="copyNumber('031619996', 'জেলা প্রশাসক কার্যালয় চট্টগ্রাম')">কপি</button>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="031619996" data-copy-label="জেলা প্রশাসক কার্যালয় চট্টগ্রাম">কপি</button>
         </div>
       </div>
 
@@ -1395,7 +1394,7 @@
         </div>
         <div class="info-card-footer">
           <a href="tel:16107" class="info-hotline-btn">16107 চসিক</a>
-          <button class="btn-copy" onclick="copyNumber('16107', 'চসিক হটলাইন')">কপি</button>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="16107" data-copy-label="চসিক হটলাইন">কপি</button>
         </div>
       </div>
 
@@ -1417,7 +1416,7 @@
         </div>
         <div class="info-card-footer">
           <a href="tel:031726055" class="info-hotline-btn">০৩১-৭২৬০৫৫</a>
-          <button class="btn-copy" onclick="copyNumber('031726055', 'বিআরটিএ চট্টগ্রাম')">কপি</button>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="031726055" data-copy-label="বিআরটিএ চট্টগ্রাম">কপি</button>
         </div>
       </div>
 
@@ -1439,7 +1438,7 @@
         </div>
         <div class="info-card-footer">
           <a href="tel:031713333" class="info-hotline-btn">০৩১-৭১৩৩৩৩</a>
-          <button class="btn-copy" onclick="copyNumber('031713333', 'পাসপোর্ট অফিস মনসুরাবাদ')">কপি</button>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="031713333" data-copy-label="পাসপোর্ট অফিস মনসুরাবাদ">কপি</button>
         </div>
       </div>
     </div>
@@ -1459,16 +1458,16 @@
 
     <div class="tabs-group reveal" data-group="transport-tabs">
       <div class="tab-bar">
-        <button class="tab-btn active" data-tab="t-hubs">প্রধান টার্মিনাল ও হাব</button>
-        <button class="tab-btn" data-tab="t-bus">সিটি বাস রুট নির্দেশিকা</button>
-        <button class="tab-btn" data-tab="t-train">আন্তঃনগর ও শাটল ট্রেন</button>
-        <button class="tab-btn" data-tab="t-airport">বিমানবন্দর ও টানেল রুট</button>
+        <button type="button" class="tab-btn active" data-tab="t-hubs">প্রধান টার্মিনাল ও হাব</button>
+        <button type="button" class="tab-btn" data-tab="t-bus">সিটি বাস রুট নির্দেশিকা</button>
+        <button type="button" class="tab-btn" data-tab="t-train">আন্তঃনগর ও শাটল ট্রেন</button>
+        <button type="button" class="tab-btn" data-tab="t-airport">বিমানবন্দর ও টানেল রুট</button>
       </div>
 
       <!-- Tab 1: Main Hubs -->
       <div class="tab-panel active" data-panel="t-hubs">
         <div class="transport-grid">
-          <div class="transport-card"><div class="icon">AIRPORT</div><h4>শাহ আমানত আন্তর্জাতিক বিমানবন্দর</h4><p>পতেঙ্গা, অভ্যন্তরীণ ও মধ্যপ্রাচ্যসহ সরাসরি আন্তর্জাতিক ফ্লাইট টার্মিনাল। সিটি সেন্টার থেকে প্রায় ১৫ কিমি।</p></div>
+          <div class="transport-card"><div class="icon">AIRPORT</div><h3>শাহ আমানত আন্তর্জাতিক বিমানবন্দর</h3><p>পতেঙ্গা, অভ্যন্তরীণ ও মধ্যপ্রাচ্যসহ সরাসরি আন্তর্জাতিক ফ্লাইট টার্মিনাল। সিটি সেন্টার থেকে প্রায় ১৫ কিমি।</p></div>
           <div class="transport-card"><div class="icon">RAILWAY</div><h4>চট্টগ্রাম রেলওয়ে স্টেশন (বটতলী)</h4><p>সুবর্ণ, সোনার বাংলা, পর্যটক ও কক্সবাজার এক্সপ্রেসসহ দেশের প্রধান আন্তঃনগর ও চবি শাটল ট্রেন টার্মিনাল।</p></div>
           <div class="transport-card"><div class="icon">BUS TERMINAL</div><h4>দামপাড়া, অলংকার ও এ কে খান</h4><p>ঢাকা, সিলেট, রাজশাহী ও উত্তরবঙ্গগামী দূরপাল্লার বিলাসবহুল এসি ও নন-এসি বাস কাউন্টার হাব।</p></div>
           <div class="transport-card"><div class="icon">FERRY / SEA</div><h4>কর্ণফুলী নদী তীর ও ওয়াটার বাস</h4><p>সদরঘাট ও পতেঙ্গা থেকে সন্দ্বীপ, কুতুবদিয়া ও আনোয়ারা পারাপারের স্পিডবোট ও ওয়াটার বাস টার্মিনাল।</p></div>
@@ -1647,9 +1646,9 @@
 
     <div class="tabs-group reveal" data-group="hotel">
       <div class="tab-bar">
-        <button class="tab-btn active" data-tab="h-luxury">৫-তারকা ও লাক্সারি</button>
-        <button class="tab-btn" data-tab="h-budget">মিড-রেঞ্জ ও বাজেট</button>
-        <button class="tab-btn" data-tab="h-resort">রিসোর্ট ও ইকো-স্টে</button>
+        <button type="button" class="tab-btn active" data-tab="h-luxury">৫-তারকা ও লাক্সারি</button>
+        <button type="button" class="tab-btn" data-tab="h-budget">মিড-রেঞ্জ ও বাজেট</button>
+        <button type="button" class="tab-btn" data-tab="h-resort">রিসোর্ট ও ইকো-স্টে</button>
       </div>
 
       <!-- Tab 1: Luxury & 5-Star -->
@@ -1673,7 +1672,7 @@
             </div>
             <div class="info-card-footer">
               <a href="tel:031610022" class="info-hotline-btn">কল ও বুকিং</a>
-              <button class="btn-copy" onclick="copyNumber('031610022', 'রেডিসন ব্লু চট্টগ্রাম')">কপি</button>
+              <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="031610022" data-copy-label="রেডিসন ব্লু চট্টগ্রাম">কপি</button>
             </div>
           </div>
 
@@ -1695,7 +1694,7 @@
             </div>
             <div class="info-card-footer">
               <a href="tel:0312850860" class="info-hotline-btn">কল ও বুকিং</a>
-              <button class="btn-copy" onclick="copyNumber('0312850860', 'দ্য পেনিনসুলা চট্টগ্রাম')">কপি</button>
+              <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="0312850860" data-copy-label="দ্য পেনিনসুলা চট্টগ্রাম">কপি</button>
             </div>
           </div>
 
@@ -1717,7 +1716,7 @@
             </div>
             <div class="info-card-footer">
               <a href="tel:031713391" class="info-hotline-btn">কল ও বুকিং</a>
-              <button class="btn-copy" onclick="copyNumber('031713391', 'হোটেল আগ্রাবাদ')">কপি</button>
+              <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="031713391" data-copy-label="হোটেল আগ্রাবাদ">কপি</button>
             </div>
           </div>
 
@@ -1739,7 +1738,7 @@
             </div>
             <div class="info-card-footer">
               <a href="tel:0312555558" class="info-hotline-btn">কল ও বুকিং</a>
-              <button class="btn-copy" onclick="copyNumber('0312555558', 'ওয়েল পার্ক রেসিডেন্স')">কপি</button>
+              <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="0312555558" data-copy-label="ওয়েল পার্ক রেসিডেন্স">কপি</button>
             </div>
           </div>
         </div>
@@ -1766,7 +1765,7 @@
             </div>
             <div class="info-card-footer">
               <a href="tel:031613124" class="info-hotline-btn">কল করুন</a>
-              <button class="btn-copy" onclick="copyNumber('031613124', 'দি এভিনিউ হোটেল')">কপি</button>
+              <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="031613124" data-copy-label="দি এভিনিউ হোটেল">কপি</button>
             </div>
           </div>
 
@@ -1788,7 +1787,7 @@
             </div>
             <div class="info-card-footer">
               <a href="tel:031627612" class="info-hotline-btn">কল করুন</a>
-              <button class="btn-copy" onclick="copyNumber('031627612', 'হোটেল টাওয়ার ইন')">কপি</button>
+              <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="031627612" data-copy-label="হোটেল টাওয়ার ইন">কপি</button>
             </div>
           </div>
 
@@ -1810,7 +1809,7 @@
             </div>
             <div class="info-card-footer">
               <a href="tel:0312552622" class="info-hotline-btn">কল করুন</a>
-              <button class="btn-copy" onclick="copyNumber('0312552622', 'হোটেল লর্ডস ইন')">কপি</button>
+              <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="0312552622" data-copy-label="হোটেল লর্ডস ইন">কপি</button>
             </div>
           </div>
 
@@ -1832,7 +1831,7 @@
             </div>
             <div class="info-card-footer">
               <a href="tel:031716061" class="info-hotline-btn">কল করুন</a>
-              <button class="btn-copy" onclick="copyNumber('031716061', 'হোটেল সেন্ট মার্টিন')">কপি</button>
+              <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="031716061" data-copy-label="হোটেল সেন্ট মার্টিন">কপি</button>
             </div>
           </div>
         </div>
@@ -1859,7 +1858,7 @@
             </div>
             <div class="info-card-footer">
               <a href="tel:01913531498" class="info-hotline-btn">বুকিং ও তথ্য</a>
-              <button class="btn-copy" onclick="copyNumber('01913531498', 'ফয়স লেক রিসোর্ট')">কপি</button>
+              <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="01913531498" data-copy-label="ফয়স লেক রিসোর্ট">কপি</button>
             </div>
           </div>
 
@@ -1923,9 +1922,9 @@
 
     <div class="tabs-group reveal" data-group="upazila">
       <div class="tab-bar">
-        <button class="tab-btn active" data-tab="u-north">উত্তর চট্টগ্রাম (৭ উপজেলা)</button>
-        <button class="tab-btn" data-tab="u-south">দক্ষিণ চট্টগ্রাম (৮ উপজেলা)</button>
-        <button class="tab-btn" data-tab="u-planner">ডে-ট্যুর রুট প্ল্যানার</button>
+        <button type="button" class="tab-btn active" data-tab="u-north">উত্তর চট্টগ্রাম (৭ উপজেলা)</button>
+        <button type="button" class="tab-btn" data-tab="u-south">দক্ষিণ চট্টগ্রাম (৮ উপজেলা)</button>
+        <button type="button" class="tab-btn" data-tab="u-planner">ডে-ট্যুর রুট প্ল্যানার</button>
       </div>
 
       <!-- Tab 1: North Chattogram -->
@@ -1934,7 +1933,7 @@
           <div class="upazila-card">
             <div>
               <div class="upazila-head">
-                <h4 class="upazila-title">সীতাকুণ্ড উপজেলা</h4>
+                <h3 class="upazila-title">সীতাকুণ্ড উপজেলা</h3>
                 <span class="upazila-dist">৩৭ কিমি</span>
               </div>
               <p class="upazila-spots">চন্দ্রনাথ পাহাড় (১,১৫২ ফুট চূড়া), সীতাকুণ্ড ইকোপার্ক ও সুপ্তধারা/সহস্রধারা ঝর্ণা, গুলিয়াখালী সমুদ্র সৈকত ও বাঁশবাড়িয়া বিচ।</p>
@@ -2204,7 +2203,7 @@
       <p class="section-desc">নিজস্ব সমৃদ্ধ চাটগাঁইয়া ভাষা, মেজবান সংস্কৃতি, বলীখেলা ও লোকজ ঐতিহ্যের অনন্য সমাহার।</p>
     </div>
     <div class="chip-grid reveal">
-      <span class="chip">চাটগাঁইয়া আঞ্চলিক ভাষা</span><span class="chip">ঐতিহ্যবাহী মেজবান সংস্কৃতি</span><span class="chip">জব্বারীর বলীখেলা (লালদিঘি)</span><span class="chip">মাইজভান্ডারী গান ও মরমী সঙ্গীত</span><span class="chip clickable-chip" onclick="openPlace('crb')">সিআরবি বৈশাখী উৎসব</span><span class="chip">অমর একুশে বইমেলা চট্টগ্রাম</span>
+      <span class="chip">চাটগাঁইয়া আঞ্চলিক ভাষা</span><span class="chip">ঐতিহ্যবাহী মেজবান সংস্কৃতি</span><span class="chip">জব্বারীর বলীখেলা (লালদিঘি)</span><span class="chip">মাইজভান্ডারী গান ও মরমী সঙ্গীত</span><span class="chip clickable-chip" data-action="openPlace" data-place-id="crb">সিআরবি বৈশাখী উৎসব</span><span class="chip">অমর একুশে বইমেলা চট্টগ্রাম</span>
     </div>
   </div>
 </section>
@@ -2222,15 +2221,15 @@
 
     <div class="tabs-group reveal" data-group="manisha">
       <div class="tab-bar">
-        <button class="tab-btn active" data-tab="m-revolution">বিপ্লবী ও মুক্তি সংগ্রাম</button>
-        <button class="tab-btn" data-tab="m-scholar">জ্ঞান, বিজ্ঞান ও সাহিত্য</button>
-        <button class="tab-btn" data-tab="m-culture">শিল্প, সংগীত ও সমাজসেবা</button>
+        <button type="button" class="tab-btn active" data-tab="m-revolution">বিপ্লবী ও মুক্তি সংগ্রাম</button>
+        <button type="button" class="tab-btn" data-tab="m-scholar">জ্ঞান, বিজ্ঞান ও সাহিত্য</button>
+        <button type="button" class="tab-btn" data-tab="m-culture">শিল্প, সংগীত ও সমাজসেবা</button>
       </div>
 
       <!-- Tab 1: Revolutionaries -->
       <div class="tab-panel active" data-panel="m-revolution">
         <div class="manisha-grid">
-          <div class="manisha-card" onclick="openPlace('surya_sen')">
+          <div class="manisha-card" data-action="openPlace" data-place-id="surya_sen">
             <div>
               <div class="manisha-card-header">
                 <div class="manisha-avatar">সূ</div>
@@ -2247,7 +2246,7 @@
             </div>
           </div>
 
-          <div class="manisha-card" onclick="openPlace('pritilata')">
+          <div class="manisha-card" data-action="openPlace" data-place-id="pritilata">
             <div>
               <div class="manisha-card-header">
                 <div class="manisha-avatar">প্রী</div>
@@ -2264,7 +2263,7 @@
             </div>
           </div>
 
-          <div class="manisha-card" onclick="openPlace('kalpana_datta')">
+          <div class="manisha-card" data-action="openPlace" data-place-id="kalpana_datta">
             <div>
               <div class="manisha-card-header">
                 <div class="manisha-avatar">ক</div>
@@ -2281,7 +2280,7 @@
             </div>
           </div>
 
-          <div class="manisha-card" onclick="openPlace('ma_aziz')">
+          <div class="manisha-card" data-action="openPlace" data-place-id="ma_aziz">
             <div>
               <div class="manisha-card-header">
                 <div class="manisha-avatar">আ</div>
@@ -2303,7 +2302,7 @@
       <!-- Tab 2: Academics & Science -->
       <div class="tab-panel" data-panel="m-scholar">
         <div class="manisha-grid">
-          <div class="manisha-card" onclick="openPlace('jamal_nazrul')">
+          <div class="manisha-card" data-action="openPlace" data-place-id="jamal_nazrul">
             <div>
               <div class="manisha-card-header">
                 <div class="manisha-avatar">জা</div>
@@ -2320,7 +2319,7 @@
             </div>
           </div>
 
-          <div class="manisha-card" onclick="openPlace('yunus')">
+          <div class="manisha-card" data-action="openPlace" data-place-id="yunus">
             <div>
               <div class="manisha-card-header">
                 <div class="manisha-avatar">ইউ</div>
@@ -2337,7 +2336,7 @@
             </div>
           </div>
 
-          <div class="manisha-card" onclick="openPlace('abdul_karim')">
+          <div class="manisha-card" data-action="openPlace" data-place-id="abdul_karim">
             <div>
               <div class="manisha-card-header">
                 <div class="manisha-avatar">ক</div>
@@ -2354,7 +2353,7 @@
             </div>
           </div>
 
-          <div class="manisha-card" onclick="openPlace('nabin_sen')">
+          <div class="manisha-card" data-action="openPlace" data-place-id="nabin_sen">
             <div>
               <div class="manisha-card-header">
                 <div class="manisha-avatar">ন</div>
@@ -2376,7 +2375,7 @@
       <!-- Tab 3: Arts & Culture -->
       <div class="tab-panel" data-panel="m-culture">
         <div class="manisha-grid">
-          <div class="manisha-card" onclick="openPlace('shefali_ghosh')">
+          <div class="manisha-card" data-action="openPlace" data-place-id="shefali_ghosh">
             <div>
               <div class="manisha-card-header">
                 <div class="manisha-avatar">শে</div>
@@ -2393,7 +2392,7 @@
             </div>
           </div>
 
-          <div class="manisha-card" onclick="openPlace('murtaja_baseer')">
+          <div class="manisha-card" data-action="openPlace" data-place-id="murtaja_baseer">
             <div>
               <div class="manisha-card-header">
                 <div class="manisha-avatar">মু</div>
@@ -2410,7 +2409,7 @@
             </div>
           </div>
 
-          <div class="manisha-card" onclick="openPlace('ahmadullah_maizbhandari')">
+          <div class="manisha-card" data-action="openPlace" data-place-id="ahmadullah_maizbhandari">
             <div>
               <div class="manisha-card-header">
                 <div class="manisha-avatar">আ</div>
@@ -2460,7 +2459,7 @@
     </div>
     <div class="event-countdown-grid reveal" id="eventCountdownGrid"></div>
     <div class="chip-grid reveal">
-      <span class="chip">চট্টগ্রাম অমর একুশে বইমেলা (এম এ আজিজ আউটার)</span><span class="chip">ঐতিহাসিক জব্বারের বলীখেলা ও মেলা</span><span class="chip clickable-chip" onclick="openPlace('crb')">সিআরবি ও ডিসি হিল পহেলা বৈশাখ</span><span class="chip">আন্তর্জাতিক বাণিজ্য মেলা (পলো গ্রাউন্ড)</span><span class="chip">মাইজভান্ডার ওরশ শরিফ</span><span class="chip">বিশ্ববিদ্যালয় চাকরি মেলা (Job Fair)</span>
+      <span class="chip">চট্টগ্রাম অমর একুশে বইমেলা (এম এ আজিজ আউটার)</span><span class="chip">ঐতিহাসিক জব্বারের বলীখেলা ও মেলা</span><span class="chip clickable-chip" data-action="openPlace" data-place-id="crb">সিআরবি ও ডিসি হিল পহেলা বৈশাখ</span><span class="chip">আন্তর্জাতিক বাণিজ্য মেলা (পলো গ্রাউন্ড)</span><span class="chip">মাইজভান্ডার ওরশ শরিফ</span><span class="chip">বিশ্ববিদ্যালয় চাকরি মেলা (Job Fair)</span>
     </div>
   </div>
 </section>
@@ -2476,12 +2475,12 @@
       <p class="section-desc">চট্টগ্রাম ভ্রমণের সেরা পথনির্দেশ ও প্র্যাকটিক্যাল গাইডলাইন।</p>
     </div>
     <div class="grid grid-3 reveal">
-      <div class="card clickable-card" onclick="openPlace('patenga')"><span class="card-num">ট্যুর গাইড</span><h4>পতেঙ্গা ও মেরিন ড্রাইভ ট্যুর</h4><p>বিকেলের স্নিগ্ধ বাতাস, সূর্যাস্ত এবং স্ট্রিট ফুড উপভোগের পূর্ণাঙ্গ প্ল্যান।</p></div>
-      <div class="card clickable-card" onclick="openPlace('crb')"><span class="card-num">হেরিটেজ গাইড</span><h4>সিআরবি ও শতবর্ষী শিরীষতলা</h4><p>ব্রিটিশ ঔপনিবেশিক রেলওয়ে ঐতিহ্য এবং নির্মল পাহাড়ি পরিবেশের গল্প।</p></div>
-      <div class="card clickable-card" onclick="openPlace('khoiyachora')"><span class="card-num">ট্রেকিং গাইড</span><h4>খৈয়াছড়া ঝর্ণা অ্যাডভেঞ্চার</h4><p>মিরসরাই ট্রেইল, ঝিরিপথ হাঁটা এবং প্রয়োজনীয় সতর্কতা নির্দেশিকা।</p></div>
-      <div class="card clickable-card" onclick="openPlace('cu')"><span class="card-num">ক্যাম্পাস গাইড</span><h4>চট্টগ্রাম বিশ্ববিদ্যালয় ও শাটল ট্রেন</h4><p>পাহাড়ঘেরা সবুজ ক্যাম্পাস এবং শাটল ট্রেনে ভ্রমণের অনন্য অভিজ্ঞতা।</p></div>
-      <div class="card clickable-card" onclick="openPlace('chandranath')"><span class="card-num">ট্রেকিং গাইড</span><h4>চন্দ্রনাথ পাহাড় চূড়ায় যাত্রা</h4><p>সীতাকুণ্ডের ১,১৫২ ফুট চূড়ায় ওঠা এবং মেঘের মিতালির রোমাঞ্চ।</p></div>
-      <div class="card clickable-card" onclick="openPlace('parkibeach')"><span class="card-num">বীচ গাইড</span><h4>কর্ণফুলী টানেল হয়ে পারকি সৈকত</h4><p>টানেল পাড়ি দিয়ে ঝাউবনঘেরা সৈকতে একদিনের পারিবারিক ভ্রমণ।</p></div>
+      <div class="card clickable-card" data-action="openPlace" data-place-id="patenga"><span class="card-num">ট্যুর গাইড</span><h3>পতেঙ্গা ও মেরিন ড্রাইভ ট্যুর</h3><p>বিকেলের স্নিগ্ধ বাতাস, সূর্যাস্ত এবং স্ট্রিট ফুড উপভোগের পূর্ণাঙ্গ প্ল্যান।</p></div>
+      <div class="card clickable-card" data-action="openPlace" data-place-id="crb"><span class="card-num">হেরিটেজ গাইড</span><h4>সিআরবি ও শতবর্ষী শিরীষতলা</h4><p>ব্রিটিশ ঔপনিবেশিক রেলওয়ে ঐতিহ্য এবং নির্মল পাহাড়ি পরিবেশের গল্প।</p></div>
+      <div class="card clickable-card" data-action="openPlace" data-place-id="khoiyachora"><span class="card-num">ট্রেকিং গাইড</span><h4>খৈয়াছড়া ঝর্ণা অ্যাডভেঞ্চার</h4><p>মিরসরাই ট্রেইল, ঝিরিপথ হাঁটা এবং প্রয়োজনীয় সতর্কতা নির্দেশিকা।</p></div>
+      <div class="card clickable-card" data-action="openPlace" data-place-id="cu"><span class="card-num">ক্যাম্পাস গাইড</span><h4>চট্টগ্রাম বিশ্ববিদ্যালয় ও শাটল ট্রেন</h4><p>পাহাড়ঘেরা সবুজ ক্যাম্পাস এবং শাটল ট্রেনে ভ্রমণের অনন্য অভিজ্ঞতা।</p></div>
+      <div class="card clickable-card" data-action="openPlace" data-place-id="chandranath"><span class="card-num">ট্রেকিং গাইড</span><h4>চন্দ্রনাথ পাহাড় চূড়ায় যাত্রা</h4><p>সীতাকুণ্ডের ১,১৫২ ফুট চূড়ায় ওঠা এবং মেঘের মিতালির রোমাঞ্চ।</p></div>
+      <div class="card clickable-card" data-action="openPlace" data-place-id="parkibeach"><span class="card-num">বীচ গাইড</span><h4>কর্ণফুলী টানেল হয়ে পারকি সৈকত</h4><p>টানেল পাড়ি দিয়ে ঝাউবনঘেরা সৈকতে একদিনের পারিবারিক ভ্রমণ।</p></div>
     </div>
   </div>
 </section>
@@ -2510,6 +2509,8 @@
   </div>
 </section>
 
+</main>
+
 <!-- Footer -->
 <footer>
   <div class="wrap">
@@ -2519,32 +2520,34 @@
         <p style="max-width:260px;">কর্ণফুলীর তীরে গড়ে ওঠা বাণিজ্যিক রাজধানীর পূর্ণাঙ্গ ডিজিটাল তথ্যভাণ্ডার — পর্যটন, শিক্ষা, ব্যবসা ও জরুরি সেবা এক পোর্টালে।</p>
       </div>
       <div>
-        <h5>অন্বেষণ</h5>
+        <h2 class="footer-col-title">অন্বেষণ</h2>
         <a href="#itihash">ইতিহাস</a>
         <a href="#bhromon">পর্যটন</a>
         <a href="#shiksha">শিক্ষা প্রতিষ্ঠান</a>
         <a href="#babsha">ব্যবসায়িক এলাকা</a>
       </div>
       <div>
-        <h5>নাগরিক সেবা</h5>
+        <h2 class="footer-col-title">নাগরিক সেবা</h2>
         <a href="/emergency">জরুরি হটলাইন পেজ</a>
         <a href="#hospital">হাসপাতাল তালিকা</a>
         <a href="#sarkari">সরকারি দপ্তর</a>
         <a href="#directory">ব্যবসা ডিরেক্টরি</a>
       </div>
       <div>
-        <h5>জীবনযাত্রা</h5>
+        <h2 class="footer-col-title">জীবনযাত্রা</h2>
         <a href="#khabar">খাবার ও রেস্টুরেন্ট</a>
         <a href="#shopping">শপিং মল</a>
         <a href="#hotel">হোটেল ও রিসোর্ট</a>
         <a href="#event">ইভেন্ট ও মেলা</a>
       </div>
       <div>
-        <h5>যোগাযোগ ও তথ্য</h5>
+        <h2 class="footer-col-title">যোগাযোগ ও তথ্য</h2>
         <p>চট্টগ্রাম, বাংলাদেশ</p>
-        <a href="javascript:void(0)" onclick="openSearchModal()">দ্রুত সার্চ করুন</a>
+        <button type="button" class="footer-link-btn" data-action="openSearchModal">দ্রুত সার্চ করুন</button>
         <a href="/emergency">৯৯৯ ও জরুরি ডিরেক্টরি</a>
-        <a href="javascript:void(0)" onclick="openFeedback('সাধারণ পোর্টাল ফিডব্যাক')" style="color:var(--signal-amber);">তথ্য সংশোধন বা ফিডব্যাক</a>
+        <button type="button" class="footer-link-btn" data-action="openFeedback" data-feedback-target="সাধারণ পোর্টাল ফিডব্যাক" style="color:var(--signal-amber);">তথ্য সংশোধন বা ফিডব্যাক</button>
+        <a href="/privacy">গোপনীয়তা নীতি ও শর্তাবলি</a>
+        <a href="mailto:ctgportal@gtouchbd.com">ইমেইল: ctgportal@gtouchbd.com</a>
       </div>
     </div>
     <div class="footer-bottom">
@@ -2559,17 +2562,18 @@
   <div class="search-modal-box">
     <div class="search-modal-header">
       <span style="font-size:1.2rem;"></span>
-      <input type="text" class="search-modal-input" id="searchModalInput" placeholder="যেকোনো স্থান, হাসপাতাল, থানা, রেস্টুরেন্ট বা জরুরি সেবা খুঁজুন..." autocomplete="off">
-      <button class="search-modal-close" id="searchModalClose" title="বন্ধ করুন">✕</button>
+      <label for="searchModalInput" class="sr-only">সার্চ মডাল ইনপুট</label>
+      <input type="text" class="search-modal-input" id="searchModalInput" aria-label="তথ্য অনুসন্ধান করুন" placeholder="যেকোনো স্থান, হাসপাতাল, থানা, রেস্টুরেন্ট বা জরুরি সেবা খুঁজুন..." autocomplete="off">
+      <button type="button" class="search-modal-close" id="searchModalClose" title="বন্ধ করুন" aria-label="সার্চ বন্ধ করুন">✕</button>
     </div>
     <div class="search-filter-pills">
-      <button class="s-pill active" data-filter="all">সব ফলাফল</button>
-      <button class="s-pill" data-filter="emergency">জরুরি সেবা</button>
-      <button class="s-pill" data-filter="place">পর্যটন ও স্থান</button>
-      <button class="s-pill" data-filter="hospital">হাসপাতাল</button>
-      <button class="s-pill" data-filter="education">শিক্ষা প্রতিষ্ঠান</button>
-      <button class="s-pill" data-filter="food">খাবার</button>
-      <button class="s-pill" data-filter="business">ব্যবসা ও অফিস</button>
+      <button type="button" class="s-pill active" data-filter="all">সব ফলাফল</button>
+      <button type="button" class="s-pill" data-filter="emergency">জরুরি সেবা</button>
+      <button type="button" class="s-pill" data-filter="place">পর্যটন ও স্থান</button>
+      <button type="button" class="s-pill" data-filter="hospital">হাসপাতাল</button>
+      <button type="button" class="s-pill" data-filter="education">শিক্ষা প্রতিষ্ঠান</button>
+      <button type="button" class="s-pill" data-filter="food">খাবার</button>
+      <button type="button" class="s-pill" data-filter="business">ব্যবসা ও অফিস</button>
     </div>
     <div class="search-results-list" id="searchResultsList">
       <!-- Dynamically populated from data.js -->
@@ -2580,7 +2584,7 @@
 <!-- Place Detail Modal -->
 <div class="modal-overlay" id="placeModal" role="dialog" aria-modal="true" aria-hidden="true">
   <div class="modal-box">
-    <button class="modal-close" id="modalClose" title="বন্ধ করুন">✕</button>
+    <button type="button" class="modal-close" id="modalClose" title="বন্ধ করুন" aria-label="বিস্তারিত বন্ধ করুন">✕</button>
     <div id="modalContent"></div>
   </div>
 </div>
@@ -2588,13 +2592,13 @@
 <!-- Feedback & Report Error Modal -->
 <div class="modal-overlay" id="feedbackModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="feedbackTitle">
   <div class="modal-box" style="max-width:540px;">
-    <button class="modal-close" id="feedbackClose" title="বন্ধ করুন">✕</button>
+    <button type="button" class="modal-close" id="feedbackClose" title="বন্ধ করুন" aria-label="ফিডব্যাক ফর্ম বন্ধ করুন">✕</button>
     <div style="background:var(--ink-navy-deep); color:var(--hill-sand); padding:28px 24px 20px; border-radius:3px 3px 0 0;">
       <div class="m-eyebrow" style="color:var(--signal-amber);">নাগরিক ফিডব্যাক ও সংশোধন</div>
       <h3 id="feedbackTitle" style="font-family:var(--serif); font-weight:400; font-size:1.4rem;">তথ্য সংশোধন বা নতুন সংযোজন</h3>
     </div>
     <div style="padding:24px;">
-      <form class="feedback-form" id="feedbackForm" onsubmit="handleFeedbackSubmit(event)">
+      <form class="feedback-form" id="feedbackForm">
         <div>
           <label for="fbTarget">প্রতিষ্ঠান বা স্থানের নাম</label>
           <input type="text" id="fbTarget" placeholder="যেমন: চমেক হাসপাতাল বা পতেঙ্গা সৈকত" required>
@@ -2629,7 +2633,7 @@
 </div>
 
 <!-- Floating Back to Top Button -->
-<button class="back-to-top" id="backToTop" title="পৃষ্ঠার শীর্ষে যান" aria-label="উপরে যান">
+<button type="button" class="back-to-top" id="backToTop" title="পৃষ্ঠার শীর্ষে যান" aria-label="উপরে যান">
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
     <path d="M18 15l-6-6-6 6"/>
   </svg>
@@ -2642,7 +2646,7 @@
   <span class="f-hotline-label">জরুরি হটলাইন</span>
 </a>
 
-<button class="ctg-chat-fab" id="ctgChatFab" onclick="toggleCtgChatbot()" aria-label="চট্টগ্রাম গাইড চ্যাটবট খুলুন">
+<button type="button" class="ctg-chat-fab" id="ctgChatFab" data-action="toggleCtgChatbot" data-state="toggle" aria-label="চট্টগ্রাম গাইড চ্যাটবট খুলুন">
   <span class="ctg-chat-fab-label">চাটগাঁইয়া গাইড</span>
   <span class="ctg-chat-pulse"></span>
 </button>
@@ -2656,41 +2660,43 @@
         <div class="ctg-chat-status"><span class="online-dot"></span> বাংলা ও Banglish-এ যেকোনো প্রশ্ন করুন</div>
       </div>
     </div>
-    <button type="button" class="ctg-chat-close" onclick="toggleCtgChatbot(false)" title="বন্ধ করুন">✕</button>
+    <button type="button" class="ctg-chat-close" data-action="toggleCtgChatbot" data-state="false" title="বন্ধ করুন" aria-label="চ্যাটবট বন্ধ করুন">✕</button>
   </div>
 
   <div class="ctg-chat-messages" id="ctgChatMessages"></div>
 
   <div class="ctg-chat-quick-chips" id="ctgChatQuickChips">
-    <button type="button" class="chat-q-chip" onclick="askCtgBot('চাটগাঁইয়া ভাষা শেখাও')">চাটগাঁইয়া ভাষা</button>
-    <button type="button" class="chat-q-chip" onclick="askCtgBot('কর্ণফুলী টানেল টোল হার কত?')">টানেল টোল</button>
-    <button type="button" class="chat-q-chip" onclick="askCtgBot('চট্টগ্রামের ইতিহাস ও নামকরণ')">ইতিহাস</button>
-    <button type="button" class="chat-q-chip" onclick="askCtgBot('পতেঙ্গা কিভাবে যাবো ও ভাড়া কত?')">পতেঙ্গা রুট</button>
-    <button type="button" class="chat-q-chip" onclick="askCtgBot('চট্টগ্রামের সেরা মেজবান ও কালাভুনা কোথায় পাওয়া যায়?')">সেরা মেজবান</button>
-    <button type="button" class="chat-q-chip" onclick="askCtgBot('চবি শাটল ট্রেন ও সময়সূচি')">চবি ও ট্রেন</button>
-    <button type="button" class="chat-q-chip" onclick="askCtgBot('১৫ উপজেলার তালিকা')">১৫ উপজেলা</button>
-    <button type="button" class="chat-q-chip" onclick="askCtgBot('পাসপোর্ট অফিস কোথায়?')">পাসপোর্ট ও সেবা</button>
-    <button type="button" class="chat-q-chip" onclick="askCtgBot('জরুরি রক্ত ও হাসপাতাল নম্বর লাগবে')">রক্ত ও হাসপাতাল</button>
+    <button type="button" class="chat-q-chip" data-action="askCtgBot" data-bot-query="চাটগাঁইয়া ভাষা শেখাও">চাটগাঁইয়া ভাষা</button>
+    <button type="button" class="chat-q-chip" data-action="askCtgBot" data-bot-query="কর্ণফুলী টানেল টোল হার কত?">টানেল টোল</button>
+    <button type="button" class="chat-q-chip" data-action="askCtgBot" data-bot-query="চট্টগ্রামের ইতিহাস ও নামকরণ">ইতিহাস</button>
+    <button type="button" class="chat-q-chip" data-action="askCtgBot" data-bot-query="পতেঙ্গা কিভাবে যাবো ও ভাড়া কত?">পতেঙ্গা রুট</button>
+    <button type="button" class="chat-q-chip" data-action="askCtgBot" data-bot-query="চট্টগ্রামের সেরা মেজবান ও কালাভুনা কোথায় পাওয়া যায়?">সেরা মেজবান</button>
+    <button type="button" class="chat-q-chip" data-action="askCtgBot" data-bot-query="চবি শাটল ট্রেন ও সময়সূচি">চবি ও ট্রেন</button>
+    <button type="button" class="chat-q-chip" data-action="askCtgBot" data-bot-query="১৫ উপজেলার তালিকা">১৫ উপজেলা</button>
+    <button type="button" class="chat-q-chip" data-action="askCtgBot" data-bot-query="পাসপোর্ট অফিস কোথায়?">পাসপোর্ট ও সেবা</button>
+    <button type="button" class="chat-q-chip" data-action="askCtgBot" data-bot-query="জরুরি রক্ত ও হাসপাতাল নম্বর লাগবে">রক্ত ও হাসপাতাল</button>
   </div>
 
-  <form class="ctg-chat-input-bar" onsubmit="handleCtgChatSubmit(event)">
-    <input type="text" id="ctgChatInput" placeholder="চাটগাঁইয়া বা বাংলায় যেকোনো প্রশ্ন করুন..." autocomplete="off">
-    <button type="button" id="ctgChatVoiceBtn" class="ctg-chat-voice-btn" onclick="startCtgVoiceInput()" title="ভয়েস প্রশ্ন করুন" aria-label="ভয়েস ইনপুট">🎙️</button>
-    <button type="submit" class="ctg-chat-send-btn" title="পাঠান">➤</button>
+  <form class="ctg-chat-input-bar" id="ctgChatForm">
+    <label for="ctgChatInput" class="sr-only">চ্যাটবট প্রশ্ন লিখুন</label>
+    <input type="text" id="ctgChatInput" aria-label="চাটগাঁইয়া গাইডে প্রশ্ন লিখুন" placeholder="চাটগাঁইয়া বা বাংলায় যেকোনো প্রশ্ন করুন..." autocomplete="off">
+    <button type="button" id="ctgChatVoiceBtn" class="ctg-chat-voice-btn" data-action="startCtgVoiceInput" title="ভয়েস প্রশ্ন করুন" aria-label="ভয়েস ইনপুট">🎙️</button>
+    <button type="submit" class="ctg-chat-send-btn" title="পাঠান" aria-label="প্রশ্ন পাঠান">➤</button>
   </form>
+  <div style="font-size:.69rem; color:var(--text-soft); padding:4px 12px 7px; text-align:center; border-top:1px solid var(--line);">AI উত্তরে ভুল হতে পারে; ব্যক্তিগত নম্বর/NID লিখবেন না · <a href="/privacy" style="text-decoration:underline; color:var(--karnaphuli-teal);">গোপনীয়তা নীতি</a></div>
 </div>
 
 <!-- Modular Scripts (Deferred for instant mobile paint, version-tagged for instant cache invalidation) -->
-<script src="js/data.js?v=3.5.0" defer></script>
-<script src="js/i18n.js?v=3.5.0" defer></script>
-<script src="js/chatbot-kb.js?v=3.5.0" defer></script>
-<script src="js/app.js?v=3.5.0" defer></script>
-<script src="js/engage.js?v=3.5.0" defer></script>
+<script src="js/data.js?v=3.6.0" defer></script>
+<script src="js/i18n.js?v=3.6.0" defer></script>
+<script src="js/chatbot-kb.js?v=3.6.0" defer></script>
+<script src="js/app.js?v=3.6.0" defer></script>
+<script src="js/engage.js?v=3.6.0" defer></script>
 
 
 <!-- ভাসমান কুইক এসওএস ডায়াল বাটন (Floating Quick Emergency SOS Widget) -->
 <div class="floating-sos-wrap" id="floatingSosWrap">
-  <button type="button" class="floating-sos-btn" id="floatingSosBtn" onclick="toggleSosModal()" title="জরুরি এসওএস ও হটলাইন" aria-label="জরুরি এসওএস ডায়াল">
+  <button type="button" class="floating-sos-btn" id="floatingSosBtn" data-action="toggleSosModal" title="জরুরি এসওএস ও হটলাইন" aria-label="জরুরি এসওএস ডায়াল">
     <span class="sos-pulse-ring"></span>
     <span class="sos-icon">🚨</span>
     <span class="sos-label">জরুরি এসওএস</span>
@@ -2698,7 +2704,7 @@
 </div>
 
 <!-- কুইক এসওএস ডায়ালার মডাল -->
-<div class="sos-modal-backdrop" id="sosModalBackdrop" onclick="closeSosModal(event)">
+<div class="sos-modal-backdrop" id="sosModalBackdrop" data-action="closeSosModal">
   <div class="sos-modal-card" role="dialog" aria-modal="true" aria-labelledby="sosModalTitle">
     <div class="sos-modal-header">
       <div style="display:flex; align-items:center; gap:10px;">
@@ -2708,7 +2714,7 @@
           <p style="margin:2px 0 0; font-size:.8rem; color:var(--text-muted);">১-ট্যাপে সরাসরি কল করুন (২৪/৭ সার্বক্ষণিক খোলা)</p>
         </div>
       </div>
-      <button type="button" class="sos-close-btn" onclick="toggleSosModal()" aria-label="বন্ধ করুন">✕</button>
+      <button type="button" class="sos-close-btn" data-action="toggleSosModal" aria-label="বন্ধ করুন">✕</button>
     </div>
     <div class="sos-hotline-grid">
       <a href="tel:999" class="sos-call-card">

@@ -28,7 +28,6 @@
 <!-- Canonical & Multilingual Alternate Hreflang -->
 <link rel="canonical" href="https://ctgportal.gtouchbd.com/emergency">
 <link rel="alternate" hreflang="bn" href="https://ctgportal.gtouchbd.com/emergency">
-<link rel="alternate" hreflang="en" href="https://ctgportal.gtouchbd.com/emergency">
 <link rel="alternate" hreflang="x-default" href="https://ctgportal.gtouchbd.com/emergency">
 
 <!-- Favicon & Icons -->
@@ -62,12 +61,8 @@
 <!-- Google Fonts & Styles (Asynchronous & Optimized for Mobile Hotspots) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Tiro+Bangla&family=IBM+Plex+Mono:wght@500;600&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Tiro+Bangla&family=IBM+Plex+Mono:wght@500;600&display=swap" media="print" onload="this.media='all'">
-<noscript>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Tiro+Bangla&family=IBM+Plex+Mono:wght@500;600&display=swap">
-</noscript>
-<link rel="stylesheet" href="css/style.css?v=3.5.0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Tiro+Bangla&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/style.css?v=3.6.0">
 
 <!-- Schema.org JSON-LD Emergency Directory (Rich Snippets) -->
 <script type="application/ld+json">
@@ -301,6 +296,7 @@
 </style>
 </head>
 <body data-theme="light">
+<a href="#main-content" class="skip-link">মূল বিষয়বস্তুতে যান</a>
 
 <!-- Header -->
 <header class="topbar">
@@ -316,12 +312,13 @@
     </div>
     <div class="top-actions">
       <a href="/" class="back-btn">← মূল পোর্টালে ফিরুন</a>
-      <button class="theme-btn" id="themeBtn">ডার্ক মোড</button>
-      <button class="theme-btn" id="langBtn" onclick="alert('বাংলা সংস্করণ সক্রিয়');">EN / বাং</button>
+      <button type="button" class="theme-btn" id="themeBtn">ডার্ক মোড</button>
+      <button type="button" class="theme-btn" id="langBtn" data-action="langNotice">EN / বাং</button>
     </div>
   </div>
 </header>
 
+<main id="main-content">
 <!-- Emergency Hero -->
 <section class="emergency-page-hero">
   <div class="wrap">
@@ -331,7 +328,8 @@
     
     <div class="em-search-box">
       <span style="font-size:1.2rem; color:var(--emergency-red); margin-right:12px;"></span>
-      <input type="text" id="emergencySearchInput" class="em-search-input" placeholder="থানা, ফায়ার স্টেশন, হাসপাতাল বা সেবা খুঁজুন... (যেমন: কোতোয়ালী, আগ্রাবাদ, চমেক, ওয়াসা)">
+      <label for="emergencySearchInput" class="sr-only">জরুরি নম্বর অনুসন্ধান</label>
+      <input type="text" id="emergencySearchInput" aria-label="থানা, ফায়ার স্টেশন, হাসপাতাল বা সেবা খুঁজুন" class="em-search-input" placeholder="থানা, ফায়ার স্টেশন, হাসপাতাল বা সেবা খুঁজুন... (যেমন: কোতোয়ালী, আগ্রাবাদ, চমেক, ওয়াসা)">
     </div>
   </div>
 </section>
@@ -339,14 +337,14 @@
 <!-- Filter Navigation Pills -->
 <div class="wrap">
   <div class="em-filters-wrap">
-    <button class="em-filter-btn active" data-cat="all">সব জরুরি সেবা</button>
-    <button class="em-filter-btn" data-cat="national">🇧🇩 জাতীয় হটলাইন (999, 333)</button>
-    <button class="em-filter-btn" data-cat="disaster" style="border-color:var(--emergency-red); color:var(--emergency-red); font-weight:600;">ঘূর্ণিঝড় ও দুর্যোগ সেল</button>
-    <button class="em-filter-btn" data-cat="police">পুলিশ ও থানা (CMP)</button>
-    <button class="em-filter-btn" data-cat="fire">ফায়ার সার্ভিস কন্ট্রোল</button>
-    <button class="em-filter-btn" data-cat="hospital">হাসপাতাল ও অ্যাম্বুলেন্স</button>
-    <button class="em-filter-btn" data-cat="utility">বিদ্যুৎ, গ্যাস ও পানি</button>
-    <button class="em-filter-btn" data-cat="blood">জরুরি রক্তদান কেন্দ্র</button>
+    <button type="button" class="em-filter-btn active" data-cat="all">সব জরুরি সেবা</button>
+    <button type="button" class="em-filter-btn" data-cat="national">🇧🇩 জাতীয় হটলাইন (999, 333)</button>
+    <button type="button" class="em-filter-btn" data-cat="disaster" style="border-color:var(--emergency-red); color:var(--emergency-red); font-weight:600;">ঘূর্ণিঝড় ও দুর্যোগ সেল</button>
+    <button type="button" class="em-filter-btn" data-cat="police">পুলিশ ও থানা (CMP)</button>
+    <button type="button" class="em-filter-btn" data-cat="fire">ফায়ার সার্ভিস কন্ট্রোল</button>
+    <button type="button" class="em-filter-btn" data-cat="hospital">হাসপাতাল ও অ্যাম্বুলেন্স</button>
+    <button type="button" class="em-filter-btn" data-cat="utility">বিদ্যুৎ, গ্যাস ও পানি</button>
+    <button type="button" class="em-filter-btn" data-cat="blood">জরুরি রক্তদান কেন্দ্র</button>
   </div>
 </div>
 
@@ -358,13 +356,13 @@
     <div style="font-size:1.6rem; line-height:1;">🛡️</div>
     <div>
       <div style="font-weight:700; color:var(--text-main); font-size:1.05rem; margin-bottom:4px;">সরকারি ও প্রাতিষ্ঠানিক যাচাইকৃত হটলাইন ডিরেক্টরি</div>
-      <p style="margin:0; font-size:0.88rem; color:var(--text-soft); line-height:1.5;">নাগরিক নিরাপত্তা ও সর্বোচ্চ নির্ভরযোগ্যতা বজায় রাখতে এই ডিরেক্টরিতে শুধুমাত্র সরকারি গেজেট ও প্রাতিষ্ঠানিক দপ্তর থেকে সরাসরি যাচাইকৃত কেন্দ্রীয় হটলাইনসমূহ রাখা হয়েছে। ব্যক্তিগত বা অনির্ভরযোগ্য কোনো নম্বর এখানে অন্তর্ভুক্ত নয়। যেকোনো জরুরি পরিস্থিতিতে সবার আগে টোল-ফ্রি <b>৯৯৯</b>-এ ডায়াল করুন।</p>
+      <p style="margin:0; font-size:0.88rem; color:var(--text-soft); line-height:1.5;">নাগরিক নিরাপত্তা ও সর্বোচ্চ নির্ভরযোগ্যতা বজায় রাখতে এই ডিরেক্টরিতে শুধুমাত্র সরকারি গেজেট ও প্রাতিষ্ঠানিক দপ্তর থেকে সরাসরি যাচাইকৃত কেন্দ্রীয় হটলাইনসমূহ রাখা হয়েছে। ব্যক্তিগত বা অনির্ভরযোগ্য কোনো নম্বর এখানে অন্তর্ভুক্ত নয়। যেকোনো জরুরি পরিস্থিতিতে সবার আগে টোল-ফ্রি <b>৯৯৯</b>-এ ডায়াল করুন।<br><span style="font-family:var(--mono); font-size:.76rem; color:var(--karnaphuli-teal);">সর্বশেষ তথ্য যাচাই: ডিসেম্বর ২০২৬ · সরকারি সূত্র: 999 / সিএমপি / ফায়ার সার্ভিস / চমেক / রেড ক্রিসেন্ট</span></p>
     </div>
   </div>
 
   <!-- জাতীয় হটলাইন (Top Grid) -->
   <div class="em-category-sec" data-section="national">
-    <div class="em-category-title"><span>🇧🇩</span> জাতীয় জরুরি হেল্পলাইন (টোল-ফ্রি ২৪/৭)</div>
+    <h2 class="em-category-title"><span>🇧🇩</span> জাতীয় জরুরি হেল্পলাইন (টোল-ফ্রি ২৪/৭)</h2>
     <div class="national-grid">
       <div class="national-card">
         <div>
@@ -374,7 +372,7 @@
         </div>
         <div class="em-actions">
           <a href="tel:999" class="btn-call red">999 কল করুন</a>
-          <button class="btn-copy" onclick="copyNumber('999', 'জাতীয় জরুরি সেবা')">কপি</button>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="999" data-copy-label="জাতীয় জরুরি সেবা">কপি</button>
         </div>
       </div>
 
@@ -386,7 +384,7 @@
         </div>
         <div class="em-actions">
           <a href="tel:333" class="btn-call">333 কল করুন</a>
-          <button class="btn-copy" onclick="copyNumber('333', 'নাগরিক সেবা ৩৩৩')">কপি</button>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="333" data-copy-label="নাগরিক সেবা ৩৩৩">কপি</button>
         </div>
       </div>
 
@@ -398,7 +396,7 @@
         </div>
         <div class="em-actions">
           <a href="tel:109" class="btn-call red">109 কল করুন</a>
-          <button class="btn-copy" onclick="copyNumber('109', 'নারী ও শিশু হেল্পলাইন ১০৯')">কপি</button>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="109" data-copy-label="নারী ও শিশু হেল্পলাইন ১০৯">কপি</button>
         </div>
       </div>
 
@@ -410,7 +408,7 @@
         </div>
         <div class="em-actions">
           <a href="tel:106" class="btn-call">106 কল করুন</a>
-          <button class="btn-copy" onclick="copyNumber('106', 'দুদক হটলাইন ১০৬')">কপি</button>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="106" data-copy-label="দুদক হটলাইন ১০৬">কপি</button>
         </div>
       </div>
     </div>
@@ -418,7 +416,7 @@
 
   <!-- পুলিশ ও সিএমপি থানা -->
   <div class="em-category-sec" data-section="police">
-    <div class="em-category-title"><span></span> চট্টগ্রাম মেট্রোপলিটন পুলিশ (CMP) সেন্ট্রাল কন্ট্রোল ও হেল্পলাইন</div>
+    <h2 class="em-category-title"><span></span> চট্টগ্রাম মেট্রোপলিটন পুলিশ (CMP) সেন্ট্রাল কন্ট্রোল ও হেল্পলাইন</h2>
     <div class="emergency-grid" id="policeGrid">
       <div class="emergency-card priority">
         <div>
@@ -431,7 +429,7 @@
         </div>
         <div class="em-actions">
           <a href="tel:01713373256" class="btn-call red">কল করুন</a>
-          <button class="btn-copy" onclick="copyNumber('01713373256', 'সিএমপি সেন্ট্রাল কন্ট্রোল রুম')">কপি</button>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="01713373256" data-copy-label="সিএমপি সেন্ট্রাল কন্ট্রোল রুম">কপি</button>
         </div>
       </div>
 
@@ -443,7 +441,7 @@
         </div>
         <div class="em-actions">
           <a href="tel:01769690044" class="btn-call">কল করুন</a>
-          <button class="btn-copy" onclick="copyNumber('01769690044', 'সিএমপি ট্রাফিক কন্ট্রোল')">কপি</button>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="01769690044" data-copy-label="সিএমপি ট্রাফিক কন্ট্রোল">কপি</button>
         </div>
       </div>
 
@@ -455,7 +453,7 @@
         </div>
         <div class="em-actions">
           <a href="tel:999" class="btn-call red">৯৯৯ এ কল করুন</a>
-          <button class="btn-copy" onclick="copyNumber('999', 'থানা জরুরি সহায়তায় ৯৯৯')">কপি</button>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="999" data-copy-label="থানা জরুরি সহায়তায় ৯৯৯">কপি</button>
         </div>
       </div>
     </div>
@@ -463,7 +461,7 @@
 
   <!-- ফায়ার সার্ভিস স্টেশন -->
   <div class="em-category-sec" data-section="fire">
-    <div class="em-category-title"><span></span> ফায়ার সার্ভিস ও সিভিল ডিফেন্স বিভাগীয় নিয়ন্ত্রণ কক্ষ</div>
+    <h2 class="em-category-title"><span></span> ফায়ার সার্ভিস ও সিভিল ডিফেন্স বিভাগীয় নিয়ন্ত্রণ কক্ষ</h2>
     <div class="emergency-grid" id="fireGrid">
       <div class="emergency-card priority">
         <div>
@@ -476,7 +474,7 @@
         </div>
         <div class="em-actions">
           <a href="tel:01730002444" class="btn-call red">কল করুন</a>
-          <button class="btn-copy" onclick="copyNumber('01730002444', 'আগ্রাবাদ ফায়ার কন্ট্রোল')">কপি</button>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="01730002444" data-copy-label="আগ্রাবাদ ফায়ার কন্ট্রোল">কপি</button>
         </div>
       </div>
 
@@ -491,7 +489,7 @@
         </div>
         <div class="em-actions">
           <a href="tel:999" class="btn-call red">৯৯৯ কল করুন</a>
-          <button class="btn-copy" onclick="copyNumber('999', 'জরুরি ফায়ার সার্ভিস ৯৯৯')">কপি</button>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="999" data-copy-label="জরুরি ফায়ার সার্ভিস ৯৯৯">কপি</button>
         </div>
       </div>
     </div>
@@ -499,7 +497,7 @@
 
   <!-- হাসপাতাল ও অ্যাম্বুলেন্স -->
   <div class="em-category-sec" data-section="hospital">
-    <div class="em-category-title"><span></span> হাসপাতাল জরুরি বিভাগ ও অ্যাম্বুলেন্স</div>
+    <h2 class="em-category-title"><span></span> হাসপাতাল জরুরি বিভাগ ও অ্যাম্বুলেন্স</h2>
     <div class="emergency-grid" id="hospitalGrid">
       <div class="emergency-card priority">
         <div>
@@ -512,7 +510,7 @@
         </div>
         <div class="em-actions">
           <a href="tel:031619400" class="btn-call red">জরুরি কল</a>
-          <button class="btn-copy" onclick="copyNumber('031619400', 'চমেক জরুরি বিভাগ')">কপি</button>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="031619400" data-copy-label="চমেক জরুরি বিভাগ">কপি</button>
         </div>
       </div>
 
@@ -524,7 +522,7 @@
         </div>
         <div class="em-actions">
           <a href="tel:10663" class="btn-call">10663 কল</a>
-          <button class="btn-copy" onclick="copyNumber('10663', 'এভারকেয়ার ইমার্জেন্সি')">কপি</button>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="10663" data-copy-label="এভারকেয়ার ইমার্জেন্সি">কপি</button>
         </div>
       </div>
 
@@ -536,7 +534,7 @@
         </div>
         <div class="em-actions">
           <a href="tel:10659" class="btn-call">10659 কল</a>
-          <button class="btn-copy" onclick="copyNumber('10659', 'ইম্পেরিয়াল হসপিটাল')">কপি</button>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="10659" data-copy-label="ইম্পেরিয়াল হসপিটাল">কপি</button>
         </div>
       </div>
 
@@ -548,7 +546,7 @@
         </div>
         <div class="em-actions">
           <a href="tel:01976022222" class="btn-call">কল করুন</a>
-          <button class="btn-copy" onclick="copyNumber('01976022222', 'পার্কভিউ হসপিটাল')">কপি</button>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="01976022222" data-copy-label="পার্কভিউ হসপিটাল">কপি</button>
         </div>
       </div>
 
@@ -560,7 +558,7 @@
         </div>
         <div class="em-actions">
           <a href="tel:0312520063" class="btn-call">কল করুন</a>
-          <button class="btn-copy" onclick="copyNumber('0312520063', 'মা ও শিশু হাসপাতাল')">কপি</button>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="0312520063" data-copy-label="মা ও শিশু হাসপাতাল">কপি</button>
         </div>
       </div>
 
@@ -572,7 +570,7 @@
         </div>
         <div class="em-actions">
           <a href="tel:01713005555" class="btn-call">কল করুন</a>
-          <button class="btn-copy" onclick="copyNumber('01713005555', 'ম্যাক্স হসপিটাল')">কপি</button>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="01713005555" data-copy-label="ম্যাক্স হসপিটাল">কপি</button>
         </div>
       </div>
     </div>
@@ -580,7 +578,7 @@
 
   <!-- ইউটিলিটি ও দুর্যোগ -->
   <div class="em-category-sec" data-section="utility">
-    <div class="em-category-title"><span></span> ইউটিলিটি ও দুর্যোগ সহায়তা</div>
+    <h2 class="em-category-title"><span></span> ইউটিলিটি ও দুর্যোগ সহায়তা</h2>
     <div class="emergency-grid" id="utilityGrid">
       <div class="emergency-card">
         <div>
@@ -590,7 +588,7 @@
         </div>
         <div class="em-actions">
           <a href="tel:16162" class="btn-call">16162 কল</a>
-          <button class="btn-copy" onclick="copyNumber('16162', 'চট্টগ্রাম ওয়াসা')">কপি</button>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="16162" data-copy-label="চট্টগ্রাম ওয়াসা">কপি</button>
         </div>
       </div>
 
@@ -602,7 +600,7 @@
         </div>
         <div class="em-actions">
           <a href="tel:16216" class="btn-call">16216 কল</a>
-          <button class="btn-copy" onclick="copyNumber('16216', 'বিদ্যুৎ অভিযোগ BPDB')">কপি</button>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="16216" data-copy-label="বিদ্যুৎ অভিযোগ BPDB">কপি</button>
         </div>
       </div>
 
@@ -614,7 +612,7 @@
         </div>
         <div class="em-actions">
           <a href="tel:16496" class="btn-call">16496 কল</a>
-          <button class="btn-copy" onclick="copyNumber('16496', 'কর্ণফুলী গ্যাস KGDCL')">কপি</button>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="16496" data-copy-label="কর্ণফুলী গ্যাস KGDCL">কপি</button>
         </div>
       </div>
 
@@ -626,7 +624,7 @@
         </div>
         <div class="em-actions">
           <a href="tel:031611116" class="btn-call">কল করুন</a>
-          <button class="btn-copy" onclick="copyNumber('031611116', 'ঘূর্ণিঝড় প্রস্তুতি কর্মসূচি')">কপি</button>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="031611116" data-copy-label="ঘূর্ণিঝড় প্রস্তুতি কর্মসূচি">কপি</button>
         </div>
       </div>
     </div>
@@ -634,7 +632,7 @@
 
   <!-- ব্লাড ব্যাংক -->
   <div class="em-category-sec" data-section="blood">
-    <div class="em-category-title"><span></span> জরুরি রক্তদান ও ব্লাড ব্যাংক</div>
+    <h2 class="em-category-title"><span></span> জরুরি রক্তদান ও ব্লাড ব্যাংক</h2>
     <div class="emergency-grid" id="bloodGrid">
       <div class="emergency-card priority">
         <div>
@@ -644,7 +642,7 @@
         </div>
         <div class="em-actions">
           <a href="tel:01712254444" class="btn-call red">কল করুন</a>
-          <button class="btn-copy" onclick="copyNumber('01712254444', 'সন্ধানী রক্তদান কেন্দ্র')">কপি</button>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="01712254444" data-copy-label="সন্ধানী রক্তদান কেন্দ্র">কপি</button>
         </div>
       </div>
 
@@ -656,7 +654,7 @@
         </div>
         <div class="em-actions">
           <a href="tel:031611099" class="btn-call">কল করুন</a>
-          <button class="btn-copy" onclick="copyNumber('031611099', 'রেড ক্রিসেন্ট ব্লাড সেন্টার')">কপি</button>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="031611099" data-copy-label="রেড ক্রিসেন্ট ব্লাড সেন্টার">কপি</button>
         </div>
       </div>
 
@@ -668,7 +666,7 @@
         </div>
         <div class="em-actions">
           <a href="tel:01714010869" class="btn-call">কল করুন</a>
-          <button class="btn-copy" onclick="copyNumber('01714010869', 'কোয়ান্টাম রক্তদান সেল')">কপি</button>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="01714010869" data-copy-label="কোয়ান্টাম রক্তদান সেল">কপি</button>
         </div>
       </div>
     </div>
@@ -676,7 +674,7 @@
 
   <!-- ঘূর্ণিঝড়, বন্যা ও দুর্যোগ ব্যবস্থাপনা সেল -->
   <div class="em-category-sec" data-section="disaster" id="durjog">
-    <div class="em-category-title"><span></span> ঘূর্ণিঝড়, বন্যা ও দুর্যোগ ব্যবস্থাপনা কন্ট্রোল সেল</div>
+    <h2 class="em-category-title"><span></span> ঘূর্ণিঝড়, বন্যা ও দুর্যোগ ব্যবস্থাপনা কন্ট্রোল সেল</h2>
     <div class="emergency-grid">
       <div class="emergency-card">
         <div>
@@ -689,7 +687,7 @@
         </div>
         <div class="em-actions">
           <a href="tel:031619996" class="btn-call red">কল করুন</a>
-          <button class="btn-copy" onclick="copyNumber('031619996', 'জেলা দুর্যোগ কন্ট্রোল রুম')">কপি</button>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="031619996" data-copy-label="জেলা দুর্যোগ কন্ট্রোল রুম">কপি</button>
         </div>
       </div>
 
@@ -704,7 +702,7 @@
         </div>
         <div class="em-actions">
           <a href="tel:01818463608" class="btn-call red">কোস্ট গার্ড কল</a>
-          <button class="btn-copy" onclick="copyNumber('01818463608', 'কোস্ট গার্ড পূর্ব জোন')">কপি</button>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="01818463608" data-copy-label="কোস্ট গার্ড পূর্ব জোন">কপি</button>
         </div>
       </div>
 
@@ -719,7 +717,7 @@
         </div>
         <div class="em-actions">
           <a href="tel:031740922" class="btn-call">নৌবাহিনী কল</a>
-          <button class="btn-copy" onclick="copyNumber('031740922', 'নৌবাহিনী উদ্ধার সেল')">কপি</button>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="031740922" data-copy-label="নৌবাহিনী উদ্ধার সেল">কপি</button>
         </div>
       </div>
     </div>
@@ -730,13 +728,13 @@
 <!-- Feedback Modal -->
 <div class="modal-overlay" id="feedbackModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="feedbackTitle">
   <div class="modal-box" style="max-width:540px;">
-    <button class="modal-close" id="feedbackClose" title="বন্ধ করুন" onclick="closeFeedback()">✕</button>
+    <button type="button" class="modal-close" id="feedbackClose" title="বন্ধ করুন" aria-label="ফিডব্যাক ফর্ম বন্ধ করুন" data-action="closeFeedback">✕</button>
     <div style="background:var(--ink-navy-deep); color:var(--hill-sand); padding:28px 24px 20px; border-radius:3px 3px 0 0;">
       <div class="m-eyebrow" style="color:var(--signal-amber);">নাগরিক ফিডব্যাক ও সংশোধন</div>
       <h3 id="feedbackTitle" style="font-family:var(--serif); font-weight:400; font-size:1.4rem;">জরুরি হটলাইন নম্বর সংশোধন</h3>
     </div>
     <div style="padding:24px;">
-      <form class="feedback-form" id="feedbackForm" onsubmit="handleFeedbackSubmit(event)">
+      <form class="feedback-form" id="feedbackForm">
         <div>
           <label for="fbTarget">থানা / হাসপাতালের নাম</label>
           <input type="text" id="fbTarget" placeholder="যেমন: কোতোয়ালী থানা বা আগ্রাবাদ ফায়ার স্টেশন" required>
@@ -755,6 +753,8 @@
   </div>
 </div>
 
+</main>
+
 <!-- Footer -->
 <footer>
   <div class="wrap">
@@ -763,7 +763,8 @@
       <p style="color:#C6D0CC; font-size:.9rem; margin-bottom:12px;">জরুরি সেবায় দ্রুত যোগাযোগের সুবিধার্থে এই ডিরেক্টরিটি চট্টগ্রাম সিটি পোর্টাল কর্তৃক নিয়মিত হালনাগাদ করা হয়।</p>
       <div style="display:flex; justify-content:center; gap:16px; flex-wrap:wrap;">
         <a href="/" class="back-btn">← মূল পোর্টালে ফিরে যান</a>
-        <button onclick="openFeedback('জরুরি হটলাইন পেজ')" class="back-btn" style="cursor:pointer; border-color:var(--signal-amber); color:var(--signal-amber);">নম্বর সংশোধন বা রিপোর্ট</button>
+        <a href="/privacy" class="back-btn">গোপনীয়তা নীতি</a>
+        <button type="button" data-action="openFeedback" data-feedback-target="জরুরি হটলাইন পেজ" class="back-btn" style="cursor:pointer; border-color:var(--signal-amber); color:var(--signal-amber);">নম্বর সংশোধন বা রিপোর্ট</button>
       </div>
     </div>
     <div class="footer-bottom">
@@ -779,177 +780,13 @@
 </div>
 
 <!-- Floating Back to Top Button -->
-<button class="back-to-top" id="backToTop" title="পৃষ্ঠার শীর্ষে যান" aria-label="উপরে যান">
+<button type="button" class="back-to-top" id="backToTop" title="পৃষ্ঠার শীর্ষে যান" aria-label="উপরে যান">
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
     <path d="M18 15l-6-6-6 6"/>
   </svg>
   <span>শীর্ষে যান</span>
 </button>
 
-<script>
-  // Theme Switcher
-  const themeBtn = document.getElementById('themeBtn');
-  const body = document.body;
-  const savedTheme = localStorage.getItem('ctg_theme') || 'light';
-  body.setAttribute('data-theme', savedTheme);
-  if (themeBtn) themeBtn.textContent = savedTheme === 'dark' ? 'লাইট মোড' : 'ডার্ক মোড';
-
-  if (themeBtn) {
-    themeBtn.addEventListener('click', () => {
-      const isDark = body.getAttribute('data-theme') === 'dark';
-      const newTheme = isDark ? 'light' : 'dark';
-      body.setAttribute('data-theme', newTheme);
-      localStorage.setItem('ctg_theme', newTheme);
-      themeBtn.textContent = newTheme === 'dark' ? 'লাইট মোড' : 'ডার্ক মোড';
-    });
-  }
-
-  // Floating Back to Top Button
-  const backToTopBtn = document.getElementById('backToTop');
-  if (backToTopBtn) {
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 300) {
-        backToTopBtn.classList.add('visible');
-      } else {
-        backToTopBtn.classList.remove('visible');
-      }
-    });
-
-    backToTopBtn.addEventListener('click', () => {
-      window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-      });
-    });
-  }
-
-  // Copy Number Function
-  const toast = document.getElementById('toast');
-  const toastMsg = document.getElementById('toastMsg');
-  let toastTimer;
-
-  function copyNumber(num, label) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(num).then(() => {
-        showToast(`${label} (${num}) নম্বরটি কপি হয়েছে!`);
-      }).catch(() => {
-        showToast(`নম্বর: ${num}`);
-      });
-    } else {
-      showToast(`নম্বর: ${num}`);
-    }
-  }
-
-  function showToast(msg) {
-    if (!toast || !toastMsg) return;
-    toastMsg.textContent = msg;
-    toast.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toast.classList.remove('show');
-    }, 3000);
-  }
-
-  // Category Filtering
-  const filterBtns = document.querySelectorAll('.em-filter-btn');
-  const sections = document.querySelectorAll('.em-category-sec');
-
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const cat = btn.dataset.cat;
-
-      sections.forEach(sec => {
-        if (cat === 'all' || sec.dataset.section === cat) {
-          sec.style.display = 'block';
-        } else {
-          sec.style.display = 'none';
-        }
-      });
-    });
-  });
-
-  // Live Search in Emergency Page
-  const searchInput = document.getElementById('emergencySearchInput');
-  if (searchInput) {
-    searchInput.addEventListener('input', (e) => {
-      const query = e.target.value.toLowerCase().trim();
-      const allCards = document.querySelectorAll('.emergency-card, .national-card');
-
-      if (!query) {
-        // Reset view based on active filter
-        const activeFilter = document.querySelector('.em-filter-btn.active').dataset.cat;
-        sections.forEach(sec => {
-          sec.style.display = (activeFilter === 'all' || sec.dataset.section === activeFilter) ? 'block' : 'none';
-        });
-        allCards.forEach(card => card.style.display = 'flex');
-        return;
-      }
-
-      // Show all sections during search
-      sections.forEach(sec => sec.style.display = 'block');
-
-      allCards.forEach(card => {
-        const text = card.textContent.toLowerCase();
-        if (text.includes(query)) {
-          card.style.display = 'flex';
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    });
-  }
-
-  // Feedback Modal Handlers
-  const feedbackModal = document.getElementById('feedbackModal');
-  const fbTargetInput = document.getElementById('fbTarget');
-
-  function openFeedback(targetName = '') {
-    if (!feedbackModal) return;
-    feedbackModal.classList.add('open');
-    document.body.style.overflow = 'hidden';
-    if (fbTargetInput) {
-      fbTargetInput.value = targetName;
-      document.getElementById('fbDetails').focus();
-    }
-  }
-
-  function closeFeedback() {
-    if (!feedbackModal) return;
-    feedbackModal.classList.remove('open');
-    document.body.style.overflow = '';
-  }
-
-  function handleFeedbackSubmit(e) {
-    e.preventDefault();
-    const target = document.getElementById('fbTarget')?.value;
-    const details = document.getElementById('fbDetails')?.value;
-    const contact = document.getElementById('fbContact')?.value;
-
-    try {
-      const stored = JSON.parse(localStorage.getItem('ctg_user_feedback') || '[]');
-      stored.push({ target, details, contact, timestamp: new Date().toISOString() });
-      localStorage.setItem('ctg_user_feedback', JSON.stringify(stored));
-    } catch (err) {
-      console.warn(err);
-    }
-
-    closeFeedback();
-    showToast(`ধন্যবাদ! "${target}" সম্পর্কিত তথ্য সংশোধনের অনুরোধ গৃহীত হয়েছে।`);
-    document.getElementById('feedbackForm')?.reset();
-  }
-</script>
-
-<script>
-  // Register Service Worker for offline emergency cache
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js')
-        .then(reg => console.log('[PWA] Emergency Service Worker active:', reg.scope))
-        .catch(err => console.warn('[PWA] SW register error:', err));
-    });
-  }
-</script>
+<script src="js/emergency.js?v=3.6.0" defer></script>
 </body>
 </html>

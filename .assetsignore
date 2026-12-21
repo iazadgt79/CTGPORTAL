@@ -1,0 +1,11 @@
+.git
+.git/**
+.wrangler
+.wrangler/**
+worker.js
+wrangler.json
+README.md
+_harness.html
+.vscode
+.DS_Store
+node_modules

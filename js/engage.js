@@ -139,9 +139,9 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="pf-verdict">${verdict}</div>
       <div class="pf-stats">দুজনেই ঘুরেছেন: <b>${B(both)}টি</b> · শুধু ${esc(friendName)} ঘুরেছেন: <b>${B(onlyFriend.length)}টি</b></div>
       ${onlyFriend.length ? `<div class="pf-only">${onlyFriend.slice(0, 12).map(i =>
-        `<button type="button" class="pf-chip" onclick="togglePassportItem('${i.id}')">${esc(i.short)} +</button>`).join('')}</div>` : ''}
+        `<button type="button" class="pf-chip" data-action="togglePassportItem" data-item-id="${esc(i.id)}">${esc(i.short)} +</button>`).join('')}</div>` : ''}
       <div class="pf-actions">
-        <button type="button" class="passport-share-btn" onclick="sharePassportScoreText()">আমার স্কোর দিয়ে পাল্টা চ্যালেঞ্জ</button>
+        <button type="button" class="passport-share-btn" data-action="sharePassportScoreText">আমার স্কোর দিয়ে পাল্টা চ্যালেঞ্জ</button>
       </div>`;
   }
 
@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () => {
           ${season.items.map(id => {
             const it = itemById(id);
             if (!it) return '';
-            return `<button type="button" class="px-chip ${set.has(id) ? 'done' : ''}" onclick="togglePassportItem('${id}')">${set.has(id) ? '✓ ' : ''}${esc(it.short)}</button>`;
+            return `<button type="button" class="px-chip ${set.has(id) ? 'done' : ''}" data-action="togglePassportItem" data-item-id="${esc(id)}">${set.has(id) ? '✓ ' : ''}${esc(it.short)}</button>`;
           }).join('')}
         </div>
       </div>
@@ -209,8 +209,8 @@ document.addEventListener('DOMContentLoaded', () => {
               <div class="px-next-reason">${esc(it.reason)}</div>
             </div>
             <div class="px-next-actions">
-              <button type="button" class="px-mini-btn" onclick="askCtgBot('${esc(it.short)} কীভাবে যাব')">কীভাবে যাব</button>
-              <button type="button" class="px-mini-btn done" onclick="togglePassportItem('${it.id}')">ঘুরেছি</button>
+              <button type="button" class="px-mini-btn" data-action="askCtgBot" data-bot-query="${esc(it.short)} কীভাবে যাব">কীভাবে যাব</button>
+              <button type="button" class="px-mini-btn done" data-action="togglePassportItem" data-item-id="${esc(it.id)}">ঘুরেছি</button>
             </div>
           </div>`).join('') : '<p class="px-desc">অভিনন্দন! আপনি চট্টগ্রামের সব জায়গা ঘুরে ফেলেছেন।</p>'}
       </div>`;
