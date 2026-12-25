@@ -63,7 +63,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Tiro+Bangla&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <!-- Core Stylesheet (Cache-busted, Optimized) -->
-<link rel="stylesheet" href="css/style.css?v=3.9.0">
+<link rel="stylesheet" href="css/style.css?v=4.0.0">
 
 <!-- Schema.org JSON-LD Structured Data (Enhanced Knowledge Graph & Rich Snippets) -->
 <script type="application/ld+json">
@@ -334,6 +334,33 @@
     <path d="M10,14 L20,6 L60,6 L65,14 Z" fill="#D8E0DB" opacity="0.85"/>
     <rect x="25" y="0" width="3" height="14" fill="#E3A857"/>
   </svg>
+</section>
+
+<div class="contour-divider" data-c></div>
+
+<!-- আজকের চট্টগ্রাম: নামাজের সময় ও আবহাওয়া -->
+<section id="daily-widget">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-stamp">আজকের চট্টগ্রাম</div>
+      <h2 class="section-title">নামাজের সময় ও আবহাওয়া</h2>
+      <p class="section-desc">চট্টগ্রামের আজকের নামাজের হিসাবভিত্তিক সময় ও লাইভ আবহাওয়া এক নজরে।</p>
+    </div>
+    <div class="daily-widget-grid reveal">
+      <div class="daily-widget-card">
+        <h3>🕌 নামাজের সময়</h3>
+        <p class="daily-widget-sub" id="prayerDateLine">চট্টগ্রাম</p>
+        <div id="prayerTimesList"><p class="daily-widget-note">সময় হিসাব করা হচ্ছে…</p></div>
+        <p class="daily-widget-note">পদ্ধতি: করাচি (University of Islamic Sciences) — ফজর ও এশা ১৮°, আসর হানাফি মাজহাব অনুযায়ী। চট্টগ্রামের স্থানাঙ্ক (২২.৩৫৬৯° উত্তর, ৯১.৭৮৩২° পূর্ব) থেকে ব্রাউজারেই হিসাব করা; কোনো বাইরের সার্ভারে তথ্য যায় না। এগুলো নামাজের ওয়াক্ত শুরুর হিসাবভিত্তিক সময় — আপনার মসজিদের জামাতের সময় এর থেকে আলাদা হতে পারে, জামাতের জন্য মসজিদের ঘোষণাই অনুসরণ করুন।</p>
+      </div>
+      <div class="daily-widget-card">
+        <h3>🌤️ আবহাওয়া</h3>
+        <p class="daily-widget-sub">চট্টগ্রাম · লাইভ (Open-Meteo)</p>
+        <div id="dailyWeatherBody"><p class="daily-widget-note">আবহাওয়া লোড হচ্ছে…</p></div>
+        <p class="daily-widget-note">তথ্যসূত্র: Open-Meteo (ফ্রি, কী-ছাড়া আবহাওয়া সেবা)। ঘূর্ণিঝড় বা ভারী বর্ষণের সতর্কতার জন্য আবহাওয়া অধিদপ্তর ও জাতীয় জরুরি সেবা ৯৯৯-এর ঘোষণা অনুসরণ করুন।</p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <div class="contour-divider" data-c></div>
@@ -629,7 +656,7 @@
     <div class="section-head reveal">
       <div class="section-stamp" style="background:rgba(181,87,46,0.12); border-color:var(--cargo-rust); color:var(--cargo-rust);">চট্টগ্রাম ট্রাভেল চ্যালেঞ্জ · CHATTOGRAM PASSPORT</div>
       <h2 class="section-title" data-i18n="sec_passport_title">আপনি কত শতাংশ (%) চট্টগ্রাম চষে বেড়িয়েছেন?</h2>
-      <p class="section-desc">চট্টগ্রামের ১৫টি উপজেলা, পাহাড়-ঝর্ণা, সমুদ্র সৈকত ও ঐতিহ্যবাহী খাবারের মধ্যে আপনি কোনগুলো ঘুরেছেন বা টেস্ট করেছেন তা সিলেক্ট করুন—এবং ১-ক্লিকে আপনার ব্যক্তিগত <b>"চাটগাঁইয়া পাসপোর্ট কার্ড"</b> ডাউনলোড করে বন্ধুদের চ্যালেঞ্জ করুন!</p>
+      <p class="section-desc">চট্টগ্রামের ১৬টি উপজেলা, পাহাড়-ঝর্ণা, সমুদ্র সৈকত ও ঐতিহ্যবাহী খাবারের মধ্যে আপনি কোনগুলো ঘুরেছেন বা টেস্ট করেছেন তা সিলেক্ট করুন—এবং ১-ক্লিকে আপনার ব্যক্তিগত <b>"চাটগাঁইয়া পাসপোর্ট কার্ড"</b> ডাউনলোড করে বন্ধুদের চ্যালেঞ্জ করুন!</p>
     </div>
 
     <div class="passport-shell reveal">
@@ -1371,6 +1398,18 @@
       <div class="blood-card-grid" id="bloodBankGrid">
         <!-- Rendered dynamically via js/app.js -->
       </div>
+
+      <div class="blood-guide" id="blood-guide">
+        <h3>রক্ত লাগলে কী করবেন — ধাপে ধাপে</h3>
+        <ol>
+          <li><strong>প্রথমে হাসপাতালের ব্লাড ব্যাংক/ট্রান্সফিউশন বিভাগে খোঁজ নিন।</strong> রোগী যে হাসপাতালে ভর্তি, সেখানকার চিকিৎসকই ঠিক করবেন কোন গ্রুপের, কত ব্যাগ ও কোন উপাদান (হোল ব্লাড/প্লাটিলেট/প্লাজমা) লাগবে — ডাক্তারের লিখিত চাহিদাপত্র (রিকুইজিশন) ছাড়া কোনো ব্লাড ব্যাংক রক্ত দেয় না।</li>
+          <li><strong>যে তথ্যগুলো হাতে রাখুন:</strong> রোগীর নাম ও বয়স, হাসপাতাল ও ওয়ার্ড/বেড নম্বর, রক্তের গ্রুপ, কত ব্যাগ লাগবে, কখন লাগবে, আর যোগাযোগের একটি সচল মোবাইল নম্বর। এই তথ্য ছাড়া স্বেচ্ছাসেবী সংগঠন ডোনার খুঁজতে পারে না।</li>
+          <li><strong>যাচাই করা জায়গায় যোগাযোগ করুন:</strong> ফাতেমা বেগম রেড ক্রিসেন্ট রক্ত কেন্দ্র, আন্দরকিল্লা — <a href="tel:031620926">০৩১-৬২০৯২৬</a>; কোয়ান্টাম ব্লাড ল্যাব — <a href="tel:01714010869">০১৭১৪-০১০৮৬৯</a>; গাউসিয়া কমিটি রক্ত সেবা সেল — <a href="tel:01833014030">০১৮৩৩-০১৪০৩০</a>। সন্ধানী (চমেক ইউনিট), বাঁধন ও মেডিসিন ক্লাবের সরাসরি নম্বর আমরা এখনো অফিসিয়াল সূত্রে নিশ্চিত করতে পারিনি, তাই বানানো নম্বর দিইনি — চমেক হাসপাতালে গেলে সন্ধানী/মেডিসিন ক্লাবের অফিসে সরাসরি খোঁজ নিন, বাঁধনের জন্য <a href="https://badhan.org/" target="_blank" rel="noopener">badhan.org</a> দেখুন। জরুরি অবস্থায় <a href="tel:999">৯৯৯</a>।</li>
+          <li><strong>নিজের পরিবার/পরিচিতদের মধ্যে ডোনার খুঁজুন।</strong> বেশিরভাগ ক্ষেত্রে আত্মীয়-স্বজন ও পরিচিতদের মধ্য থেকেই দ্রুত ডোনার পাওয়া যায়। ডোনারকে হাসপাতাল/লাইসেন্সপ্রাপ্ত ব্লাড ব্যাংকে গিয়ে রক্ত দিতে হবে, যেখানে গ্রুপ মিলিয়ে (ক্রস-ম্যাচ) ও রোগ পরীক্ষা করে রক্ত নেওয়া হয়।</li>
+          <li><strong>সময় হাতে রাখুন।</strong> পরীক্ষা ও ক্রস-ম্যাচে কয়েক ঘণ্টা লাগতে পারে — অপারেশনের আগের দিনই ডোনার ঠিক করে রাখা ভালো।</li>
+        </ol>
+        <p class="blood-guide-warn"><strong>⚠️ সতর্কতা — টাকার বিনিময়ে রক্ত কিনবেন না।</strong> বাংলাদেশে রক্তদান স্বেচ্ছামূলক; নিরাপদ রক্ত পরিসঞ্চালন আইন, ২০০২ অনুযায়ী শুধু সরকারি হাসপাতাল ও লাইসেন্সপ্রাপ্ত কেন্দ্রই পরীক্ষা করে রক্ত সংগ্রহ ও সরবরাহ করতে পারে। কেউ টাকার বিনিময়ে রক্ত বা ডোনার জোগাড় করে দেওয়ার কথা বললে তা প্রতারণা হতে পারে এবং পরীক্ষা ছাড়া রক্তে হেপাটাইটিস, এইচআইভিসহ রক্তবাহিত রোগের ঝুঁকি থাকে। ব্লাড ব্যাংক পরীক্ষা-প্রক্রিয়ার নির্ধারিত ফি নিতে পারে — সেটা রসিদসহ কেন্দ্রেই পরিশোধ করুন, কোনো ব্যক্তিকে নয়।</p>
+      </div>
     </div>
   </div>
 </section>
@@ -1949,13 +1988,13 @@
   <div class="wrap">
     <div class="section-head reveal">
       <div class="section-stamp">১৪ · জেলা ও উপজেলা পরিক্রমা</div>
-      <h2 class="section-title" data-i18n="sec_upazila_title">চট্টগ্রামের ১৫টি উপজেলা ও ভ্রমণ গাইড</h2>
-      <p class="section-desc">শহরের সীমানা ছাড়িয়ে সবুজ পাহাড়, উপত্যকা, ঝাউবন সৈকত ও চা বাগানে ঘেরা ১৫টি উপজেলার আকর্ষণ ও ট্যুর রুট প্ল্যানার।</p>
+      <h2 class="section-title" data-i18n="sec_upazila_title">চট্টগ্রামের ১৬টি উপজেলা ও ভ্রমণ গাইড</h2>
+      <p class="section-desc">শহরের সীমানা ছাড়িয়ে সবুজ পাহাড়, উপত্যকা, ঝাউবন সৈকত ও চা বাগানে ঘেরা ১৬টি উপজেলার আকর্ষণ ও ট্যুর রুট প্ল্যানার।</p>
     </div>
 
     <div class="tabs-group reveal" data-group="upazila">
       <div class="tab-bar">
-        <button type="button" class="tab-btn active" data-tab="u-north">উত্তর চট্টগ্রাম (৭ উপজেলা)</button>
+        <button type="button" class="tab-btn active" data-tab="u-north">উত্তর চট্টগ্রাম (৮ উপজেলা)</button>
         <button type="button" class="tab-btn" data-tab="u-south">দক্ষিণ চট্টগ্রাম (৮ উপজেলা)</button>
         <button type="button" class="tab-btn" data-tab="u-planner">ডে-ট্যুর রুট প্ল্যানার</button>
       </div>
@@ -1970,6 +2009,7 @@
                 <span class="upazila-dist">৩৭ কিমি</span>
               </div>
               <p class="upazila-spots">চন্দ্রনাথ পাহাড় ও মন্দির, সীতাকুণ্ড ইকোপার্ক ও সুপ্তধারা/সহস্রধারা ঝর্ণা, গুলিয়াখালী সমুদ্র সৈকত ও বাঁশবাড়িয়া বিচ।</p>
+              <p style="margin-top:8px;"><a href="/upazila-sitakunda" style="font-weight:700;">বিস্তারিত গাইড ↗</a></p>
             </div>
             <div class="upazila-tags">
               <span class="upazila-tag">পাহাড় ট্রেকিং</span>
@@ -1985,6 +2025,7 @@
                 <span class="upazila-dist">৬০ কিমি</span>
               </div>
               <p class="upazila-spots">খৈয়াছড়া ৯-ধাপের জলপ্রপাত, মহামায়া সেচ প্রকল্প ও কায়াকিং লেক, নাপিত্তাচড়া ট্রেইল এবং দেশের বৃহত্তম বঙ্গবন্ধু শিল্পনগর।</p>
+              <p style="margin-top:8px;"><a href="/upazila-mirsarai" style="font-weight:700;">বিস্তারিত গাইড ↗</a></p>
             </div>
             <div class="upazila-tags">
               <span class="upazila-tag">খৈয়াছড়া ঝর্ণা</span>
@@ -1999,12 +2040,29 @@
                 <h4 class="upazila-title">ফটিকছড়ি উপজেলা</h4>
                 <span class="upazila-dist">৪০ কিমি</span>
               </div>
-              <p class="upazila-spots">হাজারীখীল বন্যপ্রাণী অভয়ারণ্য ও ট্রি-টপ ট্রেইল, ঐতিহাসিক মাইজভাণ্ডার দরবার শরীফ ও দেশের বৃহত্তম চা বাগানসমূহ (নেপচুন, ভুজপুর)।</p>
+              <p class="upazila-spots">ঐতিহাসিক মাইজভাণ্ডার দরবার শরীফ, চা বাগান ও হালদা নদীর তীর। ২০২৬ সালে উত্তরাংশ আলাদা ‘ফটিকছড়ি উত্তর’ উপজেলা হয়েছে।</p>
+              <p style="margin-top:8px;"><a href="/upazila-fatikchhari" style="font-weight:700;">বিস্তারিত গাইড ↗</a></p>
+            </div>
+            <div class="upazila-tags">
+              <span class="upazila-tag">মাইজভাণ্ডার দরবার</span>
+              <span class="upazila-tag">চা বাগান</span>
+              <span class="upazila-tag">মাইজভাণ্ডার</span>
+            </div>
+          </div>
+
+                    <div class="upazila-card">
+            <div>
+              <div class="upazila-head">
+                <h4 class="upazila-title">ফটিকছড়ি উত্তর উপজেলা</h4>
+                <span class="upazila-dist">নতুন · ২০২৬</span>
+              </div>
+              <p class="upazila-spots">২০২৬ সালে গঠিত নতুন উপজেলা — হাজারীখীল বন্যপ্রাণী অভয়ারণ্য, উদালিয়া ও হালদা ভ্যালি চা বাগান।</p>
+              <p style="margin-top:8px;"><a href="/upazila-fatikchhari-uttar" style="font-weight:700;">বিস্তারিত গাইড ↗</a></p>
             </div>
             <div class="upazila-tags">
               <span class="upazila-tag">হাজারীখীল ট্রেইল</span>
               <span class="upazila-tag">চা বাগান</span>
-              <span class="upazila-tag">মাইজভাণ্ডার</span>
+              <span class="upazila-tag">নতুন উপজেলা</span>
             </div>
           </div>
 
@@ -2015,6 +2073,7 @@
                 <span class="upazila-dist">২০ কিমি</span>
               </div>
               <p class="upazila-spots">চট্টগ্রাম বিশ্ববিদ্যালয় (চবি) পাহাড়ি সবুজ ক্যাম্পাস ও শাটল ট্রেন, হালদা নদী (প্রাকৃতিক মৎস্য প্রজনন ক্ষেত্র) ও প্রাচীন ঐতিহাসিক মাদ্রাসা।</p>
+              <p style="margin-top:8px;"><a href="/upazila-hathazari" style="font-weight:700;">বিস্তারিত গাইড ↗</a></p>
             </div>
             <div class="upazila-tags">
               <span class="upazila-tag">চবি ক্যাম্পাস</span>
@@ -2030,6 +2089,7 @@
                 <span class="upazila-dist">৩০ কিমি</span>
               </div>
               <p class="upazila-spots">চুয়েট (CUET) প্রকৌশল বিশ্ববিদ্যালয় ক্যাম্পাস, মহামুনি প্রাচীন বৌদ্ধ বিহার, পাহাড়তলী চা বাগান ও বিপ্লবী মাস্টারদা সূর্য সেনের বাস্তুভিটা।</p>
+              <p style="margin-top:8px;"><a href="/upazila-raozan" style="font-weight:700;">বিস্তারিত গাইড ↗</a></p>
             </div>
             <div class="upazila-tags">
               <span class="upazila-tag">চুয়েট</span>
@@ -2045,6 +2105,7 @@
                 <span class="upazila-dist">৩৫ কিমি</span>
               </div>
               <p class="upazila-spots">শেখ রাসেল এভিয়ারি ও ইকো-পার্ক (কেবল কার), কর্ণফুলী নদীর মনোরম তীর, কোদালা চা বাগান ও মরিয়মনগর প্রাচীন জনপদ।</p>
+              <p style="margin-top:8px;"><a href="/upazila-rangunia" style="font-weight:700;">বিস্তারিত গাইড ↗</a></p>
             </div>
             <div class="upazila-tags">
               <span class="upazila-tag">এভিয়ারি পার্ক</span>
@@ -2060,6 +2121,7 @@
                 <span class="upazila-dist">৫০ কিমি + নৌপথ</span>
               </div>
               <p class="upazila-spots">বঙ্গোপসাগরের বুকে শতবর্ষী দ্বীপ, সবুজ ঘাট ও ম্যানগ্রোভ বনাঞ্চল, রহমতপুর ও বাউরিয়া সৈকত এবং শতাব্দীপ্রাচীন নারিকেল বাগান।</p>
+              <p style="margin-top:8px;"><a href="/upazila-sandwip" style="font-weight:700;">বিস্তারিত গাইড ↗</a></p>
             </div>
             <div class="upazila-tags">
               <span class="upazila-tag">দ্বীপ সংস্কৃতি</span>
@@ -2080,6 +2142,7 @@
                 <span class="upazila-dist">২৫ কিমি</span>
               </div>
               <p class="upazila-spots">পারকি সমুদ্র সৈকত ও ঝাউবন, কর্ণফুলী টানেলের দক্ষিণ প্রান্ত, কাফকো ও সিইউএফএল শিল্পাঞ্চল এবং চায়না অর্থনৈতিক জোন।</p>
+              <p style="margin-top:8px;"><a href="/upazila-anwara" style="font-weight:700;">বিস্তারিত গাইড ↗</a></p>
             </div>
             <div class="upazila-tags">
               <span class="upazila-tag">পারকি বিচ</span>
@@ -2095,6 +2158,7 @@
                 <span class="upazila-dist">৪৫ কিমি</span>
               </div>
               <p class="upazila-spots">বাঁশখালী ইকোপার্ক ও সুদীর্ঘ ঝুলন্ত সেতু, ৩৭ কিমি দীর্ঘ সমুদ্র সৈকত, বখশী হামিদ মসজিদ ও উপকূলীয় কয়লা বিদ্যুৎ কেন্দ্র।</p>
+              <p style="margin-top:8px;"><a href="/upazila-banshkhali" style="font-weight:700;">বিস্তারিত গাইড ↗</a></p>
             </div>
             <div class="upazila-tags">
               <span class="upazila-tag">ঝুলন্ত সেতু</span>
@@ -2110,6 +2174,7 @@
                 <span class="upazila-dist">২২ কিমি</span>
               </div>
               <p class="upazila-spots">ঐতিহাসিক শান্তির হাট, কুসুমপুরা মুঘল জামে মসজিদ, চক্রশালা প্রাচীন বৌদ্ধ বিহার ও দক্ষিণ চট্টগ্রামের প্রধান বাণিজ্যিক মোকাম।</p>
+              <p style="margin-top:8px;"><a href="/upazila-patiya" style="font-weight:700;">বিস্তারিত গাইড ↗</a></p>
             </div>
             <div class="upazila-tags">
               <span class="upazila-tag">শান্তির হাট</span>
@@ -2124,12 +2189,13 @@
                 <h4 class="upazila-title">কর্ণফুলী উপজেলা</h4>
                 <span class="upazila-dist">১২ কিমি</span>
               </div>
-              <p class="upazila-spots">শিকলবাহা নদী তীর, কালাবিবি দিঘি, কেইপিজেড (Karnaphuli EPZ) ও বঙ্গবন্ধু টানেল সংযোগ মহাসড়ক।</p>
+              <p class="upazila-spots">কর্ণফুলী নদীর দক্ষিণ তীর, শিকলবাহা ও চরলক্ষ্যা, টানেল সংযোগ মহাসড়ক। কালাবিবি দীঘি ও কেইপিজেড আসলে পাশের আনোয়ারা উপজেলায়।</p>
+              <p style="margin-top:8px;"><a href="/upazila-karnaphuli" style="font-weight:700;">বিস্তারিত গাইড ↗</a></p>
             </div>
             <div class="upazila-tags">
-              <span class="upazila-tag">কেইপিজেড</span>
+              <span class="upazila-tag">নদীর দক্ষিণ তীর</span>
               <span class="upazila-tag">শিকলবাহা</span>
-              <span class="upazila-tag">কালাবিবি দিঘি</span>
+              <span class="upazila-tag">টানেল সংযোগ</span>
             </div>
           </div>
 
@@ -2140,6 +2206,7 @@
                 <span class="upazila-dist">১৬ কিমি</span>
               </div>
               <p class="upazila-spots">শ্রী শ্রী লোকনাথ ব্রহ্মচারী সেবাশ্রম, জ্যৈষ্ঠপুরা পাহাড়ি পর্যটন এলাকা ও শতবর্ষী কালুরঘাট রেল ও সড়ক সেতু সংযোগ।</p>
+              <p style="margin-top:8px;"><a href="/upazila-boalkhali" style="font-weight:700;">বিস্তারিত গাইড ↗</a></p>
             </div>
             <div class="upazila-tags">
               <span class="upazila-tag">লোকনাথ আশ্রম</span>
@@ -2155,6 +2222,7 @@
                 <span class="upazila-dist">৩৫ কিমি</span>
               </div>
               <p class="upazila-spots">কাঞ্চননগর চা বাগান ও বোটানিক্যাল ভিউ, বরমা ঐতিহ্যবাহী সাংস্কৃতিক গ্রাম এবং পেয়ারার জন্য বিখ্যাত কাঞ্চনাবাদ।</p>
+              <p style="margin-top:8px;"><a href="/upazila-chandanaish" style="font-weight:700;">বিস্তারিত গাইড ↗</a></p>
             </div>
             <div class="upazila-tags">
               <span class="upazila-tag">কাঞ্চননগর</span>
@@ -2170,6 +2238,7 @@
                 <span class="upazila-dist">৫৫ কিমি</span>
               </div>
               <p class="upazila-spots">ঐতিহাসিক বায়তুল ইজ্জত বিজিবি ট্রেনিং সেন্টার, কেরানীহাট মহাসড়ক জংশন ও সোনাকানিয়া পাহাড়ি ঝিরি অঞ্চল।</p>
+              <p style="margin-top:8px;"><a href="/upazila-satkania" style="font-weight:700;">বিস্তারিত গাইড ↗</a></p>
             </div>
             <div class="upazila-tags">
               <span class="upazila-tag">বায়তুল ইজ্জত</span>
@@ -2185,6 +2254,7 @@
                 <span class="upazila-dist">৬৫ কিমি</span>
               </div>
               <p class="upazila-spots">চুনতি বন্যপ্রাণী অভয়ারণ্য (এশীয় বুনো হাতির অন্যতম প্রধান করিডোর ও ট্রেইল), পদুয়া ও আধুনগর পাহাড়ি এলাকা।</p>
+              <p style="margin-top:8px;"><a href="/upazila-lohagara" style="font-weight:700;">বিস্তারিত গাইড ↗</a></p>
             </div>
             <div class="upazila-tags">
               <span class="upazila-tag">চুনতি অভয়ারণ্য</span>
@@ -3083,11 +3153,11 @@
     <div class="section-head reveal">
       <div class="section-stamp">১৮ · আয়োজন</div>
       <h2 class="section-title" data-i18n="sec_event_title">বাৎসরিক ইভেন্ট ও উৎসব</h2>
-      <p class="section-desc">বছরজুড়ে বন্দরনগরীতে আয়োজিত উল্লেখযোগ্য বার্ষিক মেলা ও সাংস্কৃতিক উৎসব।</p>
+      <p class="section-desc">বছরজুড়ে বন্দরনগরীতে আয়োজিত উল্লেখযোগ্য বার্ষিক মেলা ও সাংস্কৃতিক উৎসব। নির্দিষ্ট তারিখের অনুষ্ঠানে দিন-গণনা দেখানো হয়েছে; যেসব মেলার তারিখ প্রতি বছর বদলায়, সেখানে আয়োজকের ঘোষণার অপেক্ষা করতে বলা হয়েছে — বানানো তারিখ দেওয়া হয়নি। সর্বশেষ যাচাই: ২৫ ডিসেম্বর ২০২৬।</p>
     </div>
     <div class="event-countdown-grid reveal" id="eventCountdownGrid"></div>
     <div class="chip-grid reveal">
-      <span class="chip">চট্টগ্রাম অমর একুশে বইমেলা (এম এ আজিজ আউটার)</span><span class="chip">ঐতিহাসিক জব্বারের বলীখেলা ও মেলা</span><span class="chip clickable-chip" data-action="openPlace" data-place-id="crb">সিআরবি ও ডিসি হিল পহেলা বৈশাখ</span><span class="chip">আন্তর্জাতিক বাণিজ্য মেলা (পলো গ্রাউন্ড)</span><span class="chip">মাইজভান্ডার ওরশ শরিফ</span><span class="chip">বিশ্ববিদ্যালয় চাকরি মেলা (Job Fair)</span>
+      <span class="chip">চট্টগ্রাম বইমেলা — এম এ আজিজ স্টেডিয়াম সংলগ্ন জিমনেসিয়াম মাঠ (আয়োজক: চসিক; তারিখ আয়োজকের ঘোষণা অনুযায়ী)</span><span class="chip">জব্বারের বলীখেলা ও বৈশাখী মেলা — লালদীঘি ময়দান, ১২ বৈশাখ (২৫ এপ্রিল)</span><span class="chip clickable-chip" data-action="openPlace" data-place-id="crb">সিআরবি ও ডিসি হিল পহেলা বৈশাখ (১৪ এপ্রিল)</span><span class="chip">চট্টগ্রাম আন্তর্জাতিক বাণিজ্য মেলা — পলোগ্রাউন্ড (আয়োজক: চিটাগাং চেম্বার; ২০২৬ আসর ২০ নভেম্বর–২৯ ডিসেম্বর)</span><span class="chip clickable-chip" data-action="openPlace" data-place-id="maizbhandar">মাইজভান্ডার ওরশ শরিফ — ১০ মাঘ (২৪ জানুয়ারি)</span><span class="chip">বিজয় মেলা — ডিসেম্বর (ভেন্যু ও তারিখ আয়োজকের ঘোষণা অনুযায়ী)</span>
     </div>
   </div>
 </section>
@@ -3109,6 +3179,15 @@
       <a class="card clickable-card" href="/cu-shuttle-guide" style="text-decoration:none; color:inherit; display:block;"><span class="card-num">ক্যাম্পাস গাইড</span><h3>চট্টগ্রাম বিশ্ববিদ্যালয় ও শাটল ট্রেন</h3><p>পাহাড়ঘেরা সবুজ ক্যাম্পাস এবং শাটল ট্রেনে ভ্রমণের অনন্য অভিজ্ঞতা।</p><p style="margin-top:10px; font-size:.82rem; color:var(--text-soft);">CTG Portal টিম · ২৫ ডিসেম্বর ২০২৬</p></a>
       <a class="card clickable-card" href="/chandranath-guide" style="text-decoration:none; color:inherit; display:block;"><span class="card-num">ট্রেকিং গাইড</span><h3>চন্দ্রনাথ পাহাড় চূড়ায় যাত্রা</h3><p>সীতাকুণ্ডের চন্দ্রনাথ চূড়ায় ওঠা এবং মেঘের মিতালির রোমাঞ্চ।</p><p style="margin-top:10px; font-size:.82rem; color:var(--text-soft);">CTG Portal টিম · ২৫ ডিসেম্বর ২০২৬</p></a>
       <a class="card clickable-card" href="/parki-guide" style="text-decoration:none; color:inherit; display:block;"><span class="card-num">বীচ গাইড</span><h3>কর্ণফুলী টানেল হয়ে পারকি সৈকত</h3><p>টানেল পাড়ি দিয়ে ঝাউবনঘেরা সৈকতে একদিনের পারিবারিক ভ্রমণ।</p><p style="margin-top:10px; font-size:.82rem; color:var(--text-soft);">CTG Portal টিম · ২৫ ডিসেম্বর ২০২৬</p></a>
+      <a class="card clickable-card" href="/foys-lake-guide" style="text-decoration:none; color:inherit; display:block;"><span class="card-num">ট্যুর গাইড</span><h3>ফয়'স লেক: পাহাড়ঘেরা হ্রদে একদিন</h3><p>১৯২৪-এর রেলওয়ে জলাধার, কনকর্ড পার্ক ও সি ওয়ার্ল্ড — টিকিট ও সময়সহ।</p><p style="margin-top:10px; font-size:.82rem; color:var(--text-soft);">CTG Portal টিম · ২৫ ডিসেম্বর ২০২৬</p></a>
+      <a class="card clickable-card" href="/batali-dc-hill-guide" style="text-decoration:none; color:inherit; display:block;"><span class="card-num">শহর গাইড</span><h3>বাটালী হিল ও ডিসি হিল</h3><p>শহরের সর্বোচ্চ পাহাড়, শতায়ু অঙ্গন আর নজরুল চত্বরের গল্প।</p><p style="margin-top:10px; font-size:.82rem; color:var(--text-soft);">CTG Portal টিম · ২৫ ডিসেম্বর ২০২৬</p></a>
+      <a class="card clickable-card" href="/war-cemetery-guide" style="text-decoration:none; color:inherit; display:block;"><span class="card-num">হেরিটেজ গাইড</span><h3>ওয়ার সিমেট্রি: নীরব সবুজে যুদ্ধের স্মৃতি</h3><p>দামপাড়ায় ৭৩১ কমনওয়েলথ সমাধি, খোলার সময় ও শিষ্টাচার।</p><p style="margin-top:10px; font-size:.82rem; color:var(--text-soft);">CTG Portal টিম · ২৫ ডিসেম্বর ২০২৬</p></a>
+      <a class="card clickable-card" href="/sitakunda-day-tour-guide" style="text-decoration:none; color:inherit; display:block;"><span class="card-num">ট্যুর গাইড</span><h3>সীতাকুণ্ড একদিনের ট্যুর</h3><p>ভোরে চন্দ্রনাথ, দুপুরে ইকোপার্ক ঝর্ণা, বিকেলে গুলিয়াখালী সূর্যাস্ত।</p><p style="margin-top:10px; font-size:.82rem; color:var(--text-soft);">CTG Portal টিম · ২৫ ডিসেম্বর ২০২৬</p></a>
+      <a class="card clickable-card" href="/mirsarai-waterfalls-guide" style="text-decoration:none; color:inherit; display:block;"><span class="card-num">ট্রেকিং গাইড</span><h3>মিরসরাই–সীতাকুণ্ডের ঝর্ণা</h3><p>নাপিত্তাছড়া, ঝরঝরি, সুপ্তধারা–সহস্রধারা — কোন বাজারে নামবেনসহ।</p><p style="margin-top:10px; font-size:.82rem; color:var(--text-soft);">CTG Portal টিম · ২৫ ডিসেম্বর ২০২৬</p></a>
+      <a class="card clickable-card" href="/sandwip-guide" style="text-decoration:none; color:inherit; display:block;"><span class="card-num">ট্রান্সপোর্ট গাইড</span><h3>সন্দ্বীপ যাওয়ার উপায়</h3><p>ফেরি, স্পিডবোট ও সি-ট্রাক — ঘাট, ভাড়া ও জোয়ারের সতর্কতা।</p><p style="margin-top:10px; font-size:.82rem; color:var(--text-soft);">CTG Portal টিম · ২৫ ডিসেম্বর ২০২৬</p></a>
+      <a class="card clickable-card" href="/mezbani-guide" style="text-decoration:none; color:inherit; display:block;"><span class="card-num">খাবার গাইড</span><h3>চট্টগ্রামে সেরা মেজবানি কোথায় খাবেন</h3><p>মেজ্জান হাইলে আইয়ুনসহ যাচাই করা মেজবানির ঠিকানা ও আনুমানিক খরচ।</p><p style="margin-top:10px; font-size:.82rem; color:var(--text-soft);">CTG Portal টিম · ২৫ ডিসেম্বর ২০২৬</p></a>
+      <a class="card clickable-card" href="/hospitals-guide" style="text-decoration:none; color:inherit; display:block;"><span class="card-num">স্বাস্থ্য গাইড</span><h3>চট্টগ্রাম হাসপাতাল তালিকা</h3><p>কোন হাসপাতালে কখন যাবেন — যাচাই করা ঠিকানা ও নম্বরসহ।</p><p style="margin-top:10px; font-size:.82rem; color:var(--text-soft);">CTG Portal টিম · ২৫ ডিসেম্বর ২০২৬</p></a>
+      <a class="card clickable-card" href="/train-guide" style="text-decoration:none; color:inherit; display:block;"><span class="card-num">ট্রান্সপোর্ট গাইড</span><h3>চট্টগ্রাম রেলস্টেশন ও ট্রেন গাইড</h3><p>ঢাকা, কক্সবাজার, সিলেটসহ প্রধান ট্রেনের রুট ও অফিসিয়াল টিকিট লিংক।</p><p style="margin-top:10px; font-size:.82rem; color:var(--text-soft);">CTG Portal টিম · ২৫ ডিসেম্বর ২০২৬</p></a>
     </div>
   </div>
 </section>
@@ -3301,7 +3380,7 @@
     <button type="button" class="chat-q-chip" data-action="askCtgBot" data-bot-query="পতেঙ্গা কিভাবে যাবো ও ভাড়া কত?">পতেঙ্গা রুট</button>
     <button type="button" class="chat-q-chip" data-action="askCtgBot" data-bot-query="চট্টগ্রামের সেরা মেজবান ও কালাভুনা কোথায় পাওয়া যায়?">সেরা মেজবান</button>
     <button type="button" class="chat-q-chip" data-action="askCtgBot" data-bot-query="চবি শাটল ট্রেন ও সময়সূচি">চবি ও ট্রেন</button>
-    <button type="button" class="chat-q-chip" data-action="askCtgBot" data-bot-query="১৫ উপজেলার তালিকা">১৫ উপজেলা</button>
+    <button type="button" class="chat-q-chip" data-action="askCtgBot" data-bot-query="১৬ উপজেলার তালিকা">১৬ উপজেলা</button>
     <button type="button" class="chat-q-chip" data-action="askCtgBot" data-bot-query="পাসপোর্ট অফিস কোথায়?">পাসপোর্ট ও সেবা</button>
     <button type="button" class="chat-q-chip" data-action="askCtgBot" data-bot-query="জরুরি রক্ত ও হাসপাতাল নম্বর লাগবে">রক্ত ও হাসপাতাল</button>
   </div>
@@ -3316,12 +3395,13 @@
 </div>
 
 <!-- Modular Scripts (Deferred for instant mobile paint, version-tagged for instant cache invalidation) -->
-<script src="js/data.js?v=3.9.0" defer></script>
-<script src="js/place-photos.js?v=3.9.0" defer></script>
-<script src="js/i18n.js?v=3.9.0" defer></script>
-<script src="js/chatbot-kb.js?v=3.9.0" defer></script>
-<script src="js/app.js?v=3.9.0" defer></script>
-<script src="js/engage.js?v=3.9.0" defer></script>
+<script src="js/data.js?v=4.0.0" defer></script>
+<script src="js/place-photos.js?v=4.0.0" defer></script>
+<script src="js/i18n.js?v=4.0.0" defer></script>
+<script src="js/chatbot-kb.js?v=4.0.0" defer></script>
+<script src="js/app.js?v=4.0.0" defer></script>
+<script src="js/engage.js?v=4.0.0" defer></script>
+<script src="js/daily-widget.js?v=4.0.0" defer></script>
 
 
 <!-- ভাসমান কুইক এসওএস ডায়াল বাটন (Floating Quick Emergency SOS Widget) -->

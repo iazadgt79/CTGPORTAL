@@ -325,7 +325,7 @@ export default {
         return env.ASSETS.fetch(new Request(new URL('/about.html', url).toString(), request));
       }
     }
-    const GUIDE_PAGES = ['/patenga-guide', '/crb-guide', '/khoiyachora-guide', '/cu-shuttle-guide', '/chandranath-guide', '/parki-guide'];
+    const GUIDE_PAGES = ['/patenga-guide', '/crb-guide', '/khoiyachora-guide', '/cu-shuttle-guide', '/chandranath-guide', '/parki-guide', '/foys-lake-guide', '/batali-dc-hill-guide', '/war-cemetery-guide', '/sitakunda-day-tour-guide', '/mirsarai-waterfalls-guide', '/sandwip-guide', '/mezbani-guide', '/hospitals-guide', '/train-guide', '/upazila-sitakunda', '/upazila-mirsarai', '/upazila-fatikchhari', '/upazila-fatikchhari-uttar', '/upazila-hathazari', '/upazila-raozan', '/upazila-rangunia', '/upazila-sandwip', '/upazila-anwara', '/upazila-banshkhali', '/upazila-patiya', '/upazila-karnaphuli', '/upazila-boalkhali', '/upazila-chandanaish', '/upazila-satkania', '/upazila-lohagara'];
     if (GUIDE_PAGES.includes(url.pathname)) {
       if (env && env.ASSETS) {
         return env.ASSETS.fetch(new Request(new URL(url.pathname + '.html', url).toString(), request));

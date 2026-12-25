@@ -3,7 +3,7 @@
  * Zero-API, 100% offline-capable intelligence engine covering:
  * - Chatgaiya dialect normalization & conversational responses
  * - Typo-tolerant fuzzy matching (Levenshtein + token overlap)
- * - 15 Upazilas, key city wards/neighborhoods, history, port/tunnel, culture, education, civic services & shopping
+ * - 16 Upazilas, key city wards/neighborhoods, history, port/tunnel, culture, education, civic services & shopping
  */
 
 window.ctgBotKB = (function () {
@@ -154,7 +154,7 @@ window.ctgBotKB = (function () {
       badge: 'চাটগাঁইয়া শুভেচ্ছা',
       answerHtml: `
         <div>আলহামদুলিল্লাহ, একদম <b>গম আছি</b>! বদ্দা, আঁরার চট্টগ্রাম পোর্টালে স্বাগতম।</div>
-        <div style="margin-top:6px;">আপনি চট্টগ্রামের <b>ইতিহাস, কর্ণফুলী টানেল, ১৫ উপজেলা, শহরের ওয়ার্ড, বাস/সিএনজি ভাড়া, চাটগাঁইয়া ভাষা, মেজবান, পাসপোর্ট অফিস বা জরুরি সেবা</b>—যেকোনো বিষয়ে প্রশ্ন করতে পারেন!</div>
+        <div style="margin-top:6px;">আপনি চট্টগ্রামের <b>ইতিহাস, কর্ণফুলী টানেল, ১৬ উপজেলা, শহরের ওয়ার্ড, বাস/সিএনজি ভাড়া, চাটগাঁইয়া ভাষা, মেজবান, পাসপোর্ট অফিস বা জরুরি সেবা</b>—যেকোনো বিষয়ে প্রশ্ন করতে পারেন!</div>
       `,
       followUps: ['চাটগাঁইয়া ভাষা শেখাও', 'কর্ণফুলী টানেল টোল', 'চট্টগ্রামের ইতিহাস', 'সেরা মেজবান কোথায়?']
     },
@@ -397,19 +397,19 @@ window.ctgBotKB = (function () {
       `
     },
 
-    // --- 15 Upazilas Detailed Lookup ---
+    // --- 16 Upazilas Detailed Lookup ---
     {
       id: 'upazila_overview',
-      keywords: ['উপজেলা', '১৫ উপজেলা', 'কয়টি উপজেলা', 'সব উপজেলা', 'চট্টগ্রাম জেলা', 'upazila'],
-      title: 'চট্টগ্রাম জেলার ১৫টি উপজেলা',
+      keywords: ['উপজেলা', '১৬ উপজেলা', 'কয়টি উপজেলা', 'সব উপজেলা', 'চট্টগ্রাম জেলা', 'upazila'],
+      title: 'চট্টগ্রাম জেলার ১৬টি উপজেলা',
       badge: 'জেলা প্রশাসন',
       answerHtml: `
-        <div>চট্টগ্রাম জেলায় মোট <b>১৫টি উপজেলা</b> রয়েছে:<br>
-        <b>উত্তর ও পূর্ব:</b> মিরসরাই, সীতাকুণ্ড, সন্দ্বীপ, ফটিকছড়ি, হাটহাজারী, রাউজান, রাঙ্গুনিয়া।<br>
+        <div>চট্টগ্রাম জেলায় মোট <b>১৬টি উপজেলা</b> রয়েছে:<br>
+        <b>উত্তর ও পূর্ব:</b> মিরসরাই, সীতাকুণ্ড, সন্দ্বীপ, ফটিকছড়ি, ফটিকছড়ি উত্তর (২০২৬ সালে গঠিত), হাটহাজারী, রাউজান, রাঙ্গুনিয়া।<br>
         <b>দক্ষিণ ও মধ্য:</b> বোয়ালখালী, কর্ণফুলী, পটিয়া, আনোয়ারা, চন্দনাইশ, সাতকানিয়া, লোহাগাড়া, বাঁশখালী।</div>
         <div style="margin-top:6px; font-size:.8rem;">যেকোনো একটি উপজেলার নাম লিখে প্রশ্ন করলে তার বিশেষত্ব জানতে পারবেন!</div>
       `,
-      action: { type: 'scroll', target: '#upazila', label: '১৫ উপজেলার ডিরেক্টরি দেখুন ↗' },
+      action: { type: 'scroll', target: '#upazila', label: '১৬ উপজেলার ডিরেক্টরি দেখুন ↗' },
       followUps: ['সন্দ্বীপ কীভাবে যাব?', 'রাউজান ও হালদা', 'পটিয়া কিসের জন্য বিখ্যাত?']
     },
     {

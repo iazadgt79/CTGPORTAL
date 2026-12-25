@@ -4,7 +4,7 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Real-photo thumbnails on highlight cards
+  // Real-photo thumbnails on highlight cards + place chips (lazy, with alt)
   if (typeof placePhotos !== 'undefined') {
     document.querySelectorAll('.clickable-card[data-place-id]').forEach((card) => {
       const p = placePhotos[card.getAttribute('data-place-id')];
@@ -14,7 +14,20 @@ document.addEventListener('DOMContentLoaded', () => {
       img.src = p.thumb;
       img.alt = p.alt;
       img.loading = 'lazy';
+      img.decoding = 'async';
       card.prepend(img);
+    });
+    document.querySelectorAll('.clickable-chip[data-place-id]').forEach((chip) => {
+      const p = placePhotos[chip.getAttribute('data-place-id')];
+      if (!p || chip.querySelector('.chip-thumb')) return;
+      const img = document.createElement('img');
+      img.className = 'chip-thumb';
+      img.src = p.thumb;
+      img.alt = p.alt;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      chip.classList.add('has-thumb');
+      chip.prepend(img);
     });
   }
 
@@ -653,6 +666,7 @@ document.addEventListener('DOMContentLoaded', () => {
       location: "চট্টগ্রাম মেডিকেল কলেজ ছাত্রাবাস চত্বর",
       hotline: "",
       phoneDisplay: "নম্বর যাচাই চলছে",
+      website: "https://medicineclub-bd.org/",
       hours: "২৪ ঘণ্টা জরুরি রক্তের সন্ধান",
       groups: ["A+", "B+", "O+", "AB+"]
     },

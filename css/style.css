@@ -3174,3 +3174,34 @@ button, a, input, select, textarea {
 .guide-hero img{width:100%; height:auto; max-height:420px; object-fit:cover; border-radius:6px; display:block;}
 .guide-hero figcaption{line-height:1.5; font-size:.75rem; color:var(--text-soft); padding:8px 2px 0;}
 @media (max-width:640px){.modal-photo img{height:200px;}}
+
+/* Place-chip thumbnails (real photos, lazy-loaded by app.js) */
+.clickable-chip.has-thumb{display:inline-flex; align-items:center; gap:8px; padding-left:8px; max-width:100%;}
+.chip-thumb{width:34px; height:34px; border-radius:4px; object-fit:cover; flex:none; display:block;}
+.stat .card-thumb{width:calc(100% + 44px); margin:-24px -22px 14px; height:110px;}
+@media (max-width:640px){.chip-thumb{width:28px; height:28px;} .clickable-chip.has-thumb{gap:6px; padding-left:6px;}}
+
+/* Event card organiser/date note */
+.ev-note{font-size:.72rem; color:var(--text-soft); margin-top:6px; line-height:1.45;}
+
+/* Daily widget: prayer times + weather */
+.daily-widget-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+.daily-widget-card{background:var(--card-bg); border:1px solid var(--line); border-radius:10px; padding:20px;}
+.daily-widget-card h3{font-family:var(--serif); font-weight:400; font-size:1.2rem; margin-bottom:4px;}
+.daily-widget-sub{font-size:.82rem; color:var(--text-soft); margin-bottom:12px;}
+.prayer-item{display:flex; justify-content:space-between; align-items:center; gap:12px; padding:8px 10px; border-bottom:1px solid var(--line); font-size:.92rem;}
+.prayer-item:last-child{border-bottom:none;}
+.prayer-item.next{background:rgba(227,168,87,.14); border-radius:6px; font-weight:700;}
+.prayer-time{font-family:var(--mono); white-space:nowrap;}
+.daily-weather-main{display:flex; align-items:baseline; gap:12px; margin-bottom:8px;}
+.daily-weather-temp{font-family:var(--mono); font-size:2rem; color:var(--cargo-rust);}
+.daily-weather-cond{font-size:1rem; color:var(--text-main);}
+.daily-widget-note{font-size:.76rem; color:var(--text-soft); line-height:1.55; margin-top:12px;}
+@media (max-width:760px){.daily-widget-grid{grid-template-columns:1fr;}}
+
+/* Blood-needed step-by-step guide */
+.blood-guide{margin-top:26px; padding:22px 24px; border:1px solid var(--line); border-radius:12px; background:var(--card-bg);}
+.blood-guide h3{font-family:var(--serif); font-weight:400; font-size:1.3rem; margin-bottom:10px;}
+.blood-guide ol{margin:0 0 12px 20px; line-height:1.75; font-size:.94rem;}
+.blood-guide .blood-guide-warn{border-left:4px solid #DC2626; padding:10px 14px; background:rgba(220,38,38,.06); font-size:.9rem; line-height:1.65;}
+.blood-guide a{color:var(--karnaphuli-teal); text-decoration:underline;}

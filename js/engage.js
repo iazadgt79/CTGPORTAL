@@ -522,12 +522,23 @@ document.addEventListener('DOMContentLoaded', () => {
   // ===================================================================
   // 6. ANNUAL EVENT COUNTDOWN
   // ===================================================================
+  // Verified 2026 editions (organiser/press reports, checked 25 Dec 2026):
+  // - Boli Khela: 117th edition 25 Apr 2026 (12 Boishakh), Laldighi Maidan.
+  // - Pahela Boishakh: 14 Apr, DC Hill (district admin) + CRB Shirish Tala.
+  // - Book fair: CCC fair at gymnasium ground beside M A Aziz Stadium; in 2026
+  //   it ran 31 Mar-18 Apr (delayed by election/Ramadan), so no fixed date.
+  // - Bijoy Mela 2026: district admin at CRB 14-16 Dec; BSCIC fair at Laldighi
+  //   15-24 Dec. Venue/date change yearly -> organiser announcement only.
+  // - Trade fair (CITF) 2026: 20 Nov-29 Dec, Polo Ground, Chittagong Chamber.
+  // - Maizbhandar Orosh: 10 Magh = 24 Jan (121st, 24 Jan 2027 announced).
   const EVENTS = [
-    { name: 'অমর একুশে ও বইমেলা', place: 'কেন্দ্রীয় শহীদ মিনার ও এম এ আজিজ আউটার স্টেডিয়াম', month: 2, day: 21, approx: false },
-    { name: 'পহেলা বৈশাখ', place: 'সিআরবি শিরীষতলা ও ডিসি হিল', month: 4, day: 14, approx: false },
-    { name: 'জব্বারের বলি খেলা', place: 'লালদীঘি ময়দান (প্রতি বছর ১২ বৈশাখ)', month: 4, day: 25, approx: false },
-    { name: 'বিজয় মেলা', place: 'আউটার স্টেডিয়াম (আয়োজকদের ঘোষিত তারিখে)', month: 12, day: 1, approx: true },
-    { name: 'মহান বিজয় দিবস', place: 'চট্টগ্রাম শহীদ মিনার ও সারা শহর', month: 12, day: 16, approx: false }
+    { name: 'মাইজভান্ডার ওরশ শরিফ', place: 'মাইজভান্ডার দরবার শরিফ, ফটিকছড়ি (১০ মাঘ)', month: 1, day: 24, approx: false, note: 'আয়োজক: গাউছিয়া আহমদিয়া মঞ্জিল' },
+    { name: 'অমর একুশে (শহীদ দিবস)', place: 'কেন্দ্রীয় শহীদ মিনার, চট্টগ্রাম', month: 2, day: 21, approx: false, note: 'বইমেলার তারিখ আয়োজক (চসিক) ঘোষণা অনুযায়ী — ভেন্যু: এম এ আজিজ স্টেডিয়াম সংলগ্ন জিমনেসিয়াম মাঠ' },
+    { name: 'পহেলা বৈশাখ', place: 'ডিসি হিল ও সিআরবি শিরীষতলা', month: 4, day: 14, approx: false, note: 'আয়োজক: জেলা প্রশাসন (ডিসি হিল) ও সম্মিলিত নববর্ষ উদ্‌যাপন পরিষদ (সিআরবি)' },
+    { name: 'জব্বারের বলি খেলা', place: 'লালদীঘি ময়দান (প্রতি বছর ১২ বৈশাখ)', month: 4, day: 25, approx: false, note: 'আয়োজক: আবদুল জব্বার স্মৃতি বলীখেলা ও বৈশাখী মেলা কমিটি' },
+    { name: 'চট্টগ্রাম আন্তর্জাতিক বাণিজ্য মেলা', place: 'রেলওয়ে পলোগ্রাউন্ড মাঠ', month: 11, day: 20, approx: true, note: 'আয়োজক: চিটাগাং চেম্বার (সিসিসিআই)। ২০২৬ আসর: ২০ নভেম্বর–২৯ ডিসেম্বর; পরের আসরের তারিখ আয়োজকের ঘোষণা অনুযায়ী' },
+    { name: 'বিজয় মেলা', place: 'ভেন্যু প্রতি বছর বদলায় (২০২৬: সিআরবি শিরীষতলা ও লালদীঘি ময়দান)', month: 12, day: 14, approx: true, note: 'আয়োজক: জেলা প্রশাসন / বিসিক। তারিখ ও ভেন্যু আয়োজকের ঘোষণা অনুযায়ী' },
+    { name: 'মহান বিজয় দিবস', place: 'চট্টগ্রাম শহীদ মিনার ও সারা শহর', month: 12, day: 16, approx: false, note: '' }
   ];
 
   function renderEventCountdown() {
@@ -539,15 +550,16 @@ document.addEventListener('DOMContentLoaded', () => {
       let d = new Date(today.getFullYear(), ev.month - 1, ev.day);
       if (d < today) d = new Date(today.getFullYear() + 1, ev.month - 1, ev.day);
       const days = Math.round((d - today) / 86400000);
-      return { ...ev, date: d, days };
+      return { ...ev, date: d, days, year: d.getFullYear() };
     }).sort((a, b) => a.days - b.days);
     const monthBn = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
     grid.innerHTML = list.map((ev, i) => `
       <div class="ev-card ${i === 0 ? 'next' : ''}">
-        <div class="ev-days">${ev.days === 0 ? 'আজ!' : `${B(ev.days)} <small>দিন বাকি</small>`}</div>
+        <div class="ev-days">${ev.approx ? '<small>তারিখ আয়োজকের ঘোষণা অনুযায়ী</small>' : (ev.days === 0 ? 'আজ!' : `${B(ev.days)} <small>দিন বাকি</small>`)}</div>
         <div class="ev-name">${esc(ev.name)}</div>
-        <div class="ev-date">${ev.approx ? 'সাধারণত ' : ''}${B(ev.day)} ${monthBn[ev.month - 1]}</div>
+        <div class="ev-date">${ev.approx ? 'সাধারণত ' : ''}${B(ev.day)} ${monthBn[ev.month - 1]} ${B(ev.year)}</div>
         <div class="ev-place">${esc(ev.place)}</div>
+        ${ev.note ? `<div class="ev-note">${esc(ev.note)}</div>` : ''}
       </div>`).join('');
   }
 
