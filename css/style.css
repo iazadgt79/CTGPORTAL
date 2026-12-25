@@ -3205,3 +3205,11 @@ button, a, input, select, textarea {
 .blood-guide ol{margin:0 0 12px 20px; line-height:1.75; font-size:.94rem;}
 .blood-guide .blood-guide-warn{border-left:4px solid #DC2626; padding:10px 14px; background:rgba(220,38,38,.06); font-size:.9rem; line-height:1.65;}
 .blood-guide a{color:var(--karnaphuli-teal); text-decoration:underline;}
+
+/* Share bar (guide/upazila/advertise pages) */
+.share-bar{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:36px; padding-top:22px; border-top:1px solid var(--line);}
+.share-label{font-weight:600; font-size:.92rem;}
+.share-btn{display:inline-block; padding:9px 18px; border-radius:999px; border:1px solid var(--line); background:var(--card-bg); color:var(--text-main); font-size:.9rem; font-family:inherit; cursor:pointer; text-decoration:none;}
+.share-btn:hover{border-color:var(--karnaphuli-teal);}
+.share-fb{background:#1877F2; border-color:#1877F2; color:#fff;}
+.share-wa{background:#25D366; border-color:#25D366; color:#0B2E1F;}

@@ -320,6 +320,9 @@ export default {
         return env.ASSETS.fetch(new Request(new URL('/privacy.html', url).toString(), request));
       }
     }
+    if (url.pathname === '/advertise') {
+        return env.ASSETS.fetch(new Request(new URL('/advertise.html', url).toString(), request));
+    }
     if (url.pathname === '/about' || url.pathname === '/contact') {
       if (env && env.ASSETS) {
         return env.ASSETS.fetch(new Request(new URL('/about.html', url).toString(), request));
