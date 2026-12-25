@@ -4,6 +4,20 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Real-photo thumbnails on highlight cards
+  if (typeof placePhotos !== 'undefined') {
+    document.querySelectorAll('.clickable-card[data-place-id]').forEach((card) => {
+      const p = placePhotos[card.getAttribute('data-place-id')];
+      if (!p || card.querySelector('.card-thumb')) return;
+      const img = document.createElement('img');
+      img.className = 'card-thumb';
+      img.src = p.thumb;
+      img.alt = p.alt;
+      img.loading = 'lazy';
+      card.prepend(img);
+    });
+  }
+
   // ---------- Theme Switcher ----------
   const themeBtn = document.getElementById('themeBtn');
   const body = document.body;
@@ -216,6 +230,13 @@ document.addEventListener('DOMContentLoaded', () => {
     lastFocusedElement = document.activeElement;
 
     let content = placeData[id];
+    // Real photo (Wikimedia Commons) at top of modal, replacing SVG illustration
+    const photo = (typeof placePhotos !== 'undefined') ? placePhotos[id] : null;
+    if (photo) {
+      const figure = `<figure class="modal-photo"><img src="${photo.src}" alt="${escapeHTML(photo.alt)}" loading="lazy"><figcaption>ছবি: ${escapeHTML(photo.credit)} · <a href="${photo.licenseUrl}" target="_blank" rel="noopener">${escapeHTML(photo.license)}</a> · <a href="${photo.source}" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>`;
+      content = content.replace(/<div class="modal-image">[\s\S]*?<\/div>/, figure);
+      if (!content.includes('modal-photo')) content = figure + content;
+    }
     // Automatically attach Smart Route Planner shortcut + verification stamp & report button
     if (!content.includes('verified-modal-bar')) {
       content += `
