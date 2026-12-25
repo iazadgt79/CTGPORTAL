@@ -10,7 +10,12 @@
   "theme_color": "#0F2438",
   "orientation": "portrait-primary",
   "prefer_related_applications": false,
-  "categories": ["travel", "news", "navigation", "lifestyle"],
+  "categories": [
+    "travel",
+    "news",
+    "navigation",
+    "lifestyle"
+  ],
   "icons": [
     {
       "src": "icons/icon-192.png",
@@ -25,8 +30,8 @@
       "purpose": "any"
     },
     {
-      "src": "icons/icon-maskable.png",
-      "sizes": "192x192",
+      "src": "images/icon-maskable-512.png",
+      "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     }
@@ -37,28 +42,49 @@
       "short_name": "জরুরি সেবা",
       "description": "পুলিশ, অ্যাম্বুলেন্স, ফায়ার ও হাসপাতাল নম্বর",
       "url": "./emergency.html",
-      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     },
     {
       "name": "চট্টগ্রাম পাসপোর্ট",
       "short_name": "পাসপোর্ট",
       "description": "আপনার চট্টগ্রাম ভ্রমণ স্কোর ও মানচিত্র কার্ড",
       "url": "./index.html?view=passport#ctg-passport",
-      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     },
     {
       "name": "চাটগাঁইয়া কুইজ",
       "short_name": "কুইজ",
       "description": "আপনি কতটা চাটগাঁইয়া? পরীক্ষা দিন",
       "url": "./index.html?view=quiz#ctg-quiz",
-      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     },
     {
       "name": "রুট ও ভাড়া ক্যালকুলেটর",
       "short_name": "যাতায়াত",
       "description": "বাস ও সিএনজি ভাড়া এবং সহজ রুট",
       "url": "./index.html#route-planner",
-      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
-  ]
+  ],
+  "lang": "bn-BD"
 }

@@ -4,6 +4,8 @@
  * - Chatgaiya dialect normalization & conversational responses
  * - Typo-tolerant fuzzy matching (Levenshtein + token overlap)
  * - 16 Upazilas, key city wards/neighborhoods, history, port/tunnel, culture, education, civic services & shopping
+ * - 15 standalone guides, business directory categories, /advertise, prayer & weather widget,
+ *   blood-needed guide and emergency numbers (synced with site content, Dec 2026)
  */
 
 window.ctgBotKB = (function () {
@@ -154,9 +156,9 @@ window.ctgBotKB = (function () {
       badge: 'চাটগাঁইয়া শুভেচ্ছা',
       answerHtml: `
         <div>আলহামদুলিল্লাহ, একদম <b>গম আছি</b>! বদ্দা, আঁরার চট্টগ্রাম পোর্টালে স্বাগতম।</div>
-        <div style="margin-top:6px;">আপনি চট্টগ্রামের <b>ইতিহাস, কর্ণফুলী টানেল, ১৬ উপজেলা, শহরের ওয়ার্ড, বাস/সিএনজি ভাড়া, চাটগাঁইয়া ভাষা, মেজবান, পাসপোর্ট অফিস বা জরুরি সেবা</b>—যেকোনো বিষয়ে প্রশ্ন করতে পারেন!</div>
+        <div style="margin-top:6px;">আপনি চট্টগ্রামের <b>১৫টি ভ্রমণ/সেবা গাইড, ১৬ উপজেলা, ব্যবসা ডিরেক্টরি, নামাজের সময় ও আবহাওয়া, রক্ত লাগলে করণীয়, জরুরি নম্বর, কর্ণফুলী টানেল, বাস/সিএনজি ভাড়া বা চাটগাঁইয়া ভাষা</b>—যেকোনো বিষয়ে প্রশ্ন করতে পারেন!</div>
       `,
-      followUps: ['চাটগাঁইয়া ভাষা শেখাও', 'কর্ণফুলী টানেল টোল', 'চট্টগ্রামের ইতিহাস', 'সেরা মেজবান কোথায়?']
+      followUps: ['পতেঙ্গা গাইড', 'আজকের নামাজের সময়', 'রক্ত লাগলে কী করব?', 'জরুরি নম্বর', 'ডিরেক্টরিতে কী কী আছে?']
     },
     {
       id: 'chatgaiya_lang',
@@ -173,7 +175,7 @@ window.ctgBotKB = (function () {
           • <b>আগের আল জিক্কে, ফিছর আল ইক্কে</b> = সামনের দিকে তাকিয়ে চলা (অগ্রজকে অনুসরণ)।
         </div>
       `,
-      action: { type: 'scroll', target: '#bhasha', label: 'চাটগাঁইয়া ভাষা সেকশন দেখুন ↗' },
+      action: { type: 'scroll', target: '#ctg-quiz', label: 'চাটগাঁইয়া ভাষা সেকশন দেখুন ↗' },
       followUps: ['চট্টগ্রামের মনীষী কারা?', 'জব্বারের বলীখেলা কী?']
     },
 
@@ -191,7 +193,7 @@ window.ctgBotKB = (function () {
           • <b>বারো আউলিয়ার দেশ:</b> হযরত বদর শাহ (রহ.) ও বায়েজিদ বোস্তামী (রহ.) সহ বহু সুফি সাধকের আগমনে একে বারো আউলিয়ার পুণ্যভূমি বলা হয়।
         </div>
       `,
-      action: { type: 'scroll', target: '#history', label: 'ইতিহাস সেকশনে যান ↗' },
+      action: { type: 'scroll', target: '#itihash', label: 'ইতিহাস সেকশনে যান ↗' },
       followUps: ['মুক্তিযুদ্ধে চট্টগ্রাম', 'সূর্যসেন ও প্রীতিলতা', 'পরীর পাহাড় কী?']
     },
     {
@@ -207,7 +209,7 @@ window.ctgBotKB = (function () {
           • <b>জালালাবাদ যুদ্ধ:</b> ২২ এপ্রিল ১৯৩০ সালে জালালাবাদ পাহাড়ে ব্রিটিশ বাহিনীর সাথে বিপ্লবীদের ঐতিহাসিক সম্মুখযুদ্ধ হয়।
         </div>
       `,
-      action: { type: 'scroll', target: '#history', label: 'চট্টগ্রামের মনীষী ও ইতিহাস ↗' },
+      action: { type: 'scroll', target: '#itihash', label: 'চট্টগ্রামের মনীষী ও ইতিহাস ↗' },
       followUps: ['মুক্তিযুদ্ধে চট্টগ্রাম', 'ওয়্যার সিমেট্রি কোথায়?']
     },
     {
@@ -260,7 +262,7 @@ window.ctgBotKB = (function () {
           • পতেঙ্গা সমুদ্র সৈকতের পাশেই বহির্নোঙরে সারি সারি মাদার ভেসেল দেখা যায়।
         </div>
       `,
-      action: { type: 'scroll', target: '#economy', label: 'বাণিজ্য ও অর্থনীতি সেকশন ↗' },
+      action: { type: 'scroll', target: '#babsha', label: 'বাণিজ্য ও অর্থনীতি সেকশন ↗' },
       followUps: ['কর্ণফুলী টানেল টোল', 'চাক্তাই খাতুনগঞ্জ']
     },
     {
@@ -291,7 +293,7 @@ window.ctgBotKB = (function () {
           • একে কেন্দ্র করে ৩ দিনব্যাপী বিশাল গ্রামীণ বৈশাখী মেলা বসে।
         </div>
       `,
-      action: { type: 'scroll', target: '#culture', label: 'সংস্কৃতি ও ঐতিহ্য দেখুন ↗' },
+      action: { type: 'scroll', target: '#songskriti', label: 'সংস্কৃতি ও ঐতিহ্য দেখুন ↗' },
       followUps: ['চাটগাঁইয়া গান ও মনীষী', 'চাটগাঁইয়া ভাষা']
     },
     {
@@ -307,7 +309,7 @@ window.ctgBotKB = (function () {
           • <b>মাইজভাণ্ডারী গান:</b> ফটিকছড়ির মাইজভাণ্ডার দরবার শরীফকে কেন্দ্র করে এই আধ্যাত্মিক ধারার বিকাশ।
         </div>
       `,
-      action: { type: 'scroll', target: '#legends', label: 'চট্টগ্রামের মনীষীদের তালিকা ↗' }
+      action: { type: 'scroll', target: '#manisha', label: 'চট্টগ্রামের মনীষীদের তালিকা ↗' }
     },
     {
       id: 'stadium_sports',
@@ -323,17 +325,18 @@ window.ctgBotKB = (function () {
     // --- Education & Universities ---
     {
       id: 'cu_shuttle',
-      keywords: ['চবি', 'চট্টগ্রাম বিশ্ববিদ্যালয়', 'শাটল ট্রেন', 'শাটল', 'হাটহাজারী ক্যাম্পাস', 'chittagong university', 'cu', 'shuttle'],
+      keywords: ['চবি', 'চট্টগ্রাম বিশ্ববিদ্যালয়', 'চট্টগ্রাম বিশ্ববিদ্যালয়', 'শাটল ট্রেন', 'শাটল', 'হাটহাজারী ক্যাম্পাস', 'chittagong university', 'chattogram university', 'cu shuttle', 'shuttle train', 'cu', 'shuttle'],
       title: 'চট্টগ্রাম বিশ্ববিদ্যালয় (চবি) ও শাটল ট্রেন',
       badge: 'শিক্ষা ও ক্যাম্পাস',
       answerHtml: `
         <div>১৯৬৬ সালে প্রতিষ্ঠিত ২,১০০+ একরের দেশের বৃহত্তম ও পাহাড়ি প্রাকৃতিক সৌন্দর্যের ক্যাম্পাস (হাটহাজারী)।</div>
         <div style="margin-top:6px; line-height:1.55;">
           • <b>শাটল ট্রেন:</b> বিশ্বের একমাত্র বিশ্ববিদ্যালয় যেখানে শিক্ষার্থীদের যাতায়াতে নিজস্ব শাটল ট্রেন চলে (বটতলী স্টেশন ➔ ষোলশহর ➔ ফতেহাবাদ ➔ চবি ক্যাম্পাস)।<br>
-          • <b>দর্শনীয় স্থান:</b> ঝুলন্ত সেতু, বোটানিক্যাল গার্ডেন, চালন্দা গিরিপথ ও শহীদ মিনার।
+          • <b>দর্শনীয় স্থান:</b> ঝুলন্ত সেতু, বোটানিক্যাল গার্ডেন, চালন্দা গিরিপথ ও শহীদ মিনার।<br>
+          • বিস্তারিত: <a href="/cu-shuttle-guide">চবি ও শাটল ট্রেন গাইড</a> · <a href="/upazila-hathazari">হাটহাজারী উপজেলা গাইড</a>
         </div>
       `,
-      action: { type: 'scroll', target: '#education', label: 'বিশ্ববিদ্যালয় ও শিক্ষা সেকশন ↗' },
+      action: { type: 'link', target: '/cu-shuttle-guide', label: 'চবি ও শাটল ট্রেন গাইড পড়ুন ↗' },
       followUps: ['চুয়েট কোথায়?', 'চমেক ও শীর্ষ কলেজ']
     },
     {
@@ -345,7 +348,7 @@ window.ctgBotKB = (function () {
         <div>• <b>প্রকৌশল ও বিশেষায়িত:</b> চুয়েট (CUET, রাউজান), চমেক (CMC, পাঁচলাইশ), CVASU (খুলশী), চট্টগ্রাম মেরিন একাডেমি (জুলদিয়া)।<br>
         • <b>ঐতিহ্যবাহী কলেজ ও স্কুল:</b> চট্টগ্রাম কলেজ (১৮৬৯), হাজী মুহাম্মদ মহসিন কলেজ, চট্টগ্রাম কলেজিয়েট স্কুল (১৮৩৬), সরকারি মুসলিম হাই স্কুল, ডা. খাস্তগীর সরকারি বালিকা উচ্চ বিদ্যালয়।</div>
       `,
-      action: { type: 'scroll', target: '#education', label: 'শিক্ষা প্রতিষ্ঠান দেখুন ↗' }
+      action: { type: 'scroll', target: '#shiksha', label: 'শিক্ষা প্রতিষ্ঠান দেখুন ↗' }
     },
 
     // --- Civic, Passport, Utilities & Shopping ---
@@ -359,7 +362,7 @@ window.ctgBotKB = (function () {
         • <b>বিআরটিএ (BRTA) চট্টগ্রাম:</b> বালুছড়া, বায়েজিদ বোস্তামী রোড (গাড়ির রেজিস্ট্রেশন ও ড্রাইভিং লাইসেন্স)।<br>
         • <b>জন্ম নিবন্ধন ও ট্যাক্স:</b> সংশ্লিষ্ট চট্টগ্রাম সিটি কর্পোরেশন (চসিক) ওয়ার্ড কাউন্সিলর কার্যালয় অথবা উপজেলা পরিষদ।</div>
       `,
-      action: { type: 'scroll', target: '#utilities', label: 'নাগরিক ও ইউটিলিটি হেল্পলাইন ↗' }
+      action: { type: 'scroll', target: '#sarkari', label: 'নাগরিক ও ইউটিলিটি হেল্পলাইন ↗' }
     },
     {
       id: 'utilities',
@@ -368,7 +371,7 @@ window.ctgBotKB = (function () {
       badge: '২৪/৭ ইউটিলিটি',
       answerHtml: `
         <div>• <b>চসিক নাগরিক সেবা (সিটি কর্পোরেশন):</b> <a href="tel:031-616501" style="color:var(--cargo-rust);font-weight:700;">031-616501</a><br>
-        • <b>বিদ্যুৎ অভিযোগ (BPDB):</b> <a href="tel:16200" style="color:var(--cargo-rust);font-weight:700;">16200</a> / <a href="tel:09612-500800" style="color:var(--cargo-rust);font-weight:700;">09612-500800</a><br>
+        • <b>বিদ্যুৎ অভিযোগ (BPDB):</b> <a href="tel:16200" style="color:var(--cargo-rust);font-weight:700;">16200</a><br>
         • <b>চট্টগ্রাম ওয়াসা (পানি সরবরাহ):</b> <a href="tel:09612-500800" style="color:var(--cargo-rust);font-weight:700;">09612-500800</a><br>
         • <b>কর্ণফুলী গ্যাস (জরুরি লিকেজ):</b> <a href="tel:16512" style="color:var(--cargo-rust);font-weight:700;">16512</a></div>
       `,
@@ -407,22 +410,23 @@ window.ctgBotKB = (function () {
         <div>চট্টগ্রাম জেলায় মোট <b>১৬টি উপজেলা</b> রয়েছে:<br>
         <b>উত্তর ও পূর্ব:</b> মিরসরাই, সীতাকুণ্ড, সন্দ্বীপ, ফটিকছড়ি, ফটিকছড়ি উত্তর (২০২৬ সালে গঠিত), হাটহাজারী, রাউজান, রাঙ্গুনিয়া।<br>
         <b>দক্ষিণ ও মধ্য:</b> বোয়ালখালী, কর্ণফুলী, পটিয়া, আনোয়ারা, চন্দনাইশ, সাতকানিয়া, লোহাগাড়া, বাঁশখালী।</div>
-        <div style="margin-top:6px; font-size:.8rem;">যেকোনো একটি উপজেলার নাম লিখে প্রশ্ন করলে তার বিশেষত্ব জানতে পারবেন!</div>
+        <div style="margin-top:6px; font-size:.8rem;">প্রতিটি উপজেলার আলাদা ভ্রমণ গাইড পেজ আছে — যেকোনো একটি উপজেলার নাম লিখে প্রশ্ন করলে তার বিশেষত্ব ও গাইডের লিংক পাবেন!</div>
       `,
       action: { type: 'scroll', target: '#upazila', label: '১৬ উপজেলার ডিরেক্টরি দেখুন ↗' },
       followUps: ['সন্দ্বীপ কীভাবে যাব?', 'রাউজান ও হালদা', 'পটিয়া কিসের জন্য বিখ্যাত?']
     },
     {
       id: 'up_sandwip',
-      keywords: ['সন্দ্বীপ', 'sandwip', 'গুপ্তছড়া', 'কুমিরা ঘাট'],
+      keywords: ['সন্দ্বীপ', 'sandwip', 'গুপ্তছড়া', 'গুপ্তছড়া', 'কুমিরা ঘাট', 'বাঁশবাড়িয়া ফেরি', 'সন্দ্বীপ ফেরি', 'সি-ট্রাক', 'sandwip ferry'],
       title: 'সন্দ্বীপ উপজেলা — দ্বীপ ও শুঁটকি-দইয়ের জনপদ',
       badge: 'উপজেলা গাইড',
       answerHtml: `
         <div>বঙ্গোপসাগরের কোলে অবস্থিত প্রাচীন দ্বীপ উপজেলা সন্দ্বীপ।<br>
         • <b>বিখ্যাত:</b> খাঁটি মহিষের দই, তাজা সামুদ্রিক শুঁটকি ও নারিকেল।<br>
-        • <b>যাতায়াত:</b> সীতাকুণ্ডের <b>কুমিরা ঘাট</b> থেকে স্পিডবোট (৩০-৪০ মিনিট) বা স্টিমার/সি-ট্রাকে গুপ্তছড়া ঘাট।</div>
+        • <b>যাতায়াত:</b> বাঁশবাড়িয়া–গুপ্তছড়া ফেরি (২০২৫ থেকে চালু), সীতাকুণ্ডের <b>কুমিরা ঘাট</b> থেকে স্পিডবোট বা সি-ট্রাক। জোয়ার-ভাটা অনুযায়ী সময় বদলায় — যাওয়ার আগে গাইডে সময়সূচি মিলিয়ে নিন।<br>
+        • বিস্তারিত: <a href="/sandwip-guide">সন্দ্বীপ যাওয়ার উপায় গাইড</a> · <a href="/upazila-sandwip">সন্দ্বীপ উপজেলা গাইড</a></div>
       `,
-      action: { type: 'scroll', target: '#upazila', label: 'উপজেলা সেকশন দেখুন ↗' }
+      action: { type: 'link', target: '/sandwip-guide', label: 'সন্দ্বীপ যাওয়ার উপায় গাইড পড়ুন ↗' }
     },
     {
       id: 'up_patiya',
@@ -431,8 +435,10 @@ window.ctgBotKB = (function () {
       badge: 'উপজেলা গাইড',
       answerHtml: `
         <div>• <b>বিখ্যাত:</b> পটিয়ার ঐতিহ্যবাহী মাটির হাঁড়ির <b>মহিষের দই</b> সারা দেশে জনপ্রিয়। এছাড়া এখানকার পান ও কৃষি পণ্য বিখ্যাত।<br>
-        • <b>যাতায়াত:</b> নতুন ব্রিজ (শাহ আমানত সেতু) থেকে কক্সবাজার/আনোয়ারা রুটের যেকোনো বাস বা মিনিবাসে ৩০-৪০ মিনিটে পটিয়া সদর।</div>
-      `
+        • <b>যাতায়াত:</b> নতুন ব্রিজ (শাহ আমানত সেতু) থেকে কক্সবাজার/আনোয়ারা রুটের যেকোনো বাস বা মিনিবাসে ৩০-৪০ মিনিটে পটিয়া সদর।<br>
+        • বিস্তারিত: <a href="/upazila-patiya">পটিয়া উপজেলা গাইড</a></div>
+      `,
+      action: { type: 'link', target: '/upazila-patiya', label: 'পটিয়া উপজেলা গাইড পড়ুন ↗' }
     },
     {
       id: 'up_raozan_rangunia',
@@ -441,8 +447,10 @@ window.ctgBotKB = (function () {
       badge: 'উপজেলা গাইড',
       answerHtml: `
         <div>• <b>রাউজান:</b> চুয়েট (CUET), হালদা নদীর তীর, সূর্যসেনের জন্মস্থান নোয়াপাড়া, মহামুনি বৌদ্ধ বিহার এবং সুন্দর রাবার বাগান।<br>
-        • <b>রাঙ্গুনিয়া:</b> দক্ষিণ এশিয়ার অন্যতম বৃহৎ পাখির অভয়ারণ্য (ইকোপার্ক/এভিয়ারি পার্ক) এবং কোদালা চা বাগান।</div>
-      `
+        • <b>রাঙ্গুনিয়া:</b> দক্ষিণ এশিয়ার অন্যতম বৃহৎ পাখির অভয়ারণ্য (ইকোপার্ক/এভিয়ারি পার্ক) এবং কোদালা চা বাগান।<br>
+        • বিস্তারিত: <a href="/upazila-raozan">রাউজান উপজেলা গাইড</a> · <a href="/upazila-rangunia">রাঙ্গুনিয়া উপজেলা গাইড</a></div>
+      `,
+      action: { type: 'scroll', target: '#upazila', label: '১৬ উপজেলার ডিরেক্টরি দেখুন ↗' }
     },
     {
       id: 'up_fatikchhari',
@@ -453,7 +461,7 @@ window.ctgBotKB = (function () {
         <div>• <b>বিখ্যাত:</b> দেশের অন্যতম বৃহৎ চা-বাগান সমৃদ্ধ এলাকা, হাজারীখিল বন্যপ্রাণ অভয়ারণ্য ও বিশ্ববিখ্যাত মাইজভাণ্ডার দরবার শরীফ।<br>
         • <b>যাওয়ার উপায়:</b> চট্টগ্রাম শহরের <b>অক্সিজেন মোড়</b> অথবা মুরাদপুর থেকে ফটিকছড়ি/নাজিরহাট/বিবিরহাটগামী বাস ও বিরতিহীন সার্ভিস (সময় ১–১.৫ ঘণ্টা, ভাড়া ৮০–১২০ টাকা)।</div>
       `,
-      action: { type: 'scroll', target: '#upazila', label: 'উপজেলা সেকশন দেখুন ↗' }
+      action: { type: 'link', target: '/upazila-fatikchhari', label: 'ফটিকছড়ি উপজেলা গাইড পড়ুন ↗' }
     },
     {
       id: 'up_boalkhali',
@@ -464,7 +472,7 @@ window.ctgBotKB = (function () {
         <div>• <b>বিখ্যাত:</b> ঐতিহাসিক কালুরঘাট সেতু পেরিয়ে কড়লডেঙ্গা পাহাড় ও চণ্ডীতীর্থ মেধস মুনির আশ্রম।<br>
         • <b>যাওয়ার উপায়:</b> বহদ্দারহাট / কাপ্তাই রাস্তার মাথা বা কালুরঘাট সেতু হয়ে সিএনজি বা লোকাল গাড়িতে বোয়ালখালী (শহর থেকে দূরত্ব ~১৮–২২ কিমি, সময় ৪৫–৬০ মিনিট)।</div>
       `,
-      action: { type: 'scroll', target: '#upazila', label: 'উপজেলা সেকশন দেখুন ↗' }
+      action: { type: 'link', target: '/upazila-boalkhali', label: 'বোয়ালখালী উপজেলা গাইড পড়ুন ↗' }
     },
     {
       id: 'up_hathazari',
@@ -475,18 +483,20 @@ window.ctgBotKB = (function () {
         <div>• <b>বিখ্যাত:</b> চট্টগ্রাম বিশ্ববিদ্যালয় (চবি), প্রাকৃতিক মৎস্য প্রজনন ক্ষেত্র হালদা নদী ও ঐতিহাসিক শিক্ষাকেন্দ্র।<br>
         • <b>যাওয়ার উপায়:</b> অক্সিজেন মোড় বা মুরাদপুর থেকে সরাসরি ৩ নং বাস, দ্রুতযান বা সিএনজিতে ৩০–৪৫ মিনিটে হাটহাজারী সদর (বাস ভাড়া ২৫–৪০ টাকা)।</div>
       `,
-      action: { type: 'scroll', target: '#upazila', label: 'উপজেলা সেকশন দেখুন ↗' }
+      action: { type: 'link', target: '/upazila-hathazari', label: 'হাটহাজারী উপজেলা গাইড পড়ুন ↗' }
     },
     {
       id: 'up_south_ctg',
-      keywords: ['চন্দনাইশ', 'সাতকানিয়া', 'সাতকানিয়া', 'লোহাগাড়া', 'লোহাগাড়া', 'বাঁশখালী', 'chandanaish', 'satkania', 'lohagara', 'banshkhali'],
+      keywords: ['দক্ষিণ চট্টগ্রাম', 'দক্ষিণের উপজেলা', 'south chattogram', 'south chittagong'],
       title: 'দক্ষিণ চট্টগ্রাম (চন্দনাইশ, সাতকানিয়া, লোহাগাড়া, বাঁশখালী)',
       badge: 'উপজেলা গাইড',
       answerHtml: `
         <div>• <b>চন্দনাইশ:</b> কাঞ্চননগরের মিষ্টি পেয়ারা ও শঙ্খ নদী।<br>
         • <b>বাঁশখালী:</b> বাঁশখালী ইকোপার্ক (বামেরছড়া-ডানেরছড়া লেক), বাহারছড়া সমুদ্র সৈকত, চা বাগান ও লিচু।<br>
-        • <b>সাতকানিয়া ও লোহাগাড়া:</b> চুনতি বন্যপ্রাণ অভয়ারণ্য, পদুয়া ও ঐতিহ্যবাহী ব্যবসা-বাণিজ্য।</div>
-      `
+        • <b>সাতকানিয়া ও লোহাগাড়া:</b> চুনতি বন্যপ্রাণ অভয়ারণ্য, পদুয়া ও ঐতিহ্যবাহী ব্যবসা-বাণিজ্য।<br>
+        • বিস্তারিত: <a href="/upazila-chandanaish">চন্দনাইশ</a> · <a href="/upazila-satkania">সাতকানিয়া</a> · <a href="/upazila-lohagara">লোহাগাড়া</a> · <a href="/upazila-banshkhali">বাঁশখালী</a> উপজেলা গাইড</div>
+      `,
+      action: { type: 'scroll', target: '#upazila', label: '১৬ উপজেলার ডিরেক্টরি দেখুন ↗' }
     },
 
     // --- City Wards & Key Neighborhoods ---
@@ -524,7 +534,437 @@ window.ctgBotKB = (function () {
         • <b>জিইসি ও খুলশী:</b> শহরের আধুনিক কর্পোরেট, রেস্টুরেন্ট ও হোটেল জোন (পেনিনসুলা, সানমার, ফয়'স লেক ও চিড়িয়াখানা সংলগ্ন)।<br>
         • <b>হালিশহর ও পাহাড়তলী:</b> বৃহৎ আবাসিক অঞ্চল, সাগরিকা স্টেডিয়াম ও বিজিটিসি।</div>
       `
+    },
+    // --- 15 Standalone Guides (guide pages) ---
+    {
+      id: 'guides_overview',
+      keywords: ['গাইড', 'সব গাইড', 'ভ্রমণ গাইড', 'গাইড তালিকা', 'কী কী গাইড', 'guide', 'guides', 'tour guide list'],
+      title: 'চট্টগ্রাম পোর্টালের ১৫টি গাইড',
+      badge: 'গাইড তালিকা',
+      answerHtml: `
+        <div>পোর্টালে আলাদা পেজে <b>১৫টি পূর্ণাঙ্গ গাইড</b> আছে — কীভাবে যাবেন, কখন যাবেন ও সতর্কতাসহ:</div>
+        <div style="margin-top:6px; line-height:1.7;">
+          <a href="/patenga-guide">পতেঙ্গা</a> · <a href="/crb-guide">সিআরবি</a> · <a href="/khoiyachora-guide">খৈয়াছড়া</a> · <a href="/cu-shuttle-guide">চবি শাটল</a> · <a href="/chandranath-guide">চন্দ্রনাথ</a> · <a href="/parki-guide">পারকি</a> · <a href="/foys-lake-guide">ফয়'স লেক</a> · <a href="/batali-dc-hill-guide">বাটালী/ডিসি হিল</a> · <a href="/war-cemetery-guide">ওয়ার সিমেট্রি</a> · <a href="/sitakunda-day-tour-guide">সীতাকুণ্ড ট্যুর</a> · <a href="/mirsarai-waterfalls-guide">মিরসরাই ঝর্ণা</a> · <a href="/sandwip-guide">সন্দ্বীপ</a> · <a href="/mezbani-guide">মেজবানি</a> · <a href="/hospitals-guide">হাসপাতাল</a> · <a href="/train-guide">ট্রেন</a>
+        </div>
+        <div style="margin-top:6px; font-size:.8rem;">যেকোনো একটির নাম লিখলেই সংক্ষেপ ও গাইডের লিংক পাবেন।</div>
+      `,
+      action: { type: 'scroll', target: '#blog', label: 'গাইড সেকশন দেখুন ↗' },
+      followUps: ['পতেঙ্গা গাইড', 'সীতাকুণ্ড একদিনের ট্যুর', 'সেরা মেজবানি কোথায়?']
+    },
+    {
+      id: 'guide_patenga',
+      keywords: ['পতেঙ্গা', 'পতেঙ্গা সৈকত', 'মেরিন ড্রাইভ', 'নেভাল বিচ', 'patenga', 'potenga', 'marine drive', 'naval beach'],
+      title: 'পতেঙ্গা ও মেরিন ড্রাইভ ট্যুর গাইড',
+      badge: 'ভ্রমণ গাইড',
+      answerHtml: `
+        <div>চট্টগ্রাম শহর থেকে প্রায় <b>১৪ কিলোমিটার</b> দূরে কর্ণফুলীর মোহনায় পতেঙ্গা সমুদ্র সৈকত — সূর্যাস্ত ও বহির্নোঙরের জাহাজ দেখার সেরা জায়গা।</div>
+        <div style="margin-top:6px; line-height:1.55;">গাইডে আছে: কীভাবে যাবেন, সূর্যাস্তের সেরা সময়, নেভাল বিচ, খাবার ও নিরাপত্তা টিপস।<br>
+        • বিস্তারিত: <a href="/patenga-guide">পতেঙ্গা ও মেরিন ড্রাইভ ট্যুর গাইড</a></div>
+      `,
+      action: { type: 'link', target: '/patenga-guide', label: 'পতেঙ্গা গাইড পড়ুন ↗' },
+      followUps: ['পারকি সৈকত গাইড', 'কর্ণফুলী টানেল টোল']
+    },
+    {
+      id: 'guide_crb',
+      keywords: ['সিআরবি', 'শিরীষতলা', 'crb', 'shirish tola', 'shirishtola', 'central railway building'],
+      title: 'সিআরবি ও শতবর্ষী শিরীষতলা গাইড',
+      badge: 'ভ্রমণ গাইড',
+      answerHtml: `
+        <div>টাইগার পাসের পাশে ঔপনিবেশিক আমলের সেন্ট্রাল রেলওয়ে বিল্ডিং (সিআরবি) ও শতবর্ষী শিরীষ গাছের ছায়া — শহরের প্রাণকেন্দ্রে সবুজ আড্ডার জায়গা, পহেলা বৈশাখের উৎসবের কেন্দ্র।</div>
+        <div style="margin-top:6px;">• বিস্তারিত: <a href="/crb-guide">সিআরবি ও শিরীষতলা গাইড</a></div>
+      `,
+      action: { type: 'link', target: '/crb-guide', label: 'সিআরবি গাইড পড়ুন ↗' },
+      followUps: ['বাটালী হিল গাইড', 'ওয়ার সিমেট্রি কোথায়?']
+    },
+    {
+      id: 'guide_khoiyachora',
+      keywords: ['খৈয়াছড়া', 'খৈয়াছড়া', 'khoiyachora', 'khoiachora', 'khoiyachora waterfall'],
+      title: 'খৈয়াছড়া ঝর্ণা অ্যাডভেঞ্চার গাইড',
+      badge: 'ভ্রমণ গাইড',
+      answerHtml: `
+        <div>মিরসরাইয়ের খৈয়াছড়া ঝর্ণা — চট্টগ্রাম থেকে প্রায় <b>৬৩ কিলোমিটার</b>, বারতাকিয়া বাজার হয়ে ঝিরিপথ ট্রেকিং করে যেতে হয়। বর্ষায় এর সেরা রূপ দেখা যায়।</div>
+        <div style="margin-top:6px;">গাইডে সেরা সময় ও জরুরি নিরাপত্তা সতর্কতা আছে।<br>
+        • বিস্তারিত: <a href="/khoiyachora-guide">খৈয়াছড়া ঝর্ণা গাইড</a> · <a href="/mirsarai-waterfalls-guide">মিরসরাইয়ের অন্য ঝর্ণা</a></div>
+      `,
+      action: { type: 'link', target: '/khoiyachora-guide', label: 'খৈয়াছড়া গাইড পড়ুন ↗' },
+      followUps: ['মিরসরাই ঝর্ণা গাইড', 'সীতাকুণ্ড একদিনের ট্যুর']
+    },
+    {
+      id: 'guide_chandranath',
+      keywords: ['চন্দ্রনাথ', 'chandranath', 'chandranath hill', 'শিব চতুর্দশী'],
+      title: 'চন্দ্রনাথ পাহাড় চূড়ায় যাত্রা গাইড',
+      badge: 'ভ্রমণ গাইড',
+      answerHtml: `
+        <div>সীতাকুণ্ডের চন্দ্রনাথ পাহাড় ও মন্দির — চট্টগ্রাম থেকে প্রায় <b>৩৭ কিলোমিটার</b>। সিঁড়ি বেয়ে চূড়ায় ওঠা, শিব চতুর্দশীর মেলা ও নিরাপত্তা সতর্কতা গাইডে বিস্তারিত আছে।</div>
+        <div style="margin-top:6px;">• বিস্তারিত: <a href="/chandranath-guide">চন্দ্রনাথ পাহাড় গাইড</a> · <a href="/sitakunda-day-tour-guide">সীতাকুণ্ড একদিনের ট্যুর</a></div>
+      `,
+      action: { type: 'link', target: '/chandranath-guide', label: 'চন্দ্রনাথ গাইড পড়ুন ↗' },
+      followUps: ['সীতাকুণ্ড একদিনের ট্যুর', 'খৈয়াছড়া ঝর্ণা']
+    },
+    {
+      id: 'guide_parki',
+      keywords: ['পারকি', 'পারকি সৈকত', 'parki', 'parki beach', 'parki char'],
+      title: 'কর্ণফুলী টানেল হয়ে পারকি সৈকত গাইড',
+      badge: 'ভ্রমণ গাইড',
+      answerHtml: `
+        <div>আনোয়ারার পারকি সমুদ্র সৈকত — ঝাউবনঘেরা শান্ত সৈকত। কর্ণফুলী টানেল হয়ে যাওয়ার উপায়, টোল, সেরা সময় ও সতর্কতা গাইডে আছে। মনে রাখবেন: টানেলে মোটরসাইকেল ও সিএনজি নিষিদ্ধ।</div>
+        <div style="margin-top:6px;">• বিস্তারিত: <a href="/parki-guide">পারকি সৈকত গাইড</a> · <a href="/upazila-anwara">আনোয়ারা উপজেলা গাইড</a></div>
+      `,
+      action: { type: 'link', target: '/parki-guide', label: 'পারকি গাইড পড়ুন ↗' },
+      followUps: ['কর্ণফুলী টানেল টোল', 'পতেঙ্গা গাইড']
+    },
+    {
+      id: 'guide_foys_lake',
+      keywords: ['ফয়স লেক', "ফয়'স লেক", 'ফয়স লেক', 'সি ওয়ার্ল্ড', 'foys lake', "foy's lake", 'foyslake', 'sea world'],
+      title: "ফয়'স লেক ভ্রমণ গাইড — টিকিট, রাইড ও সি ওয়ার্ল্ড",
+      badge: 'ভ্রমণ গাইড',
+      answerHtml: `
+        <div>পাহাড়তলী–খুলশীতে ১৯২৪ সালের রেলওয়ে জলাধার ফয়'স লেক — কনকর্ড পার্ক ও সি ওয়ার্ল্ডের টিকিট, খোলার সময়, কীভাবে যাবেন ও সেরা সময় গাইডে আছে। দাম বদলাতে পারে, যাওয়ার আগে গাইডে মিলিয়ে নিন।</div>
+        <div style="margin-top:6px;">• বিস্তারিত: <a href="/foys-lake-guide">ফয়'স লেক গাইড</a></div>
+      `,
+      action: { type: 'link', target: '/foys-lake-guide', label: "ফয়'স লেক গাইড পড়ুন ↗" },
+      followUps: ['সিআরবি গাইড', 'বাটালী হিল গাইড']
+    },
+    {
+      id: 'guide_batali_dc_hill',
+      keywords: ['বাটালী হিল', 'বাটালি হিল', 'ডিসি হিল', 'জিলাপি পাহাড়', 'নজরুল চত্বর', 'batali hill', 'dc hill', 'jilapi pahar'],
+      title: 'বাটালী হিল ও ডিসি হিল গাইড',
+      badge: 'ভ্রমণ গাইড',
+      answerHtml: `
+        <div>বাটালী হিল (জিলাপি পাহাড়) শহরের সর্বোচ্চ পাহাড় — চূড়া থেকে বন্দর ও শহরের প্যানোরামিক ভিউ; পাশেই ডিসি হিল (নজরুল চত্বর), শিখা অনির্বাণ ও পহেলা বৈশাখের অনুষ্ঠান।</div>
+        <div style="margin-top:6px;">• বিস্তারিত: <a href="/batali-dc-hill-guide">বাটালী হিল ও ডিসি হিল গাইড</a></div>
+      `,
+      action: { type: 'link', target: '/batali-dc-hill-guide', label: 'বাটালী/ডিসি হিল গাইড পড়ুন ↗' },
+      followUps: ['সিআরবি গাইড', 'ওয়ার সিমেট্রি কোথায়?']
+    },
+    {
+      id: 'guide_war_cemetery',
+      keywords: ['ওয়ার সিমেট্রি', 'ওয়্যার সিমেট্রি', 'কমনওয়েলথ সিমেট্রি', 'war cemetery', 'commonwealth war cemetery', 'যুদ্ধ সমাধি'],
+      title: 'ওয়ার সিমেট্রি গাইড — চট্টগ্রাম কমনওয়েলথ ওয়ার সিমেট্রি',
+      badge: 'ভ্রমণ গাইড',
+      answerHtml: `
+        <div>দামপাড়ায় দ্বিতীয় বিশ্বযুদ্ধের <b>৭৩১টি কমনওয়েলথ সমাধি</b> নিয়ে শান্ত, সবুজ ওয়ার সিমেট্রি। খোলার সময়, কীভাবে যাবেন ও শিষ্টাচার গাইডে আছে।</div>
+        <div style="margin-top:6px;">• বিস্তারিত: <a href="/war-cemetery-guide">ওয়ার সিমেট্রি গাইড</a></div>
+      `,
+      action: { type: 'link', target: '/war-cemetery-guide', label: 'ওয়ার সিমেট্রি গাইড পড়ুন ↗' },
+      followUps: ['সিআরবি গাইড', 'মুক্তিযুদ্ধে চট্টগ্রাম']
+    },
+    {
+      id: 'guide_sitakunda_tour',
+      keywords: ['সীতাকুণ্ড ট্যুর', 'সীতাকুণ্ড একদিনের', 'সীতাকুণ্ড ভ্রমণ', 'গুলিয়াখালী', 'sitakunda tour', 'sitakunda day tour', 'guliakhali'],
+      title: 'সীতাকুণ্ড একদিনের ট্যুর গাইড',
+      badge: 'ভ্রমণ গাইড',
+      answerHtml: `
+        <div>একদিনে সীতাকুণ্ড: ভোরে <b>চন্দ্রনাথ পাহাড়</b>, ইকোপার্কের <b>সহস্রধারা–সুপ্তধারা</b> ঝর্ণা, বিকেলে <b>গুলিয়াখালী সৈকতে</b> সূর্যাস্ত। যাওয়ার উপায়, সেরা সময় ও সতর্কতা গাইডে ধাপে ধাপে আছে।</div>
+        <div style="margin-top:6px;">• বিস্তারিত: <a href="/sitakunda-day-tour-guide">সীতাকুণ্ড একদিনের ট্যুর গাইড</a> · <a href="/upazila-sitakunda">সীতাকুণ্ড উপজেলা গাইড</a></div>
+      `,
+      action: { type: 'link', target: '/sitakunda-day-tour-guide', label: 'সীতাকুণ্ড ট্যুর গাইড পড়ুন ↗' },
+      followUps: ['চন্দ্রনাথ পাহাড় গাইড', 'খৈয়াছড়া ঝর্ণা']
+    },
+    {
+      id: 'guide_mirsarai_waterfalls',
+      keywords: ['মিরসরাই ঝর্ণা', 'নাপিত্তাছড়া', 'ঝরঝরি', 'সহস্রধারা', 'সুপ্তধারা', 'কমলদহ', 'ঝর্ণা গাইড', 'waterfall', 'napittachora', 'jhorjhori', 'sahasradhara', 'suptadhara'],
+      title: 'মিরসরাই–সীতাকুণ্ডের ঝর্ণা গাইড',
+      badge: 'ভ্রমণ গাইড',
+      answerHtml: `
+        <div>খৈয়াছড়া ছাড়াও এই অঞ্চলে আছে <b>নাপিত্তাছড়া ট্রেইল, ঝরঝরি, ইকোপার্কের সুপ্তধারা–সহস্রধারা ও কমলদহ</b>। কোন বাজারে নামবেন, সেরা সময় ও নিরাপত্তা গাইডে আছে — বর্ষায় ঝর্ণা প্রাণবন্ত, তবে পিচ্ছিল ট্রেইলে সতর্কতা জরুরি।</div>
+        <div style="margin-top:6px;">• বিস্তারিত: <a href="/mirsarai-waterfalls-guide">মিরসরাই–সীতাকুণ্ড ঝর্ণা গাইড</a> · <a href="/khoiyachora-guide">খৈয়াছড়া গাইড</a></div>
+      `,
+      action: { type: 'link', target: '/mirsarai-waterfalls-guide', label: 'ঝর্ণা গাইড পড়ুন ↗' },
+      followUps: ['খৈয়াছড়া ঝর্ণা', 'সীতাকুণ্ড একদিনের ট্যুর']
+    },
+    {
+      id: 'guide_mezbani',
+      keywords: ['মেজবানি', 'মেজবান', 'মেজ্জান', 'সেরা মেজবান', 'mezbani', 'mejban', 'mezban', 'mejjan'],
+      title: 'চট্টগ্রামে সেরা মেজবানি কোথায়',
+      badge: 'খাবার গাইড',
+      answerHtml: `
+        <div>ঐতিহ্যবাহী মেজবানি মাংস খেতে যাচাই করা ঠিকানা: <b>মেজ্জান হাইলে আইয়ুন, হোটেল জামান, মেজবান বাড়ি, রোদেলা বিকেল</b>সহ আরও — আনুমানিক খরচসহ গাইডে আছে। দাম বদলাতে পারে, যাওয়ার আগে মিলিয়ে নিন।</div>
+        <div style="margin-top:6px;">• বিস্তারিত: <a href="/mezbani-guide">মেজবানি গাইড</a> · <a href="/#khabar">খাবার ও রেস্তোরাঁ সেকশন</a></div>
+      `,
+      action: { type: 'link', target: '/mezbani-guide', label: 'মেজবানি গাইড পড়ুন ↗' },
+      followUps: ['ডিরেক্টরিতে রেস্টুরেন্ট', 'চাটগাঁইয়া ভাষা শেখাও']
+    },
+    {
+      id: 'guide_hospitals',
+      keywords: ['হাসপাতাল', 'হাসপাতাল তালিকা', 'চমেক', 'এভারকেয়ার', 'পার্কভিউ', 'ইম্পেরিয়াল হাসপাতাল', 'hospital', 'hospitals', 'cmch', 'evercare'],
+      title: 'চট্টগ্রাম হাসপাতাল তালিকা গাইড',
+      badge: 'সেবা গাইড',
+      answerHtml: `
+        <div>প্রধান হাসপাতালের ঠিকানা ও জরুরি নম্বর: সরকারি <b>চমেক</b>, বেসরকারি <b>এভারকেয়ার, পার্কভিউ, ইম্পেরিয়াল, ম্যাক্স ও ন্যাশনাল হসপিটাল</b> — কোনটায় কখন যাবেন তাও গাইডে আছে (সর্বশেষ যাচাই: ২৫ ডিসেম্বর ২০২৬)।</div>
+        <div style="margin-top:6px;">প্রাণঘাতী জরুরিতে আগে <a href="tel:999" style="color:var(--emergency-red);font-weight:700;">৯৯৯</a>।<br>
+        • বিস্তারিত: <a href="/hospitals-guide">হাসপাতাল তালিকা গাইড</a> · <a href="/#hospital">হাসপাতাল সেকশন</a></div>
+      `,
+      action: { type: 'link', target: '/hospitals-guide', label: 'হাসপাতাল গাইড পড়ুন ↗' },
+      followUps: ['রক্ত লাগলে কী করব?', 'জরুরি নম্বর']
+    },
+    {
+      id: 'guide_train',
+      keywords: ['ট্রেন গাইড', 'রেলস্টেশন', 'ট্রেনের টিকিট', 'অনলাইন টিকিট', 'train guide', 'railway station', 'train ticket'],
+      title: 'চট্টগ্রাম রেলস্টেশন ও ট্রেন গাইড',
+      badge: 'যাতায়াত গাইড',
+      answerHtml: `
+        <div>চট্টগ্রাম থেকে <b>ঢাকা, কক্সবাজার, সিলেট, জামালপুর ও চাঁদপুরের</b> প্রধান আন্তঃনগর ট্রেন ও অনলাইন টিকিট (eticket.railway.gov.bd) কাটার নিয়ম গাইডে আছে (সর্বশেষ যাচাই: ২৫ ডিসেম্বর ২০২৬)। সময়সূচি বদলাতে পারে — টিকিট কাটার আগে অফিসিয়াল সাইটে মিলিয়ে নিন।</div>
+        <div style="margin-top:6px;">• বিস্তারিত: <a href="/train-guide">ট্রেন গাইড</a> · <a href="/cu-shuttle-guide">চবি শাটল ট্রেন গাইড</a></div>
+      `,
+      action: { type: 'link', target: '/train-guide', label: 'ট্রেন গাইড পড়ুন ↗' },
+      followUps: ['চবি শাটল ট্রেন', 'পতেঙ্গা গাইড']
+    },
+
+    // --- Remaining Upazilas (individual pages) ---
+    {
+      id: 'up_mirsarai',
+      keywords: ['মিরসরাই উপজেলা', 'মিরসরাই', 'mirsarai', 'mirsharai', 'মহামায়া লেক', 'mohamaya'],
+      title: 'মিরসরাই উপজেলা — খৈয়াছড়া ঝর্ণা ও মহামায়া লেক',
+      badge: 'উপজেলা গাইড',
+      answerHtml: `
+        <div>ঝর্ণা আর পাহাড়ি লেকের উপজেলা: <b>খৈয়াছড়া ঝর্ণা, মহামায়া লেক, নাপিত্তাছড়া ট্রেইল</b>।<br>
+        • বিস্তারিত: <a href="/upazila-mirsarai">মিরসরাই উপজেলা গাইড</a> · <a href="/khoiyachora-guide">খৈয়াছড়া গাইড</a> · <a href="/mirsarai-waterfalls-guide">ঝর্ণা গাইড</a></div>
+      `,
+      action: { type: 'link', target: '/upazila-mirsarai', label: 'মিরসরাই উপজেলা গাইড পড়ুন ↗' }
+    },
+    {
+      id: 'up_sitakunda',
+      keywords: ['সীতাকুণ্ড উপজেলা', 'সীতাকুণ্ড', 'sitakunda', 'ইকোপার্ক সীতাকুণ্ড'],
+      title: 'সীতাকুণ্ড উপজেলা — চন্দ্রনাথ, গুলিয়াখালী ও ইকোপার্ক',
+      badge: 'উপজেলা গাইড',
+      answerHtml: `
+        <div><b>চন্দ্রনাথ পাহাড়, গুলিয়াখালী সৈকত ও বোটানিক্যাল গার্ডেন-ইকোপার্ক</b> (সহস্রধারা–সুপ্তধারা ঝর্ণা) এই উপজেলায়।<br>
+        • বিস্তারিত: <a href="/upazila-sitakunda">সীতাকুণ্ড উপজেলা গাইড</a> · <a href="/sitakunda-day-tour-guide">একদিনের ট্যুর গাইড</a></div>
+      `,
+      action: { type: 'link', target: '/upazila-sitakunda', label: 'সীতাকুণ্ড উপজেলা গাইড পড়ুন ↗' }
+    },
+    {
+      id: 'up_anwara',
+      keywords: ['আনোয়ারা', 'আনোয়ারা', 'anwara', 'anwarah'],
+      title: 'আনোয়ারা উপজেলা — পারকি সৈকত ও টানেলের দক্ষিণ প্রান্ত',
+      badge: 'উপজেলা গাইড',
+      answerHtml: `
+        <div>কর্ণফুলী টানেলের দক্ষিণ প্রান্তের উপজেলা; বিখ্যাত <b>পারকি সমুদ্র সৈকতের</b> ঝাউবন।<br>
+        • বিস্তারিত: <a href="/upazila-anwara">আনোয়ারা উপজেলা গাইড</a> · <a href="/parki-guide">পারকি সৈকত গাইড</a></div>
+      `,
+      action: { type: 'link', target: '/upazila-anwara', label: 'আনোয়ারা উপজেলা গাইড পড়ুন ↗' }
+    },
+    {
+      id: 'up_karnaphuli',
+      keywords: ['কর্ণফুলী উপজেলা', 'karnaphuli upazila', 'কর্ণফুলী নদীর দক্ষিণ তীর'],
+      title: 'কর্ণফুলী উপজেলা — নদীর দক্ষিণ তীরের শিল্প উপজেলা',
+      badge: 'উপজেলা গাইড',
+      answerHtml: `
+        <div>কর্ণফুলী নদীর দক্ষিণ তীরের শিল্প-সমৃদ্ধ উপজেলা, শাহ আমানত সেতুর দক্ষিণ প্রান্তে।<br>
+        • বিস্তারিত: <a href="/upazila-karnaphuli">কর্ণফুলী উপজেলা গাইড</a></div>
+      `,
+      action: { type: 'link', target: '/upazila-karnaphuli', label: 'কর্ণফুলী উপজেলা গাইড পড়ুন ↗' }
+    },
+    {
+      id: 'up_fatikchhari_uttar',
+      keywords: ['ফটিকছড়ি উত্তর', 'ফটিকছড়ি উত্তর', 'উত্তর ফটিকছড়ি', 'fatikchhari uttar', 'fatikchhari north'],
+      title: 'ফটিকছড়ি উত্তর উপজেলা — হাজারীখীল অভয়ারণ্য ও চা বাগান',
+      badge: 'উপজেলা গাইড',
+      answerHtml: `
+        <div>২০২৬ সালে গঠিত চট্টগ্রাম জেলার <b>১৬তম উপজেলা</b>। <b>হাজারীখীল বন্যপ্রাণ অভয়ারণ্য ও চা বাগান</b> এর প্রধান আকর্ষণ।<br>
+        • বিস্তারিত: <a href="/upazila-fatikchhari-uttar">ফটিকছড়ি উত্তর উপজেলা গাইড</a> · <a href="/upazila-fatikchhari">ফটিকছড়ি উপজেলা গাইড</a></div>
+      `,
+      action: { type: 'link', target: '/upazila-fatikchhari-uttar', label: 'ফটিকছড়ি উত্তর গাইড পড়ুন ↗' }
+    },
+    {
+      id: 'up_chandanaish',
+      keywords: ['চন্দনাইশ', 'chandanaish', 'দোহাজারী', 'dohazari'],
+      title: 'চন্দনাইশ উপজেলা — দোহাজারী, শঙ্খ নদী ও চা বাগান',
+      badge: 'উপজেলা গাইড',
+      answerHtml: `
+        <div>দোহাজারী, শঙ্খ নদী, চা বাগান ও কাঞ্চননগরের মিষ্টি পেয়ারার জন্য পরিচিত।<br>
+        • বিস্তারিত: <a href="/upazila-chandanaish">চন্দনাইশ উপজেলা গাইড</a></div>
+      `,
+      action: { type: 'link', target: '/upazila-chandanaish', label: 'চন্দনাইশ উপজেলা গাইড পড়ুন ↗' }
+    },
+    {
+      id: 'up_satkania',
+      keywords: ['সাতকানিয়া', 'সাতকানিয়া', 'satkania', 'সাঙ্গু নদী'],
+      title: 'সাতকানিয়া উপজেলা — সাঙ্গু নদী, চা বাগান ও প্রাচীন মসজিদ',
+      badge: 'উপজেলা গাইড',
+      answerHtml: `
+        <div>সাঙ্গু নদী, চা বাগান ও প্রাচীন মসজিদের ঐতিহ্যবাহী জনপদ।<br>
+        • বিস্তারিত: <a href="/upazila-satkania">সাতকানিয়া উপজেলা গাইড</a></div>
+      `,
+      action: { type: 'link', target: '/upazila-satkania', label: 'সাতকানিয়া উপজেলা গাইড পড়ুন ↗' }
+    },
+    {
+      id: 'up_lohagara',
+      keywords: ['লোহাগাড়া', 'লোহাগাড়া', 'lohagara', 'চুনতি', 'chunati'],
+      title: 'লোহাগাড়া উপজেলা — চুনতি অভয়ারণ্য ও বন-পাহাড়',
+      badge: 'উপজেলা গাইড',
+      answerHtml: `
+        <div><b>চুনতি বন্যপ্রাণ অভয়ারণ্য</b> (বন্যহাতির আবাস) ও বন-পাহাড়ের সবুজ উপজেলা।<br>
+        • বিস্তারিত: <a href="/upazila-lohagara">লোহাগাড়া উপজেলা গাইড</a></div>
+      `,
+      action: { type: 'link', target: '/upazila-lohagara', label: 'লোহাগাড়া উপজেলা গাইড পড়ুন ↗' }
+    },
+    {
+      id: 'up_banshkhali',
+      keywords: ['বাঁশখালী', 'banshkhali', 'বাঁশখালী ইকোপার্ক', 'বাহারছড়া'],
+      title: 'বাঁশখালী উপজেলা — ইকোপার্ক ও দীর্ঘ সমুদ্র সৈকত',
+      badge: 'উপজেলা গাইড',
+      answerHtml: `
+        <div><b>বাঁশখালী ইকোপার্ক</b> (বামেরছড়া–ডানেরছড়া লেক ও ঝুলন্ত সেতু), দীর্ঘ সমুদ্র সৈকত, চা বাগান ও লিচুর জন্য বিখ্যাত।<br>
+        • বিস্তারিত: <a href="/upazila-banshkhali">বাঁশখালী উপজেলা গাইড</a></div>
+      `,
+      action: { type: 'link', target: '/upazila-banshkhali', label: 'বাঁশখালী উপজেলা গাইড পড়ুন ↗' }
+    },
+
+    // --- Business Directory ---
+    {
+      id: 'directory_overview',
+      keywords: ['ডিরেক্টরি', 'ব্যবসা ডিরেক্টরি', 'ব্যবসা তালিকা', 'directory', 'business directory', 'listing'],
+      title: 'স্থানীয় ব্যবসা ও সেবা ডিরেক্টরি',
+      badge: 'ডিরেক্টরি',
+      answerHtml: `
+        <div>ক্যাটাগরি-ভিত্তিক যাচাই করা তালিকা (সর্বশেষ হালনাগাদ: ২৫ ডিসেম্বর ২০২৬) — দাম/ভাড়া বদলাতে পারে, বুকিংয়ের আগে ফোনে নিশ্চিত করে নিন:</div>
+        <div style="margin-top:6px; line-height:1.7;">
+          <a href="/#hotel">হোটেল ও আবাসন</a> · <a href="/#khabar">রেস্টুরেন্ট ও ক্যাফে</a> · <a href="/#hospital">হাসপাতাল ও ক্লিনিক</a> · <a href="/#dir-clinic">বিশেষজ্ঞ ডাক্তার</a> · <a href="/#dir-car-rental">গাড়ি ভাড়া</a> · <a href="/#dir-tour">ট্যুর অপারেটর</a> · <a href="/#dir-coaching">কোচিং</a> · <a href="/#dir-pharmacy">২৪/৭ ফার্মেসি</a> · <a href="/#dir-supershop">সুপারশপ</a> · <a href="/#dir-it">আইটি সেবা</a> · <a href="/#dir-shipping">শিপিং/C&amp;F</a> · <a href="/#dir-lawyer">আইনজীবী</a> · <a href="/#dir-bank">ব্যাংক/ATM</a>
+        </div>
+        <div style="margin-top:6px; font-size:.8rem;">নিজের ব্যবসা যোগ করতে চাইলে <a href="/advertise">বিজ্ঞাপন ও ফিচার্ড লিস্টিং পেজ</a> দেখুন।</div>
+      `,
+      action: { type: 'link', target: '/#directory', label: 'ব্যবসা ডিরেক্টরি দেখুন ↗' },
+      followUps: ['গাড়ি ভাড়া কোথায় পাব?', 'ফিচার্ড লিস্টিং কীভাবে নেব?']
+    },
+    {
+      id: 'dir_hotel_restaurant',
+      keywords: ['হোটেল তালিকা', 'রেস্টুরেন্ট তালিকা', 'থাকার হোটেল', 'hotel list', 'restaurant list', 'hotels', 'restaurants'],
+      title: 'ডিরেক্টরি: হোটেল ও রেস্টুরেন্ট',
+      badge: 'ডিরেক্টরি',
+      answerHtml: `
+        <div>ডিরেক্টরিতে <b>হোটেল ও রিসোর্ট (১১টি)</b> এবং <b>রেস্টুরেন্ট ও খাবারের ঠিকানা (১৬টি)</b> যাচাই করা ফোন/ম্যাপ লিংকসহ আছে। দাম বদলাতে পারে — বুকিংয়ের আগে ফোনে নিশ্চিত করুন।<br>
+        • <a href="/#hotel">হোটেল ও রিসোর্ট তালিকা</a> · <a href="/#khabar">রেস্টুরেন্ট তালিকা</a> · <a href="/mezbani-guide">মেজবানি গাইড</a></div>
+      `,
+      action: { type: 'link', target: '/#directory', label: 'ডিরেক্টরি দেখুন ↗' }
+    },
+    {
+      id: 'dir_clinic_pharmacy',
+      keywords: ['ক্লিনিক', 'ডায়াগনস্টিক', 'বিশেষজ্ঞ ডাক্তার', 'ফার্মেসি', 'ওষুধের দোকান', 'clinic', 'diagnostic', 'pharmacy', 'medicine shop'],
+      title: 'ডিরেক্টরি: ডাক্তার/ক্লিনিক ও ২৪/৭ ফার্মেসি',
+      badge: 'ডিরেক্টরি',
+      answerHtml: `
+        <div>ডিরেক্টরিতে <b>হাসপাতাল ও ক্লিনিক (৬টি)</b>, <b>ডাক্তার/ক্লিনিক-ডায়াগনস্টিক (৫টি)</b> ও <b>২৪/৭ ফার্মেসি (২টি)</b> তালিকা আছে।<br>
+        • <a href="/#dir-clinic">ডাক্তার/ক্লিনিক তালিকা</a> · <a href="/#dir-pharmacy">ফার্মেসি তালিকা</a> · <a href="/hospitals-guide">হাসপাতাল গাইড</a></div>
+        <div style="margin-top:6px; font-size:.8rem;">জরুরি অবস্থায় আগে <a href="tel:999" style="color:var(--emergency-red);font-weight:700;">৯৯৯</a>।</div>
+      `,
+      action: { type: 'link', target: '/#dir-clinic', label: 'ক্লিনিক/ডাক্তার তালিকা দেখুন ↗' }
+    },
+    {
+      id: 'dir_car_tour',
+      keywords: ['গাড়ি ভাড়া', 'গাড়ি ভাড়া', 'মাইক্রোবাস ভাড়া', 'রেন্ট এ কার', 'ট্যুর অপারেটর', 'ট্রাভেল এজেন্সি', 'car rental', 'rent a car', 'microbus', 'tour operator', 'travel agency'],
+      title: 'ডিরেক্টরি: গাড়ি ভাড়া ও ট্যুর অপারেটর',
+      badge: 'ডিরেক্টরি',
+      answerHtml: `
+        <div>ডিরেক্টরিতে <b>গাড়ি/মাইক্রোবাস ভাড়া (৩টি)</b> ও <b>ট্যুর অপারেটর/গাইড (৫টি)</b> যাচাই করা তালিকা আছে। ভাড়া বদলাতে পারে — বুকিংয়ের আগে ফোন/WhatsApp-এ নিশ্চিত করুন।<br>
+        • <a href="/#dir-car-rental">গাড়ি ভাড়া তালিকা</a> · <a href="/#dir-tour">ট্যুর অপারেটর তালিকা</a></div>
+      `,
+      action: { type: 'link', target: '/#dir-car-rental', label: 'গাড়ি ভাড়া তালিকা দেখুন ↗' }
+    },
+    {
+      id: 'dir_coaching',
+      keywords: ['কোচিং', 'কোচিং সেন্টার', 'coaching', 'coaching centre', 'coaching center'],
+      title: 'ডিরেক্টরি: কোচিং সেন্টার',
+      badge: 'ডিরেক্টরি',
+      answerHtml: `
+        <div>ডিরেক্টরিতে <b>কোচিং সেন্টার (৪টি)</b> তালিকা আছে — ভর্তির আগে ফি ও ব্যাচের সময় ফোনে নিশ্চিত করে নিন।<br>
+        • <a href="/#dir-coaching">কোচিং সেন্টার তালিকা</a></div>
+      `,
+      action: { type: 'link', target: '/#dir-coaching', label: 'কোচিং তালিকা দেখুন ↗' }
+    },
+    {
+      id: 'dir_supershop_it_shipping',
+      keywords: ['সুপারশপ', 'আইটি সেবা', 'সফটওয়্যার কোম্পানি', 'শিপিং', 'সিঅ্যান্ডএফ', 'supershop', 'super shop', 'it company', 'software', 'shipping', 'c&f', 'cnf'],
+      title: 'ডিরেক্টরি: সুপারশপ, আইটি ও শিপিং/C&F',
+      badge: 'ডিরেক্টরি',
+      answerHtml: `
+        <div>ডিরেক্টরিতে <b>সুপারশপ (৬টি)</b>, <b>আইটি সেবা (৫টি)</b> ও <b>শিপিং/C&amp;F এজেন্ট (৬টি)</b> তালিকা আছে।<br>
+        • <a href="/#dir-supershop">সুপারশপ</a> · <a href="/#dir-it">আইটি সেবা</a> · <a href="/#dir-shipping">শিপিং/C&amp;F</a></div>
+      `,
+      action: { type: 'link', target: '/#directory', label: 'ডিরেক্টরি দেখুন ↗' }
+    },
+    {
+      id: 'dir_lawyer_bank',
+      keywords: ['আইনজীবী', 'উকিল', 'নোটারি', 'ব্যাংক', 'এটিএম', 'lawyer', 'advocate', 'notary', 'bank', 'atm'],
+      title: 'ডিরেক্টরি: আইনজীবী ও ব্যাংক/ATM',
+      badge: 'ডিরেক্টরি',
+      answerHtml: `
+        <div>ডিরেক্টরিতে <b>আইনজীবী (চেম্বার/বার) (৪টি)</b> ও <b>ব্যাংক/ATM শাখা এলাকা (৫টি)</b> তালিকা আছে।<br>
+        • <a href="/#dir-lawyer">আইনজীবী তালিকা</a> · <a href="/#dir-bank">ব্যাংক/ATM তালিকা</a></div>
+      `,
+      action: { type: 'link', target: '/#directory', label: 'ডিরেক্টরি দেখুন ↗' }
+    },
+    {
+      id: 'advertise',
+      keywords: ['বিজ্ঞাপন', 'ফিচার্ড লিস্টিং', 'ব্যবসা যোগ', 'লিস্টিং নেব', 'স্পন্সরড', 'advertise', 'featured listing', 'sponsored', 'add business'],
+      title: 'বিজ্ঞাপন ও ফিচার্ড লিস্টিং',
+      badge: 'ব্যবসার জন্য',
+      answerHtml: `
+        <div>হোটেল, রেস্টুরেন্ট, ক্লিনিক, গাড়ি ভাড়া, ট্যুর, কোচিং, ফার্মেসিসহ স্থানীয় ব্যবসা ডিরেক্টরিতে তালিকাভুক্ত হতে পারে:</div>
+        <div style="margin-top:6px; line-height:1.6;">
+          • <b>ফ্রি লিস্টিং:</b> বিনা মূল্যে — নাম, এলাকা, ক্যাটাগরি, যাচাই করা ফোন ও ম্যাপ লিংক (যাচাইয়ের পর প্রকাশ)।<br>
+          • <b>ফিচার্ড লিস্টিং:</b> প্রারম্ভিক অফার মাসে ৫০০–১,৫০০ টাকা (প্রস্তাবিত রেঞ্জ; চূড়ান্ত দাম আলোচনায়) — ক্যাটাগরির ওপরে অগ্রাধিকার, "ফিচার্ড" ব্যাজ, WhatsApp/কল বাটন, নিজের ছবি।<br>
+          • <b>স্পন্সরড গাইড:</b> আলোচনা সাপেক্ষে, সবসময় "স্পন্সরড" লেবেলসহ।<br>
+          • আবেদন: ব্যবসার নাম, ক্যাটাগরি, ঠিকানা, ফোন/WhatsApp, খোলার সময় ও ম্যাপ লিংকসহ ইমেইল করুন — <a href="mailto:ctgportal@gtouchbd.com">ctgportal@gtouchbd.com</a>
+        </div>
+        <div style="margin-top:6px;">• বিস্তারিত: <a href="/advertise">বিজ্ঞাপন ও ফিচার্ড লিস্টিং পেজ</a></div>
+      `,
+      action: { type: 'link', target: '/advertise', label: 'বিজ্ঞাপন পেজ দেখুন ↗' },
+      followUps: ['ডিরেক্টরিতে কী কী আছে?']
+    },
+
+    // --- Daily widget, blood guide, emergency ---
+    {
+      id: 'prayer_weather',
+      keywords: ['নামাজের সময়', 'নামাজ', 'ফজর', 'মাগরিব', 'এশা', 'আবহাওয়া', 'আবহাওয়া', 'আজকের আবহাওয়া', 'namaz', 'prayer time', 'prayer', 'weather', 'abohawa', 'fajr', 'maghrib'],
+      title: 'আজকের নামাজের সময় ও আবহাওয়া',
+      badge: 'দৈনিক উইজেট',
+      answerHtml: `
+        <div>হোমপেজের <b>"নামাজের সময় ও আবহাওয়া"</b> উইজেটে আজকের ফজর, সূর্যোদয়, যোহর, আসর (হানাফি), মাগরিব ও এশার হিসাবভিত্তিক সময় এবং লাইভ আবহাওয়া (Open-Meteo) দেখা যায়।</div>
+        <div style="margin-top:6px; line-height:1.55;">পদ্ধতি: করাচি (ফজর ও এশা ১৮°, আসর হানাফি), চট্টগ্রামের স্থানাঙ্ক থেকে ব্রাউজারেই হিসাব করা। এগুলো ওয়াক্ত শুরুর সময় — মসজিদের জামাতের সময় আলাদা হতে পারে। ঘূর্ণিঝড়/ভারী বর্ষণের সতর্কতায় আবহাওয়া অধিদপ্তর ও ৯৯৯-এর ঘোষণা অনুসরণ করুন।<br>
+        • <a href="/#daily-widget">নামাজের সময় ও আবহাওয়া উইজেট দেখুন</a></div>
+      `,
+      action: { type: 'link', target: '/#daily-widget', label: 'নামাজ ও আবহাওয়া উইজেট ↗' },
+      followUps: ['জরুরি নম্বর', 'পতেঙ্গা গাইড']
+    },
+    {
+      id: 'blood_guide',
+      keywords: ['রক্ত লাগবে', 'রক্ত লাগলে', 'রক্ত', 'ব্লাড ব্যাংক', 'ব্লাড', 'ডোনার', 'রক্তদান', 'blood', 'blood bank', 'donor', 'rokto'],
+      title: 'রক্ত লাগলে কী করবেন — ধাপে ধাপে',
+      badge: 'রক্তদান গাইড',
+      answerHtml: `
+        <div style="line-height:1.6;">
+          ১. <b>আগে রোগীর হাসপাতালের ব্লাড ব্যাংকে খোঁজ নিন</b> — ডাক্তারের লিখিত চাহিদাপত্র (রিকুইজিশন) ছাড়া কোনো ব্লাড ব্যাংক রক্ত দেয় না।<br>
+          ২. হাতে রাখুন: রোগীর নাম-বয়স, হাসপাতাল ও ওয়ার্ড/বেড, রক্তের গ্রুপ, কত ব্যাগ, কখন লাগবে, সচল মোবাইল নম্বর।<br>
+          ৩. যাচাই করা জায়গা: ফাতেমা বেগম রেড ক্রিসেন্ট রক্ত কেন্দ্র, আন্দরকিল্লা — <a href="tel:031620926">০৩১-৬২০৯২৬</a>; কোয়ান্টাম ব্লাড ল্যাব — <a href="tel:01714010869">০১৭১৪-০১০৮৬৯</a>; গাউসিয়া কমিটি রক্ত সেবা সেল — <a href="tel:01833014030">০১৮৩৩-০১৪০৩০</a>। জরুরিতে <a href="tel:999" style="color:var(--emergency-red);font-weight:700;">৯৯৯</a>।<br>
+          ৪. পরিবার/পরিচিতদের মধ্যে ডোনার খুঁজুন; পরীক্ষা ও ক্রস-ম্যাচে কয়েক ঘণ্টা লাগতে পারে — আগেই ঠিক করে রাখুন।<br>
+          ⚠️ <b>টাকার বিনিময়ে রক্ত কিনবেন না</b> — রক্তদান স্বেচ্ছামূলক; শুধু লাইসেন্সপ্রাপ্ত কেন্দ্রে পরীক্ষা করে রক্ত নেওয়া হয়।
+        </div>
+        <div style="margin-top:6px;">• বিস্তারিত: <a href="/#blood-guide">রক্ত লাগলে কী করবেন গাইড</a> · <a href="/emergency">জরুরি ডিরেক্টরি</a></div>
+      `,
+      action: { type: 'link', target: '/#blood-guide', label: 'রক্তের গাইড দেখুন ↗' },
+      followUps: ['হাসপাতাল তালিকা', 'জরুরি নম্বর']
+    },
+    {
+      id: 'emergency_numbers',
+      keywords: ['জরুরি নম্বর', 'জরুরি সেবা', 'হটলাইন', '৯৯৯', '999', '৩৩৩', 'অ্যাম্বুলেন্স', 'ফায়ার সার্ভিস', 'emergency', 'hotline', 'ambulance', 'fire service', 'police number'],
+      title: 'জরুরি নম্বর ও হটলাইন',
+      badge: 'জরুরি সেবা',
+      answerHtml: `
+        <div style="line-height:1.65;">
+          • <b>জাতীয় জরুরি সেবা (পুলিশ/অ্যাম্বুলেন্স/ফায়ার, ২৪/৭ টোল-ফ্রি):</b> <a href="tel:999" style="color:var(--emergency-red);font-weight:700;">৯৯৯</a><br>
+          • <b>নাগরিক সেবা ও তথ্য:</b> <a href="tel:333" style="font-weight:700;">৩৩৩</a><br>
+          • <b>সিএমপি সেন্ট্রাল পুলিশ কন্ট্রোল রুম:</b> <a href="tel:01320057998" style="font-weight:700;">০১৩২০-০৫৭৯৯৮</a><br>
+          • <b>ফায়ার সার্ভিস (আগ্রাবাদ কন্ট্রোল):</b> <a href="tel:102" style="font-weight:700;">১০২</a><br>
+          • <b>বিদ্যুৎ অভিযোগ (BPDB):</b> <a href="tel:16200" style="font-weight:700;">১৬২০০</a> · <b>ওয়াসা:</b> <a href="tel:09612500800" style="font-weight:700;">০৯৬১২-৫০০৮০০</a> · <b>কর্ণফুলী গ্যাস:</b> <a href="tel:16512" style="font-weight:700;">১৬৫১২</a>
+        </div>
+        <div style="margin-top:6px; font-size:.82rem;">থানা, ফায়ার স্টেশন, হাসপাতাল ও ব্লাড ব্যাংকসহ সম্পূর্ণ যাচাই করা তালিকা (সর্বশেষ যাচাই: ২৫ ডিসেম্বর ২০২৬) জরুরি পেজে আছে।</div>
+      `,
+      action: { type: 'link', target: '/emergency', label: 'সম্পূর্ণ জরুরি ডিরেক্টরি পেজ ↗' },
+      followUps: ['রক্ত লাগলে কী করব?', 'হাসপাতাল তালিকা']
     }
+
   ];
 
   // Official 41 Chattogram City Corporation Wards Directory

@@ -63,7 +63,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Tiro+Bangla&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <!-- Core Stylesheet (Cache-busted, Optimized) -->
-<link rel="stylesheet" href="css/style.css?v=4.1.0">
+<link rel="stylesheet" href="css/style.css?v=4.2.0">
 
 <!-- Schema.org JSON-LD Structured Data (Enhanced Knowledge Graph & Rich Snippets) -->
 <script type="application/ld+json">
@@ -208,10 +208,10 @@
 </script>
 <!-- Google Search Console: HTML-tag যাচাইয়ের meta ট্যাগ পেলে নিচের লাইনের মন্তব্য তুলে content-এ আসল কোড বসান।
 <meta name="google-site-verification" content="REPLACE_WITH_VERIFICATION_CODE"> -->
-<script src="js/analytics-config.js?v=4.1.1" defer></script>
+<script src="js/analytics-config.js?v=4.2.0" defer></script>
 </head>
 <body data-theme="light">
-<a href="#main-content" class="skip-link">মূল বিষয়বস্তুতে যান</a>
+<a href="#main-content" class="skip-link" data-i18n="skip_link">মূল বিষয়বস্তুতে যান</a>
 
 <!-- Header: Unified Clean Navigation with Logo -->
 <header class="topbar">
@@ -223,7 +223,7 @@
       <a href="/emergency" class="topbar-emergency-btn" data-i18n="emergency_btn">🚨 জরুরি হটলাইন</a>
       <button type="button" class="topbar-tool-btn" id="langBtn" title="ভাষা পরিবর্তন / Switch Language">EN</button>
       <button type="button" class="topbar-tool-btn" id="themeBtn" title="ডার্ক / লাইট মোড পরিবর্তন" aria-label="Theme Switcher">🌙</button>
-      <button type="button" class="topbar-pwa-btn" id="pwaInstallBtn" data-action="triggerPWAInstall" style="display:none;" title="চট্টগ্রাম পোর্টাল অ্যাপ ইনস্টল করুন">অ্যাপ ইনস্টল</button>
+      <button type="button" class="topbar-pwa-btn" id="pwaInstallBtn" data-action="triggerPWAInstall" style="display:none;" title="চট্টগ্রাম পোর্টাল অ্যাপ ইনস্টল করুন" data-i18n="pwa_install">অ্যাপ ইনস্টল</button>
       <button type="button" class="navtoggle-btn" id="navToggle" aria-label="মেনু"><span></span><span></span><span></span></button>
     </div>
     <div class="topbar-nav" id="topbarNav">
@@ -345,22 +345,22 @@
 <section id="daily-widget">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="section-stamp">আজকের চট্টগ্রাম</div>
-      <h2 class="section-title">নামাজের সময় ও আবহাওয়া</h2>
-      <p class="section-desc">চট্টগ্রামের আজকের নামাজের হিসাবভিত্তিক সময় ও লাইভ আবহাওয়া এক নজরে।</p>
+      <div class="section-stamp" data-i18n="daily_stamp">আজকের চট্টগ্রাম</div>
+      <h2 class="section-title" data-i18n="daily_title">নামাজের সময় ও আবহাওয়া</h2>
+      <p class="section-desc" data-i18n="daily_desc">চট্টগ্রামের আজকের নামাজের হিসাবভিত্তিক সময় ও লাইভ আবহাওয়া এক নজরে।</p>
     </div>
     <div class="daily-widget-grid reveal">
       <div class="daily-widget-card">
-        <h3>🕌 নামাজের সময়</h3>
+        <h3 data-i18n="prayer_title">🕌 নামাজের সময়</h3>
         <p class="daily-widget-sub" id="prayerDateLine">চট্টগ্রাম</p>
         <div id="prayerTimesList"><p class="daily-widget-note">সময় হিসাব করা হচ্ছে…</p></div>
-        <p class="daily-widget-note">পদ্ধতি: করাচি (University of Islamic Sciences) — ফজর ও এশা ১৮°, আসর হানাফি মাজহাব অনুযায়ী। চট্টগ্রামের স্থানাঙ্ক (২২.৩৫৬৯° উত্তর, ৯১.৭৮৩২° পূর্ব) থেকে ব্রাউজারেই হিসাব করা; কোনো বাইরের সার্ভারে তথ্য যায় না। এগুলো নামাজের ওয়াক্ত শুরুর হিসাবভিত্তিক সময় — আপনার মসজিদের জামাতের সময় এর থেকে আলাদা হতে পারে, জামাতের জন্য মসজিদের ঘোষণাই অনুসরণ করুন।</p>
+        <p class="daily-widget-note" data-i18n="prayer_note">পদ্ধতি: করাচি (University of Islamic Sciences) — ফজর ও এশা ১৮°, আসর হানাফি মাজহাব অনুযায়ী। চট্টগ্রামের স্থানাঙ্ক (২২.৩৫৬৯° উত্তর, ৯১.৭৮৩২° পূর্ব) থেকে ব্রাউজারেই হিসাব করা; কোনো বাইরের সার্ভারে তথ্য যায় না। এগুলো নামাজের ওয়াক্ত শুরুর হিসাবভিত্তিক সময় — আপনার মসজিদের জামাতের সময় এর থেকে আলাদা হতে পারে, জামাতের জন্য মসজিদের ঘোষণাই অনুসরণ করুন।</p>
       </div>
       <div class="daily-widget-card">
-        <h3>🌤️ আবহাওয়া</h3>
-        <p class="daily-widget-sub">চট্টগ্রাম · লাইভ (Open-Meteo)</p>
+        <h3 data-i18n="weather_title">🌤️ আবহাওয়া</h3>
+        <p class="daily-widget-sub" data-i18n="weather_sub">চট্টগ্রাম · লাইভ (Open-Meteo)</p>
         <div id="dailyWeatherBody"><p class="daily-widget-note">আবহাওয়া লোড হচ্ছে…</p></div>
-        <p class="daily-widget-note">তথ্যসূত্র: Open-Meteo (ফ্রি, কী-ছাড়া আবহাওয়া সেবা)। ঘূর্ণিঝড় বা ভারী বর্ষণের সতর্কতার জন্য আবহাওয়া অধিদপ্তর ও জাতীয় জরুরি সেবা ৯৯৯-এর ঘোষণা অনুসরণ করুন।</p>
+        <p class="daily-widget-note" data-i18n="weather_note">তথ্যসূত্র: Open-Meteo (ফ্রি, কী-ছাড়া আবহাওয়া সেবা)। ঘূর্ণিঝড় বা ভারী বর্ষণের সতর্কতার জন্য আবহাওয়া অধিদপ্তর ও জাতীয় জরুরি সেবা ৯৯৯-এর ঘোষণা অনুসরণ করুন।</p>
       </div>
     </div>
   </div>
@@ -374,7 +374,7 @@
     <div class="section-head reveal">
       <div class="section-stamp emergency" data-i18n="emergency_chip">জরুরি সহায়তা কেন্দ্র</div>
       <h2 class="section-title" data-i18n="emergency_title">জরুরি সেবা ও হটলাইন</h2>
-      <p class="section-desc">যেকোনো সংকট বা আপদকালীন সময়ে দ্রুত যোগাযোগের জন্য ওয়ান-ট্যাপ ডায়াল করুন অথবা সকল থানা ও ফায়ার সার্ভিসের সম্পূর্ণ ডিরেক্টরি পেজে যান।</p>
+      <p class="section-desc" data-i18n="emergency_desc">যেকোনো সংকট বা আপদকালীন সময়ে দ্রুত যোগাযোগের জন্য ওয়ান-ট্যাপ ডায়াল করুন অথবা সকল থানা ও ফায়ার সার্ভিসের সম্পূর্ণ ডিরেক্টরি পেজে যান।</p>
     </div>
 
     <!-- শীর্ষ জাতীয় ও নগর হটলাইন -->
@@ -443,7 +443,7 @@
     <!-- সম্পূর্ণ পেজে যাওয়ার লিংক ব্যানার -->
     <div style="text-align:center; margin-top:36px;" class="reveal">
       <a href="/emergency" class="em-full-page-banner">
-        <span>যাচাইকৃত সমস্ত থানা, ফায়ার কন্ট্রোল, হাসপাতাল ও জরুরি সেবার সম্পূর্ণ ডিরেক্টরি দেখুন</span>
+        <span data-i18n="emergency_banner">যাচাইকৃত সমস্ত থানা, ফায়ার কন্ট্রোল, হাসপাতাল ও জরুরি সেবার সম্পূর্ণ ডিরেক্টরি দেখুন</span>
         <span style="font-size:1.2rem;">→</span>
       </a>
     </div>
@@ -457,9 +457,9 @@
 <section id="route-planner">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="section-stamp" style="border-color:var(--karnaphuli-teal); color:var(--karnaphuli-teal);">স্মার্ট কমিউট ও রাডার</div>
+      <div class="section-stamp" style="border-color:var(--karnaphuli-teal); color:var(--karnaphuli-teal);" data-i18n="route_stamp">স্মার্ট কমিউট ও রাডার</div>
       <h2 class="section-title" data-i18n="sec_route_title">কীভাবে যাবো ও ভাড়া কত? — রুট ও জলাবদ্ধতা রাডার</h2>
-      <p class="section-desc">চট্টগ্রামের যেকোনো মোড় থেকে পর্যটন স্পট, হাসপাতাল বা উপজেলায় যাওয়ার লোকাল বাস/টেম্পু রুট, সিএনজির ন্যায্য ভাড়া এবং কর্ণফুলীর গাণিতিক জোয়ার-ভাটার আনুমানিক হিসাব ও জলাবদ্ধতা মহড়া।</p>
+      <p class="section-desc" data-i18n="route_desc">চট্টগ্রামের যেকোনো মোড় থেকে পর্যটন স্পট, হাসপাতাল বা উপজেলায় যাওয়ার লোকাল বাস/টেম্পু রুট, সিএনজির ন্যায্য ভাড়া এবং কর্ণফুলীর গাণিতিক জোয়ার-ভাটার আনুমানিক হিসাব ও জলাবদ্ধতা মহড়া।</p>
     </div>
 
     <!-- ১. কর্ণফুলী জোয়ার-ভাটা ও জলাবদ্ধতা লাইভ রাডার বার -->
@@ -551,12 +551,12 @@
       <div class="tunnel-transit-box reveal" id="tunnelTransitBox">
         <div class="tunnel-header">
           <div class="tunnel-header-left">
-            <span class="tunnel-badge">কর্ণফুলী আন্ডারওয়াটার এক্সপ্রেসওয়ে</span>
-            <h3 class="tunnel-title">কর্ণফুলী টানেল (বঙ্গবন্ধু শেখ মুজিবুর রহমান টানেল) ট্রানজিট গাইড</h3>
-            <p class="tunnel-desc">পতেঙ্গা থেকে আনোয়ারা সংযোগ · দৈর্ঘ্য ৩.৩২ কিমি · ২ টিউব ৪ লেইন · ২৪/৭ সচল</p>
+            <span class="tunnel-badge" data-i18n="tunnel_badge">কর্ণফুলী আন্ডারওয়াটার এক্সপ্রেসওয়ে</span>
+            <h3 class="tunnel-title" data-i18n="tunnel_title">কর্ণফুলী টানেল (বঙ্গবন্ধু শেখ মুজিবুর রহমান টানেল) ট্রানজিট গাইড</h3>
+            <p class="tunnel-desc" data-i18n="tunnel_desc">পতেঙ্গা থেকে আনোয়ারা সংযোগ · দৈর্ঘ্য ৩.৩২ কিমি · ২ টিউব ৪ লেইন · ২৪/৭ সচল</p>
           </div>
           <div class="tunnel-header-right">
-            <a href="tel:999" class="tunnel-sos-pill">🚨 টানেল জরুরি রেসকিউ ও পুলিশ: ৯৯৯</a>
+            <a href="tel:999" class="tunnel-sos-pill" data-i18n="tunnel_sos">🚨 টানেল জরুরি রেসকিউ ও পুলিশ: ৯৯৯</a>
           </div>
         </div>
 
@@ -657,7 +657,7 @@
 <section id="ctg-passport" class="bg-alt">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="section-stamp" style="background:rgba(181,87,46,0.12); border-color:var(--cargo-rust); color:var(--cargo-rust);">চট্টগ্রাম ট্রাভেল চ্যালেঞ্জ · CHATTOGRAM PASSPORT</div>
+      <div class="section-stamp" style="background:rgba(181,87,46,0.12); border-color:var(--cargo-rust); color:var(--cargo-rust);" data-i18n="passport_stamp">চট্টগ্রাম ট্রাভেল চ্যালেঞ্জ · CHATTOGRAM PASSPORT</div>
       <h2 class="section-title" data-i18n="sec_passport_title">আপনি কত শতাংশ (%) চট্টগ্রাম চষে বেড়িয়েছেন?</h2>
       <p class="section-desc">চট্টগ্রামের ১৬টি উপজেলা, পাহাড়-ঝর্ণা, সমুদ্র সৈকত ও ঐতিহ্যবাহী খাবারের মধ্যে আপনি কোনগুলো ঘুরেছেন বা টেস্ট করেছেন তা সিলেক্ট করুন—এবং ১-ক্লিকে আপনার ব্যক্তিগত <b>"চাটগাঁইয়া পাসপোর্ট কার্ড"</b> ডাউনলোড করে বন্ধুদের চ্যালেঞ্জ করুন!</p>
     </div>
@@ -785,9 +785,9 @@
 <section id="ctg-quiz">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="section-stamp" style="background:rgba(31,92,88,0.12); border-color:var(--karnaphuli-teal); color:var(--karnaphuli-teal);">আঞ্চলিক ভাষা চ্যালেঞ্জ · CHATGAIYA QUIZ</div>
+      <div class="section-stamp" style="background:rgba(31,92,88,0.12); border-color:var(--karnaphuli-teal); color:var(--karnaphuli-teal);" data-i18n="quiz_stamp">আঞ্চলিক ভাষা চ্যালেঞ্জ · CHATGAIYA QUIZ</div>
       <h2 class="section-title" data-i18n="sec_quiz_title">আপনি কতটা চাটগাঁইয়া?</h2>
-      <p class="section-desc">১০টি চাটগাঁইয়া শব্দ ও বাক্যের সঠিক মানে বলুন, তারপর খেতাবসহ ফলাফল বন্ধুদের সাথে শেয়ার করুন।</p>
+      <p class="section-desc" data-i18n="quiz_desc">১০টি চাটগাঁইয়া শব্দ ও বাক্যের সঠিক মানে বলুন, তারপর খেতাবসহ ফলাফল বন্ধুদের সাথে শেয়ার করুন।</p>
     </div>
     <div class="quiz-shell reveal" id="ctgQuizShell"></div>
 
@@ -795,9 +795,9 @@
     <div class="ctg-lexicon-box reveal" id="ctgLexiconBox">
       <div class="lexicon-head">
         <div>
-          <span class="section-stamp" style="font-size:.72rem;">চাটগাঁইয়া শব্দভাণ্ডার · DIALECT LEXICON</span>
-          <h3 style="margin:4px 0 6px; font-size:1.35rem; color:var(--text-primary);">চাটগাঁইয়া ভাষার ডিজিটাল অভিধান</h3>
-          <p style="margin:0; font-size:.85rem; color:var(--text-muted);">যেকোনো চাটগাঁইয়া শব্দ বা প্রবাদ লিখে তাৎক্ষণিক অর্থ খুঁজুন</p>
+          <span class="section-stamp" style="font-size:.72rem;" data-i18n="lexicon_stamp">চাটগাঁইয়া শব্দভাণ্ডার · DIALECT LEXICON</span>
+          <h3 style="margin:4px 0 6px; font-size:1.35rem; color:var(--text-primary);" data-i18n="lexicon_title">চাটগাঁইয়া ভাষার ডিজিটাল অভিধান</h3>
+          <p style="margin:0; font-size:.85rem; color:var(--text-muted);" data-i18n="lexicon_desc">যেকোনো চাটগাঁইয়া শব্দ বা প্রবাদ লিখে তাৎক্ষণিক অর্থ খুঁজুন</p>
         </div>
       </div>
       <div class="lexicon-search-bar">
@@ -824,9 +824,9 @@
 <section id="itihash">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="section-stamp">০১ · কালানুক্রম</div>
+      <div class="section-stamp" data-i18n="sec_history_stamp">০১ · কালানুক্রম</div>
       <h2 class="section-title" data-i18n="sec_history_title">ইতিহাস ও ঐতিহ্য</h2>
-      <p class="section-desc">আরব, পর্তুগিজ, মুঘল আর ব্রিটিশ বণিকদের পদচারণায় মুখর ছিল এই বন্দর। প্রতিটি যুগ রেখে গেছে নিজস্ব ছাপ।</p>
+      <p class="section-desc" data-i18n="sec_history_desc">আরব, পর্তুগিজ, মুঘল আর ব্রিটিশ বণিকদের পদচারণায় মুখর ছিল এই বন্দর। প্রতিটি যুগ রেখে গেছে নিজস্ব ছাপ।</p>
     </div>
     <div class="timeline reveal">
       <div class="tl-item"><div class="tl-year">প্রাচীন যুগ</div><h3>আরব বণিকদের বন্দর</h3><p>আরব ও পারস্যের বণিকরা প্রাচীনকাল থেকেই এই উপকূলে নোঙর ফেলতেন। কর্ণফুলী মোহনার প্রাকৃতিক গভীরতা একে দক্ষিণ এশিয়ার অন্যতম গুরুত্বপূর্ণ বন্দরে পরিণত করে।</p></div>
@@ -844,9 +844,9 @@
 <section id="oitihasik" class="bg-alt">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="section-stamp">০২ · নিদর্শন</div>
+      <div class="section-stamp" data-i18n="sec_heritage_stamp">০২ · নিদর্শন</div>
       <h2 class="section-title" data-i18n="sec_heritage_title">ঐতিহাসিক স্থান ও স্থাপত্য</h2>
-      <p class="section-desc">ঔপনিবেশিক স্থাপত্য থেকে যুদ্ধ-স্মৃতি — শহরজুড়ে ছড়িয়ে থাকা ইতিহাসের অনন্য সাক্ষী।</p>
+      <p class="section-desc" data-i18n="sec_heritage_desc">ঔপনিবেশিক স্থাপত্য থেকে যুদ্ধ-স্মৃতি — শহরজুড়ে ছড়িয়ে থাকা ইতিহাসের অনন্য সাক্ষী।</p>
     </div>
     <div class="chip-grid reveal">
       <span class="chip clickable-chip" data-action="openPlace" data-place-id="courtbuilding">চট্টগ্রাম কোর্ট বিল্ডিং</span>
@@ -867,9 +867,9 @@
 <section id="dhormio">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="section-stamp">০৩ · আধ্যাত্মিকতা</div>
+      <div class="section-stamp" data-i18n="sec_spiritual_stamp">০৩ · আধ্যাত্মিকতা</div>
       <h2 class="section-title" data-i18n="sec_spiritual_title">ধর্মীয় ও আধ্যাত্মিক স্থান</h2>
-      <p class="section-desc">বহু ধর্ম-বিশ্বাসের মিলনস্থল — মসজিদ, মন্দির, বৌদ্ধবিহার ও গির্জার শতবর্ষী সহাবস্থান।</p>
+      <p class="section-desc" data-i18n="sec_spiritual_desc">বহু ধর্ম-বিশ্বাসের মিলনস্থল — মসজিদ, মন্দির, বৌদ্ধবিহার ও গির্জার শতবর্ষী সহাবস্থান।</p>
     </div>
     <div class="tabs-group reveal" data-group="dhormio">
       <div class="tab-bar">
@@ -911,9 +911,9 @@
 <section id="bhromon" class="bg-alt">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="section-stamp">০৪ · গন্তব্য</div>
+      <div class="section-stamp" data-i18n="sec_tourism_stamp">০৪ · গন্তব্য</div>
       <h2 class="section-title" data-i18n="sec_tourism_title">পর্যটন ও দর্শনীয় স্থান</h2>
-      <p class="section-desc">সমুদ্র সৈকত থেকে পাহাড়ি ঝর্ণা — চট্টগ্রামে ভ্রমণপিপাসুদের জন্য আছে বৈচিত্র্যময় অভিজ্ঞতা।</p>
+      <p class="section-desc" data-i18n="sec_tourism_desc">সমুদ্র সৈকত থেকে পাহাড়ি ঝর্ণা — চট্টগ্রামে ভ্রমণপিপাসুদের জন্য আছে বৈচিত্র্যময় অভিজ্ঞতা।</p>
     </div>
 
     <h3 class="subhead reveal">হাইলাইটস</h3>
@@ -988,9 +988,9 @@
 <section id="citymap" class="bg-alt">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="section-stamp">মানচিত্র · ডিজিটাল নেভিগেশন</div>
+      <div class="section-stamp" data-i18n="map_stamp">মানচিত্র · ডিজিটাল নেভিগেশন</div>
       <h2 class="section-title" data-i18n="map_title">চট্টগ্রাম ডিজিটাল মানচিত্র</h2>
-      <p class="section-desc">ওপেন-সোর্স ইন্টারেক্টিভ ম্যাপে বন্দরনগরীর শীর্ষ পর্যটন স্থান, হাসপাতাল, ঐতিহ্য ও জরুরি সেবা লোকেশন অনুসন্ধান করুন।</p>
+      <p class="section-desc" data-i18n="map_desc">ওপেন-সোর্স ইন্টারেক্টিভ ম্যাপে বন্দরনগরীর শীর্ষ পর্যটন স্থান, হাসপাতাল, ঐতিহ্য ও জরুরি সেবা লোকেশন অনুসন্ধান করুন।</p>
     </div>
 
     <div class="map-section-wrap reveal">
@@ -1012,9 +1012,9 @@
 <section id="shiksha">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="section-stamp">০৫ · প্রতিষ্ঠান</div>
+      <div class="section-stamp" data-i18n="sec_education_stamp">০৫ · প্রতিষ্ঠান</div>
       <h2 class="section-title" data-i18n="sec_education_title">শিক্ষা প্রতিষ্ঠান</h2>
-      <p class="section-desc">পাবলিক-প্রাইভেট বিশ্ববিদ্যালয়, মেডিকেল কলেজ থেকে ঐতিহ্যবাহী স্কুল — শিক্ষার সব স্তর।</p>
+      <p class="section-desc" data-i18n="sec_education_desc">পাবলিক-প্রাইভেট বিশ্ববিদ্যালয়, মেডিকেল কলেজ থেকে ঐতিহ্যবাহী স্কুল — শিক্ষার সব স্তর।</p>
     </div>
     <div class="tabs-group reveal" data-group="shiksha">
       <div class="tab-bar">
@@ -1069,9 +1069,9 @@
 <section id="babsha" class="bg-alt">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="section-stamp">০৬ · বাণিজ্যকেন্দ্র</div>
+      <div class="section-stamp" data-i18n="sec_commerce_stamp">০৬ · বাণিজ্যকেন্দ্র</div>
       <h2 class="section-title" data-i18n="sec_commerce_title">ব্যবসায়িক এলাকা</h2>
-      <p class="section-desc">শহরের প্রাণকেন্দ্র জুড়ে ছড়িয়ে থাকা পাইকারি-খুচরা বাণিজ্যের ঐতিহ্যবাহী এলাকা।</p>
+      <p class="section-desc" data-i18n="sec_commerce_desc">শহরের প্রাণকেন্দ্র জুড়ে ছড়িয়ে থাকা পাইকারি-খুচরা বাণিজ্যের ঐতিহ্যবাহী এলাকা।</p>
     </div>
     <div class="chip-grid reveal">
       <span class="chip clickable-chip" data-action="openPlace" data-place-id="agrabad">আগ্রাবাদ কমার্শিয়াল এরিয়া</span>
@@ -1097,9 +1097,9 @@
 <section id="shilpo">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="section-stamp">০৭ · অর্থনীতি</div>
+      <div class="section-stamp" data-i18n="sec_industry_stamp">০৭ · অর্থনীতি</div>
       <h2 class="section-title" data-i18n="sec_industry_title">শিল্প ও অর্থনীতি</h2>
-      <p class="section-desc">বন্দরকে ঘিরে গড়ে ওঠা শিল্পাঞ্চল — জাহাজভাঙা, ইস্পাত থেকে রপ্তানিমুখী শিল্পের এক বিশাল বলয়।</p>
+      <p class="section-desc" data-i18n="sec_industry_desc">বন্দরকে ঘিরে গড়ে ওঠা শিল্পাঞ্চল — জাহাজভাঙা, ইস্পাত থেকে রপ্তানিমুখী শিল্পের এক বিশাল বলয়।</p>
     </div>
     <div class="stat-strip reveal">
       <div class="stat clickable-card" data-action="openPlace" data-place-id="port" style="cursor:pointer;"><div class="stat-num">বন্দর ↗</div><div class="stat-label">চট্টগ্রাম সমুদ্রবন্দর — বিস্তারিত দেখুন</div></div>
@@ -1127,9 +1127,9 @@
 <section id="khabar" class="bg-alt">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="section-stamp">০৮ · রসনা</div>
+      <div class="section-stamp" data-i18n="sec_food_stamp">০৮ · রসনা</div>
       <h2 class="section-title" data-i18n="sec_food_title">চট্টগ্রামের খাবার ও রেস্টুরেন্ট</h2>
-      <p class="section-desc">মেজবানি মাংস থেকে চাটগাঁইয়া কালাভুনা — প্রতিটি পদে আঞ্চলিক ঐতিহ্যের সমৃদ্ধ স্বাদ।</p>
+      <p class="section-desc" data-i18n="sec_food_desc">মেজবানি মাংস থেকে চাটগাঁইয়া কালাভুনা — প্রতিটি পদে আঞ্চলিক ঐতিহ্যের সমৃদ্ধ স্বাদ।</p>
     </div>
   </div>
   <div class="wrap reveal">
@@ -1217,9 +1217,9 @@
 <section id="shopping">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="section-stamp">০৯ · কেনাকাটা</div>
+      <div class="section-stamp" data-i18n="sec_shopping_stamp">০৯ · কেনাকাটা</div>
       <h2 class="section-title" data-i18n="sec_shopping_title">শপিং মল ও ঐতিহ্যবাহী বাজার</h2>
-      <p class="section-desc">আধুনিক শপিং কমপ্লেক্স থেকে শতাব্দীপ্রাচীন পাইকারি বাজার — সময়সূচি ও কেনাকাটার নির্দেশিকা।</p>
+      <p class="section-desc" data-i18n="sec_shopping_desc">আধুনিক শপিং কমপ্লেক্স থেকে শতাব্দীপ্রাচীন পাইকারি বাজার — সময়সূচি ও কেনাকাটার নির্দেশিকা।</p>
     </div>
     <div class="chip-grid reveal">
       <span class="chip">সানমার ওশান সিটি (জিইসি · ১০টা–১০টা)</span>
@@ -1241,9 +1241,9 @@
 <section id="hospital" class="bg-alt">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="section-stamp">১০ · স্বাস্থ্যসেবা</div>
+      <div class="section-stamp" data-i18n="sec_hospital_stamp">১০ · স্বাস্থ্যসেবা</div>
       <h2 class="section-title" data-i18n="sec_hospital_title">হাসপাতাল ও চিকিৎসাকেন্দ্র</h2>
-      <p class="section-desc">চট্টগ্রামের শীর্ষ সরকারি ও বেসরকারি হাসপাতালসমূহের সরাসরি ইমার্জেন্সি ও তথ্য ডিরেক্টরি।</p>
+      <p class="section-desc" data-i18n="sec_hospital_desc">চট্টগ্রামের শীর্ষ সরকারি ও বেসরকারি হাসপাতালসমূহের সরাসরি ইমার্জেন্সি ও তথ্য ডিরেক্টরি।</p>
     </div>
 
     <div class="info-cards-grid reveal">
@@ -1384,8 +1384,8 @@
     <div class="blood-bank-block reveal" id="blood-directory" style="margin-top:54px; padding-top:36px; border-top:1px solid var(--line);">
       <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
         <div>
-          <h3 style="font-family:var(--serif); font-size:1.45rem; font-weight:400; color:var(--text-main); margin-bottom:4px;">ব্লাড ব্যাংক ও রক্তের গ্রুপ ডিরেক্টরি</h3>
-          <p style="color:var(--text-soft); font-size:.88rem;">রক্তের গ্রুপ অনুযায়ী চট্টগ্রামের শীর্ষ স্বেচ্ছাসেবী সংস্থা ও ব্লাড ব্যাংক অনুসন্ধান করুন।</p>
+          <h3 style="font-family:var(--serif); font-size:1.45rem; font-weight:400; color:var(--text-main); margin-bottom:4px;" data-i18n="blood_title">ব্লাড ব্যাংক ও রক্তের গ্রুপ ডিরেক্টরি</h3>
+          <p style="color:var(--text-soft); font-size:.88rem;" data-i18n="blood_desc">রক্তের গ্রুপ অনুযায়ী চট্টগ্রামের শীর্ষ স্বেচ্ছাসেবী সংস্থা ও ব্লাড ব্যাংক অনুসন্ধান করুন।</p>
         </div>
         <div class="verified-badge">✓ নম্বর যাচাই চলমান · সর্বশেষ হালনাগাদ: ২৫ ডিসেম্বর ২০২৬</div>
       </div>
@@ -1427,9 +1427,9 @@
 <section id="sarkari">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="section-stamp">১১ · প্রশাসন ও নাগরিক সেবা</div>
+      <div class="section-stamp" data-i18n="sec_govt_stamp">১১ · প্রশাসন ও নাগরিক সেবা</div>
       <h2 class="section-title" data-i18n="sec_govt_title">সরকারি দপ্তর ও নাগরিক সেবা</h2>
-      <p class="section-desc">চট্টগ্রামের প্রধান প্রশাসনিক ও সেবা প্রদানকারী কার্যালয়সমূহের ঠিকানা ও যোগাযোগের তথ্য।</p>
+      <p class="section-desc" data-i18n="sec_govt_desc">চট্টগ্রামের প্রধান প্রশাসনিক ও সেবা প্রদানকারী কার্যালয়সমূহের ঠিকানা ও যোগাযোগের তথ্য।</p>
     </div>
 
     <div class="info-cards-grid reveal">
@@ -1530,9 +1530,9 @@
 <section id="jatayat" class="bg-alt">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="section-stamp">১২ · সংযোগ ও গণপরিবহন</div>
+      <div class="section-stamp" data-i18n="sec_transport_stamp">১২ · সংযোগ ও গণপরিবহন</div>
       <h2 class="section-title" data-i18n="transport_title">যাতায়াত ও গণপরিবহন গাইড</h2>
-      <p class="section-desc">আকাশ, রেল, দূরপাল্লা ও নগর অভ্যন্তরে সিটি বাস — চট্টগ্রামের সম্পূর্ণ যাতায়াত রুট ও ভাড়া নির্দেশিকা।</p>
+      <p class="section-desc" data-i18n="transport_desc">আকাশ, রেল, দূরপাল্লা ও নগর অভ্যন্তরে সিটি বাস — চট্টগ্রামের সম্পূর্ণ যাতায়াত রুট ও ভাড়া নির্দেশিকা।</p>
     </div>
 
     <div class="tabs-group reveal" data-group="transport-tabs">
@@ -1718,9 +1718,9 @@
 <section id="hotel">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="section-stamp">১৩ · আবাসন ও রিসোর্ট</div>
+      <div class="section-stamp" data-i18n="sec_hotel_stamp">১৩ · আবাসন ও রিসোর্ট</div>
       <h2 class="section-title" data-i18n="sec_hotel_title">হোটেল, রিসোর্ট ও আবাসন নির্দেশিকা</h2>
-      <p class="section-desc">ব্যবসায়িক সম্মেলন, পারিবারিক অবকাশ কিংবা পাহাড়ি ইকো-স্টে — চট্টগ্রামের শীর্ষ আবাসন ও বুকিং ডিরেক্টরি।</p>
+      <p class="section-desc" data-i18n="sec_hotel_desc">ব্যবসায়িক সম্মেলন, পারিবারিক অবকাশ কিংবা পাহাড়ি ইকো-স্টে — চট্টগ্রামের শীর্ষ আবাসন ও বুকিং ডিরেক্টরি।</p>
     </div>
 
     <div class="tabs-group reveal" data-group="hotel">
@@ -1994,9 +1994,9 @@
 <section id="upazila" class="bg-alt">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="section-stamp">১৪ · জেলা ও উপজেলা পরিক্রমা</div>
+      <div class="section-stamp" data-i18n="sec_upazila_stamp">১৪ · জেলা ও উপজেলা পরিক্রমা</div>
       <h2 class="section-title" data-i18n="sec_upazila_title">চট্টগ্রামের ১৬টি উপজেলা ও ভ্রমণ গাইড</h2>
-      <p class="section-desc">শহরের সীমানা ছাড়িয়ে সবুজ পাহাড়, উপত্যকা, ঝাউবন সৈকত ও চা বাগানে ঘেরা ১৬টি উপজেলার আকর্ষণ ও ট্যুর রুট প্ল্যানার।</p>
+      <p class="section-desc" data-i18n="sec_upazila_desc">শহরের সীমানা ছাড়িয়ে সবুজ পাহাড়, উপত্যকা, ঝাউবন সৈকত ও চা বাগানে ঘেরা ১৬টি উপজেলার আকর্ষণ ও ট্যুর রুট প্ল্যানার।</p>
     </div>
 
     <div class="tabs-group reveal" data-group="upazila">
@@ -2308,9 +2308,9 @@
 <section id="songskriti">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="section-stamp">১৫ · পরিচয়</div>
+      <div class="section-stamp" data-i18n="sec_culture_stamp">১৫ · পরিচয়</div>
       <h2 class="section-title" data-i18n="sec_culture_title">সংস্কৃতি ও লোকজ ঐতিহ্য</h2>
-      <p class="section-desc">নিজস্ব সমৃদ্ধ চাটগাঁইয়া ভাষা, মেজবান সংস্কৃতি, বলীখেলা ও লোকজ ঐতিহ্যের অনন্য সমাহার।</p>
+      <p class="section-desc" data-i18n="sec_culture_desc">নিজস্ব সমৃদ্ধ চাটগাঁইয়া ভাষা, মেজবান সংস্কৃতি, বলীখেলা ও লোকজ ঐতিহ্যের অনন্য সমাহার।</p>
     </div>
     <div class="chip-grid reveal">
       <span class="chip">চাটগাঁইয়া আঞ্চলিক ভাষা</span><span class="chip">ঐতিহ্যবাহী মেজবান সংস্কৃতি</span><span class="chip">জব্বারীর বলীখেলা (লালদিঘি)</span><span class="chip">মাইজভান্ডারী গান ও মরমী সঙ্গীত</span><span class="chip clickable-chip" data-action="openPlace" data-place-id="crb">সিআরবি বৈশাখী উৎসব</span><span class="chip">অমর একুশে বইমেলা চট্টগ্রাম</span>
@@ -2324,9 +2324,9 @@
 <section id="manisha" class="bg-alt">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="section-stamp">১৬ · কৃতী সন্তান ও মনীষী</div>
+      <div class="section-stamp" data-i18n="sec_icons_stamp">১৬ · কৃতী সন্তান ও মনীষী</div>
       <h2 class="section-title" data-i18n="sec_icons_title">চট্টগ্রামের বরেণ্য ব্যক্তিত্ব ও মনীষী</h2>
-      <p class="section-desc">ব্রিটিশবিরোধী সশস্ত্র বিপ্লব, মহান মুক্তিযুদ্ধ, বিজ্ঞান, অর্থনীতি ও সংস্কৃতির জগতে বিশ্বমঞ্চে চট্টগ্রামকে তুলে ধরা অমর ব্যক্তিত্ববৃন্দ।</p>
+      <p class="section-desc" data-i18n="sec_icons_desc">ব্রিটিশবিরোধী সশস্ত্র বিপ্লব, মহান মুক্তিযুদ্ধ, বিজ্ঞান, অর্থনীতি ও সংস্কৃতির জগতে বিশ্বমঞ্চে চট্টগ্রামকে তুলে ধরা অমর ব্যক্তিত্ববৃন্দ।</p>
     </div>
 
     <div class="tabs-group reveal" data-group="manisha">
@@ -2547,9 +2547,9 @@
 <section id="directory">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="section-stamp">১৭ · ডিরেক্টরি</div>
+      <div class="section-stamp" data-i18n="sec_directory_stamp">১৭ · ডিরেক্টরি</div>
       <h2 class="section-title" data-i18n="sec_directory_title">স্থানীয় ব্যবসা ও সেবা ডিরেক্টরি</h2>
-      <p class="section-desc">নিত্যপ্রয়োজনীয় সেবা ও পেশাজীবীদের ক্যাটাগরি-ভিত্তিক যাচাই করা তালিকা — হোটেল, রেস্টুরেন্ট, হাসপাতালসহ ১০টির বেশি ক্যাটাগরি।</p>
+      <p class="section-desc" data-i18n="sec_directory_desc">নিত্যপ্রয়োজনীয় সেবা ও পেশাজীবীদের ক্যাটাগরি-ভিত্তিক যাচাই করা তালিকা — হোটেল, রেস্টুরেন্ট, হাসপাতালসহ ১০টির বেশি ক্যাটাগরি।</p>
     </div>
     <div class="chip-grid reveal">
       <a class="chip" href="#hotel" style="text-decoration:none;">হোটেল ও আবাসন ↗</a><a class="chip" href="#khabar" style="text-decoration:none;">রেস্টুরেন্ট ও ক্যাফে ↗</a><a class="chip" href="#hospital" style="text-decoration:none;">হাসপাতাল ও ক্লিনিক ↗</a><a class="chip" href="#dir-clinic" style="text-decoration:none;">বিশেষজ্ঞ ডাক্তার ↗</a><a class="chip" href="#dir-lawyer" style="text-decoration:none;">আইনজীবী ও নোটারি ↗</a><span class="chip">আর্কিটেক্ট ও প্রকৌশলী (শীঘ্রই)</span><a class="chip" href="#dir-coaching" style="text-decoration:none;">কোচিং সেন্টার ↗</a><a class="chip" href="#dir-car-rental" style="text-decoration:none;">গাড়ি ও মাইক্রোবাস ভাড়া ↗</a><a class="chip" href="#dir-tour" style="text-decoration:none;">ট্যুর গাইড ও ট্রাভেল এজেন্সি ↗</a><a class="chip" href="#dir-bank" style="text-decoration:none;">ব্যাংক ও এটিএম বুথ ↗</a><a class="chip" href="#dir-pharmacy" style="text-decoration:none;">২৪/৭ ফার্মেসি ↗</a><a class="chip" href="#dir-supershop" style="text-decoration:none;">সুপারশপ ↗</a><a class="chip" href="#dir-it" style="text-decoration:none;">সফটওয়্যার ও আইটি কোম্পানি ↗</a><a class="chip" href="#dir-shipping" style="text-decoration:none;">শিপিং ও সিঅ্যান্ডএফ এজেন্ট ↗</a>
@@ -3821,7 +3821,7 @@
 </div>
 <!-- /directory-listings -->
     <div class="reveal" style="margin-top:26px; padding:22px 24px; border:1px solid var(--line); border-radius:16px; background:var(--card-bg);">
-      <h3 style="font-family:var(--serif); font-weight:400; font-size:1.25rem; margin-bottom:8px;">আপনার ব্যবসা যোগ করুন · বিজ্ঞাপন দিন</h3>
+      <h3 style="font-family:var(--serif); font-weight:400; font-size:1.25rem; margin-bottom:8px;" data-i18n="dir_add_title">আপনার ব্যবসা যোগ করুন · বিজ্ঞাপন দিন</h3>
       <p style="color:var(--text-soft); margin-bottom:14px;">হোটেল, রেস্টুরেন্ট ও হাসপাতালের তালিকা উপরের সেকশনগুলোতে ইতিমধ্যে আছে। বাকি ক্যাটাগরিতে যাচাই করা লিস্টিং ধাপে ধাপে যোগ হচ্ছে — ভুল বা বানানো তথ্য আমরা প্রকাশ করি না। আপনার ব্যবসা (নাম, এলাকা, ফোন/WhatsApp, সময়, ম্যাপ লিংক) ডিরেক্টরিতে তুলতে বা ফিচার্ড লিস্টিং ও বিজ্ঞাপনের জন্য ইমেইল করুন।</p>
       <a href="/advertise" class="chat-nav-btn teal" style="padding:11px 20px; font-size:.92rem; display:inline-block;">প্যাকেজ ও দাম দেখুন ↗</a>
       <a href="mailto:ctgportal@gtouchbd.com?subject=%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%AC%E0%A6%B8%E0%A6%BE%20%E0%A6%AF%E0%A7%8B%E0%A6%97%20%2F%20%E0%A6%AC%E0%A6%BF%E0%A6%9C%E0%A7%8D%E0%A6%9E%E0%A6%BE%E0%A6%AA%E0%A6%A8%20%E2%80%94%20CTG%20Portal" class="chat-nav-btn" style="padding:11px 20px; font-size:.92rem; display:inline-block;">✉️ ctgportal@gtouchbd.com</a>
@@ -3835,9 +3835,9 @@
 <section id="event" class="bg-alt">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="section-stamp">১৮ · আয়োজন</div>
+      <div class="section-stamp" data-i18n="sec_event_stamp">১৮ · আয়োজন</div>
       <h2 class="section-title" data-i18n="sec_event_title">বাৎসরিক ইভেন্ট ও উৎসব</h2>
-      <p class="section-desc">বছরজুড়ে বন্দরনগরীতে আয়োজিত উল্লেখযোগ্য বার্ষিক মেলা ও সাংস্কৃতিক উৎসব। নির্দিষ্ট তারিখের অনুষ্ঠানে দিন-গণনা দেখানো হয়েছে; যেসব মেলার তারিখ প্রতি বছর বদলায়, সেখানে আয়োজকের ঘোষণার অপেক্ষা করতে বলা হয়েছে — বানানো তারিখ দেওয়া হয়নি। সর্বশেষ যাচাই: ২৫ ডিসেম্বর ২০২৬।</p>
+      <p class="section-desc" data-i18n="sec_event_desc">বছরজুড়ে বন্দরনগরীতে আয়োজিত উল্লেখযোগ্য বার্ষিক মেলা ও সাংস্কৃতিক উৎসব। নির্দিষ্ট তারিখের অনুষ্ঠানে দিন-গণনা দেখানো হয়েছে; যেসব মেলার তারিখ প্রতি বছর বদলায়, সেখানে আয়োজকের ঘোষণার অপেক্ষা করতে বলা হয়েছে — বানানো তারিখ দেওয়া হয়নি। সর্বশেষ যাচাই: ২৫ ডিসেম্বর ২০২৬।</p>
     </div>
     <div class="event-countdown-grid reveal" id="eventCountdownGrid"></div>
     <div class="chip-grid reveal">
@@ -3852,9 +3852,9 @@
 <section id="blog">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="section-stamp">১৯ · গাইড</div>
+      <div class="section-stamp" data-i18n="sec_blog_stamp">১৯ · গাইড</div>
       <h2 class="section-title" data-i18n="sec_blog_title">ভ্রমণ ও জীবনযাত্রা ব্লগ</h2>
-      <p class="section-desc">চট্টগ্রাম ভ্রমণের সেরা পথনির্দেশ ও প্র্যাকটিক্যাল গাইডলাইন।</p>
+      <p class="section-desc" data-i18n="sec_blog_desc">চট্টগ্রাম ভ্রমণের সেরা পথনির্দেশ ও প্র্যাকটিক্যাল গাইডলাইন।</p>
     </div>
     <div class="grid grid-3 reveal">
       <a class="card clickable-card" href="/patenga-guide" style="text-decoration:none; color:inherit; display:block;"><span class="card-num">ট্যুর গাইড</span><h3>পতেঙ্গা ও মেরিন ড্রাইভ ট্যুর</h3><p>বিকেলের স্নিগ্ধ বাতাস, সূর্যাস্ত এবং স্ট্রিট ফুড উপভোগের পূর্ণাঙ্গ প্ল্যান।</p><p style="margin-top:10px; font-size:.82rem; color:var(--text-soft);">CTG Portal টিম · ২৫ ডিসেম্বর ২০২৬</p></a>
@@ -3882,9 +3882,9 @@
 <section id="roadmap" class="bg-alt">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="section-stamp">২০ · ভবিষ্যৎ রূপরেখা</div>
+      <div class="section-stamp" data-i18n="sec_roadmap_stamp">২০ · ভবিষ্যৎ রূপরেখা</div>
       <h2 class="section-title" data-i18n="sec_roadmap_title">আসছে সামনে (Future Roadmap)</h2>
-      <p class="section-desc">পোর্টালকে পূর্ণাঙ্গ ডিজিটাল স্মার্ট সিটি প্ল্যাটফর্মে রূপ দিতে শীঘ্রই যুক্ত হচ্ছে এই ফিচারগুলো।</p>
+      <p class="section-desc" data-i18n="sec_roadmap_desc">পোর্টালকে পূর্ণাঙ্গ ডিজিটাল স্মার্ট সিটি প্ল্যাটফর্মে রূপ দিতে শীঘ্রই যুক্ত হচ্ছে এই ফিচারগুলো।</p>
     </div>
     <div class="roadmap-grid reveal">
       <span class="roadmap-chip">চবি শাটল ট্রেন লাইভ শিডিউল ও জিপিএস অ্যালার্ট</span>
@@ -3908,43 +3908,43 @@
     <div class="footer-grid">
       <div>
         <img src="icons/ctg-portal-main-logo.png" alt="চট্টগ্রাম পোর্টাল — বন্দরনগরীর সম্পূর্ণ ডিজিটাল তথ্যকোষ | Chattogram Portal" width="145" height="44" loading="lazy" decoding="async" style="height:44px; width:auto; margin-bottom:12px; filter:brightness(1.05);" />
-        <p style="max-width:260px;">কর্ণফুলীর তীরে গড়ে ওঠা বাণিজ্যিক রাজধানীর পূর্ণাঙ্গ ডিজিটাল তথ্যভাণ্ডার — পর্যটন, শিক্ষা, ব্যবসা ও জরুরি সেবা এক পোর্টালে।</p>
+        <p style="max-width:260px;" data-i18n="footer_about">কর্ণফুলীর তীরে গড়ে ওঠা বাণিজ্যিক রাজধানীর পূর্ণাঙ্গ ডিজিটাল তথ্যভাণ্ডার — পর্যটন, শিক্ষা, ব্যবসা ও জরুরি সেবা এক পোর্টালে।</p>
       </div>
       <div>
-        <h2 class="footer-col-title">অন্বেষণ</h2>
-        <a href="#itihash">ইতিহাস</a>
-        <a href="#bhromon">পর্যটন</a>
-        <a href="#shiksha">শিক্ষা প্রতিষ্ঠান</a>
-        <a href="#babsha">ব্যবসায়িক এলাকা</a>
+        <h2 class="footer-col-title" data-i18n="footer_explore">অন্বেষণ</h2>
+        <a href="#itihash" data-i18n="footer_history">ইতিহাস</a>
+        <a href="#bhromon" data-i18n="footer_tourism">পর্যটন</a>
+        <a href="#shiksha" data-i18n="footer_education">শিক্ষা প্রতিষ্ঠান</a>
+        <a href="#babsha" data-i18n="footer_commerce">ব্যবসায়িক এলাকা</a>
       </div>
       <div>
-        <h2 class="footer-col-title">নাগরিক সেবা</h2>
-        <a href="/emergency">জরুরি হটলাইন পেজ</a>
-        <a href="#hospital">হাসপাতাল তালিকা</a>
-        <a href="#sarkari">সরকারি দপ্তর</a>
-        <a href="#directory">ব্যবসা ডিরেক্টরি</a>
+        <h2 class="footer-col-title" data-i18n="footer_civic">নাগরিক সেবা</h2>
+        <a href="/emergency" data-i18n="footer_emergency_page">জরুরি হটলাইন পেজ</a>
+        <a href="#hospital" data-i18n="footer_hospitals">হাসপাতাল তালিকা</a>
+        <a href="#sarkari" data-i18n="footer_govt">সরকারি দপ্তর</a>
+        <a href="#directory" data-i18n="footer_directory">ব্যবসা ডিরেক্টরি</a>
       </div>
       <div>
-        <h2 class="footer-col-title">জীবনযাত্রা</h2>
-        <a href="#khabar">খাবার ও রেস্টুরেন্ট</a>
-        <a href="#shopping">শপিং মল</a>
-        <a href="#hotel">হোটেল ও রিসোর্ট</a>
-        <a href="#event">ইভেন্ট ও মেলা</a>
+        <h2 class="footer-col-title" data-i18n="footer_lifestyle">জীবনযাত্রা</h2>
+        <a href="#khabar" data-i18n="footer_food">খাবার ও রেস্টুরেন্ট</a>
+        <a href="#shopping" data-i18n="footer_shopping">শপিং মল</a>
+        <a href="#hotel" data-i18n="footer_hotel">হোটেল ও রিসোর্ট</a>
+        <a href="#event" data-i18n="footer_event">ইভেন্ট ও মেলা</a>
       </div>
       <div>
-        <h2 class="footer-col-title">যোগাযোগ ও তথ্য</h2>
-        <p>চট্টগ্রাম, বাংলাদেশ</p>
-        <button type="button" class="footer-link-btn" data-action="openSearchModal">দ্রুত সার্চ করুন</button>
-        <a href="/emergency">৯৯৯ ও জরুরি ডিরেক্টরি</a>
-        <button type="button" class="footer-link-btn" data-action="openFeedback" data-feedback-target="সাধারণ পোর্টাল ফিডব্যাক" style="color:var(--signal-amber);">তথ্য সংশোধন বা ফিডব্যাক</button>
-        <a href="/about">আমাদের সম্পর্কে ও যোগাযোগ</a>
-        <a href="/advertise">বিজ্ঞাপন দিন ও ফিচার্ড লিস্টিং</a>
-        <a href="/privacy">গোপনীয়তা নীতি ও শর্তাবলি</a>
-        <a href="mailto:ctgportal@gtouchbd.com">ইমেইল: ctgportal@gtouchbd.com</a>
+        <h2 class="footer-col-title" data-i18n="footer_contact">যোগাযোগ ও তথ্য</h2>
+        <p data-i18n="footer_place">চট্টগ্রাম, বাংলাদেশ</p>
+        <button type="button" class="footer-link-btn" data-action="openSearchModal" data-i18n="footer_search">দ্রুত সার্চ করুন</button>
+        <a href="/emergency" data-i18n="footer_999">৯৯৯ ও জরুরি ডিরেক্টরি</a>
+        <button type="button" class="footer-link-btn" data-action="openFeedback" data-feedback-target="সাধারণ পোর্টাল ফিডব্যাক" style="color:var(--signal-amber);" data-i18n="feedback_label">তথ্য সংশোধন বা ফিডব্যাক</button>
+        <a href="/about" data-i18n="footer_about_link">আমাদের সম্পর্কে ও যোগাযোগ</a>
+        <a href="/advertise" data-i18n="footer_advertise">বিজ্ঞাপন দিন ও ফিচার্ড লিস্টিং</a>
+        <a href="/privacy" data-i18n="footer_privacy">গোপনীয়তা নীতি ও শর্তাবলি</a>
+        <a href="mailto:ctgportal@gtouchbd.com" data-i18n="footer_email">ইমেইল: ctgportal@gtouchbd.com</a>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© ২০২৬ চট্টগ্রাম পোর্টাল — সর্বস্বত্ব সংরক্ষিত</span>
+      <span data-i18n="footer_copyright">© ২০২৬ চট্টগ্রাম পোর্টাল — সর্বস্বত্ব সংরক্ষিত</span>
       <span>PORT · HILLS · HERITAGE · COMMERCE</span>
     </div>
   </div>
@@ -3960,13 +3960,13 @@
       <button type="button" class="search-modal-close" id="searchModalClose" title="বন্ধ করুন" aria-label="সার্চ বন্ধ করুন">✕</button>
     </div>
     <div class="search-filter-pills">
-      <button type="button" class="s-pill active" data-filter="all">সব ফলাফল</button>
-      <button type="button" class="s-pill" data-filter="emergency">জরুরি সেবা</button>
-      <button type="button" class="s-pill" data-filter="place">পর্যটন ও স্থান</button>
-      <button type="button" class="s-pill" data-filter="hospital">হাসপাতাল</button>
-      <button type="button" class="s-pill" data-filter="education">শিক্ষা প্রতিষ্ঠান</button>
-      <button type="button" class="s-pill" data-filter="food">খাবার</button>
-      <button type="button" class="s-pill" data-filter="business">ব্যবসা ও অফিস</button>
+      <button type="button" class="s-pill active" data-filter="all" data-i18n="search_all">সব ফলাফল</button>
+      <button type="button" class="s-pill" data-filter="emergency" data-i18n="search_emergency">জরুরি সেবা</button>
+      <button type="button" class="s-pill" data-filter="place" data-i18n="search_place">পর্যটন ও স্থান</button>
+      <button type="button" class="s-pill" data-filter="hospital" data-i18n="search_hospital">হাসপাতাল</button>
+      <button type="button" class="s-pill" data-filter="education" data-i18n="search_education">শিক্ষা প্রতিষ্ঠান</button>
+      <button type="button" class="s-pill" data-filter="food" data-i18n="search_food">খাবার</button>
+      <button type="button" class="s-pill" data-filter="business" data-i18n="search_business">ব্যবসা ও অফিস</button>
     </div>
     <div class="search-results-list" id="searchResultsList">
       <!-- Dynamically populated from data.js -->
@@ -3987,34 +3987,34 @@
   <div class="modal-box" style="max-width:540px;">
     <button type="button" class="modal-close" id="feedbackClose" title="বন্ধ করুন" aria-label="ফিডব্যাক ফর্ম বন্ধ করুন">✕</button>
     <div style="background:var(--ink-navy-deep); color:var(--hill-sand); padding:28px 24px 20px; border-radius:3px 3px 0 0;">
-      <div class="m-eyebrow" style="color:var(--signal-amber);">নাগরিক ফিডব্যাক ও সংশোধন</div>
-      <h3 id="feedbackTitle" style="font-family:var(--serif); font-weight:400; font-size:1.4rem;">তথ্য সংশোধন বা নতুন সংযোজন</h3>
+      <div class="m-eyebrow" style="color:var(--signal-amber);" data-i18n="feedback_eyebrow">নাগরিক ফিডব্যাক ও সংশোধন</div>
+      <h3 id="feedbackTitle" style="font-family:var(--serif); font-weight:400; font-size:1.4rem;" data-i18n="feedback_title">তথ্য সংশোধন বা নতুন সংযোজন</h3>
     </div>
     <div style="padding:24px;">
       <form class="feedback-form" id="feedbackForm">
         <div>
-          <label for="fbTarget">প্রতিষ্ঠান বা স্থানের নাম</label>
+          <label for="fbTarget" data-i18n="feedback_target_label">প্রতিষ্ঠান বা স্থানের নাম</label>
           <input type="text" id="fbTarget" placeholder="যেমন: চমেক হাসপাতাল বা পতেঙ্গা সৈকত" required>
         </div>
         <div>
-          <label for="fbType">সংশোধনের ধরন</label>
+          <label for="fbType" data-i18n="feedback_type_label">সংশোধনের ধরন</label>
           <select id="fbType">
-            <option value="phone">ভুল ফোন নম্বর / হটলাইন</option>
-            <option value="location">ভুল অবস্থান / ঠিকানা</option>
-            <option value="hours">কর্মঘণ্টা / টিকিট মূল্য পরিবর্তন</option>
-            <option value="new">নতুন স্থান বা সেবা সংযোজন</option>
-            <option value="other">অন্যান্য ফিডব্যাক</option>
+            <option value="phone" data-i18n="feedback_type_phone">ভুল ফোন নম্বর / হটলাইন</option>
+            <option value="location" data-i18n="feedback_type_location">ভুল অবস্থান / ঠিকানা</option>
+            <option value="hours" data-i18n="feedback_type_hours">কর্মঘণ্টা / টিকিট মূল্য পরিবর্তন</option>
+            <option value="new" data-i18n="feedback_type_new">নতুন স্থান বা সেবা সংযোজন</option>
+            <option value="other" data-i18n="feedback_type_other">অন্যান্য ফিডব্যাক</option>
           </select>
         </div>
         <div>
-          <label for="fbDetails">সঠিক তথ্যের বিবরণ</label>
+          <label for="fbDetails" data-i18n="feedback_details_label">সঠিক তথ্যের বিবরণ</label>
           <textarea id="fbDetails" rows="4" placeholder="সঠিক তথ্য বা আপনার মূল্যবান পরামর্শ লিখুন..." required></textarea>
         </div>
         <div>
-          <label for="fbContact">আপনার নাম ও মোবাইল (ঐচ্ছিক)</label>
+          <label for="fbContact" data-i18n="feedback_contact_label">আপনার নাম ও মোবাইল (ঐচ্ছিক)</label>
           <input type="text" id="fbContact" placeholder="যোগাযোগের জন্য (প্রয়োজনে)">
         </div>
-        <button type="submit" class="feedback-btn-submit">জমা দিন</button>
+        <button type="submit" class="feedback-btn-submit" data-i18n="feedback_submit">জমা দিন</button>
       </form>
     </div>
   </div>
@@ -4049,7 +4049,7 @@
     <div class="ctg-chat-brand">
       <div class="ctg-chat-avatar">CTG</div>
       <div>
-        <div class="ctg-chat-title">চাটগাঁইয়া স্মার্ট গাইড</div>
+        <div class="ctg-chat-title" data-i18n="chat_title">চাটগাঁইয়া স্মার্ট গাইড</div>
         <div class="ctg-chat-status"><span class="online-dot"></span> বাংলা ও Banglish-এ যেকোনো প্রশ্ন করুন</div>
       </div>
     </div>
@@ -4080,13 +4080,13 @@
 </div>
 
 <!-- Modular Scripts (Deferred for instant mobile paint, version-tagged for instant cache invalidation) -->
-<script src="js/data.js?v=4.1.0" defer></script>
-<script src="js/place-photos.js?v=4.1.0" defer></script>
-<script src="js/i18n.js?v=4.1.0" defer></script>
-<script src="js/chatbot-kb.js?v=4.1.0" defer></script>
-<script src="js/app.js?v=4.1.0" defer></script>
-<script src="js/engage.js?v=4.1.0" defer></script>
-<script src="js/daily-widget.js?v=4.1.0" defer></script>
+<script src="js/data.js?v=4.2.0" defer></script>
+<script src="js/place-photos.js?v=4.2.0" defer></script>
+<script src="js/i18n.js?v=4.2.0" defer></script>
+<script src="js/chatbot-kb.js?v=4.2.0" defer></script>
+<script src="js/app.js?v=4.2.0" defer></script>
+<script src="js/engage.js?v=4.2.0" defer></script>
+<script src="js/daily-widget.js?v=4.2.0" defer></script>
 
 
 <!-- ভাসমান কুইক এসওএস ডায়াল বাটন (Floating Quick Emergency SOS Widget) -->
@@ -4105,8 +4105,8 @@
       <div style="display:flex; align-items:center; gap:10px;">
         <span style="font-size:1.6rem;">🚨</span>
         <div>
-          <h3 id="sosModalTitle" style="margin:0; font-size:1.15rem; color:#DC2626;">চট্টগ্রাম জরুরি এসওএস ডায়ালার</h3>
-          <p style="margin:2px 0 0; font-size:.8rem; color:var(--text-muted);">১-ট্যাপে সরাসরি কল করুন (২৪/৭ সার্বক্ষণিক খোলা)</p>
+          <h3 id="sosModalTitle" style="margin:0; font-size:1.15rem; color:#DC2626;" data-i18n="sos_title">চট্টগ্রাম জরুরি এসওএস ডায়ালার</h3>
+          <p style="margin:2px 0 0; font-size:.8rem; color:var(--text-muted);" data-i18n="sos_sub">১-ট্যাপে সরাসরি কল করুন (২৪/৭ সার্বক্ষণিক খোলা)</p>
         </div>
       </div>
       <button type="button" class="sos-close-btn" data-action="toggleSosModal" aria-label="বন্ধ করুন">✕</button>
@@ -4154,7 +4154,7 @@
       </a>
     </div>
     <div class="sos-modal-footer">
-      <a href="/emergency" class="sos-full-dir-btn">যাচাইকৃত সম্পূর্ণ জরুরি হটলাইন ডিরেক্টরি দেখুন ↗</a>
+      <a href="/emergency" class="sos-full-dir-btn" data-i18n="sos_directory">যাচাইকৃত সম্পূর্ণ জরুরি হটলাইন ডিরেক্টরি দেখুন ↗</a>
     </div>
   </div>
 </div>

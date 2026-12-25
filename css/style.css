@@ -3213,3 +3213,106 @@ button, a, input, select, textarea {
 .share-btn:hover{border-color:var(--karnaphuli-teal);}
 .share-fb{background:#1877F2; border-color:#1877F2; color:#fff;}
 .share-wa{background:#25D366; border-color:#25D366; color:#0B2E1F;}
+
+/* ==========================================================================
+   C-group polish: mobile layout (360-430px), tap targets, overflow guards
+   ========================================================================== */
+/* Guide/upazila/about/advertise pages use .topbar-inner, which had no rules:
+   logo and nav stacked and the nowrap nav could overflow small screens. */
+.topbar-inner{display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; padding-top:8px; padding-bottom:8px;}
+.topbar-inner .brand img{height:36px; width:auto;}
+/* Inner <section>s of article pages inherited the homepage 80px section
+   padding, leaving huge gaps between guide paragraphs. */
+main.wrap > section{padding:0;}
+html,body{overflow-x:clip;}
+img,svg,video,iframe{max-width:100%;}
+.info-row,.res-desc,.res-title,.em-location,.upazila-spots{overflow-wrap:anywhere;}
+/* Hint tags are <a>/<button> too, not only <span>: give them the pill look. */
+.search-hints .hint-tag{background:rgba(242,233,216,0.12); padding:3px 10px; border-radius:14px; cursor:pointer; transition:all .2s; border:1px solid rgba(242,233,216,0.2); color:inherit; font:inherit; font-size:.8rem;}
+.search-hints .hint-tag:hover{background:var(--signal-amber); color:var(--ink-navy-deep); border-color:var(--signal-amber);}
+
+@media (max-width:768px){
+  /* 16px form text stops iOS Safari auto-zoom on focus */
+  input,select,textarea{font-size:16px !important;}
+  /* Tap targets >= 40px */
+  .info-hotline-btn,.btn-copy,.btn-call{min-height:40px; display:inline-flex; align-items:center; justify-content:center;}
+  .tab-btn,.s-pill,.map-pill,.blood-pill,.food-pill,.lex-pill{min-height:40px; padding-top:8px; padding-bottom:8px;}
+  .chip{min-height:44px; display:inline-flex; align-items:center;}
+  .search-hints .hint-tag{min-height:40px; display:inline-flex; align-items:center; padding:6px 12px;}
+  .share-btn{min-height:44px; display:inline-flex; align-items:center;}
+  .modal-close{width:44px; height:44px; top:10px; right:10px;}
+  .search-modal-close,.sos-close-btn,.ctg-chat-close{width:44px; height:44px; flex:none;}
+  .ctg-chat-send-btn,.ctg-chat-voice-btn{width:42px; height:42px; flex:none;}
+  .cyclone-close-btn{min-width:40px; min-height:40px;}
+  .footer-grid a,.footer-link-btn{padding:8px 0; margin-bottom:2px; min-height:40px;}
+  .info-card-footer{flex-wrap:wrap; gap:8px;}
+  /* Tables: scroll inside their wrap instead of squeezing/overflowing */
+  .transport-table-wrap{overflow-x:auto; -webkit-overflow-scrolling:touch;}
+  .ctg-table{min-width:560px;}
+  .ctg-table th,.ctg-table td{padding:10px 12px;}
+  .m-table td{padding:9px 2px; overflow-wrap:anywhere;}
+}
+
+@media (max-width:640px){
+  /* Topbar: logo + emergency + EN + theme + hamburger must fit 360px */
+  .topbar-unified-wrap{padding:6px 10px; gap:8px;}
+  .topbar-unified-wrap > div{gap:6px !important;}
+  .brand-logo-img{height:28px; max-width:102px;}
+  .topbar-emergency-btn,.topbar-tool-btn,.topbar-pwa-btn{min-height:40px; display:inline-flex; align-items:center; padding:0 10px; font-size:.78rem;}
+  .navtoggle-btn{width:40px; height:40px; padding:10px; align-items:center; justify-content:center;}
+  .topbar-nav.open{top:52px; height:calc(100dvh - 52px); padding:16px 18px 80px;}
+  .topbar-inner{gap:6px 12px; padding-top:6px; padding-bottom:6px;}
+  .topbar-inner .brand img{height:30px;}
+  .topbar-inner nav.mainnav{flex-wrap:wrap; justify-content:flex-start;}
+  .topbar-inner nav.mainnav a{min-height:40px; display:inline-flex; align-items:center; padding:6px 8px;}
+
+  /* Hero */
+  .hero{padding-top:44px;}
+  .hero-inner{padding:0 16px 44px;}
+  h1.hero-title{font-size:clamp(1.9rem,8.5vw,2.4rem);}
+  .hero-tagline{font-size:1rem;}
+  .hero-search-box{padding:5px 5px 5px 14px; border-radius:26px;}
+  .hero-search-input{min-width:0;}
+  .hero-search-input::placeholder{font-size:.85rem;}
+  .hero-search-btn{min-height:40px; padding:0 16px; flex:none;}
+  .eyebrow{letter-spacing:1.5px; flex-wrap:wrap;}
+
+  /* Sections & cards */
+  section{padding:48px 0;}
+  main.wrap{padding:36px 14px 56px !important;}
+  .section-head{margin-bottom:28px;}
+  .card{padding:22px 18px;}
+  .card-thumb{width:calc(100% + 36px); margin:-22px -18px 14px;}
+  .info-card,.emergency-card,.upazila-card,.manisha-card,.blood-card{padding:18px 16px;}
+  .transport-card{padding:16px 12px;}
+  .stat{flex:1 1 140px; padding:18px 16px;}
+  .footer-grid{gap:20px;}
+  .footer-grid > *:first-child{grid-column:1 / -1;}
+  #ctgInteractiveMap{height:340px;}
+  .lexicon-box,.food-tracker-box,.tunnel-transit-box,.ctg-lexicon-box{padding:18px 14px;}
+  .daily-widget-card,.blood-guide{padding:16px 14px;}
+  .em-full-page-banner{padding:12px 18px; font-size:.95rem; text-align:center;}
+
+  /* Modals: full-width sheet, dvh so mobile browser chrome/keyboard fit */
+  .modal-overlay{padding:12px;}
+  .modal-box{margin-bottom:12px;}
+  .modal-hero{padding:26px 18px 20px;}
+  .modal-hero h3{font-size:1.55rem;}
+  .modal-body{padding:22px 18px 32px;}
+  .m-attribution{padding:8px 18px 0;}
+  .search-modal-overlay{padding:12px; backdrop-filter:none; -webkit-backdrop-filter:none;}
+  .search-modal-box{max-height:calc(100dvh - 24px); display:flex; flex-direction:column;}
+  .search-modal-header{padding:10px 12px; gap:8px;}
+  .search-modal-input{min-width:0;}
+  .search-filter-pills{padding:10px 12px; scrollbar-width:none;}
+  .search-filter-pills::-webkit-scrollbar{display:none;}
+  .search-results-list{max-height:none; flex:1; min-height:0; overflow-y:auto; padding:8px 12px 16px; -webkit-overflow-scrolling:touch;}
+  .search-result-item{padding:12px 8px; min-height:56px; gap:10px;}
+  .res-title{font-size:1.02rem;}
+  .res-action{font-size:.78rem; flex:none;}
+  .sos-modal-backdrop{padding:12px;}
+  .sos-modal-card{padding:18px 14px; max-height:calc(100dvh - 24px);}
+  .sos-call-card{min-height:56px; padding:10px 12px;}
+  .ctg-chat-window{right:12px; bottom:70px; width:calc(100vw - 24px); max-width:calc(100vw - 24px); height:min(72dvh,560px); max-height:calc(100dvh - 90px);}
+  .toast{left:14px; right:14px; bottom:76px;}
+}

@@ -246,7 +246,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // Real photo (Wikimedia Commons) at top of modal, replacing SVG illustration
     const photo = (typeof placePhotos !== 'undefined') ? placePhotos[id] : null;
     if (photo) {
-      const figure = `<figure class="modal-photo"><img src="${photo.src}" alt="${escapeHTML(photo.alt)}" loading="lazy"><figcaption>ছবি: ${escapeHTML(photo.credit)} · <a href="${photo.licenseUrl}" target="_blank" rel="noopener">${escapeHTML(photo.license)}</a> · <a href="${photo.source}" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>`;
+      const srcset = photo.thumb ? ` srcset="${photo.thumb} 480w, ${photo.src} 1200w" sizes="(max-width: 640px) 100vw, 820px"` : '';
+      const figure = `<figure class="modal-photo"><img src="${photo.src}"${srcset} alt="${escapeHTML(photo.alt)}" loading="lazy" decoding="async"><figcaption>ছবি: ${escapeHTML(photo.credit)} · <a href="${photo.licenseUrl}" target="_blank" rel="noopener">${escapeHTML(photo.license)}</a> · <a href="${photo.source}" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>`;
       content = content.replace(/<div class="modal-image">[\s\S]*?<\/div>/, figure);
       if (!content.includes('modal-photo')) content = figure + content;
     }
@@ -365,16 +366,150 @@ document.addEventListener('DOMContentLoaded', () => {
     openSearchModal(query);
   };
 
+  // SEARCH-EXPAND-BEGIN
+  // Bangla<->English synonym groups: searching any member finds the others
+  // (e.g. "mezbani" / "মেজবানি" / "mezban", "advertise" / "বিজ্ঞাপন").
+  const SEARCH_SYNONYMS = [
+    ['mezbani', 'mezban', 'mejban', 'মেজবানি', 'মেজবান', 'মেজ্জান'],
+    ['hospital', 'hospitals', 'clinic', 'হাসপাতাল', 'হসপিটাল', 'ক্লিনিক'],
+    ['advertise', 'advertising', 'ads', 'বিজ্ঞাপন', 'ফিচার্ড'],
+    ['guide', 'গাইড'],
+    ['upazila', 'উপজেলা'],
+    ['directory', 'ডিরেক্টরি'],
+    ['restaurant', 'cafe', 'রেস্টুরেন্ট', 'রেস্তোরাঁ', 'ক্যাফে'],
+    ['hotel', 'resort', 'হোটেল', 'রিসোর্ট', 'আবাসন'],
+    ['train', 'railway', 'ট্রেন', 'রেলওয়ে', 'রেলস্টেশন'],
+    ['beach', 'সৈকত', 'বিচ'],
+    ['waterfall', 'ঝর্ণা', 'ঝরনা'],
+    ['emergency', 'hotline', 'জরুরি', 'হটলাইন'],
+    ['blood', 'রক্ত', 'ব্লাড'],
+    ['doctor', 'ডাক্তার', 'চিকিৎসক'],
+    ['pharmacy', 'ফার্মেসি', 'ওষুধ', 'ঔষধ'],
+    ['bank', 'atm', 'ব্যাংক', 'এটিএম'],
+    ['lawyer', 'আইনজীবী', 'উকিল', 'নোটারি'],
+    ['coaching', 'কোচিং'],
+    ['tour', 'travel', 'ট্যুর', 'ভ্রমণ', 'ট্রাভেল'],
+    ['shipping', 'শিপিং', 'সিঅ্যান্ডএফ'],
+    ['supershop', 'সুপারশপ'],
+    ['software', 'সফটওয়্যার', 'আইটি'],
+    ['university', 'বিশ্ববিদ্যালয়', 'চবি'],
+    ['mosque', 'মসজিদ'],
+    ['temple', 'মন্দির'],
+    ['museum', 'জাদুঘর'],
+    ['park', 'পার্ক'],
+    ['lake', 'লেক'],
+    ['hill', 'পাহাড়'],
+    ['island', 'দ্বীপ'],
+    ['port', 'বন্দর'],
+    ['airport', 'বিমানবন্দর'],
+    ['route', 'fare', 'রুট', 'ভাড়া'],
+    ['food', 'খাবার'],
+    ['chattogram', 'chittagong', 'চট্টগ্রাম', 'চাটগাঁ'],
+    ['sandwip', 'sandip', 'সন্দ্বীপ'],
+    ['patenga', 'potenga', 'পতেঙ্গা'],
+    ['sitakunda', 'সীতাকুণ্ড'],
+    ['mirsarai', 'mirsharai', 'মিরসরাই'],
+    ['fatikchhari', 'fatikchari', 'ফটিকছড়ি'],
+    ['hathazari', 'হাটহাজারী'],
+    ['raozan', 'raujan', 'রাউজান'],
+    ['rangunia', 'রাঙ্গুনিয়া'],
+    ['anwara', 'আনোয়ারা'],
+    ['banshkhali', 'বাঁশখালী'],
+    ['patiya', 'পটিয়া'],
+    ['karnaphuli', 'কর্ণফুলী'],
+    ['boalkhali', 'বোয়ালখালী'],
+    ['chandanaish', 'চন্দনাইশ'],
+    ['satkania', 'সাতকানিয়া'],
+    ['lohagara', 'লোহাগাড়া']
+  ];
+  function normalizeSearchText(text) {
+    return String(text || '')
+      .toLowerCase()
+      .normalize('NFC')
+      .replace(/[\u200c\u200d]/g, '')
+      .replace(/[০-৯]/g, (d) => '০১২৩৪৫৬৭৮৯'.indexOf(d));
+  }
+  // Returns one alternative-group per query token; every token must match
+  // (AND), but any synonym inside a group counts (OR).
+  function expandSearchTerms(query) {
+    const tokens = normalizeSearchText(query).split(/\s+/).filter(Boolean);
+    return tokens.map((token) => {
+      const group = SEARCH_SYNONYMS.find((g) => g.some((w) => normalizeSearchText(w) === token));
+      return group ? group.map(normalizeSearchText) : [token];
+    });
+  }
+  // SEARCH-EXPAND-END
+
+  // Directory listings live as cards in index.html; index them from the DOM
+  // so search always matches what is actually listed (no duplicated data).
+  let directorySearchCache = null;
+  function getDirectorySearchItems() {
+    if (directorySearchCache) return directorySearchCache;
+    const catMeta = {
+      'hotel': ['business', 'hotel হোটেল আবাসন রিসোর্ট'],
+      'restaurant': ['food', 'restaurant রেস্টুরেন্ট খাবার ক্যাফে'],
+      'hospital': ['hospital', 'hospital হাসপাতাল'],
+      'clinic': ['hospital', 'clinic doctor ক্লিনিক ডাক্তার বিশেষজ্ঞ'],
+      'lawyer': ['business', 'lawyer notary আইনজীবী নোটারি উকিল'],
+      'coaching': ['education', 'coaching কোচিং সেন্টার'],
+      'car-rental': ['business', 'car rental microbus গাড়ি মাইক্রোবাস ভাড়া'],
+      'tour': ['business', 'tour travel guide ট্যুর ট্রাভেল গাইড এজেন্সি'],
+      'bank': ['business', 'bank atm ব্যাংক এটিএম বুথ'],
+      'pharmacy': ['hospital', 'pharmacy ফার্মেসি ওষুধ ২৪/৭'],
+      'supershop': ['business', 'supershop সুপারশপ বাজার'],
+      'it': ['business', 'software it company সফটওয়্যার আইটি কোম্পানি'],
+      'shipping': ['business', 'shipping c&f agent শিপিং সিঅ্যান্ডএফ এজেন্ট']
+    };
+    const knownTitles = new Set(
+      (typeof searchIndex !== 'undefined' ? searchIndex : []).map((i) => normalizeSearchText(i.title))
+    );
+    const items = [];
+    document.querySelectorAll('.directory-card').forEach((card, idx) => {
+      const titleEl = card.querySelector('.info-card-title');
+      const typeEl = card.querySelector('.info-card-type');
+      const title = titleEl ? titleEl.textContent.trim() : '';
+      if (!title || knownTitles.has(normalizeSearchText(title))) return;
+      if (!card.id) card.id = 'dir-listing-' + (idx + 1);
+      const meta = catMeta[card.dataset.category] || ['business', ''];
+      items.push({
+        title,
+        category: meta[0],
+        type: 'ডিরেক্টরি · ' + (typeEl ? typeEl.textContent.trim() : 'লিস্টিং'),
+        desc: card.dataset.area || '',
+        actionType: 'scroll',
+        target: '#' + card.id,
+        keywords: 'directory ডিরেক্টরি লিস্টিং ' + meta[1] + ' ' + (card.dataset.area || '')
+      });
+    });
+    directorySearchCache = items;
+    return items;
+  }
+
   function renderSearchResults(query = '') {
     if (typeof searchIndex === 'undefined' || !searchResultsList) return;
-    const cleanQuery = query.toLowerCase().trim();
-    const filtered = searchIndex.filter(item => {
-      const matchFilter = (currentFilter === 'all') || (item.category === currentFilter);
-      if (!matchFilter) return false;
-      if (!cleanQuery) return true;
-      const haystack = (item.title + ' ' + item.desc + ' ' + item.type + ' ' + (item.keywords || '')).toLowerCase();
-      return haystack.includes(cleanQuery);
+    const groups = expandSearchTerms(query);
+    const exactQuery = normalizeSearchText(query).trim();
+    const allItems = searchIndex.concat(getDirectorySearchItems());
+    const scored = [];
+    allItems.forEach((item, order) => {
+      if (currentFilter !== 'all' && item.category !== currentFilter) return;
+      if (!groups.length) { scored.push({ item, score: 0, order }); return; }
+      const title = normalizeSearchText(item.title);
+      const haystack = normalizeSearchText(
+        item.title + ' ' + item.desc + ' ' + item.type + ' ' + (item.keywords || '')
+      );
+      let score = 0;
+      for (const group of groups) {
+        if (!group.some((alt) => haystack.includes(alt))) return;
+        if (group.some((alt) => title.includes(alt))) score += 5;
+        else score += 1;
+      }
+      if (exactQuery && title.includes(exactQuery)) score += 10;
+      if (item.actionType === 'link') score += 1; // prefer full guide/upazila pages
+      scored.push({ item, score, order });
     });
+    scored.sort((a, b) => (b.score - a.score) || (a.order - b.order));
+    const filtered = scored.map((s) => s.item);
 
     if (filtered.length === 0) {
       const safeQuery = escapeHTML(query);
@@ -388,7 +523,9 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    searchResultsList.innerHTML = filtered.map(item => `
+    const MAX_RESULTS = 50;
+    const shown = filtered.slice(0, MAX_RESULTS);
+    searchResultsList.innerHTML = shown.map(item => `
       <div class="search-result-item" role="button" tabindex="0" data-action="handleResultClick" data-action-type="${escapeHTML(item.actionType)}" data-target="${escapeHTML(item.target || '')}" data-modal-id="${escapeHTML(item.modalId || '')}">
         <div>
           <div class="res-title">${escapeHTML(item.title)}</div>
@@ -401,7 +538,9 @@ document.addEventListener('DOMContentLoaded', () => {
           ${item.actionType === 'modal' ? 'বিস্তারিত ↗' : (item.actionType === 'link' ? 'পেজে যান ↗' : 'যান →')}
         </div>
       </div>
-    `).join('');
+    `).join('') + (filtered.length > MAX_RESULTS
+      ? `<div class="search-empty" style="padding:16px;">আরো ${filtered.length - MAX_RESULTS}টি ফলাফল আছে — আরো নির্দিষ্ট করে খুঁজুন।</div>`
+      : '');
   }
 
   window.handleResultClick = function(actionType, target, modalId) {
@@ -413,7 +552,11 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (actionType === 'scroll' && target) {
       const el = document.querySelector(target);
       if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
+        el.scrollIntoView({ behavior: 'smooth', block: target.startsWith('#dir-listing-') ? 'center' : 'start' });
+        el.classList.remove('section-target-highlight');
+        void el.offsetWidth;
+        el.classList.add('section-target-highlight');
+        setTimeout(() => el.classList.remove('section-target-highlight'), 2200);
       }
     }
   };
@@ -1563,7 +1706,7 @@ document.addEventListener('DOMContentLoaded', () => {
         chatInitialized = true;
         appendChatMessage(`
           <div>আসসালামু আলাইকুম / নমস্কার! <b>চাটগাঁইয়া স্মার্ট গাইডে</b> স্বাগতম!</div>
-          <div style="margin-top:6px;">চট্টগ্রামের <b>পর্যটন, বাস/সিএনজি ভাড়া, সেরা মেজবান, হাসপাতাল, ব্লাড ব্যাংক, হোটেল বা ১৫টি উপজেলার</b> যেকোনো বিষয়ে প্রশ্ন করুন—আমি উত্তর দেওয়ার পাশাপাশি আপনাকে পেজের সেই অংশে নিয়ে যাবো!</div>
+          <div style="margin-top:6px;">চট্টগ্রামের <b>পর্যটন, বাস/সিএনজি ভাড়া, সেরা মেজবান, হাসপাতাল, ব্লাড ব্যাংক, হোটেল বা ১৬টি উপজেলার</b> যেকোনো বিষয়ে প্রশ্ন করুন—আমি উত্তর দেওয়ার পাশাপাশি আপনাকে পেজের সেই অংশে নিয়ে যাবো!</div>
         `, 'bot');
       }
       setTimeout(() => chatInput?.focus(), 100);
@@ -2278,7 +2421,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <ul style="margin:8px 0 8px 18px; font-size:.84rem; line-height:1.5;">${stepsHtml}</ul>
             <div style="font-size:.8rem; color:var(--cargo-rust);"><b>টিপ:</b> ${plan.tip}</div>
             <div class="chat-msg-actions">
-              <button type="button" class="chat-nav-btn teal" data-action="navigateFromBot" data-nav-type="scroll" data-nav-target="#upazila">১৫ উপজেলার বিস্তারিত গাইড ↗</button>
+              <button type="button" class="chat-nav-btn teal" data-action="navigateFromBot" data-nav-type="scroll" data-nav-target="#upazila">১৬ উপজেলার বিস্তারিত গাইড ↗</button>
               <button type="button" class="chat-nav-btn" data-action="navigateFromBot" data-nav-type="scroll" data-nav-target="#ctg-passport">পাসপোর্টে স্কোর চেক করুন ↗</button>
             </div>
           `)
@@ -2305,7 +2448,7 @@ document.addEventListener('DOMContentLoaded', () => {
           ${renderFollowUps(['সিটি ১ দিনের ট্যুর প্ল্যান', 'পতেঙ্গা ও পারকি ডে-ট্যুর', 'জামালখান থেকে সিআরবি যাব কেমনে'])}
           <div class="chat-msg-actions">
             <button type="button" class="chat-nav-btn teal" data-action="navigateFromBot" data-nav-type="scroll" data-nav-target="#bhromon">সব পর্যটন স্পট দেখুন ↗</button>
-            <button type="button" class="chat-nav-btn" data-action="navigateFromBot" data-nav-type="scroll" data-nav-target="#upazila">১৫ উপজেলা গাইড ↗</button>
+            <button type="button" class="chat-nav-btn" data-action="navigateFromBot" data-nav-type="scroll" data-nav-target="#upazila">১৬ উপজেলা গাইড ↗</button>
           </div>
         `)
       };
@@ -2604,7 +2747,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 16. General Overview / Fallback with Rich Topic Suggestions
     return {
       html: wrapChatgaiyaTone(`
-        <div>আপনার প্রশ্নের জন্য ধন্যবাদ! আমি চট্টগ্রামের <b>ইতিহাস ও মুক্তিযুদ্ধ, কর্ণফুলী টানেল টোল, ১৫ উপজেলা, শহরের ৪১ ওয়ার্ড, চাটগাঁইয়া ভাষা, পাসপোর্ট/ইউটিলিটি, ট্রেন, রুট ও মেজবানি খাবার</b> নিয়ে সাহায্য করতে পারি।</div>
+        <div>আপনার প্রশ্নের জন্য ধন্যবাদ! আমি চট্টগ্রামের <b>ইতিহাস ও মুক্তিযুদ্ধ, কর্ণফুলী টানেল টোল, ১৬ উপজেলা, শহরের ৪১ ওয়ার্ড, চাটগাঁইয়া ভাষা, পাসপোর্ট/ইউটিলিটি, ট্রেন, রুট ও মেজবানি খাবার</b> নিয়ে সাহায্য করতে পারি।</div>
         <div style="margin-top:6px;">নিচের জনপ্রিয় বিষয়গুলোতে ক্লিক করে দেখুন:</div>
         ${renderFollowUps(['পতেঙ্গা থেকে পাথরঘাটা যাব কেমনে?', 'চট্টগ্রামের ইতিহাস', 'কর্ণফুলী টানেল টোল', 'পাথরঘাটা কোন ওয়ার্ডে?', 'পাসপোর্ট অফিস কোথায়?'])}
         <div class="chat-msg-actions">
