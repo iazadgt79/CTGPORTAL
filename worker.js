@@ -320,6 +320,17 @@ export default {
         return env.ASSETS.fetch(new Request(new URL('/privacy.html', url).toString(), request));
       }
     }
+    if (url.pathname === '/about' || url.pathname === '/contact') {
+      if (env && env.ASSETS) {
+        return env.ASSETS.fetch(new Request(new URL('/about.html', url).toString(), request));
+      }
+    }
+    const GUIDE_PAGES = ['/patenga-guide', '/crb-guide', '/khoiyachora-guide', '/cu-shuttle-guide', '/chandranath-guide', '/parki-guide'];
+    if (GUIDE_PAGES.includes(url.pathname)) {
+      if (env && env.ASSETS) {
+        return env.ASSETS.fetch(new Request(new URL(url.pathname + '.html', url).toString(), request));
+      }
+    }
 
     // Hybrid AI Chatbot API
     if (url.pathname === '/api/chat') {

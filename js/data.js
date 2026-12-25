@@ -73,7 +73,7 @@ const placeData = {
     <div class="modal-body">
       <div class="m-section">
         <table class="m-table">
-          <tr><td>প্রতিষ্ঠাকাল</td><td>১৮৭২ সাল (আসাম-বেঙ্গল রেলওয়ে সদরদপ্তর)</td></tr>
+          <tr><td>প্রতিষ্ঠাকাল</td><td>ঊনবিংশ শতাব্দীর শেষভাগ (আসাম-বেঙ্গল রেলওয়ে সদরদপ্তর; সাল নিয়ে সূত্রভেদ আছে)</td></tr>
           <tr><td>অবস্থান</td><td>সেন্ট্রাল রেলওয়ে বিল্ডিং এলাকা, কোতোয়ালী</td></tr>
           <tr><td>বিশেষত্ব</td><td>শতবর্ষী রেইনট্রি (শিরীষ বৃক্ষ), কাঠের বাংলো, পাহাড়ি আঁকাবাঁকা পথ</td></tr>
           <tr><td>প্রবেশ</td><td>বিনামূল্যে (সবার জন্য উন্মুক্ত)</td></tr>
@@ -82,7 +82,7 @@ const placeData = {
       </div>
       <div class="m-section">
         <h4>পরিচিতি ও ঐতিহ্য</h4>
-        <p class="m-desc">সিআরবি (Central Railway Building) চট্টগ্রামের প্রাকৃতিক ফুসফুস এবং সাংস্কৃতিক ঐতিহ্যের কেন্দ্রবিন্দু। ১৮৭২ সালে ব্রিটিশ আসাম-বেঙ্গল রেলওয়ের সদরদপ্তর হিসেবে এটি নির্মিত হয়। এখানে রয়েছে শতাধিক বছরের প্রাচীন বিশালাকার শিরীষ গাছ, ব্রিটিশ ধাঁচের রেলওয়ে বাংলো এবং আঁকাবাঁকা পাহাড়ি রাস্তা। চট্টগ্রামের প্রধান পহেলা বৈশাখ এবং বলীখেলা পরবর্তী উৎসব এই শিরীষতলাতেই উদযাপিত হয়।</p>
+        <p class="m-desc">সিআরবি (Central Railway Building) চট্টগ্রামের প্রাকৃতিক ফুসফুস এবং সাংস্কৃতিক ঐতিহ্যের কেন্দ্রবিন্দু। ঊনবিংশ শতাব্দীর শেষভাগে ব্রিটিশ আসাম-বেঙ্গল রেলওয়ের সদরদপ্তর হিসেবে এটি নির্মিত হয়। এখানে রয়েছে শতাধিক বছরের প্রাচীন বিশালাকার শিরীষ গাছ, ব্রিটিশ ধাঁচের রেলওয়ে বাংলো এবং আঁকাবাঁকা পাহাড়ি রাস্তা। চট্টগ্রামের প্রধান পহেলা বৈশাখ এবং বলীখেলা পরবর্তী উৎসব এই শিরীষতলাতেই উদযাপিত হয়।</p>
       </div>
       <div class="m-section">
         <h4>কী কী করবেন?</h4>
@@ -218,7 +218,7 @@ const placeData = {
     <div class="modal-body">
       <div class="m-section">
         <table class="m-table">
-          <tr><td>উচ্চতা</td><td>প্রায় ১,১৫২ ফুট (৩৫১ মিটার)</td></tr>
+          <tr><td>উচ্চতা</td><td>ঐতিহ্যগত হিসেবে প্রায় ১,১৫২ ফুট; আধুনিক মাপে প্রায় ১,০২০ ফুট (৩১০ মিটার)</td></tr>
           <tr><td>অবস্থান</td><td>সীতাকুণ্ড বাজার সংলগ্ন পাহাড়ি অঞ্চল</td></tr>
           <tr><td>ট্রেকিং সময়</td><td>উঠতে প্রায় ১.৫–২.৫ ঘণ্টা (সিঁড়িপথ ও পাহাড়ি ট্রেইল)</td></tr>
           <tr><td>কঠিনতা স্তর</td><td>মাঝারি থেকে চ্যালেঞ্জিং</td></tr>
@@ -747,6 +747,7 @@ const placeData = {
           <tr><td>অবস্থান</td><td>জিয়া স্মৃতি জাদুঘর রোড, কাজীর দেউড়ী (এম এ আজিজ স্টেডিয়ামের বিপরীতে)</td></tr>
           <tr><td>সময়সূচি</td><td>শনিবার–বুধবার: সকাল ১০:৩০–বিকাল ৫:৩০, শুক্রবার: বিকাল ৩:৩০–সন্ধ্যা ৭:৩০ (বৃহস্পতিবার বন্ধ)</td></tr>
           <tr><td>প্রবেশ ফি</td><td>জনপ্রতি ২০ টাকা (ছাত্রছাত্রী ৫ টাকা, বিদেশি ৫০০ টাকা)</td></tr>
+          <tr><td>দ্রষ্টব্য</td><td>ভবন সংস্কারের কারণে সাময়িক বন্ধ থাকার খবর এসেছে — যাওয়ার আগে বর্তমান অবস্থা যাচাই করে নিন</td></tr>
         </table>
         <a href="https://maps.google.com/?q=Zia+Memorial+Museum+Chittagong" target="_blank" rel="noopener" class="m-map-btn">গুগল ম্যাপে জিয়া স্মৃতি জাদুঘর দেখুন ↗</a>
       </div>
@@ -809,7 +810,7 @@ const placeData = {
       </div>
       <div class="m-section">
         <h4>পরিচিতি ও অনন্য সংগ্রহ</h4>
-        <p class="m-desc">আগ্রাবাদ বাণিজ্যিক এলাকায় অবস্থিত জাতিতাত্ত্বিক জাদুঘর বাংলাদেশের নৃতাত্ত্বিক বৈচিত্র্যের অমূল্য রত্নভাণ্ডার। এই জাদুঘরে মোট ৪টি গ্যালারি ও ১টি কেন্দ্রীয় হলরুম রয়েছে। এখানে বাংলাদেশের ২৯টি ক্ষুদ্র নৃগোষ্ঠী (যেমন: চাকমা, মারমা, ত্রিপুরা, গারো, সাঁওতাল, খাসিয়া, মুরং, ম্রো, মণিপুরী ইত্যাদি) এবং ভারত, পাকিস্তান, অস্ট্রেলিয়া ও জার্মানির বিভিন্ন উপজাতির আদিম জীবনধারা, ঐতিহ্যবাহী পোশাক, রুপোর গয়না, শিকারের অস্ত্র, বাদ্যযন্ত্র, গৃহস্থালি তৈজসপত্র ও হস্তশিল্প প্রদর্শিত হয়েছে।</p>
+        <p class="m-desc">আগ্রাবাদ বাণিজ্যিক এলাকায় অবস্থিত জাতিতাত্ত্বিক জাদুঘর বাংলাদেশের নৃতাত্ত্বিক বৈচিত্র্যের অমূল্য রত্নভাণ্ডার। এই জাদুঘরে একাধিক গ্যালারিতে বাংলাদেশের বিভিন্ন ক্ষুদ্র নৃগোষ্ঠী (যেমন: চাকমা, মারমা, ত্রিপুরা, গারো, সাঁওতাল, খাসিয়া, মুরং, ম্রো, মণিপুরী ইত্যাদি) এবং ভারত, পাকিস্তান, অস্ট্রেলিয়া ও জার্মানির বিভিন্ন উপজাতির আদিম জীবনধারা, ঐতিহ্যবাহী পোশাক, রুপোর গয়না, শিকারের অস্ত্র, বাদ্যযন্ত্র, গৃহস্থালি তৈজসপত্র ও হস্তশিল্প প্রদর্শিত হয়েছে।</p>
       </div>
       <div class="m-section">
         <h4>কী কী প্রদর্শিত রয়েছে</h4>
@@ -2815,23 +2816,23 @@ const searchIndex = [
   // Emergency (Direct Links to dedicated emergency.html)
   { title: "জাতীয় জরুরি সেবা (৯৯৯)", category: "emergency", type: "হটলাইন", desc: "পুলিশ, অ্যাম্বুলেন্স ও ফায়ার সার্ভিস ২৪/৭ টোল-ফ্রি", actionType: "link", target: "emergency.html", keywords: "999 ৯৯৯ police ambulance fire emergency জাতীয় জরুরি পুলিশ ফায়ার" },
   { title: "নাগরিক সেবা ও তথ্য (৩৩৩)", category: "emergency", type: "হটলাইন", desc: "সরকারি তথ্য ও নাগরিক সহায়তা কেন্দ্র", actionType: "link", target: "emergency.html", keywords: "333 ৩৩৩ info sarkari helpline নাগরিক" },
-  { title: "সিএমপি সেন্ট্রাল কন্ট্রোল রুম", category: "emergency", type: "পুলিশ", desc: "চট্টগ্রাম মেট্রোপলিটন পুলিশ হেডকোয়ার্টার্স (০১৭৬৯-৬৯০০৩৩)", actionType: "link", target: "emergency.html", keywords: "police cmp control room কোতোয়ালী পাঁচলাইশ লালদিঘি" },
-  { title: "আগ্রাবাদ ফায়ার সার্ভিস কন্ট্রোল", category: "emergency", type: "ফায়ার", desc: "বিভাগীয় হেডকোয়ার্টার ফায়ার কন্ট্রোল (০১৭৩০-০০২৪৪৪)", actionType: "link", target: "emergency.html", keywords: "fire agraband আগুন ফায়ার আগ্রাবাদ" },
-  { title: "চট্টগ্রাম ওয়াসা পানি অভিযোগ (১৬১৬২)", category: "emergency", type: "ইউটিলিটি", desc: "CWASA পানি সরবরাহ ও পাইপলাইন অভিযোগ হটলাইন", actionType: "link", target: "emergency.html", keywords: "wasa 16162 পানি ওয়াসা water dampara" },
-  { title: "বিদ্যুৎ অভিযোগ BPDB (১৬২১৬)", category: "emergency", type: "ইউটিলিটি", desc: "বিদ্যুৎ সরবরাহ ও লাইন সমস্যা অভিযোগ কেন্দ্র", actionType: "link", target: "emergency.html", keywords: "electricity bpdb 16216 বিদ্যুৎ কারেন্ট" },
-  { title: "সন্ধানী রক্তদান কেন্দ্র (চমেক)", category: "emergency", type: "রক্তদান", desc: "চমেক হাসপাতাল ইউনিট (০১৭১২-২৫৪৪৪৪)", actionType: "link", target: "emergency.html", keywords: "blood sandhani রক্ত ব্লাড সন্ধান চমেক cmch" },
+  { title: "সিএমপি সেন্ট্রাল কন্ট্রোল রুম", category: "emergency", type: "পুলিশ", desc: "চট্টগ্রাম মেট্রোপলিটন পুলিশ হেডকোয়ার্টার্স (০১৩২০-০৫৭৯৯৮)", actionType: "link", target: "emergency.html", keywords: "police cmp control room কোতোয়ালী পাঁচলাইশ লালদিঘি" },
+  { title: "আগ্রাবাদ ফায়ার সার্ভিস কন্ট্রোল", category: "emergency", type: "ফায়ার", desc: "বিভাগীয় হেডকোয়ার্টার ফায়ার কন্ট্রোল (১০২)", actionType: "link", target: "emergency.html", keywords: "fire agraband আগুন ফায়ার আগ্রাবাদ" },
+  { title: "চট্টগ্রাম ওয়াসা পানি অভিযোগ (০৯৬১২-৫০০৮০০)", category: "emergency", type: "ইউটিলিটি", desc: "CWASA পানি সরবরাহ ও পাইপলাইন অভিযোগ হটলাইন", actionType: "link", target: "emergency.html", keywords: "wasa 09612-500800 পানি ওয়াসা water dampara" },
+  { title: "বিদ্যুৎ অভিযোগ BPDB (১৬২০০)", category: "emergency", type: "ইউটিলিটি", desc: "বিদ্যুৎ সরবরাহ ও লাইন সমস্যা অভিযোগ কেন্দ্র", actionType: "link", target: "emergency.html", keywords: "electricity bpdb 16200 বিদ্যুৎ কারেন্ট" },
+  { title: "সন্ধানী রক্তদান কেন্দ্র (চমেক)", category: "emergency", type: "রক্তদান", desc: "চমেক হাসপাতাল ইউনিট (নম্বর যাচাই চলছে)", actionType: "link", target: "emergency.html", keywords: "blood sandhani রক্ত ব্লাড সন্ধান চমেক cmch" },
   { title: "সম্পূর্ণ জরুরি হটলাইন ডিরেক্টরি পেজ", category: "emergency", type: "ডিরেক্টরি পেজ", desc: "সকল থানা, ফায়ার স্টেশন, অ্যাম্বুলেন্স ও হাসপাতালের তালিকা", actionType: "link", target: "emergency.html", keywords: "emergency hotline police fire hospital রক্ত থানা" },
 
   // Tourism & Heritage Places (Modals)
   { title: "পতেঙ্গা সমুদ্র সৈকত (Patenga Sea Beach)", category: "place", type: "সৈকত", desc: "কর্ণফুলী মোহনা, সূর্যাস্ত, জাহাজের ভিউ ও মেরিন ড্রাইভ", actionType: "modal", modalId: "patenga", keywords: "patenga sea beach potenga পতেঙ্গা সমুদ্র সৈকত বিচ জাহাজ" },
-  { title: "সিআরবি ও শিরীষতলা (CRB)", category: "place", type: "ঐতিহাসিক ও প্রকৃতি", desc: "১৮৭২ সালের আসাম-বেঙ্গল রেলওয়ে ভবন ও শতবর্ষী বৃক্ষরাজি", actionType: "modal", modalId: "crb", keywords: "crb shirish tola railway building সিআরবি শিরীষতলা রেলওয়ে হেরিটেজ প্রকৃতি" },
+  { title: "সিআরবি ও শিরীষতলা (CRB)", category: "place", type: "ঐতিহাসিক ও প্রকৃতি", desc: "ঊনবিংশ শতাব্দীর শেষভাগের আসাম-বেঙ্গল রেলওয়ে ভবন ও শতবর্ষী বৃক্ষরাজি", actionType: "modal", modalId: "crb", keywords: "crb shirish tola railway building সিআরবি শিরীষতলা রেলওয়ে হেরিটেজ প্রকৃতি" },
   { title: "জিয়া স্মৃতি জাদুঘর (সার্কিট হাউস)", category: "place", type: "ঐতিহাসিক জাদুঘর", desc: "কাজীর দেউড়ী, ১৯১৩ সালের লাল সার্কিট হাউস ও ১৭টি গ্যালারি", actionType: "modal", modalId: "zia_museum", keywords: "zia museum zia memorial circuit house ziaur rahman জিয়া স্মৃতি জাদুঘর সার্কিট হাউস কাজীর দেউড়ী কোতোয়ালী" },
   { title: "জাতিতাত্ত্বিক জাদুঘর (Ethnological Museum)", category: "place", type: "নৃতাত্ত্বিক জাদুঘর", desc: "আগ্রাবাদ, বাংলাদেশের একমাত্র উপজাতীয় ও নৃগোষ্ঠী সংস্কৃতি সংগ্রহশালা", actionType: "modal", modalId: "ethnological_museum", keywords: "ethnological museum jatitattik jadughor জাতিতাত্ত্বিক জাদুঘর আগ্রাবাদ নৃগোষ্ঠী চাকমা মারমা" },
   { title: "পুরাতন রেলওয়ে ভবন ও বটতলী স্টেশন", category: "place", type: "ঐতিহাসিক হেরিটেজ", desc: "১৮৯৬ সালের আসাম-বেঙ্গল রেলওয়ে টার্মিনাল ও প্রাচীন স্টিম ইঞ্জিন", actionType: "modal", modalId: "old_railway_building", keywords: "old railway station bottoli crb steam engine পুরাতন রেলওয়ে ভবন বটতলী স্টেশন সিআরবি" },
   { title: "পারকি সমুদ্র সৈকত (Parki Beach)", category: "place", type: "সৈকত", desc: "আনোয়ারা ঝাউবন, শান্ত উপকূল ও কর্ণফুলী টানেল সংলগ্ন", actionType: "modal", modalId: "parkibeach", keywords: "parki beach anwara পারকি বিচ সৈকত আনোয়ারা ঝাউবন টানেল" },
   { title: "গুলিয়াখালী সি বিচ (Guliakhali Beach)", category: "place", type: "সৈকত ও সোয়াম্প", desc: "সীতাকুণ্ডের সবুজ ঘাস, কাদামাখা খাঁড়ি ও ম্যানগ্রোভ সৌন্দর্য", actionType: "modal", modalId: "guliakhali", keywords: "guliakhali beach sitakunda গুলিয়াখালী সীতাকুণ্ড সৈকত সোয়াম্প" },
   { title: "বাঁশখালী সমুদ্র সৈকত (Banshkhali Beach)", category: "place", type: "সৈকত", desc: "৩৭ কিমি দীর্ঘ নির্জন উপকূল, ঝাউবন ও লাল কাঁকড়া", actionType: "modal", modalId: "banshkhali_beach", keywords: "banshkhali beach baharchara khankhanabad বাঁশখালী সমুদ্র সৈকত বাহারছড়া ঝাউবন" },
-  { title: "চন্দ্রনাথ পাহাড় ও মন্দির (Chandranath Hill)", category: "place", type: "পাহাড় ও তীর্থ", desc: "সীতাকুণ্ডের ১,১৫২ ফুট উঁচু প্রাচীন তীর্থ ও রোমাঞ্চকর ট্রেইল", actionType: "modal", modalId: "chandranath", keywords: "chandranath hill temple sitakunda চন্দ্রনাথ পাহাড় সীতাকুণ্ড মন্দির ট্রেকিং" },
+  { title: "চন্দ্রনাথ পাহাড় ও মন্দির (Chandranath Hill)", category: "place", type: "পাহাড় ও তীর্থ", desc: "সীতাকুণ্ডের প্রাচীন তীর্থ ও রোমাঞ্চকর ট্রেইল", actionType: "modal", modalId: "chandranath", keywords: "chandranath hill temple sitakunda চন্দ্রনাথ পাহাড় সীতাকুণ্ড মন্দির ট্রেকিং" },
   { title: "বাটালি হিল ও জিলানী পার্ক (Batali Hill)", category: "place", type: "পাহাড়", desc: "চট্টগ্রাম শহরের সর্বোচ্চ প্রাকৃতিক পাহাড় ও সূর্যাস্ত ভিউ", actionType: "modal", modalId: "batali", keywords: "batali hill tigerpass jilani park বাটালি হিল টাইগারপাস পাহাড়" },
   { title: "টাইগার পাস টিলা ও ড্রাইভওয়ে", category: "place", type: "পাহাড় ও চত্বর", desc: "কোতোয়ালী/খুলশী, চার লেনের নান্দনিক পাহাড়ি ড্রাইভওয়ে", actionType: "modal", modalId: "tigerpass_hill", keywords: "tigerpass hill tiger pass টাইগার পাস টিলা চত্বর লালখান বাজার" },
   { title: "ভাটিয়ারী লেক ও সানসেট point", category: "place", type: "লেক ও ভিউপয়েন্ট", desc: "ভাটিয়ারী আঁকাবাঁকা পাহাড়ি পথ, লেক ও গলফ ক্লাব ভিউ", actionType: "modal", modalId: "bhatiari", keywords: "bhatiari lake sunset point ভাটিয়ারী লেক গলফ ক্লাব সানসেট" },
@@ -2884,10 +2885,10 @@ const searchIndex = [
   // Hospitals
   { title: "চট্টগ্রাম মেডিকেল কলেজ হাসপাতাল (CMCH)", category: "hospital", type: "সরকারি হাসপাতাল", desc: "পাঁচলাইশ, জরুরি বিভাগ (০৩১-৬১৯৪০০)", actionType: "scroll", target: "#hospital", keywords: "cmch medical hospital chamek চমেক চট্টগ্রাম মেডিকেল পাঁচলাইশ" },
   { title: "এভারকেয়ার হসপিটাল চট্টগ্রাম", category: "hospital", type: "মাল্টিডিসিপ্লিনারি", desc: "অনন্যা আবাসিক এলাকা, কুয়াইশ রোড (১০৬৬৩)", actionType: "scroll", target: "#hospital", keywords: "evercare hospital ananya oxygen এভারকেয়ার অনন্যা কুয়াইশ" },
-  { title: "পার্কভিউ হসপিটাল লিমিটেড", category: "hospital", type: "প্রাইভেট হাসপাতাল", desc: "কাতালগঞ্জ রোড, পাঁচলাইশ (০১৯৭৬-০২২২২২)", actionType: "scroll", target: "#hospital", keywords: "parkview hospital panchlaish পার্কভিউ পাঁচলাইশ কাতালগঞ্জ" },
-  { title: "ইম্পেরিয়াল হসপিটাল লিমিটেড", category: "hospital", type: "টারশিয়ারি হাসপাতাল", desc: "জাকির হোসেন রোড, পাহাড়তলী (১০৬৫৯)", actionType: "scroll", target: "#hospital", keywords: "imperial hospital pahartali ইম্পেরিয়াল পাহাড়তলী" },
-  { title: "ম্যাক্স হসপিটাল অ্যান্ড ডায়াগনস্টিক", category: "hospital", type: "প্রাইভেট হাসপাতাল", desc: "মেহেদীবাগ রোড, চকবাজার (০১৭১৩-০০৫৫৫৫)", actionType: "scroll", target: "#hospital", keywords: "max hospital mehedibag ম্যাক্স মেহেদীবাগ" },
-  { title: "ন্যাশনাল হসপিটাল চট্টগ্রাম", category: "hospital", type: "প্রাইভেট হাসপাতাল", desc: "মেহেদীবাগ রোড, দামপাড়া (০১৮২২-৮১৯১৭৮)", actionType: "scroll", target: "#hospital", keywords: "national hospital mehedibag ন্যাশনাল মেহেদীবাগ" },
+  { title: "পার্কভিউ হসপিটাল লিমিটেড", category: "hospital", type: "প্রাইভেট হাসপাতাল", desc: "কাতালগঞ্জ রোড, পাঁচলাইশ (১০৬১৯)", actionType: "scroll", target: "#hospital", keywords: "parkview hospital panchlaish পার্কভিউ পাঁচলাইশ কাতালগঞ্জ" },
+  { title: "ইম্পেরিয়াল হসপিটাল লিমিটেড", category: "hospital", type: "টারশিয়ারি হাসপাতাল", desc: "জাকির হোসেন রোড, পাহাড়তলী (০৯৬১২-২৪৭২৪৭)", actionType: "scroll", target: "#hospital", keywords: "imperial hospital pahartali ইম্পেরিয়াল পাহাড়তলী" },
+  { title: "ম্যাক্স হসপিটাল অ্যান্ড ডায়াগনস্টিক", category: "hospital", type: "প্রাইভেট হাসপাতাল", desc: "মেহেদীবাগ রোড, চকবাজার (০১৭১৩-৯৯৮১৯৯)", actionType: "scroll", target: "#hospital", keywords: "max hospital mehedibag ম্যাক্স মেহেদীবাগ" },
+  { title: "ন্যাশনাল হসপিটাল চট্টগ্রাম", category: "hospital", type: "প্রাইভেট হাসপাতাল", desc: "মেহেদীবাগ রোড, দামপাড়া (০১৮২৭-৪০২৩২২)", actionType: "scroll", target: "#hospital", keywords: "national hospital mehedibag ন্যাশনাল মেহেদীবাগ" },
 
   // Food & Culture
   { title: "ঐতিহ্যবাহী চাটগাঁইয়া মেজবান", category: "food", type: "খাবার", desc: "সাদা ভাত, মশলাদার মেজবানি মাংস ও ছোলার ডাল", actionType: "scroll", target: "#khabar", keywords: "mezban mejban beef মেজবান মাংস খাবার রেস্টুরেন্ট" },
@@ -2899,15 +2900,15 @@ const searchIndex = [
   { title: "শাহ আমানত আন্তর্জাতিক বিমানবন্দর", category: "business", type: "যাতায়াত", desc: "পতেঙ্গা, অভ্যন্তরীণ ও আন্তর্জাতিক ফ্লাইট টার্মিনাল", actionType: "scroll", target: "#jatayat", keywords: "airport shah amanat flight বিমানবন্দর ফ্লাইট পতেঙ্গা" },
   { title: "চট্টগ্রাম রেলওয়ে স্টেশন (বটতলী)", category: "business", type: "যাতায়াত", desc: "আন্তঃনগর ও ঢাকা-কক্সবাজার ট্রেন টার্মিনাল", actionType: "scroll", target: "#jatayat", keywords: "railway station train বটতলী রেলওয়ে স্টেশন ট্রেন" },
   { title: "চট্টগ্রাম জেলা প্রশাসক কার্যালয় (DC Office)", category: "business", type: "প্রশাসন", desc: "কোর্ট হিল, জেলা প্রশাসন ও সেবা", actionType: "scroll", target: "#sarkari", keywords: "dc office collectorate জেলা প্রশাসক ডিসি অফিস কোর্ট হিল" },
-  { title: "চট্টগ্রাম সিটি কর্পোরেশন (চসিক)", category: "business", type: "পৌর প্রশাসন", desc: "টাইগারপাস চসিক নগর ভবন (১৬১০৭)", actionType: "scroll", target: "#sarkari", keywords: "ccc ccity corporation চসিক সিটি কর্পোরেশন টাইগারপাস" },
+  { title: "চট্টগ্রাম সিটি কর্পোরেশন (চসিক)", category: "business", type: "পৌর প্রশাসন", desc: "টাইগারপাস চসিক নগর ভবন (০৩১-৬১৬৫০১)", actionType: "scroll", target: "#sarkari", keywords: "ccc ccity corporation চসিক সিটি কর্পোরেশন টাইগারপাস" },
   { title: "বিআরটিএ চট্টগ্রাম (BRTA)", category: "business", type: "যানবাহন সেবা", desc: "হালিশহর ও নতুনপাড়া ড্রাইভিং লাইসেন্স ও ফিটনেস", actionType: "scroll", target: "#sarkari", keywords: "brta driving license বিআরটিএ লাইসেন্স" },
 
   // Hotels & Resorts
-  { title: "Radisson Blu Chattogram Bay View", category: "business", type: "৫-তারকা হোটেল", desc: "লালখান বাজার, ৫-তারকা লাক্সারি হোটেল ও রুফটপ ইনফিনিটি পুল (০৩১-৬১০০২২)", actionType: "scroll", target: "#hotel", keywords: "radisson blu hotel luxury 5 star রেডিসন ব্লু হোটেল আবাসন লালখান বাজার" },
+  { title: "Radisson Blu Chattogram Bay View", category: "business", type: "৫-তারকা হোটেল", desc: "লালখান বাজার, ৫-তারকা লাক্সারি হোটেল ও রুফটপ ইনফিনিটি পুল (০৯৬১২-৬০০৮০০)", actionType: "scroll", target: "#hotel", keywords: "radisson blu hotel luxury 5 star রেডিসন ব্লু হোটেল আবাসন লালখান বাজার" },
   { title: "The Peninsula Chittagong", category: "business", type: "৪-তারকা হোটেল", desc: "জিইসি সার্কেল, ৪-তারকা প্রিমিয়াম বিজনেস হোটেল (০৩১-২৮৫০৮৬০)", actionType: "scroll", target: "#hotel", keywords: "peninsula hotel gec পেনিনসুলা হোটেল জিইসি আবাসন" },
-  { title: "Hotel Agrabad (হোটেল আগ্রাবাদ)", category: "business", type: "লাক্সারি হোটেল", desc: "আগ্রাবাদ সিবিডি, ঐতিহ্যবাহী প্রিমিয়াম হোটেল ও পুল (০৩১-৭১৩৩৯১)", actionType: "scroll", target: "#hotel", keywords: "hotel agrabad hotel আগ্রাবাদ হোটেল আবাসন" },
-  { title: "Well Park Residence (ওয়েল পার্ক)", category: "business", type: "বুটিক হোটেল", desc: "ও আর নিজাম রোড, জিইসি (০৩১-২৫৫৫৫৫৮)", actionType: "scroll", target: "#hotel", keywords: "well park residence hotel ওয়েল পার্ক হোটেল জিইসি" },
-  { title: "Foy's Lake Resort (ফয়'স লেক রিসোর্ট)", category: "place", type: "লেক রিসোর্ট", desc: "খুলশী, লেকভিউ নেচার রিসোর্ট ও ওয়াটার ভিলা (০১৯১৩-৫৩১৪৯৮)", actionType: "scroll", target: "#hotel", keywords: "foys lake resort bungalow ফয়'স লেক রিসোর্ট বাংলো অবকাশ" },
+  { title: "Hotel Agrabad (হোটেল আগ্রাবাদ)", category: "business", type: "লাক্সারি হোটেল", desc: "আগ্রাবাদ সিবিডি, ঐতিহ্যবাহী প্রিমিয়াম হোটেল ও পুল (০৩১-৭১৩৩১১)", actionType: "scroll", target: "#hotel", keywords: "hotel agrabad hotel আগ্রাবাদ হোটেল আবাসন" },
+  { title: "Well Park Residence (ওয়েল পার্ক)", category: "business", type: "বুটিক হোটেল", desc: "ও আর নিজাম রোড, জিইসি (০১৮৪১-৭৩৫৫৫৫)", actionType: "scroll", target: "#hotel", keywords: "well park residence hotel ওয়েল পার্ক হোটেল জিইসি" },
+  { title: "Foy's Lake Resort (ফয়'স লেক রিসোর্ট)", category: "place", type: "লেক রিসোর্ট", desc: "খুলশী, লেকভিউ নেচার রিসোর্ট ও ওয়াটার ভিলা (০১৯৬৯-৯৫৩৫৫১)", actionType: "scroll", target: "#hotel", keywords: "foys lake resort bungalow ফয়'স লেক রিসোর্ট বাংলো অবকাশ" },
   { title: "Parki Beach Resort (পারকি বিচ রিসোর্ট)", category: "place", type: "বিচ রিসোর্ট", desc: "পারকি সমুদ্র সৈকত, আনোয়ারা (ঝাউবনঘেরা কোস্টাল কটেজ)", actionType: "scroll", target: "#hotel", keywords: "parki resort beach আনোয়ারা পারকি রিসোর্ট" },
 
   // 15 Upazilas of Chattogram

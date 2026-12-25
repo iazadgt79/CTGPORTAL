@@ -367,10 +367,10 @@ window.ctgBotKB = (function () {
       title: 'চট্টগ্রাম জরুরি ইউটিলিটি হেল্পলাইন',
       badge: '২৪/৭ ইউটিলিটি',
       answerHtml: `
-        <div>• <b>চসিক নাগরিক সেবা (সিটি কর্পোরেশন):</b> <a href="tel:16107" style="color:var(--cargo-rust);font-weight:700;">16107</a><br>
-        • <b>বিদ্যুৎ অভিযোগ (BPDB):</b> <a href="tel:16216" style="color:var(--cargo-rust);font-weight:700;">16216</a> / <a href="tel:16162" style="color:var(--cargo-rust);font-weight:700;">16162</a><br>
-        • <b>চট্টগ্রাম ওয়াসা (পানি সরবরাহ):</b> <a href="tel:16162" style="color:var(--cargo-rust);font-weight:700;">16162</a><br>
-        • <b>কর্ণফুলী গ্যাস (জরুরি লিকেজ):</b> <a href="tel:16496" style="color:var(--cargo-rust);font-weight:700;">16496</a></div>
+        <div>• <b>চসিক নাগরিক সেবা (সিটি কর্পোরেশন):</b> <a href="tel:031-616501" style="color:var(--cargo-rust);font-weight:700;">031-616501</a><br>
+        • <b>বিদ্যুৎ অভিযোগ (BPDB):</b> <a href="tel:16200" style="color:var(--cargo-rust);font-weight:700;">16200</a> / <a href="tel:09612-500800" style="color:var(--cargo-rust);font-weight:700;">09612-500800</a><br>
+        • <b>চট্টগ্রাম ওয়াসা (পানি সরবরাহ):</b> <a href="tel:09612-500800" style="color:var(--cargo-rust);font-weight:700;">09612-500800</a><br>
+        • <b>কর্ণফুলী গ্যাস (জরুরি লিকেজ):</b> <a href="tel:16512" style="color:var(--cargo-rust);font-weight:700;">16512</a></div>
       `,
       action: { type: 'link', target: '/emergency', label: 'সম্পূর্ণ জরুরি ডিরেক্টরি পেজ ↗' }
     },

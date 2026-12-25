@@ -55,7 +55,20 @@ document.addEventListener('DOMContentLoaded', () => {
       topbarNav.classList.toggle('open');
     });
     topbarNav.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => topbarNav.classList.remove('open'));
+      a.addEventListener('click', () => {
+        topbarNav.classList.remove('open');
+        topbarNav.querySelectorAll('details.nav-group[open]').forEach(d => d.removeAttribute('open'));
+      });
+    });
+    // Grouped nav: opening one group closes the others (desktop dropdown + mobile accordion)
+    topbarNav.querySelectorAll('details.nav-group').forEach(group => {
+      group.addEventListener('toggle', () => {
+        if (group.open) {
+          topbarNav.querySelectorAll('details.nav-group[open]').forEach(other => {
+            if (other !== group) other.removeAttribute('open');
+          });
+        }
+      });
     });
   }
 
@@ -580,26 +593,26 @@ document.addEventListener('DOMContentLoaded', () => {
       name: "সন্ধানী (চমেক হাসপাতাল ইউনিট)",
       type: "স্বেচ্ছাসেবী রক্তদান সংস্থা · চমেক",
       location: "চমেক হাসপাতাল চত্বর, কে বি ফজলুল কাদের রোড, পাঁচলাইশ",
-      hotline: "01712254444",
-      phoneDisplay: "০১৭১২-২৫৪৪৪৪",
+      hotline: "",
+      phoneDisplay: "নম্বর যাচাই চলছে",
       hours: "২৪ ঘণ্টা সার্বক্ষণিক জরুরি সেবা",
       groups: ["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"]
     },
     {
-      name: "বাংলাদেশ রেড ক্রিসেন্ট সোসাইটি রক্ত কেন্দ্র",
+      name: "ফাতেমা বেগম রেড ক্রিসেন্ট রক্ত কেন্দ্র",
       type: "রেড ক্রিসেন্ট ব্লাড ব্যাংক",
-      location: "রেড ক্রিসেন্ট ভবন, আন্দরকিল্লা মোড়, কোতোয়ালী",
-      hotline: "031615600",
-      phoneDisplay: "০৩১-৬১৫৬০০, ০১৮১৮-০০০০০০",
+      location: "৩৯৫ কাটা পাহাড় লেন, আন্দরকিল্লা, কোতোয়ালী",
+      hotline: "031620926",
+      phoneDisplay: "০৩১-৬২০৯২৬",
       hours: "২৪/৭ রক্ত পরীক্ষা ও সরবরাহ",
       groups: ["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"]
     },
     {
       name: "কোয়ান্টাম ফাউন্ডেশন ব্লাড ল্যাব",
       type: "আধুনিক ব্লাড ল্যাব ও কম্পোনেন্ট ব্যাংক",
-      location: "জামালখান রোড, সেন্ট মেরিজ স্কুলের বিপরীতে",
+      location: "কোয়ান্টাম ব্লাড ল্যাব, শান্তিনগর, ঢাকা (ফোনে যোগাযোগ করুন)",
       hotline: "01714010869",
-      phoneDisplay: "০১৭১৪-০১০৮৬৯, ০৩১-৬১৬৯৮৭",
+      phoneDisplay: "০১৭১৪-০১০৮৬৯",
       hours: "২৪/৭ পিআরবিসি, প্লাটিলেট ও ফ্রেশ প্লাজমা সেবা",
       groups: ["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"]
     },
@@ -607,8 +620,9 @@ document.addEventListener('DOMContentLoaded', () => {
       name: "বাঁধন (চট্টগ্রাম বিশ্ববিদ্যালয় জোন)",
       type: "ছাত্র স্বেচ্ছাসেবী রক্তদান সংগঠন",
       location: "চবি ক্যাম্পাস / চট্টগ্রাম শহর জোন",
-      hotline: "01724444555",
-      phoneDisplay: "০১৭১১-৮৮৮৯৯৯",
+      hotline: "",
+      phoneDisplay: "নম্বর যাচাই চলছে",
+      website: "https://badhan.org/",
       hours: "সারাদিন (জরুরি রক্তের ডোনার ম্যাচিং)",
       groups: ["A+", "B+", "O+", "AB+", "A-", "B-", "O-", "AB-"]
     },
@@ -616,8 +630,8 @@ document.addEventListener('DOMContentLoaded', () => {
       name: "মেডিসিন ক্লাব (চমেক ইউনিট)",
       type: "মেডিকেল শিক্ষার্থীদের রক্তদান নেটওয়ার্ক",
       location: "চট্টগ্রাম মেডিকেল কলেজ ছাত্রাবাস চত্বর",
-      hotline: "01819123456",
-      phoneDisplay: "০১৮১৯-১২৩৪৫৬",
+      hotline: "",
+      phoneDisplay: "নম্বর যাচাই চলছে",
       hours: "২৪ ঘণ্টা জরুরি রক্তের সন্ধান",
       groups: ["A+", "B+", "O+", "AB+"]
     },
@@ -625,8 +639,8 @@ document.addEventListener('DOMContentLoaded', () => {
       name: "গাউসিয়া কমিটি বাংলাদেশ (রক্ত সেবা সেল)",
       type: "সামাজিক ও মানবিক রক্তদান সেল",
       location: "আলমগীর খানকাহ শরিফ, ষোলশহর / লালখান বাজার",
-      hotline: "01819619400",
-      phoneDisplay: "০১৮১৯-৬১৯৪০০",
+      hotline: "01833014030",
+      phoneDisplay: "০১৮৩৩-০১৪০৩০",
       hours: "২৪/৭ জরুরি ডোনার নেটওয়ার্ক",
       groups: ["A+", "B+", "O+", "AB+", "A-", "O-"]
     }
@@ -655,8 +669,9 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
         </div>
         <div style="display:flex; gap:8px; margin-top:14px;">
-          <a href="tel:${item.hotline}" class="btn-call red" style="flex:1;">${item.phoneDisplay} কল</a>
-          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="${escapeHTML(item.hotline)}" data-copy-label="${escapeHTML(item.name)}">কপি</button>
+          ${item.hotline ? `<a href="tel:${item.hotline}" class="btn-call red" style="flex:1;">${item.phoneDisplay} কল</a>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="${escapeHTML(item.hotline)}" data-copy-label="${escapeHTML(item.name)}">কপি</button>`
+          : `<span class="btn-call" style="flex:1; text-align:center; opacity:.75; cursor:default;">${item.phoneDisplay}</span>${item.website ? `<a href="${item.website}" target="_blank" rel="noopener" class="btn-copy" style="text-decoration:none;">ওয়েবসাইট ↗</a>` : ''}`}
         </div>
       </div>
     `).join('');
@@ -1981,7 +1996,7 @@ document.addEventListener('DOMContentLoaded', () => {
       hours: "প্রতিদিন সকাল ৯:০০ – সন্ধ্যা ৬:০০",
       ticket: "প্রবেশ ও বোট ৩৫০ ৳ · সব রাইডসহ কম্বো ৬০০ ৳ · সি ওয়ার্ল্ড ওয়াটার পার্ক ৮০০ ৳।",
       food: "লেকভিউ রেস্তোরাঁ, আইসক্রিম পার্লার ও ফাস্টফুড শপ।",
-      stay: "ফয়'স লেক রিসোর্ট ও ওয়াটার কটেজ (বুকিং: ০১৯১৩-৫৩১৪৯৮)।",
+      stay: "ফয়'স লেক রিসোর্ট ও ওয়াটার কটেজ (বুকিং: ০১৯৬৯-৯৫৩৫৫১)।",
       route: "জিইসি বা অলংকার মোড় থেকে জাকির হোসেন রোড হয়ে ১০/৮ নং বাসে ফয়'স লেক গেট (ভাড়া ১৫–২০ ৳)।"
     },
     ctg_zoo: {
@@ -2104,7 +2119,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <div style="margin-top:6px; line-height:1.6; font-size:.86rem;">
             • <b>আওতাধীন এলাকা:</b> ${thanaMatch.area}<br>
             • <b>জাতীয় জরুরি সেবা (২৪/৭ টোল-ফ্রি):</b> <a href="tel:999" style="color:var(--emergency-red); font-weight:700;">999</a><br>
-            • <b>সিএমপি সেন্ট্রাল পুলিশ কন্ট্রোল রুম:</b> <a href="tel:01713373256" style="color:var(--cargo-rust); font-weight:700;">০১৭১৩-৩৭৩২৫৬</a>
+            • <b>সিএমপি সেন্ট্রাল পুলিশ কন্ট্রোল রুম:</b> <a href="tel:01320057998" style="color:var(--cargo-rust); font-weight:700;">০১৩২০-০৫৭৯৯৮</a>
           </div>
           <div class="chat-verify-note">তাৎক্ষণিক পুলিশ সাহায্যের জন্য 999 অথবা সিএমপি সেন্ট্রাল কন্ট্রোল রুমে কল করুন।</div>
           <div class="chat-msg-actions">
@@ -2124,7 +2139,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div><b>${kb.toBnDigits(wardHit.no)} নং ওয়ার্ড — ${wardHit.name} (চট্টগ্রাম সিটি কর্পোরেশন)</b></div>
             <div style="margin-top:6px; font-size:.85rem; line-height:1.55;">
               • <b>অন্তর্ভুক্ত প্রধান এলাকা:</b> ${wardHit.aliases.join(', ')}<br>
-              • <b>ওয়ার্ড সংক্রান্ত নাগরিক সেবা:</b> জন্ম নিবন্ধন, নাগরিক সনদ ও হোল্ডিং ট্যাক্স সেবার জন্য সংশ্লিষ্ট ওয়ার্ড কাউন্সিলর কার্যালয় অথবা চসিক হেল্পলাইন <a href="tel:16107" style="color:var(--cargo-rust);font-weight:700;">16107</a>-এ যোগাযোগ করুন।
+              • <b>ওয়ার্ড সংক্রান্ত নাগরিক সেবা:</b> জন্ম নিবন্ধন, নাগরিক সনদ ও হোল্ডিং ট্যাক্স সেবার জন্য সংশ্লিষ্ট ওয়ার্ড কাউন্সিলর কার্যালয় অথবা চসিক হেল্পলাইন <a href="tel:031-616501" style="color:var(--cargo-rust);font-weight:700;">031-616501</a>-এ যোগাযোগ করুন।
             </div>
           `),
           followUps: ['৪১টি ওয়ার্ডের তালিকা', 'পাসপোর্ট অফিস কোথায়?', `${wardHit.aliases[0]} যাব কেমনে`]
@@ -2141,8 +2156,8 @@ document.addEventListener('DOMContentLoaded', () => {
           <div style="margin-top:6px; font-size:.85rem; line-height:1.55;">
             • <b>চমেক হাসপাতাল (পাঁচলাইশ):</b> <a href="tel:031619400" style="color:var(--cargo-rust);font-weight:700;">০৩১-৬১৯৪০০</a> (২৪/৭ জরুরি বিভাগ)<br>
             • <b>এভারকেয়ার হসপিটাল:</b> <a href="tel:10663" style="color:var(--cargo-rust);font-weight:700;">10663</a><br>
-            • <b>ইম্পেরিয়াল হসপিটাল:</b> <a href="tel:10659" style="color:var(--cargo-rust);font-weight:700;">10659</a><br>
-            • <b>পার্কভিউ হসপিটাল:</b> <a href="tel:01976022222" style="color:var(--cargo-rust);font-weight:700;">০১৯৭৬-০২২২২২</a>
+            • <b>ইম্পেরিয়াল হসপিটাল:</b> <a href="tel:09612-247247" style="color:var(--cargo-rust);font-weight:700;">09612-247247</a><br>
+            • <b>পার্কভিউ হসপিটাল:</b> <a href="tel:10619" style="color:var(--cargo-rust);font-weight:700;">১০৬১৯</a>
           </div>
           <div class="chat-msg-actions">
             <button type="button" class="chat-nav-btn teal" data-action="navigateFromBot" data-nav-type="scroll" data-nav-target="#hospital">হাসপাতাল ডিরেক্টরিতে যান ↗</button>
@@ -2160,9 +2175,9 @@ document.addEventListener('DOMContentLoaded', () => {
         html: wrapChatgaiyaTone(`
           <div><b>চট্টগ্রাম জরুরি ব্লাড ব্যাংক ও ডোনার নেটওয়ার্ক${grp !== 'all' ? ' (' + grp + ')' : ''}:</b></div>
           <div style="margin-top:6px; font-size:.85rem; line-height:1.55;">
-            • <b>সন্ধানী (চমেক):</b> <a href="tel:01712254444" style="color:var(--cargo-rust);font-weight:700;">০১৭১২-২৫৪৪৪৪</a><br>
-            • <b>রেড ক্রিসেন্ট (আন্দরকিল্লা):</b> <a href="tel:031611099" style="color:var(--cargo-rust);font-weight:700;">০৩১-৬১১০৯৯</a><br>
-            • <b>কোয়ান্টাম ল্যাব (জামালখান):</b> <a href="tel:01714010869" style="color:var(--cargo-rust);font-weight:700;">০১৭১৪-০১০৮৬৯</a>
+            • <b>সন্ধানী (চমেক):</b> নম্বর যাচাই চলছে<br>
+            • <b>রেড ক্রিসেন্ট (আন্দরকিল্লা):</b> <a href="tel:031620926" style="color:var(--cargo-rust);font-weight:700;">০৩১-৬২০৯২৬</a><br>
+            • <b>কোয়ান্টাম ল্যাব (ঢাকা):</b> <a href="tel:01714010869" style="color:var(--cargo-rust);font-weight:700;">০১৭১৪-০১০৮৬৯</a>
           </div>
           <div class="chat-msg-actions">
             <button type="button" class="chat-nav-btn" data-action="navigateFromBot" data-nav-type="blood" data-nav-target="#blood-directory" data-nav-extra="${escapeHTML(grp)}">ব্লাড ব্যাংক সেকশনে যান ↗</button>
@@ -2178,8 +2193,8 @@ document.addEventListener('DOMContentLoaded', () => {
           <div><b>চট্টগ্রাম ২৪/৭ জরুরি সহায়তা ও হটলাইন:</b></div>
           <div style="margin-top:6px; font-size:.85rem; line-height:1.55;">
             • <b>জাতীয় জরুরি সেবা:</b> <a href="tel:999" style="color:var(--emergency-red);font-weight:700;">999</a> (টোল-ফ্রি পুলিশ, অ্যাম্বুলেন্স, ফায়ার)<br>
-            • <b>সিএমপি সেন্ট্রাল পুলিশ কন্ট্রোল:</b> <a href="tel:01713373256" style="color:var(--cargo-rust);font-weight:700;">০১৭১৩-৩৭৩২৫৬</a><br>
-            • <b>আগ্রাবাদ ফায়ার কন্ট্রোল রুম:</b> <a href="tel:01730002444" style="color:var(--cargo-rust);font-weight:700;">০১৭৩০-০০২৪৪৪</a>
+            • <b>সিএমপি সেন্ট্রাল পুলিশ কন্ট্রোল:</b> <a href="tel:01320057998" style="color:var(--cargo-rust);font-weight:700;">০১৩২০-০৫৭৯৯৮</a><br>
+            • <b>আগ্রাবাদ ফায়ার কন্ট্রোল রুম:</b> <a href="tel:102" style="color:var(--cargo-rust);font-weight:700;">১০২</a>
           </div>
           <div class="chat-msg-actions">
             <button type="button" class="chat-nav-btn" data-action="navigateFromBot" data-nav-type="scroll" data-nav-target="#jaruri">জরুরি সেকশন দেখুন ↗</button>

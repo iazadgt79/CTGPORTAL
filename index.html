@@ -217,36 +217,69 @@
       <img src="icons/ctg-portal-main-logo.png" alt="চট্টগ্রাম পোর্টাল — বন্দরনগরীর সম্পূর্ণ ডিজিটাল তথ্যকোষ ও নাগরিক গাইড | Chattogram Portal" class="brand-logo-img" width="145" height="40" decoding="async">
     </a>
     <div style="display:flex; align-items:center; gap:8px;">
+      <a href="/emergency" class="topbar-emergency-btn" data-i18n="emergency_btn">🚨 জরুরি হটলাইন</a>
       <button type="button" class="topbar-tool-btn" id="langBtn" title="ভাষা পরিবর্তন / Switch Language">EN</button>
       <button type="button" class="topbar-tool-btn" id="themeBtn" title="ডার্ক / লাইট মোড পরিবর্তন" aria-label="Theme Switcher">🌙</button>
       <button type="button" class="topbar-pwa-btn" id="pwaInstallBtn" data-action="triggerPWAInstall" style="display:none;" title="চট্টগ্রাম পোর্টাল অ্যাপ ইনস্টল করুন">অ্যাপ ইনস্টল</button>
       <button type="button" class="navtoggle-btn" id="navToggle" aria-label="মেনু"><span></span><span></span><span></span></button>
     </div>
     <div class="topbar-nav" id="topbarNav">
-      <nav class="mainnav" id="mainnav">
-        <a href="#ctg-passport" style="color:var(--signal-amber); font-weight:700;">চট্টগ্রাম পাসপোর্ট</a>
-        <a href="#route-planner" style="color:var(--cargo-rust); font-weight:700;">রুট ও ভাড়া</a>
-        <a href="#itihash" data-i18n="nav_itihash">ইতিহাস</a>
-        <a href="#oitihasik" data-i18n="nav_oitihasik">ঐতিহাসিক স্থান</a>
-        <a href="#dhormio" data-i18n="nav_dhormio">ধর্মীয় স্থান</a>
-        <a href="#bhromon" data-i18n="nav_bhromon">পর্যটন</a>
-        <a href="#citymap">মানচিত্র</a>
-        <a href="#shiksha" data-i18n="nav_shiksha">শিক্ষা</a>
-        <a href="#babsha" data-i18n="nav_babsha">ব্যবসায়িক এলাকা</a>
-        <a href="#shilpo" data-i18n="nav_shilpo">শিল্প ও অর্থনীতি</a>
-        <a href="#khabar" data-i18n="nav_khabar">খাবার</a>
-        <a href="#shopping" data-i18n="nav_shopping">শপিং</a>
-        <a href="#hospital" data-i18n="nav_hospital">হাসপাতাল</a>
-        <a href="#blood-directory" style="color:#FFA8A8; font-weight:600;">ব্লাড ব্যাংক</a>
-        <a href="#sarkari" data-i18n="nav_sarkari">সরকারি অফিস</a>
-        <a href="#jatayat" data-i18n="nav_jatayat">যাতায়াত</a>
-        <a href="#hotel" data-i18n="nav_hotel">হোটেল ও রিসোর্ট</a>
-        <a href="#upazila" data-i18n="nav_upazila">দর্শনীয় উপজেলা</a>
-        <a href="#songskriti" data-i18n="nav_songskriti">সংস্কৃতি</a>
-        <a href="#manisha" data-i18n="nav_manisha">বিখ্যাত ব্যক্তিত্ব</a>
-        <a href="#directory" data-i18n="nav_directory">ব্যবসা ডিরেক্টরি</a>
-        <a href="#event" data-i18n="nav_event">ইভেন্ট</a>
-        <a href="#blog" data-i18n="nav_blog">ব্লগ</a>
+      <nav class="mainnav" id="mainnav" aria-label="প্রধান মেনু">
+        <details class="nav-group">
+          <summary data-i18n="nav_group_travel">ভ্রমণ</summary>
+          <div class="nav-dropdown">
+            <a href="#ctg-passport" data-i18n="nav_passport" style="color:var(--signal-amber); font-weight:700;">চট্টগ্রাম পাসপোর্ট</a>
+            <a href="#bhromon" data-i18n="nav_bhromon">পর্যটন</a>
+            <a href="#upazila" data-i18n="nav_upazila">দর্শনীয় উপজেলা</a>
+            <a href="#citymap" data-i18n="nav_map">মানচিত্র</a>
+            <a href="#hotel" data-i18n="nav_hotel">হোটেল ও রিসোর্ট</a>
+          </div>
+        </details>
+        <details class="nav-group">
+          <summary data-i18n="nav_group_heritage">ঐতিহ্য ও সংস্কৃতি</summary>
+          <div class="nav-dropdown">
+            <a href="#itihash" data-i18n="nav_itihash">ইতিহাস</a>
+            <a href="#oitihasik" data-i18n="nav_oitihasik">ঐতিহাসিক স্থান</a>
+            <a href="#dhormio" data-i18n="nav_dhormio">ধর্মীয় স্থান</a>
+            <a href="#songskriti" data-i18n="nav_songskriti">সংস্কৃতি</a>
+            <a href="#manisha" data-i18n="nav_manisha">বিখ্যাত ব্যক্তিত্ব</a>
+          </div>
+        </details>
+        <details class="nav-group">
+          <summary data-i18n="nav_group_services">নাগরিক সেবা</summary>
+          <div class="nav-dropdown">
+            <a href="#route-planner" data-i18n="nav_route" style="color:var(--cargo-rust); font-weight:700;">রুট ও ভাড়া</a>
+            <a href="#jatayat" data-i18n="nav_jatayat">যাতায়াত</a>
+            <a href="#sarkari" data-i18n="nav_sarkari">সরকারি অফিস</a>
+            <a href="#shiksha" data-i18n="nav_shiksha">শিক্ষা</a>
+          </div>
+        </details>
+        <details class="nav-group">
+          <summary data-i18n="nav_group_health">স্বাস্থ্য</summary>
+          <div class="nav-dropdown">
+            <a href="/emergency" data-i18n="emergency_btn">🚨 জরুরি হটলাইন</a>
+            <a href="#hospital" data-i18n="nav_hospital">হাসপাতাল</a>
+            <a href="#blood-directory" data-i18n="nav_blood" style="color:#FFA8A8; font-weight:600;">ব্লাড ব্যাংক</a>
+          </div>
+        </details>
+        <details class="nav-group">
+          <summary data-i18n="nav_group_business">ব্যবসা</summary>
+          <div class="nav-dropdown">
+            <a href="#babsha" data-i18n="nav_babsha">ব্যবসায়িক এলাকা</a>
+            <a href="#shilpo" data-i18n="nav_shilpo">শিল্প ও অর্থনীতি</a>
+            <a href="#khabar" data-i18n="nav_khabar">খাবার</a>
+            <a href="#shopping" data-i18n="nav_shopping">শপিং</a>
+            <a href="#directory" data-i18n="nav_directory">ব্যবসা ডিরেক্টরি</a>
+          </div>
+        </details>
+        <details class="nav-group">
+          <summary data-i18n="nav_group_guides">গাইড</summary>
+          <div class="nav-dropdown">
+            <a href="#blog" data-i18n="nav_blog">ব্লগ</a>
+            <a href="#event" data-i18n="nav_event">ইভেন্ট</a>
+            <a href="/about" data-i18n="nav_about">আমাদের সম্পর্কে</a>
+          </div>
+        </details>
       </nav>
     </div>
   </div>
@@ -353,11 +386,11 @@
             <span class="em-badge">পুলিশ হেডকোয়ার্টার্স</span>
           </div>
           <div class="em-location">সিএমপি ভবন, লালদিঘি, কোতোয়ালী</div>
-          <div class="em-phone-display">01713-373256</div>
+          <div class="em-phone-display">01320-057998</div>
         </div>
         <div class="em-actions">
-          <a href="tel:01713373256" class="btn-call">কল করুন</a>
-          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="01713373256" data-copy-label="সিএমপি কন্ট্রোল রুম">কপি</button>
+          <a href="tel:01320057998" class="btn-call">কল করুন</a>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="01320057998" data-copy-label="সিএমপি কন্ট্রোল রুম">কপি</button>
         </div>
       </div>
 
@@ -368,11 +401,11 @@
             <span class="em-badge red">বিভাগীয় হেডকোয়ার্টার</span>
           </div>
           <div class="em-location">আগ্রাবাদ বাণিজ্যিক এলাকা</div>
-          <div class="em-phone-display">01730-002444</div>
+          <div class="em-phone-display">102</div>
         </div>
         <div class="em-actions">
-          <a href="tel:01730002444" class="btn-call red">কল করুন</a>
-          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="01730002444" data-copy-label="আগ্রাবাদ ফায়ার কন্ট্রোল">কপি</button>
+          <a href="tel:102" class="btn-call red">কল করুন</a>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="102" data-copy-label="আগ্রাবাদ ফায়ার কন্ট্রোল">কপি</button>
         </div>
       </div>
     </div>
@@ -395,7 +428,7 @@
   <div class="wrap">
     <div class="section-head reveal">
       <div class="section-stamp" style="border-color:var(--karnaphuli-teal); color:var(--karnaphuli-teal);">স্মার্ট কমিউট ও রাডার</div>
-      <h2 class="section-title">কীভাবে যাবো ও ভাড়া কত? — রুট ও জলাবদ্ধতা রাডার</h2>
+      <h2 class="section-title" data-i18n="sec_route_title">কীভাবে যাবো ও ভাড়া কত? — রুট ও জলাবদ্ধতা রাডার</h2>
       <p class="section-desc">চট্টগ্রামের যেকোনো মোড় থেকে পর্যটন স্পট, হাসপাতাল বা উপজেলায় যাওয়ার লোকাল বাস/টেম্পু রুট, সিএনজির ন্যায্য ভাড়া এবং কর্ণফুলীর গাণিতিক জোয়ার-ভাটার আনুমানিক হিসাব ও জলাবদ্ধতা মহড়া।</p>
     </div>
 
@@ -595,7 +628,7 @@
   <div class="wrap">
     <div class="section-head reveal">
       <div class="section-stamp" style="background:rgba(181,87,46,0.12); border-color:var(--cargo-rust); color:var(--cargo-rust);">চট্টগ্রাম ট্রাভেল চ্যালেঞ্জ · CHATTOGRAM PASSPORT</div>
-      <h2 class="section-title">আপনি কত শতাংশ (%) চট্টগ্রাম চষে বেড়িয়েছেন?</h2>
+      <h2 class="section-title" data-i18n="sec_passport_title">আপনি কত শতাংশ (%) চট্টগ্রাম চষে বেড়িয়েছেন?</h2>
       <p class="section-desc">চট্টগ্রামের ১৫টি উপজেলা, পাহাড়-ঝর্ণা, সমুদ্র সৈকত ও ঐতিহ্যবাহী খাবারের মধ্যে আপনি কোনগুলো ঘুরেছেন বা টেস্ট করেছেন তা সিলেক্ট করুন—এবং ১-ক্লিকে আপনার ব্যক্তিগত <b>"চাটগাঁইয়া পাসপোর্ট কার্ড"</b> ডাউনলোড করে বন্ধুদের চ্যালেঞ্জ করুন!</p>
     </div>
 
@@ -719,7 +752,7 @@
   <div class="wrap">
     <div class="section-head reveal">
       <div class="section-stamp" style="background:rgba(31,92,88,0.12); border-color:var(--karnaphuli-teal); color:var(--karnaphuli-teal);">আঞ্চলিক ভাষা চ্যালেঞ্জ · CHATGAIYA QUIZ</div>
-      <h2 class="section-title">আপনি কতটা চাটগাঁইয়া?</h2>
+      <h2 class="section-title" data-i18n="sec_quiz_title">আপনি কতটা চাটগাঁইয়া?</h2>
       <p class="section-desc">১০টি চাটগাঁইয়া শব্দ ও বাক্যের সঠিক মানে বলুন, তারপর খেতাবসহ ফলাফল বন্ধুদের সাথে শেয়ার করুন।</p>
     </div>
     <div class="quiz-shell reveal" id="ctgQuizShell"></div>
@@ -758,7 +791,7 @@
   <div class="wrap">
     <div class="section-head reveal">
       <div class="section-stamp">০১ · কালানুক্রম</div>
-      <h2 class="section-title">ইতিহাস ও ঐতিহ্য</h2>
+      <h2 class="section-title" data-i18n="sec_history_title">ইতিহাস ও ঐতিহ্য</h2>
       <p class="section-desc">আরব, পর্তুগিজ, মুঘল আর ব্রিটিশ বণিকদের পদচারণায় মুখর ছিল এই বন্দর। প্রতিটি যুগ রেখে গেছে নিজস্ব ছাপ।</p>
     </div>
     <div class="timeline reveal">
@@ -778,7 +811,7 @@
   <div class="wrap">
     <div class="section-head reveal">
       <div class="section-stamp">০২ · নিদর্শন</div>
-      <h2 class="section-title">ঐতিহাসিক স্থান ও স্থাপত্য</h2>
+      <h2 class="section-title" data-i18n="sec_heritage_title">ঐতিহাসিক স্থান ও স্থাপত্য</h2>
       <p class="section-desc">ঔপনিবেশিক স্থাপত্য থেকে যুদ্ধ-স্মৃতি — শহরজুড়ে ছড়িয়ে থাকা ইতিহাসের অনন্য সাক্ষী।</p>
     </div>
     <div class="chip-grid reveal">
@@ -801,7 +834,7 @@
   <div class="wrap">
     <div class="section-head reveal">
       <div class="section-stamp">০৩ · আধ্যাত্মিকতা</div>
-      <h2 class="section-title">ধর্মীয় ও আধ্যাত্মিক স্থান</h2>
+      <h2 class="section-title" data-i18n="sec_spiritual_title">ধর্মীয় ও আধ্যাত্মিক স্থান</h2>
       <p class="section-desc">বহু ধর্ম-বিশ্বাসের মিলনস্থল — মসজিদ, মন্দির, বৌদ্ধবিহার ও গির্জার শতবর্ষী সহাবস্থান।</p>
     </div>
     <div class="tabs-group reveal" data-group="dhormio">
@@ -845,7 +878,7 @@
   <div class="wrap">
     <div class="section-head reveal">
       <div class="section-stamp">০৪ · গন্তব্য</div>
-      <h2 class="section-title">পর্যটন ও দর্শনীয় স্থান</h2>
+      <h2 class="section-title" data-i18n="sec_tourism_title">পর্যটন ও দর্শনীয় স্থান</h2>
       <p class="section-desc">সমুদ্র সৈকত থেকে পাহাড়ি ঝর্ণা — চট্টগ্রামে ভ্রমণপিপাসুদের জন্য আছে বৈচিত্র্যময় অভিজ্ঞতা।</p>
     </div>
 
@@ -853,9 +886,9 @@
     <div class="grid grid-3 reveal">
       <div class="card clickable-card" data-action="openPlace" data-place-id="patenga"><span class="card-num">০১</span><h4>পতেঙ্গা সমুদ্র সৈকত</h4><p>কর্ণফুলী নদীর মোহনায় অবস্থিত, যেখান থেকে দেখা যায় কার্গো জাহাজের যাতায়াত।</p><span class="tag">সৈকত · বিস্তারিত দেখুন ↗</span></div>
       <div class="card clickable-card" data-action="openPlace" data-place-id="foyslake"><span class="card-num">০২</span><h4>ফয়'স লেক ও রিসোর্ট</h4><p>পাহাড়ে ঘেরা কৃত্রিম হ্রদ, বোটিং আর ওয়াটার অ্যামিউজমেন্ট পার্কের জন্য পরিচিত।</p><span class="tag">লেক · বিস্তারিত দেখুন ↗</span></div>
-      <div class="card clickable-card" data-action="openPlace" data-place-id="khoiyachora"><span class="card-num">০৩</span><h4>খৈয়াছড়া ঝর্ণা, মিরসরাই</h4><p>নয়টি ধাপের অপূর্ব পাহাড়ি ক্যাসকেড — ট্রেকারদের অন্যতম প্রিয় গন্তব্য।</p><span class="tag">ঝর্ণা · বিস্তারিত দেখুন ↗</span></div>
+      <div class="card clickable-card" data-action="openPlace" data-place-id="khoiyachora"><span class="card-num">০৩</span><h4>খৈয়াছড়া ঝর্ণা, মিরসরাই</h4><p>বহু ধাপের অপূর্ব পাহাড়ি ক্যাসকেড — ট্রেকারদের অন্যতম প্রিয় গন্তব্য।</p><span class="tag">ঝর্ণা · বিস্তারিত দেখুন ↗</span></div>
       <div class="card clickable-card" data-action="openPlace" data-place-id="parkibeach"><span class="card-num">০৪</span><h4>পারকি সমুদ্র সৈকত</h4><p>আনোয়ারার ঝাউবনঘেরা শান্ত সৈকত এবং কর্ণফুলী টানেল সংযোগ।</p><span class="tag">সৈকত · বিস্তারিত দেখুন ↗</span></div>
-      <div class="card clickable-card" data-action="openPlace" data-place-id="chandranath"><span class="card-num">০৫</span><h4>চন্দ্রনাথ পাহাড়, সীতাকুণ্ড</h4><p>১,১৫২ ফুট উঁচু পাহাড় চূড়ার প্রাচীন মন্দির ও অ্যাডভেঞ্চার ট্রেইল।</p><span class="tag">পাহাড় · তীর্থ ↗</span></div>
+      <div class="card clickable-card" data-action="openPlace" data-place-id="chandranath"><span class="card-num">০৫</span><h4>চন্দ্রনাথ পাহাড়, সীতাকুণ্ড</h4><p>পাহাড় চূড়ার প্রাচীন মন্দির ও অ্যাডভেঞ্চার ট্রেইল।</p><span class="tag">পাহাড় · তীর্থ ↗</span></div>
       <div class="card clickable-card" data-action="openPlace" data-place-id="crb"><span class="card-num">০৬</span><h4>সিআরবি (শিরীষতলা)</h4><p>শতবর্ষী বৃক্ষের ছায়াঘেরা পাহাড় ও চট্টগ্রামের সাংস্কৃতিক প্রাণকেন্দ্র।</p><span class="tag">প্রকৃতি · সংস্কৃতি ↗</span></div>
     </div>
 
@@ -922,7 +955,7 @@
   <div class="wrap">
     <div class="section-head reveal">
       <div class="section-stamp">মানচিত্র · ডিজিটাল নেভিগেশন</div>
-      <h2 class="section-title">চট্টগ্রাম ডিজিটাল মানচিত্র</h2>
+      <h2 class="section-title" data-i18n="map_title">চট্টগ্রাম ডিজিটাল মানচিত্র</h2>
       <p class="section-desc">ওপেন-সোর্স ইন্টারেক্টিভ ম্যাপে বন্দরনগরীর শীর্ষ পর্যটন স্থান, হাসপাতাল, ঐতিহ্য ও জরুরি সেবা লোকেশন অনুসন্ধান করুন।</p>
     </div>
 
@@ -946,7 +979,7 @@
   <div class="wrap">
     <div class="section-head reveal">
       <div class="section-stamp">০৫ · প্রতিষ্ঠান</div>
-      <h2 class="section-title">শিক্ষা প্রতিষ্ঠান</h2>
+      <h2 class="section-title" data-i18n="sec_education_title">শিক্ষা প্রতিষ্ঠান</h2>
       <p class="section-desc">পাবলিক-প্রাইভেট বিশ্ববিদ্যালয়, মেডিকেল কলেজ থেকে ঐতিহ্যবাহী স্কুল — শিক্ষার সব স্তর।</p>
     </div>
     <div class="tabs-group reveal" data-group="shiksha">
@@ -1003,7 +1036,7 @@
   <div class="wrap">
     <div class="section-head reveal">
       <div class="section-stamp">০৬ · বাণিজ্যকেন্দ্র</div>
-      <h2 class="section-title">ব্যবসায়িক এলাকা</h2>
+      <h2 class="section-title" data-i18n="sec_commerce_title">ব্যবসায়িক এলাকা</h2>
       <p class="section-desc">শহরের প্রাণকেন্দ্র জুড়ে ছড়িয়ে থাকা পাইকারি-খুচরা বাণিজ্যের ঐতিহ্যবাহী এলাকা।</p>
     </div>
     <div class="chip-grid reveal">
@@ -1031,7 +1064,7 @@
   <div class="wrap">
     <div class="section-head reveal">
       <div class="section-stamp">০৭ · অর্থনীতি</div>
-      <h2 class="section-title">শিল্প ও অর্থনীতি</h2>
+      <h2 class="section-title" data-i18n="sec_industry_title">শিল্প ও অর্থনীতি</h2>
       <p class="section-desc">বন্দরকে ঘিরে গড়ে ওঠা শিল্পাঞ্চল — জাহাজভাঙা, ইস্পাত থেকে রপ্তানিমুখী শিল্পের এক বিশাল বলয়।</p>
     </div>
     <div class="stat-strip reveal">
@@ -1061,7 +1094,7 @@
   <div class="wrap">
     <div class="section-head reveal">
       <div class="section-stamp">০৮ · রসনা</div>
-      <h2 class="section-title">চট্টগ্রামের খাবার ও রেস্টুরেন্ট</h2>
+      <h2 class="section-title" data-i18n="sec_food_title">চট্টগ্রামের খাবার ও রেস্টুরেন্ট</h2>
       <p class="section-desc">মেজবানি মাংস থেকে চাটগাঁইয়া কালাভুনা — প্রতিটি পদে আঞ্চলিক ঐতিহ্যের সমৃদ্ধ স্বাদ।</p>
     </div>
   </div>
@@ -1151,7 +1184,7 @@
   <div class="wrap">
     <div class="section-head reveal">
       <div class="section-stamp">০৯ · কেনাকাটা</div>
-      <h2 class="section-title">শপিং মল ও ঐতিহ্যবাহী বাজার</h2>
+      <h2 class="section-title" data-i18n="sec_shopping_title">শপিং মল ও ঐতিহ্যবাহী বাজার</h2>
       <p class="section-desc">আধুনিক শপিং কমপ্লেক্স থেকে শতাব্দীপ্রাচীন পাইকারি বাজার — সময়সূচি ও কেনাকাটার নির্দেশিকা।</p>
     </div>
     <div class="chip-grid reveal">
@@ -1175,7 +1208,7 @@
   <div class="wrap">
     <div class="section-head reveal">
       <div class="section-stamp">১০ · স্বাস্থ্যসেবা</div>
-      <h2 class="section-title">হাসপাতাল ও চিকিৎসাকেন্দ্র</h2>
+      <h2 class="section-title" data-i18n="sec_hospital_title">হাসপাতাল ও চিকিৎসাকেন্দ্র</h2>
       <p class="section-desc">চট্টগ্রামের শীর্ষ সরকারি ও বেসরকারি হাসপাতালসমূহের সরাসরি ইমার্জেন্সি ও তথ্য ডিরেক্টরি।</p>
     </div>
 
@@ -1193,7 +1226,7 @@
             <div class="info-row"><b>অবস্থান:</b> কে বি ফজলুল কাদের রোড, পাঁচলাইশ</div>
             <div class="info-row"><b>বহির্বিভাগ (OPD):</b> সকাল ৮:০০–দুপুর ২:০০ (টিকিট ১০ টাকা)</div>
             <div class="info-row"><b>জরুরি সেবা:</b> ২৪/৭ ট্রমা সেন্টার, বার্ন ইউনিট, আইসিইউ, সিসিইউ</div>
-            <div class="info-row"><b>অ্যাম্বুলেন্স:</b> ০৩১-৬১৯৪০০, ০১৭১১-০০০০০০</div>
+            <div class="info-row"><b>অ্যাম্বুলেন্স/জরুরি:</b> ০৩১-৬১৯৪০০ <span style="color:var(--text-soft); font-size:.85em;">(সর্বশেষ যাচাই: ২৫ ডিসেম্বর ২০২৬)</span></div>
           </div>
         </div>
         <div class="info-card-footer">
@@ -1237,12 +1270,12 @@
             <div class="info-row"><b>অবস্থান:</b> ৯৪/১০৩ কাতালগঞ্জ রোড, পাঁচলাইশ</div>
             <div class="info-row"><b>ডায়াগনস্টিক ও ওপিডি:</b> সকাল ৭:০০–রাত ১১:০০</div>
             <div class="info-row"><b>জরুরি বিভাগ:</b> ২৪ ঘণ্টা সার্জারি, আইসিইউ, মা ও শিশু বিভাগ</div>
-            <div class="info-row"><b>হেল্পলাইন:</b> ০৩১-২৫৫৬১২১-২৫, ০১৯৭৬-০২২২২২</div>
+            <div class="info-row"><b>হেল্পলাইন:</b> ১০৬১৯, ১০৬১৯</div>
           </div>
         </div>
         <div class="info-card-footer">
-          <a href="tel:01976022222" class="info-hotline-btn">জরুরি কল</a>
-          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="01976022222" data-copy-label="পার্কভিউ হসপিটাল">কপি</button>
+          <a href="tel:10619" class="info-hotline-btn">জরুরি কল</a>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="10619" data-copy-label="পার্কভিউ হসপিটাল">কপি</button>
         </div>
       </div>
 
@@ -1259,12 +1292,12 @@
             <div class="info-row"><b>অবস্থান:</b> জাকির হোসেন রোড, পাহাড়তলী</div>
             <div class="info-row"><b>বিশেষজ্ঞ কনসালটেশন:</b> সকাল ৮:৩০–সন্ধ্যা ৭:৩০</div>
             <div class="info-row"><b>সেবা:</b> ২৪ ঘণ্টা ট্রমা ও ইমার্জেন্সি, কার্ডিয়াক সেন্টার, আধুনিক ল্যাব</div>
-            <div class="info-row"><b>হটলাইন:</b> 10659 / ০৯৬১২-২৪১০৬৫৯</div>
+            <div class="info-row"><b>হটলাইন:</b> 09612-247247 / ০৯৬১২-২৪৭২৪৭</div>
           </div>
         </div>
         <div class="info-card-footer">
-          <a href="tel:10659" class="info-hotline-btn">10659 কল</a>
-          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="10659" data-copy-label="ইম্পেরিয়াল হসপিটাল">কপি</button>
+          <a href="tel:09612-247247" class="info-hotline-btn">09612-247247 কল</a>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="09612-247247" data-copy-label="ইম্পেরিয়াল হসপিটাল">কপি</button>
         </div>
       </div>
 
@@ -1281,12 +1314,12 @@
             <div class="info-row"><b>অবস্থান:</b> ৩৫/৩৬ মেহেদীবাগ রোড, চকবাজার</div>
             <div class="info-row"><b>ডায়াগনস্টিক:</b> সকাল ৭:০০–রাত ১০:৩০</div>
             <div class="info-row"><b>সেবা:</b> ২৪/৭ ল্যাবরেটরি, কনসালটেশন, এনআইসিইউ, জরুরি অ্যাম্বুলেন্স</div>
-            <div class="info-row"><b>ফোন:</b> ০৩১-৬২২৫৪৭, ০১৭১৩-০০৫৫৫৫</div>
+            <div class="info-row"><b>ফোন:</b> ০১৭১৩-৯৯৮১৬৬, ০১৭১৩-৯৯৮১৯৯</div>
           </div>
         </div>
         <div class="info-card-footer">
-          <a href="tel:01713005555" class="info-hotline-btn">কল করুন</a>
-          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="01713005555" data-copy-label="ম্যাক্স হসপিটাল">কপি</button>
+          <a href="tel:01713998199" class="info-hotline-btn">কল করুন</a>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="01713998199" data-copy-label="ম্যাক্স হসপিটাল">কপি</button>
         </div>
       </div>
 
@@ -1303,12 +1336,12 @@
             <div class="info-row"><b>অবস্থান:</b> ১৪/১৫ মেহেদীবাগ রোড, দামপাড়া</div>
             <div class="info-row"><b>ল্যাব ও ওপিডি:</b> সকাল ৭:৩০–রাত ১০:০০</div>
             <div class="info-row"><b>সেবা:</b> ক্রিটিক্যাল কেয়ার, ক্যাথ ল্যাব, ডায়ালিসিস সেন্টার, জরুরি সার্জারি</div>
-            <div class="info-row"><b>ফোন:</b> ০৩১-৬২৭৯১৩, ০১৮২২-৮১৯১৭৮</div>
+            <div class="info-row"><b>ফোন:</b> ০৩১-৬২৭৯১৩, ০১৮২৭-৪০২৩২২</div>
           </div>
         </div>
         <div class="info-card-footer">
-          <a href="tel:01822819178" class="info-hotline-btn">কল করুন</a>
-          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="01822819178" data-copy-label="ন্যাশনাল হসপিটাল">কপি</button>
+          <a href="tel:01827402322" class="info-hotline-btn">কল করুন</a>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="01827402322" data-copy-label="ন্যাশনাল হসপিটাল">কপি</button>
         </div>
       </div>
     </div>
@@ -1320,7 +1353,7 @@
           <h3 style="font-family:var(--serif); font-size:1.45rem; font-weight:400; color:var(--text-main); margin-bottom:4px;">ব্লাড ব্যাংক ও রক্তের গ্রুপ ডিরেক্টরি</h3>
           <p style="color:var(--text-soft); font-size:.88rem;">রক্তের গ্রুপ অনুযায়ী চট্টগ্রামের শীর্ষ স্বেচ্ছাসেবী সংস্থা ও ব্লাড ব্যাংক অনুসন্ধান করুন।</p>
         </div>
-        <div class="verified-badge">✓ সর্বশেষ তথ্য যাচাই: নভেম্বর ২০২৬ (সার্বক্ষণিক সচল)</div>
+        <div class="verified-badge">✓ নম্বর যাচাই চলমান · সর্বশেষ হালনাগাদ: ২৫ ডিসেম্বর ২০২৬</div>
       </div>
 
       <div class="blood-pills-wrap">
@@ -1349,7 +1382,7 @@
   <div class="wrap">
     <div class="section-head reveal">
       <div class="section-stamp">১১ · প্রশাসন ও নাগরিক সেবা</div>
-      <h2 class="section-title">সরকারি দপ্তর ও নাগরিক সেবা</h2>
+      <h2 class="section-title" data-i18n="sec_govt_title">সরকারি দপ্তর ও নাগরিক সেবা</h2>
       <p class="section-desc">চট্টগ্রামের প্রধান প্রশাসনিক ও সেবা প্রদানকারী কার্যালয়সমূহের ঠিকানা ও যোগাযোগের তথ্য।</p>
     </div>
 
@@ -1371,8 +1404,8 @@
           </div>
         </div>
         <div class="info-card-footer">
-          <a href="tel:031619996" class="info-hotline-btn">০৩১-৬১৯৯৯৬</a>
-          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="031619996" data-copy-label="জেলা প্রশাসক কার্যালয় চট্টগ্রাম">কপি</button>
+          <a href="tel:0241360955" class="info-hotline-btn">০২-৪১৩৬০৯৫৫</a>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="0241360955" data-copy-label="জেলা প্রশাসক কার্যালয় চট্টগ্রাম">কপি</button>
         </div>
       </div>
 
@@ -1389,12 +1422,12 @@
             <div class="info-row"><b>অবস্থান:</b> চসিক নগর ভবন, টাইগারপাস মোড়</div>
             <div class="info-row"><b>সেবা সময়:</b> রবি–বৃহস্পতি (সকাল ৯:০০–বিকাল ৫:০০)</div>
             <div class="info-row"><b>সেবা:</b> জন্ম ও মৃত্যু নিবন্ধন, হোল্ডিং ট্যাক্স, পরিচ্ছন্নতা ও সড়ক সেবা</div>
-            <div class="info-row"><b>হটলাইন:</b> 16107 / ০৩১-৬৩০৪৪৪</div>
+            <div class="info-row"><b>হটলাইন:</b> 031-616501 / ০৩১-৬১৬৫০১</div>
           </div>
         </div>
         <div class="info-card-footer">
-          <a href="tel:16107" class="info-hotline-btn">16107 চসিক</a>
-          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="16107" data-copy-label="চসিক হটলাইন">কপি</button>
+          <a href="tel:031-616501" class="info-hotline-btn">031-616501 চসিক</a>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="031-616501" data-copy-label="চসিক হটলাইন">কপি</button>
         </div>
       </div>
 
@@ -1415,8 +1448,8 @@
           </div>
         </div>
         <div class="info-card-footer">
-          <a href="tel:031726055" class="info-hotline-btn">০৩১-৭২৬০৫৫</a>
-          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="031726055" data-copy-label="বিআরটিএ চট্টগ্রাম">কপি</button>
+          <a href="tel:16107" class="info-hotline-btn">১৬১০৭</a>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="16107" data-copy-label="বিআরটিএ চট্টগ্রাম">কপি</button>
         </div>
       </div>
 
@@ -1437,8 +1470,8 @@
           </div>
         </div>
         <div class="info-card-footer">
-          <a href="tel:031713333" class="info-hotline-btn">০৩১-৭১৩৩৩৩</a>
-          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="031713333" data-copy-label="পাসপোর্ট অফিস মনসুরাবাদ">কপি</button>
+          <a href="tel:16445" class="info-hotline-btn">১৬৪৪৫</a>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="16445" data-copy-label="পাসপোর্ট অফিস মনসুরাবাদ">কপি</button>
         </div>
       </div>
     </div>
@@ -1452,7 +1485,7 @@
   <div class="wrap">
     <div class="section-head reveal">
       <div class="section-stamp">১২ · সংযোগ ও গণপরিবহন</div>
-      <h2 class="section-title">যাতায়াত ও গণপরিবহন গাইড</h2>
+      <h2 class="section-title" data-i18n="transport_title">যাতায়াত ও গণপরিবহন গাইড</h2>
       <p class="section-desc">আকাশ, রেল, দূরপাল্লা ও নগর অভ্যন্তরে সিটি বাস — চট্টগ্রামের সম্পূর্ণ যাতায়াত রুট ও ভাড়া নির্দেশিকা।</p>
     </div>
 
@@ -1640,7 +1673,7 @@
   <div class="wrap">
     <div class="section-head reveal">
       <div class="section-stamp">১৩ · আবাসন ও রিসোর্ট</div>
-      <h2 class="section-title">হোটেল, রিসোর্ট ও আবাসন নির্দেশিকা</h2>
+      <h2 class="section-title" data-i18n="sec_hotel_title">হোটেল, রিসোর্ট ও আবাসন নির্দেশিকা</h2>
       <p class="section-desc">ব্যবসায়িক সম্মেলন, পারিবারিক অবকাশ কিংবা পাহাড়ি ইকো-স্টে — চট্টগ্রামের শীর্ষ আবাসন ও বুকিং ডিরেক্টরি।</p>
     </div>
 
@@ -1667,12 +1700,12 @@
                 <div class="info-row"><b>অবস্থান:</b> এস এস খালেদ রোড, লালখান বাজার</div>
                 <div class="info-row"><b>সুবিধা:</b> রুফটপ ইনফিনিটি পুল, জিম, স্পা, আন্তর্জাতিক বুফে, বলরুম</div>
                 <div class="info-row"><b>ভাড়া পরিসীমা:</b> ৳ ৯,০০০ – ২৫,০০০+ / রাত</div>
-                <div class="info-row"><b>যোগাযোগ:</b> ০৩১-৬১০০২২, ০১৭৭৭-৭০১১১১</div>
+                <div class="info-row"><b>যোগাযোগ:</b> ০৯৬১২-৬০০৮০০, ০১৭৭৭-৭০১১১১</div>
               </div>
             </div>
             <div class="info-card-footer">
-              <a href="tel:031610022" class="info-hotline-btn">কল ও বুকিং</a>
-              <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="031610022" data-copy-label="রেডিসন ব্লু চট্টগ্রাম">কপি</button>
+              <a href="tel:09612600800" class="info-hotline-btn">কল ও বুকিং</a>
+              <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="09612600800" data-copy-label="রেডিসন ব্লু চট্টগ্রাম">কপি</button>
             </div>
           </div>
 
@@ -1711,12 +1744,12 @@
                 <div class="info-row"><b>অবস্থান:</b> সাবের প্লাজা, আগ্রাবাদ বাণিজ্যিক এলাকা (CBD)</div>
                 <div class="info-row"><b>সুবিধা:</b> ওপেন-এয়ার সুইমিং পুল, থাই স্পা, লাইভ মিউজিক ও ব্যাংকুয়েট</div>
                 <div class="info-row"><b>ভাড়া পরিসীমা:</b> ৳ ৪,৫০০ – ১২,০০০ / রাত</div>
-                <div class="info-row"><b>যোগাযোগ:</b> ০৩১-৭১৩৩৯১, ০১৭১১-৭৮৯০০০</div>
+                <div class="info-row"><b>যোগাযোগ:</b> ০৩১-৭১৩৩১১, ০১৭৬৬-৬৬৫২০১</div>
               </div>
             </div>
             <div class="info-card-footer">
-              <a href="tel:031713391" class="info-hotline-btn">কল ও বুকিং</a>
-              <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="031713391" data-copy-label="হোটেল আগ্রাবাদ">কপি</button>
+              <a href="tel:031713311" class="info-hotline-btn">কল ও বুকিং</a>
+              <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="031713311" data-copy-label="হোটেল আগ্রাবাদ">কপি</button>
             </div>
           </div>
 
@@ -1733,12 +1766,12 @@
                 <div class="info-row"><b>অবস্থান:</b> রোড ১, প্লট ৮৫০, ও আর নিজাম রোড, জিইসি</div>
                 <div class="info-row"><b>সুবিধা:</b> ক্যাসাব্লাঙ্কা রুফটপ রেস্টুরেন্ট, হেলথ ক্লাব, হাই স্পিড ওয়াইফাই</div>
                 <div class="info-row"><b>ভাড়া পরিসীমা:</b> ৳ ৪,০০০ – ১০,০০০ / রাত</div>
-                <div class="info-row"><b>যোগাযোগ:</b> ০৩১-২৫৫৫৫৫৮, ০১৭৫১-৫১১০০০</div>
+                <div class="info-row"><b>যোগাযোগ:</b> ০১৮৪১-৭৩৫৫৫৫, ০১৭৩০-৭৩৫৫৫৫</div>
               </div>
             </div>
             <div class="info-card-footer">
-              <a href="tel:0312555558" class="info-hotline-btn">কল ও বুকিং</a>
-              <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="0312555558" data-copy-label="ওয়েল পার্ক রেসিডেন্স">কপি</button>
+              <a href="tel:01841735555" class="info-hotline-btn">কল ও বুকিং</a>
+              <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="01841735555" data-copy-label="ওয়েল পার্ক রেসিডেন্স">কপি</button>
             </div>
           </div>
         </div>
@@ -1760,12 +1793,12 @@
                 <div class="info-row"><b>অবস্থান:</b> ইস্পাহানি মোড়, লালখান বাজার</div>
                 <div class="info-row"><b>সুবিধা:</b> লাউঞ্জ, ক্যাফে, ওয়াইফাই, কমপ্লিমেন্টারি ব্রেকফাস্ট</div>
                 <div class="info-row"><b>ভাড়া পরিসীমা:</b> ৳ ৩,০০০ – ৬,৫০০ / রাত</div>
-                <div class="info-row"><b>যোগাযোগ:</b> ০৩১-৬১৩১২৪, ০১৮১৯-৩১১২২২</div>
+                <div class="info-row"><b>যোগাযোগ:</b> ০৩১-৬২৭৯৮৭, ০১৯১১-৮৮৬১৯৭</div>
               </div>
             </div>
             <div class="info-card-footer">
-              <a href="tel:031613124" class="info-hotline-btn">কল করুন</a>
-              <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="031613124" data-copy-label="দি এভিনিউ হোটেল">কপি</button>
+              <a href="tel:031627987" class="info-hotline-btn">কল করুন</a>
+              <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="031627987" data-copy-label="দি এভিনিউ হোটেল">কপি</button>
             </div>
           </div>
 
@@ -1782,12 +1815,12 @@
                 <div class="info-row"><b>অবস্থান:</b> ১৮৩ জুবিলী রোড (রেলস্টেশনের সন্নিকটে)</div>
                 <div class="info-row"><b>সুবিধা:</b> লিফট, এসি/নন-এসি রুম, নিজস্ব চাইনিজ রেস্তোরাঁ</div>
                 <div class="info-row"><b>ভাড়া পরিসীমা:</b> ৳ ১,৫০০ – ৩,৫০০ / রাত</div>
-                <div class="info-row"><b>যোগাযোগ:</b> ০৩১-৬২৭৬১২, ০১৭১৩-১০৮০০০</div>
+                <div class="info-row"><b>যোগাযোগ:</b> ০১৭৩৩-৩৯৩২১১, ০১৭৩৩-৩৯৩২১১</div>
               </div>
             </div>
             <div class="info-card-footer">
-              <a href="tel:031627612" class="info-hotline-btn">কল করুন</a>
-              <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="031627612" data-copy-label="হোটেল টাওয়ার ইন">কপি</button>
+              <a href="tel:01733393211" class="info-hotline-btn">কল করুন</a>
+              <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="01733393211" data-copy-label="হোটেল টাওয়ার ইন">কপি</button>
             </div>
           </div>
 
@@ -1804,12 +1837,12 @@
                 <div class="info-row"><b>অবস্থান:</b> হোসেন শহীদ সোহরাওয়ার্দী রোড, জিইসি মোড়</div>
                 <div class="info-row"><b>সুবিধা:</b> সেন্ট্রাল এসি, ফ্রি ওয়াইফাই, রুম সার্ভিস, এটিএম বুথ</div>
                 <div class="info-row"><b>ভাড়া পরিসীমা:</b> ৳ ২,০০০ – ৪,২০০ / রাত</div>
-                <div class="info-row"><b>যোগাযোগ:</b> ০৩১-২৫৫২৬২২</div>
+                <div class="info-row"><b>যোগাযোগ:</b> ০৩১-২৫৫২৬৭১</div>
               </div>
             </div>
             <div class="info-card-footer">
-              <a href="tel:0312552622" class="info-hotline-btn">কল করুন</a>
-              <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="0312552622" data-copy-label="হোটেল লর্ডস ইন">কপি</button>
+              <a href="tel:0312552671" class="info-hotline-btn">কল করুন</a>
+              <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="0312552671" data-copy-label="হোটেল লর্ডস ইন">কপি</button>
             </div>
           </div>
 
@@ -1826,12 +1859,12 @@
                 <div class="info-row"><b>অবস্থান:</b> ২৭ শেখ মুজিব রোড, আগ্রাবাদ</div>
                 <div class="info-row"><b>সুবিধা:</b> ২৪ ঘণ্টা রুম সার্ভিস, ট্রাভেল ডেস্ক, কার পার্কিং</div>
                 <div class="info-row"><b>ভাড়া পরিসীমা:</b> ৳ ১,২০০ – ২,৫০০ / রাত</div>
-                <div class="info-row"><b>যোগাযোগ:</b> ০৩১-৭১৬০৬১</div>
+                <div class="info-row"><b>যোগাযোগ:</b> ০৩১-৭১২১০৭</div>
               </div>
             </div>
             <div class="info-card-footer">
-              <a href="tel:031716061" class="info-hotline-btn">কল করুন</a>
-              <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="031716061" data-copy-label="হোটেল সেন্ট মার্টিন">কপি</button>
+              <a href="tel:031712107" class="info-hotline-btn">কল করুন</a>
+              <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="031712107" data-copy-label="হোটেল সেন্ট মার্টিন">কপি</button>
             </div>
           </div>
         </div>
@@ -1853,12 +1886,12 @@
                 <div class="info-row"><b>অবস্থান:</b> ফয়'স লেক কমপ্লেক্স, খুলশী, চট্টগ্রাম</div>
                 <div class="info-row"><b>সুবিধা:</b> লেক ক্রুজ বোট, ওয়াটার পার্ক ও অ্যামিউজমেন্ট পার্কে ফ্রি এন্ট্রি</div>
                 <div class="info-row"><b>ভাড়া পরিসীমা:</b> ৳ ৪,৫০০ – ১২,০০০ / রাত</div>
-                <div class="info-row"><b>যোগাযোগ:</b> ০১৯১৩-৫৩১৪৯৮, ০১৯১৩-৫৩১৪৯৯</div>
+                <div class="info-row"><b>যোগাযোগ:</b> ০১৯৬৯-৯৫৩৫৫১, ০১৯৬৯-৯৫৩৫৫১</div>
               </div>
             </div>
             <div class="info-card-footer">
-              <a href="tel:01913531498" class="info-hotline-btn">বুকিং ও তথ্য</a>
-              <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="01913531498" data-copy-label="ফয়স লেক রিসোর্ট">কপি</button>
+              <a href="tel:01969953551" class="info-hotline-btn">বুকিং ও তথ্য</a>
+              <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="01969953551" data-copy-label="ফয়স লেক রিসোর্ট">কপি</button>
             </div>
           </div>
 
@@ -1916,7 +1949,7 @@
   <div class="wrap">
     <div class="section-head reveal">
       <div class="section-stamp">১৪ · জেলা ও উপজেলা পরিক্রমা</div>
-      <h2 class="section-title">চট্টগ্রামের ১৫টি উপজেলা ও ভ্রমণ গাইড</h2>
+      <h2 class="section-title" data-i18n="sec_upazila_title">চট্টগ্রামের ১৫টি উপজেলা ও ভ্রমণ গাইড</h2>
       <p class="section-desc">শহরের সীমানা ছাড়িয়ে সবুজ পাহাড়, উপত্যকা, ঝাউবন সৈকত ও চা বাগানে ঘেরা ১৫টি উপজেলার আকর্ষণ ও ট্যুর রুট প্ল্যানার।</p>
     </div>
 
@@ -1936,7 +1969,7 @@
                 <h3 class="upazila-title">সীতাকুণ্ড উপজেলা</h3>
                 <span class="upazila-dist">৩৭ কিমি</span>
               </div>
-              <p class="upazila-spots">চন্দ্রনাথ পাহাড় (১,১৫২ ফুট চূড়া), সীতাকুণ্ড ইকোপার্ক ও সুপ্তধারা/সহস্রধারা ঝর্ণা, গুলিয়াখালী সমুদ্র সৈকত ও বাঁশবাড়িয়া বিচ।</p>
+              <p class="upazila-spots">চন্দ্রনাথ পাহাড় ও মন্দির, সীতাকুণ্ড ইকোপার্ক ও সুপ্তধারা/সহস্রধারা ঝর্ণা, গুলিয়াখালী সমুদ্র সৈকত ও বাঁশবাড়িয়া বিচ।</p>
             </div>
             <div class="upazila-tags">
               <span class="upazila-tag">পাহাড় ট্রেকিং</span>
@@ -2199,7 +2232,7 @@
   <div class="wrap">
     <div class="section-head reveal">
       <div class="section-stamp">১৫ · পরিচয়</div>
-      <h2 class="section-title">সংস্কৃতি ও লোকজ ঐতিহ্য</h2>
+      <h2 class="section-title" data-i18n="sec_culture_title">সংস্কৃতি ও লোকজ ঐতিহ্য</h2>
       <p class="section-desc">নিজস্ব সমৃদ্ধ চাটগাঁইয়া ভাষা, মেজবান সংস্কৃতি, বলীখেলা ও লোকজ ঐতিহ্যের অনন্য সমাহার।</p>
     </div>
     <div class="chip-grid reveal">
@@ -2215,7 +2248,7 @@
   <div class="wrap">
     <div class="section-head reveal">
       <div class="section-stamp">১৬ · কৃতী সন্তান ও মনীষী</div>
-      <h2 class="section-title">চট্টগ্রামের বরেণ্য ব্যক্তিত্ব ও মনীষী</h2>
+      <h2 class="section-title" data-i18n="sec_icons_title">চট্টগ্রামের বরেণ্য ব্যক্তিত্ব ও মনীষী</h2>
       <p class="section-desc">ব্রিটিশবিরোধী সশস্ত্র বিপ্লব, মহান মুক্তিযুদ্ধ, বিজ্ঞান, অর্থনীতি ও সংস্কৃতির জগতে বিশ্বমঞ্চে চট্টগ্রামকে তুলে ধরা অমর ব্যক্তিত্ববৃন্দ।</p>
     </div>
 
@@ -2438,11 +2471,606 @@
   <div class="wrap">
     <div class="section-head reveal">
       <div class="section-stamp">১৭ · ডিরেক্টরি</div>
-      <h2 class="section-title">স্থানীয় ব্যবসা ও সেবা ডিরেক্টরি</h2>
+      <h2 class="section-title" data-i18n="sec_directory_title">স্থানীয় ব্যবসা ও সেবা ডিরেক্টরি</h2>
       <p class="section-desc">নিত্যপ্রয়োজনীয় সেবা ও পেশাজীবীদের ক্যাটাগরি-ভিত্তিক তালিকা।</p>
     </div>
     <div class="chip-grid reveal">
-      <span class="chip">হোটেল ও আবাসন</span><span class="chip">রেস্টুরেন্ট ও ক্যাফে</span><span class="chip">হাসপাতাল ও ক্লিনিক</span><span class="chip">বিশেষজ্ঞ ডাক্তার</span><span class="chip">আইনজীবী ও নোটারি</span><span class="chip">আর্কিটেক্ট ও প্রকৌশলী</span><span class="chip">গাড়ি ও মাইক্রোবাস ভাড়া</span><span class="chip">ট্যুর গাইড ও ট্রাভেল এজেন্সি</span><span class="chip">ব্যাংক ও এটিএম বুথ</span><span class="chip">২৪/৭ ফার্মেসি</span><span class="chip">সুপারশপ</span><span class="chip">সফটওয়্যার ও আইটি কোম্পানি</span><span class="chip">শিপিং ও সিঅ্যান্ডএফ এজেন্ট</span>
+      <a class="chip" href="#hotel" style="text-decoration:none;">হোটেল ও আবাসন ↗</a><a class="chip" href="#khabar" style="text-decoration:none;">রেস্টুরেন্ট ও ক্যাফে ↗</a><a class="chip" href="#hospital" style="text-decoration:none;">হাসপাতাল ও ক্লিনিক ↗</a><span class="chip">বিশেষজ্ঞ ডাক্তার</span><span class="chip">আইনজীবী ও নোটারি</span><span class="chip">আর্কিটেক্ট ও প্রকৌশলী</span><span class="chip">গাড়ি ও মাইক্রোবাস ভাড়া</span><span class="chip">ট্যুর গাইড ও ট্রাভেল এজেন্সি</span><span class="chip">ব্যাংক ও এটিএম বুথ</span><span class="chip">২৪/৭ ফার্মেসি</span><span class="chip">সুপারশপ</span><span class="chip">সফটওয়্যার ও আইটি কোম্পানি</span><span class="chip">শিপিং ও সিঅ্যান্ডএফ এজেন্ট</span>
+    </div>
+<div class="directory-listings reveal" id="directoryListings">
+
+    <h3 class="subhead">হোটেল ও রিসোর্ট (১১টি)</h3>
+    <!-- উৎস: index.html #hotel — ২টির (Parki Beach Resort, Sitakunda Hill Eco Camp) ফোন সাইটে নেই -->
+    <div class="info-cards-grid directory-grid">
+      <!-- ফিচার্ড স্লট (কাঠামো মাত্র): এখনো কেউ পেইড/ফিচার্ড নয়, তাই দৃশ্যমান ব্যাজ নেই।
+           পেইড লিস্টিং এলে data-featured-slot="available" বদলে data-featured="true" করুন
+           এবং info-card-header-এ <span class="verified-badge">ফিচার্ড</span> যোগ করুন (কোঅর্ডিনেটরের সিদ্ধান্ত)। -->
+      <article class="info-card directory-card" data-category="hotel" data-area="এস এস খালেদ রোড, লালখান বাজার" data-featured-slot="available">
+        <div>
+          <div class="info-card-header">
+            <div class="info-card-title">Radisson Blu Chattogram Bay View</div>
+            <div class="info-card-type">৫-তারকা আন্তর্জাতিক লাক্সারি হোটেল (৳৳৳)</div>
+          </div>
+          <div class="info-card-body">
+            <div class="info-row"><b>এলাকা:</b> এস এস খালেদ রোড, লালখান বাজার</div>
+            <div class="info-row"><b>সুবিধা:</b> রুফটপ ইনফিনিটি পুল, জিম, স্পা, আন্তর্জাতিক বুফে, বলরুম</div>
+            <div class="info-row"><b>ভাড়া পরিসীমা:</b> ৳ ৯,০০০ – ২৫,০০০+ / রাত</div>
+            <div class="info-row"><b>ফোন:</b> <a href="tel:09612600800">০৯৬১২-৬০০৮০০, ০১৭৭৭-৭০১১১১</a></div>
+          </div>
+        </div>
+        <div class="info-card-footer">
+          <a href="tel:09612600800" class="info-hotline-btn">কল করুন</a>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="09612600800" data-copy-label="Radisson Blu Chattogram Bay View">কপি</button>
+          <a href="https://maps.google.com/?q=Radisson+Blu+Chattogram+Bay+View" target="_blank" rel="noopener" class="info-hotline-btn">গুগল ম্যাপে দেখুন ↗</a>
+        </div>
+      </article>
+      <article class="info-card directory-card" data-category="hotel" data-area="বুলবুল সেন্টার, জিইসি সার্কেল">
+        <div>
+          <div class="info-card-header">
+            <div class="info-card-title">The Peninsula Chittagong</div>
+            <div class="info-card-type">৪-তারকা প্রিমিয়াম বিজনেস হোটেল (৳৳৳)</div>
+          </div>
+          <div class="info-card-body">
+            <div class="info-row"><b>এলাকা:</b> বুলবুল সেন্টার, জিইসি সার্কেল</div>
+            <div class="info-row"><b>সুবিধা:</b> লাগুনা রেস্তোরাঁ, রুফটপ সুইমিং পুল, কনফারেন্স হল, ফ্রি ব্রেকফাস্ট</div>
+            <div class="info-row"><b>ভাড়া পরিসীমা:</b> ৳ ৫,৫০০ – ১৫,০০০ / রাত</div>
+            <div class="info-row"><b>ফোন:</b> <a href="tel:0312850860">০৩১-২৮৫০৮৬০-৯</a></div>
+          </div>
+        </div>
+        <div class="info-card-footer">
+          <a href="tel:0312850860" class="info-hotline-btn">কল করুন</a>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="0312850860" data-copy-label="The Peninsula Chittagong">কপি</button>
+          <a href="https://maps.google.com/?q=The+Peninsula+Chittagong+GEC" target="_blank" rel="noopener" class="info-hotline-btn">গুগল ম্যাপে দেখুন ↗</a>
+        </div>
+      </article>
+      <article class="info-card directory-card" data-category="hotel" data-area="সাবের প্লাজা, আগ্রাবাদ বাণিজ্যিক এলাকা (CBD)">
+        <div>
+          <div class="info-card-header">
+            <div class="info-card-title">Hotel Agrabad</div>
+            <div class="info-card-type">ঐতিহ্যবাহী লাক্সারি বিজনেস হোটেল (৳৳)</div>
+          </div>
+          <div class="info-card-body">
+            <div class="info-row"><b>এলাকা:</b> সাবের প্লাজা, আগ্রাবাদ বাণিজ্যিক এলাকা (CBD)</div>
+            <div class="info-row"><b>সুবিধা:</b> ওপেন-এয়ার সুইমিং পুল, থাই স্পা, লাইভ মিউজিক ও ব্যাংকুয়েট</div>
+            <div class="info-row"><b>ভাড়া পরিসীমা:</b> ৳ ৪,৫০০ – ১২,০০০ / রাত</div>
+            <div class="info-row"><b>ফোন:</b> <a href="tel:031713311">০৩১-৭১৩৩১১, ০১৭৬৬-৬৬৫২০১</a></div>
+          </div>
+        </div>
+        <div class="info-card-footer">
+          <a href="tel:031713311" class="info-hotline-btn">কল করুন</a>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="031713311" data-copy-label="Hotel Agrabad">কপি</button>
+          <a href="https://maps.google.com/?q=Hotel+Agrabad+Chittagong" target="_blank" rel="noopener" class="info-hotline-btn">গুগল ম্যাপে দেখুন ↗</a>
+        </div>
+      </article>
+      <article class="info-card directory-card" data-category="hotel" data-area="রোড ১, প্লট ৮৫০, ও আর নিজাম রোড, জিইসি">
+        <div>
+          <div class="info-card-header">
+            <div class="info-card-title">Well Park Residence</div>
+            <div class="info-card-type">বুটিক লাক্সারি ও রুফটপ লাউঞ্জ (৳৳)</div>
+          </div>
+          <div class="info-card-body">
+            <div class="info-row"><b>এলাকা:</b> রোড ১, প্লট ৮৫০, ও আর নিজাম রোড, জিইসি</div>
+            <div class="info-row"><b>সুবিধা:</b> ক্যাসাব্লাঙ্কা রুফটপ রেস্টুরেন্ট, হেলথ ক্লাব, হাই স্পিড ওয়াইফাই</div>
+            <div class="info-row"><b>ভাড়া পরিসীমা:</b> ৳ ৪,০০০ – ১০,০০০ / রাত</div>
+            <div class="info-row"><b>ফোন:</b> <a href="tel:01841735555">০১৮৪১-৭৩৫৫৫৫, ০১৭৩০-৭৩৫৫৫৫</a></div>
+          </div>
+        </div>
+        <div class="info-card-footer">
+          <a href="tel:01841735555" class="info-hotline-btn">কল করুন</a>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="01841735555" data-copy-label="Well Park Residence">কপি</button>
+          <a href="https://maps.google.com/?q=Well+Park+Residence+Chittagong" target="_blank" rel="noopener" class="info-hotline-btn">গুগল ম্যাপে দেখুন ↗</a>
+        </div>
+      </article>
+      <article class="info-card directory-card" data-category="hotel" data-area="ইস্পাহানি মোড়, লালখান বাজার">
+        <div>
+          <div class="info-card-header">
+            <div class="info-card-title">The Avenue Hotel &amp; Suites</div>
+            <div class="info-card-type">মিড-রেঞ্জ এক্সিকিউটিভ হোটেল (৳৳)</div>
+          </div>
+          <div class="info-card-body">
+            <div class="info-row"><b>এলাকা:</b> ইস্পাহানি মোড়, লালখান বাজার</div>
+            <div class="info-row"><b>সুবিধা:</b> লাউঞ্জ, ক্যাফে, ওয়াইফাই, কমপ্লিমেন্টারি ব্রেকফাস্ট</div>
+            <div class="info-row"><b>ভাড়া পরিসীমা:</b> ৳ ৩,০০০ – ৬,৫০০ / রাত</div>
+            <div class="info-row"><b>ফোন:</b> <a href="tel:031627987">০৩১-৬২৭৯৮৭, ০১৯১১-৮৮৬১৯৭</a></div>
+          </div>
+        </div>
+        <div class="info-card-footer">
+          <a href="tel:031627987" class="info-hotline-btn">কল করুন</a>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="031627987" data-copy-label="The Avenue Hotel &amp; Suites">কপি</button>
+          <a href="https://maps.google.com/?q=The+Avenue+Hotel+Chattogram" target="_blank" rel="noopener" class="info-hotline-btn">গুগল ম্যাপে দেখুন ↗</a>
+        </div>
+      </article>
+      <article class="info-card directory-card" data-category="hotel" data-area="১৮৩ জুবিলী রোড (রেলস্টেশনের সন্নিকটে)">
+        <div>
+          <div class="info-card-header">
+            <div class="info-card-title">Hotel Tower Inn</div>
+            <div class="info-card-type">বাজেট ও ফ্যামিলি হোটেল (৳)</div>
+          </div>
+          <div class="info-card-body">
+            <div class="info-row"><b>এলাকা:</b> ১৮৩ জুবিলী রোড (রেলস্টেশনের সন্নিকটে)</div>
+            <div class="info-row"><b>সুবিধা:</b> লিফট, এসি/নন-এসি রুম, নিজস্ব চাইনিজ রেস্তোরাঁ</div>
+            <div class="info-row"><b>ভাড়া পরিসীমা:</b> ৳ ১,৫০০ – ৩,৫০০ / রাত</div>
+            <div class="info-row"><b>ফোন:</b> <a href="tel:01733393211">০১৭৩৩-৩৯৩২১১, ০১৭৩৩-৩৯৩২১১</a></div>
+          </div>
+        </div>
+        <div class="info-card-footer">
+          <a href="tel:01733393211" class="info-hotline-btn">কল করুন</a>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="01733393211" data-copy-label="Hotel Tower Inn">কপি</button>
+          <a href="https://maps.google.com/?q=Hotel+Tower+Inn+Chittagong" target="_blank" rel="noopener" class="info-hotline-btn">গুগল ম্যাপে দেখুন ↗</a>
+        </div>
+      </article>
+      <article class="info-card directory-card" data-category="hotel" data-area="হোসেন শহীদ সোহরাওয়ার্দী রোড, জিইসি মোড়">
+        <div>
+          <div class="info-card-header">
+            <div class="info-card-title">Hotel Lord&#x27;s Inn</div>
+            <div class="info-card-type">সুবিধাজনক অবস্থান ও বাজেট হোটেল (৳)</div>
+          </div>
+          <div class="info-card-body">
+            <div class="info-row"><b>এলাকা:</b> হোসেন শহীদ সোহরাওয়ার্দী রোড, জিইসি মোড়</div>
+            <div class="info-row"><b>সুবিধা:</b> সেন্ট্রাল এসি, ফ্রি ওয়াইফাই, রুম সার্ভিস, এটিএম বুথ</div>
+            <div class="info-row"><b>ভাড়া পরিসীমা:</b> ৳ ২,০০০ – ৪,২০০ / রাত</div>
+            <div class="info-row"><b>ফোন:</b> <a href="tel:0312552671">০৩১-২৫৫২৬৭১</a></div>
+          </div>
+        </div>
+        <div class="info-card-footer">
+          <a href="tel:0312552671" class="info-hotline-btn">কল করুন</a>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="0312552671" data-copy-label="Hotel Lord&#x27;s Inn">কপি</button>
+          <a href="https://maps.google.com/?q=Hotel+Lord%27s+Inn+Chittagong" target="_blank" rel="noopener" class="info-hotline-btn">গুগল ম্যাপে দেখুন ↗</a>
+        </div>
+      </article>
+      <article class="info-card directory-card" data-category="hotel" data-area="২৭ শেখ মুজিব রোড, আগ্রাবাদ">
+        <div>
+          <div class="info-card-header">
+            <div class="info-card-title">Hotel Saint Martin</div>
+            <div class="info-card-type">সাশ্রয়ী ও বাণিজ্যিক আবাসন (৳)</div>
+          </div>
+          <div class="info-card-body">
+            <div class="info-row"><b>এলাকা:</b> ২৭ শেখ মুজিব রোড, আগ্রাবাদ</div>
+            <div class="info-row"><b>সুবিধা:</b> ২৪ ঘণ্টা রুম সার্ভিস, ট্রাভেল ডেস্ক, কার পার্কিং</div>
+            <div class="info-row"><b>ভাড়া পরিসীমা:</b> ৳ ১,২০০ – ২,৫০০ / রাত</div>
+            <div class="info-row"><b>ফোন:</b> <a href="tel:031712107">০৩১-৭১২১০৭</a></div>
+          </div>
+        </div>
+        <div class="info-card-footer">
+          <a href="tel:031712107" class="info-hotline-btn">কল করুন</a>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="031712107" data-copy-label="Hotel Saint Martin">কপি</button>
+          <a href="https://maps.google.com/?q=Hotel+Saint+Martin+Agrabad+Chittagong" target="_blank" rel="noopener" class="info-hotline-btn">গুগল ম্যাপে দেখুন ↗</a>
+        </div>
+      </article>
+      <article class="info-card directory-card" data-category="hotel" data-area="ফয়&#x27;স লেক কমপ্লেক্স, খুলশী, চট্টগ্রাম">
+        <div>
+          <div class="info-card-header">
+            <div class="info-card-title">Foy&#x27;s Lake Resort &amp; Bungalows</div>
+            <div class="info-card-type">লেকভিউ নেচার রিসোর্ট ও ওয়াটার ভিলা (৳৳)</div>
+          </div>
+          <div class="info-card-body">
+            <div class="info-row"><b>এলাকা:</b> ফয়&#x27;স লেক কমপ্লেক্স, খুলশী, চট্টগ্রাম</div>
+            <div class="info-row"><b>সুবিধা:</b> লেক ক্রুজ বোট, ওয়াটার পার্ক ও অ্যামিউজমেন্ট পার্কে ফ্রি এন্ট্রি</div>
+            <div class="info-row"><b>ভাড়া পরিসীমা:</b> ৳ ৪,৫০০ – ১২,০০০ / রাত</div>
+            <div class="info-row"><b>ফোন:</b> <a href="tel:01969953551">০১৯৬৯-৯৫৩৫৫১, ০১৯৬৯-৯৫৩৫৫১</a></div>
+          </div>
+        </div>
+        <div class="info-card-footer">
+          <a href="tel:01969953551" class="info-hotline-btn">কল করুন</a>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="01969953551" data-copy-label="Foy&#x27;s Lake Resort &amp; Bungalows">কপি</button>
+          <a href="https://maps.google.com/?q=Foy%27s+Lake+Resort+Chittagong" target="_blank" rel="noopener" class="info-hotline-btn">গুগল ম্যাপে দেখুন ↗</a>
+        </div>
+      </article>
+      <article class="info-card directory-card" data-category="hotel" data-area="পারকি সমুদ্র সৈকত, আনোয়ারা (টানেল সংযোগ)">
+        <div>
+          <div class="info-card-header">
+            <div class="info-card-title">Parki Beach Resort &amp; Cottages</div>
+            <div class="info-card-type">কোস্টাল বিচ রিসোর্ট ও কটেজ (৳৳)</div>
+          </div>
+          <div class="info-card-body">
+            <div class="info-row"><b>এলাকা:</b> পারকি সমুদ্র সৈকত, আনোয়ারা (টানেল সংযোগ)</div>
+            <div class="info-row"><b>সুবিধা:</b> ঝাউবন সংলগ্ন কাঠের কটেজ, বারবিকিউ ব্যবস্থা, তাজা সি-ফুড</div>
+            <div class="info-row"><b>ভাড়া পরিসীমা:</b> ৳ ৩,৫০০ – ৮,০০০ / রাত</div>
+            <div class="info-row"><b>বুকিং:</b> পারকি সৈকত পয়েন্ট, আনোয়ারা (অন-অ্যারাইভাল ও স্থানীয় বুকিং) — ফোন সাইটে নেই</div>
+          </div>
+        </div>
+        <div class="info-card-footer">
+          <a href="https://maps.google.com/?q=Parki+Beach+Anwara" target="_blank" rel="noopener" class="info-hotline-btn">গুগল ম্যাপে দেখুন ↗</a>
+        </div>
+      </article>
+      <article class="info-card directory-card" data-category="hotel" data-area="চন্দ্রনাথ পাহাড় পাদদেশ, সীতাকুণ্ড">
+        <div>
+          <div class="info-card-header">
+            <div class="info-card-title">Sitakunda Hill Eco Camp</div>
+            <div class="info-card-type">পাহাড়ি ট্রেকার্স ক্যাম্প ও ইকো-স্টে (৳)</div>
+          </div>
+          <div class="info-card-body">
+            <div class="info-row"><b>এলাকা:</b> চন্দ্রনাথ পাহাড় পাদদেশ, সীতাকুণ্ড</div>
+            <div class="info-row"><b>সুবিধা:</b> ক্যাম্পিং টেন্ট, স্থানীয় পাহাড়ি খাবার, ট্রেইল গাইড সার্ভিস</div>
+            <div class="info-row"><b>ভাড়া পরিসীমা:</b> ৳ ১,০০০ – ২,৫০০ / ব্যক্তি</div>
+            <div class="info-row"><b>বুকিং:</b> চন্দ্রনাথ মন্দির রোড, সীতাকুণ্ড (স্থানীয় গাইড পয়েন্ট) — ফোন সাইটে নেই</div>
+          </div>
+        </div>
+        <div class="info-card-footer">
+          <a href="https://maps.google.com/?q=Chandranath+Temple+Sitakunda" target="_blank" rel="noopener" class="info-hotline-btn">গুগল ম্যাপে দেখুন ↗</a>
+        </div>
+      </article>
+    </div>
+
+    <h3 class="subhead">রেস্টুরেন্ট ও খাবারের ঠিকানা (১৬টি)</h3>
+    <!-- উৎস: js/app.js foodSpotsData (১০টি) + index.html #khabar চিপ (৬টি অতিরিক্ত); কারো ফোন সাইটে নেই -->
+    <div class="info-cards-grid directory-grid">
+      <!-- ফিচার্ড স্লট (কাঠামো মাত্র): এখনো কেউ পেইড/ফিচার্ড নয়, তাই দৃশ্যমান ব্যাজ নেই।
+           পেইড লিস্টিং এলে data-featured-slot="available" বদলে data-featured="true" করুন
+           এবং info-card-header-এ <span class="verified-badge">ফিচার্ড</span> যোগ করুন (কোঅর্ডিনেটরের সিদ্ধান্ত)। -->
+      <article class="info-card directory-card" data-category="restaurant" data-area="দেওয়ানহাট ফায়ার সার্ভিস মোড়, আগ্রাবাদ সংযোগ" data-featured-slot="available">
+        <div>
+          <div class="info-card-header">
+            <div class="info-card-title">মেজবান হাইলা (দেওয়ানহাট)</div>
+            <div class="info-card-type">ঐতিহ্যবাহী মেজবান</div>
+          </div>
+          <div class="info-card-body">
+            <div class="info-row"><b>এলাকা:</b> দেওয়ানহাট ফায়ার সার্ভিস মোড়, আগ্রাবাদ সংযোগ</div>
+            <div class="info-row"><b>স্পেশাল:</b> খাঁটি চাটগাঁইয়া মেজবানি মাংস, ঝাল চনার ডাল ও নলির নলা</div>
+            <div class="info-row"><b>খরচ:</b> ২৫০–৪০০ ৳</div>
+          </div>
+        </div>
+        <div class="info-card-footer">
+          <a href="https://maps.google.com/?q=Mezban+Haila+Chittagong" target="_blank" rel="noopener" class="info-hotline-btn">গুগল ম্যাপে দেখুন ↗</a>
+        </div>
+      </article>
+      <article class="info-card directory-card" data-category="restaurant" data-area="জিইসি মোড়, ও আর নিজাম রোড, নাসিরাবাদ">
+        <div>
+          <div class="info-card-header">
+            <div class="info-card-title">মেজবান বাড়ি (জিইসি মোড়)</div>
+            <div class="info-card-type">ঐতিহ্যবাহী মেজবান</div>
+          </div>
+          <div class="info-card-body">
+            <div class="info-row"><b>এলাকা:</b> জিইসি মোড়, ও আর নিজাম রোড, নাসিরাবাদ</div>
+            <div class="info-row"><b>স্পেশাল:</b> পরিচ্ছন্ন পারিবারিক পরিবেশে খাঁটি মেজবানি ভোজ ও কালাভুনা</div>
+            <div class="info-row"><b>খরচ:</b> ৩০০–৫০০ ৳</div>
+          </div>
+        </div>
+        <div class="info-card-footer">
+          <a href="https://maps.google.com/?q=Mezban+Bari+GEC+Chittagong" target="_blank" rel="noopener" class="info-hotline-btn">গুগল ম্যাপে দেখুন ↗</a>
+        </div>
+      </article>
+      <article class="info-card directory-card" data-category="restaurant" data-area="চকবাজার মোড় ও জিইসি শাখা">
+        <div>
+          <div class="info-card-header">
+            <div class="info-card-title">জামান হোটেল মেজবানি (চকবাজার)</div>
+            <div class="info-card-type">ঐতিহ্যবাহী মেজবান</div>
+          </div>
+          <div class="info-card-body">
+            <div class="info-row"><b>এলাকা:</b> চকবাজার মোড় ও জিইসি শাখা</div>
+            <div class="info-row"><b>স্পেশাল:</b> দশকের পুরোনো ঐতিহ্য, খাঁটি মেজবানি গরুর মাংস ও সাদা ভাত</div>
+            <div class="info-row"><b>খরচ:</b> ২২০–৩৫০ ৳</div>
+          </div>
+        </div>
+        <div class="info-card-footer">
+          <a href="https://maps.google.com/?q=Zaman+Hotel+Mezbani+Chowkbazar" target="_blank" rel="noopener" class="info-hotline-btn">গুগল ম্যাপে দেখুন ↗</a>
+        </div>
+      </article>
+      <article class="info-card directory-card" data-category="restaurant" data-area="স্টেশন রোড ও চকবাজার ব্রাঞ্চ">
+        <div>
+          <div class="info-card-header">
+            <div class="info-card-title">হোটেল তাসফিয়া (কালাভুনা কিংবদন্তি)</div>
+            <div class="info-card-type">কালাভুনা স্পেশাল</div>
+          </div>
+          <div class="info-card-body">
+            <div class="info-row"><b>এলাকা:</b> স্টেশন রোড ও চকবাজার ব্রাঞ্চ</div>
+            <div class="info-row"><b>স্পেশাল:</b> কালো মশলায় ভাজা সুস্বাদু চাটগাঁইয়া কালাভুনা ও পরোটা</div>
+            <div class="info-row"><b>খরচ:</b> ২৬০–৪৫০ ৳</div>
+          </div>
+        </div>
+        <div class="info-card-footer">
+          <a href="https://maps.google.com/?q=Hotel+Tasfia+Chittagong" target="_blank" rel="noopener" class="info-hotline-btn">গুগল ম্যাপে দেখুন ↗</a>
+        </div>
+      </article>
+      <article class="info-card directory-card" data-category="restaurant" data-area="আগ্রাবাদ এক্সেস রোড, ছোটপুল">
+        <div>
+          <div class="info-card-header">
+            <div class="info-card-title">মেজ্জান খাইয়ম (আগ্রাবাদ)</div>
+            <div class="info-card-type">কালাভুনা ও মেজবান</div>
+          </div>
+          <div class="info-card-body">
+            <div class="info-row"><b>এলাকা:</b> আগ্রাবাদ এক্সেস রোড, ছোটপুল</div>
+            <div class="info-row"><b>স্পেশাল:</b> স্পেশাল কালো ভুনা, খাসির আখনি বিরিয়ানি ও মেজবানি সুপ</div>
+            <div class="info-row"><b>খরচ:</b> ২৮০–৪৫০ ৳</div>
+          </div>
+        </div>
+        <div class="info-card-footer">
+          <a href="https://maps.google.com/?q=Mejjan+Khaiyum+Agrabad" target="_blank" rel="noopener" class="info-hotline-btn">গুগল ম্যাপে দেখুন ↗</a>
+        </div>
+      </article>
+      <article class="info-card directory-card" data-category="restaurant" data-area="গনি বেকারি মোড়, চন্দনপুরা / আন্দরকিল্লা">
+        <div>
+          <div class="info-card-header">
+            <div class="info-card-title">ঐতিহাসিক গনি বেকারি (১৯১০)</div>
+            <div class="info-card-type">শতবর্ষী বেকারি</div>
+          </div>
+          <div class="info-card-body">
+            <div class="info-row"><b>এলাকা:</b> গনি বেকারি মোড়, চন্দনপুরা / আন্দরকিল্লা</div>
+            <div class="info-row"><b>স্পেশাল:</b> চাটগাঁইয়া ঐতিহ্যবাহী আদি &#x27;বেলা বিস্কুট&#x27; ও খাস্তা বিস্কুট</div>
+            <div class="info-row"><b>খরচ:</b> ৫০–১৫০ ৳</div>
+          </div>
+        </div>
+        <div class="info-card-footer">
+          <a href="https://maps.google.com/?q=Gani+Bakery+Chittagong" target="_blank" rel="noopener" class="info-hotline-btn">গুগল ম্যাপে দেখুন ↗</a>
+        </div>
+      </article>
+      <article class="info-card directory-card" data-category="restaurant" data-area="আন্দরকিল্লা শাহী জামে মসজিদ সংলগ্ন">
+        <div>
+          <div class="info-card-header">
+            <div class="info-card-title">আল-মাহবুব রেস্তোরাঁ (আন্দরকিল্লা)</div>
+            <div class="info-card-type">ঐতিহ্যবাহী নাশতা</div>
+          </div>
+          <div class="info-card-body">
+            <div class="info-row"><b>এলাকা:</b> আন্দরকিল্লা শাহী জামে মসজিদ সংলগ্ন</div>
+            <div class="info-row"><b>স্পেশাল:</b> খাসির চর্বি দিয়ে ভুনা মুগ ডাল, নেহারি ও তাওয়া গরম রুটি</div>
+            <div class="info-row"><b>খরচ:</b> ৮০–১৮০ ৳</div>
+          </div>
+        </div>
+        <div class="info-card-footer">
+          <a href="https://maps.google.com/?q=Al+Mahbub+Restaurant+Andarkilla" target="_blank" rel="noopener" class="info-hotline-btn">গুগল ম্যাপে দেখুন ↗</a>
+        </div>
+      </article>
+      <article class="info-card directory-card" data-category="restaurant" data-area="পতেঙ্গা সমুদ্র সৈকত নেভাল ওয়াকওয়ে">
+        <div>
+          <div class="info-card-header">
+            <div class="info-card-title">পতেঙ্গা সি-বিচ ক্র্যাব ও ফ্রাই কর্নার</div>
+            <div class="info-card-type">স্ট্রিটফুড ও সি-ফুড</div>
+          </div>
+          <div class="info-card-body">
+            <div class="info-row"><b>এলাকা:</b> পতেঙ্গা সমুদ্র সৈকত নেভাল ওয়াকওয়ে</div>
+            <div class="info-row"><b>স্পেশাল:</b> তাজা ভাজা কাঁকড়া (Crab Fry), রূপচাঁদা ফ্রাই ও পেঁয়াজু-কাঁকড়া</div>
+            <div class="info-row"><b>খরচ:</b> ১০০–৩৫০ ৳</div>
+          </div>
+        </div>
+        <div class="info-card-footer">
+          <a href="https://maps.google.com/?q=Patenga+Sea+Beach+Chittagong" target="_blank" rel="noopener" class="info-hotline-btn">গুগল ম্যাপে দেখুন ↗</a>
+        </div>
+      </article>
+      <article class="info-card directory-card" data-category="restaurant" data-area="কাজীর দেউড়ি স্টেডিয়াম মার্কেট রোড">
+        <div>
+          <div class="info-card-header">
+            <div class="info-card-title">হালিম ও কাবাব জোন (কাজীর দেউড়ি)</div>
+            <div class="info-card-type">সন্ধ্যার স্ট্রিটফুড</div>
+          </div>
+          <div class="info-card-body">
+            <div class="info-row"><b>এলাকা:</b> কাজীর দেউড়ি স্টেডিয়াম মার্কেট রোড</div>
+            <div class="info-row"><b>স্পেশাল:</b> স্পেশাল শাহি হালিম, শিক কাবাব, লুচি ও মাটন চাপ</div>
+            <div class="info-row"><b>খরচ:</b> ১০০–২২০ ৳</div>
+          </div>
+        </div>
+        <div class="info-card-footer">
+          <a href="https://maps.google.com/?q=Kazir+Dewri+Stadium+Chittagong" target="_blank" rel="noopener" class="info-hotline-btn">গুগল ম্যাপে দেখুন ↗</a>
+        </div>
+      </article>
+      <article class="info-card directory-card" data-category="restaurant" data-area="চকবাজার ও আন্দরকিল্লা মোড়">
+        <div>
+          <div class="info-card-header">
+            <div class="info-card-title">প্যারাগন ও বোম্বে মিষ্টিমুখ</div>
+            <div class="info-card-type">মিষ্টান্ন ও ডেজার্ট</div>
+          </div>
+          <div class="info-card-body">
+            <div class="info-row"><b>এলাকা:</b> চকবাজার ও আন্দরকিল্লা মোড়</div>
+            <div class="info-row"><b>স্পেশাল:</b> চাটগাঁইয়া খাঁটি ছানার মিষ্টি, ক্ষীরকদম ও মালাই চমচম</div>
+            <div class="info-row"><b>খরচ:</b> ১২০–৩০০ ৳</div>
+          </div>
+        </div>
+        <div class="info-card-footer">
+          <a href="https://maps.google.com/?q=Paragon+Sweets+Chittagong" target="_blank" rel="noopener" class="info-hotline-btn">গুগল ম্যাপে দেখুন ↗</a>
+        </div>
+      </article>
+      <article class="info-card directory-card" data-category="restaurant" data-area="জিইসি / চকবাজার">
+        <div>
+          <div class="info-card-header">
+            <div class="info-card-title">মেজবান হাট</div>
+            <div class="info-card-type">রেস্টুরেন্ট (৳৳)</div>
+          </div>
+          <div class="info-card-body">
+            <div class="info-row"><b>এলাকা:</b> জিইসি / চকবাজার</div>
+          </div>
+        </div>
+        <div class="info-card-footer">
+          <a href="https://maps.google.com/?q=Mezban+Haat+GEC+Chittagong" target="_blank" rel="noopener" class="info-hotline-btn">গুগল ম্যাপে দেখুন ↗</a>
+        </div>
+      </article>
+      <article class="info-card directory-card" data-category="restaurant" data-area="জিইসি">
+        <div>
+          <div class="info-card-header">
+            <div class="info-card-title">হ্যান্ডি রেস্টুরেন্ট</div>
+            <div class="info-card-type">রেস্টুরেন্ট (৳৳)</div>
+          </div>
+          <div class="info-card-body">
+            <div class="info-row"><b>এলাকা:</b> জিইসি</div>
+          </div>
+        </div>
+        <div class="info-card-footer">
+          <a href="https://maps.google.com/?q=Handi+Restaurant+GEC+Chittagong" target="_blank" rel="noopener" class="info-hotline-btn">গুগল ম্যাপে দেখুন ↗</a>
+        </div>
+      </article>
+      <article class="info-card directory-card" data-category="restaurant" data-area="চট্টগ্রাম (সাইটে নির্দিষ্ট এলাকা নেই)">
+        <div>
+          <div class="info-card-header">
+            <div class="info-card-title">বারকোড ক্যাফে</div>
+            <div class="info-card-type">ক্যাফে — ফুড কোড ও কফি (৳৳)</div>
+          </div>
+          <div class="info-card-body">
+            <div class="info-row"><b>এলাকা:</b> চট্টগ্রাম (সাইটে নির্দিষ্ট এলাকা নেই)</div>
+          </div>
+        </div>
+        <div class="info-card-footer">
+          <a href="https://maps.google.com/?q=Barcode+Cafe+Chittagong" target="_blank" rel="noopener" class="info-hotline-btn">গুগল ম্যাপে দেখুন ↗</a>
+        </div>
+      </article>
+      <article class="info-card directory-card" data-category="restaurant" data-area="চকবাজার ও জিইসি">
+        <div>
+          <div class="info-card-header">
+            <div class="info-card-title">গ্রিডি গাটস</div>
+            <div class="info-card-type">রেস্টুরেন্ট (৳৳)</div>
+          </div>
+          <div class="info-card-body">
+            <div class="info-row"><b>এলাকা:</b> চকবাজার ও জিইসি</div>
+          </div>
+        </div>
+        <div class="info-card-footer">
+          <a href="https://maps.google.com/?q=Greedy+Guts+Chittagong" target="_blank" rel="noopener" class="info-hotline-btn">গুগল ম্যাপে দেখুন ↗</a>
+        </div>
+      </article>
+      <article class="info-card directory-card" data-category="restaurant" data-area="ওয়েল পার্ক রেসিডেন্স, ও আর নিজাম রোড, জিইসি">
+        <div>
+          <div class="info-card-header">
+            <div class="info-card-title">ওয়েল পার্ক ক্যাসাব্লাঙ্কা</div>
+            <div class="info-card-type">ফাইন ডাইন (৳৳৳)</div>
+          </div>
+          <div class="info-card-body">
+            <div class="info-row"><b>এলাকা:</b> ওয়েল পার্ক রেসিডেন্স, ও আর নিজাম রোড, জিইসি</div>
+          </div>
+        </div>
+        <div class="info-card-footer">
+          <a href="https://maps.google.com/?q=Well+Park+Residence+Casablanca+Chittagong" target="_blank" rel="noopener" class="info-hotline-btn">গুগল ম্যাপে দেখুন ↗</a>
+        </div>
+      </article>
+      <article class="info-card directory-card" data-category="restaurant" data-area="কাজীর দেউড়ি">
+        <div>
+          <div class="info-card-header">
+            <div class="info-card-title">রোদেলা বিকেল</div>
+            <div class="info-card-type">রেস্টুরেন্ট (৳৳)</div>
+          </div>
+          <div class="info-card-body">
+            <div class="info-row"><b>এলাকা:</b> কাজীর দেউড়ি</div>
+          </div>
+        </div>
+        <div class="info-card-footer">
+          <a href="https://maps.google.com/?q=Rodela+Bikel+Kazir+Dewri+Chittagong" target="_blank" rel="noopener" class="info-hotline-btn">গুগল ম্যাপে দেখুন ↗</a>
+        </div>
+      </article>
+    </div>
+
+    <h3 class="subhead">হাসপাতাল ও ক্লিনিক (৬টি)</h3>
+    <!-- উৎস: index.html #hospital -->
+    <div class="info-cards-grid directory-grid">
+      <!-- ফিচার্ড স্লট (কাঠামো মাত্র): এখনো কেউ পেইড/ফিচার্ড নয়, তাই দৃশ্যমান ব্যাজ নেই।
+           পেইড লিস্টিং এলে data-featured-slot="available" বদলে data-featured="true" করুন
+           এবং info-card-header-এ <span class="verified-badge">ফিচার্ড</span> যোগ করুন (কোঅর্ডিনেটরের সিদ্ধান্ত)। -->
+      <article class="info-card directory-card" data-category="hospital" data-area="কে বি ফজলুল কাদের রোড, পাঁচলাইশ" data-featured-slot="available">
+        <div>
+          <div class="info-card-header">
+            <div class="info-card-title">চট্টগ্রাম মেডিকেল কলেজ হাসপাতাল (CMCH)</div>
+            <div class="info-card-type">প্রধান সরকারি হাসপাতাল · ২২০০+ বেড</div>
+          </div>
+          <div class="info-card-body">
+            <div class="info-row"><b>এলাকা:</b> কে বি ফজলুল কাদের রোড, পাঁচলাইশ</div>
+            <div class="info-row"><b>বহির্বিভাগ (OPD):</b> সকাল ৮:০০–দুপুর ২:০০ (টিকিট ১০ টাকা)</div>
+            <div class="info-row"><b>জরুরি সেবা:</b> ২৪/৭ ট্রমা সেন্টার, বার্ন ইউনিট, আইসিইউ, সিসিইউ</div>
+            <div class="info-row"><b>ফোন:</b> <a href="tel:031619400">০৩১-৬১৯৪০০</a></div>
+          </div>
+        </div>
+        <div class="info-card-footer">
+          <a href="tel:031619400" class="info-hotline-btn">কল করুন</a>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="031619400" data-copy-label="চট্টগ্রাম মেডিকেল কলেজ হাসপাতাল (CMCH)">কপি</button>
+          <a href="https://maps.google.com/?q=Chattogram+Medical+College+Hospital" target="_blank" rel="noopener" class="info-hotline-btn">গুগল ম্যাপে দেখুন ↗</a>
+        </div>
+      </article>
+      <article class="info-card directory-card" data-category="hospital" data-area="প্লট এইচ১, অনন্যা আবাসিক এলাকা, অক্সিজেন-কুয়াইশ রোড">
+        <div>
+          <div class="info-card-header">
+            <div class="info-card-title">এভারকেয়ার হসপিটাল চট্টগ্রাম</div>
+            <div class="info-card-type">টারশিয়ারি কেয়ার · জেসিআই স্ট্যান্ডার্ড (৳৳৳)</div>
+          </div>
+          <div class="info-card-body">
+            <div class="info-row"><b>এলাকা:</b> প্লট এইচ১, অনন্যা আবাসিক এলাকা, অক্সিজেন-কুয়াইশ রোড</div>
+            <div class="info-row"><b>কনসালটেশন:</b> সকাল ৯:০০–রাত ৮:০০ (অ্যাপয়েন্টমেন্ট ভিত্তিক)</div>
+            <div class="info-row"><b>জরুরি সেবা:</b> ২৪/৭ ইমার্জেন্সি, কার্ডিয়াক কেয়ার, নিউরোলজি, অনকোলজি</div>
+            <div class="info-row"><b>ফোন:</b> <a href="tel:10663">10663 / ০৯৬১২-৩১০৬৬৩</a></div>
+          </div>
+        </div>
+        <div class="info-card-footer">
+          <a href="tel:10663" class="info-hotline-btn">কল করুন</a>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="10663" data-copy-label="এভারকেয়ার হসপিটাল চট্টগ্রাম">কপি</button>
+          <a href="https://maps.google.com/?q=Evercare+Hospital+Chattogram" target="_blank" rel="noopener" class="info-hotline-btn">গুগল ম্যাপে দেখুন ↗</a>
+        </div>
+      </article>
+      <article class="info-card directory-card" data-category="hospital" data-area="৯৪/১০৩ কাতালগঞ্জ রোড, পাঁচলাইশ">
+        <div>
+          <div class="info-card-header">
+            <div class="info-card-title">পার্কভিউ হসপিটাল লিমিটেড</div>
+            <div class="info-card-type">মাল্টিডিসিপ্লিনারি প্রাইভেট হাসপাতাল (৳৳)</div>
+          </div>
+          <div class="info-card-body">
+            <div class="info-row"><b>এলাকা:</b> ৯৪/১০৩ কাতালগঞ্জ রোড, পাঁচলাইশ</div>
+            <div class="info-row"><b>ডায়াগনস্টিক ও ওপিডি:</b> সকাল ৭:০০–রাত ১১:০০</div>
+            <div class="info-row"><b>জরুরি বিভাগ:</b> ২৪ ঘণ্টা সার্জারি, আইসিইউ, মা ও শিশু বিভাগ</div>
+            <div class="info-row"><b>ফোন:</b> <a href="tel:10619">১০৬১৯, ১০৬১৯</a></div>
+          </div>
+        </div>
+        <div class="info-card-footer">
+          <a href="tel:10619" class="info-hotline-btn">কল করুন</a>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="10619" data-copy-label="পার্কভিউ হসপিটাল লিমিটেড">কপি</button>
+          <a href="https://maps.google.com/?q=Parkview+Hospital+Chattogram" target="_blank" rel="noopener" class="info-hotline-btn">গুগল ম্যাপে দেখুন ↗</a>
+        </div>
+      </article>
+      <article class="info-card directory-card" data-category="hospital" data-area="জাকির হোসেন রোড, পাহাড়তলী">
+        <div>
+          <div class="info-card-header">
+            <div class="info-card-title">ইম্পেরিয়াল হসপিটাল লিমিটেড</div>
+            <div class="info-card-type">বিশেষায়িত টারশিয়ারি কেয়ার হসপিটাল (৳৳৳)</div>
+          </div>
+          <div class="info-card-body">
+            <div class="info-row"><b>এলাকা:</b> জাকির হোসেন রোড, পাহাড়তলী</div>
+            <div class="info-row"><b>বিশেষজ্ঞ কনসালটেশন:</b> সকাল ৮:৩০–সন্ধ্যা ৭:৩০</div>
+            <div class="info-row"><b>সেবা:</b> ২৪ ঘণ্টা ট্রমা ও ইমার্জেন্সি, কার্ডিয়াক সেন্টার, আধুনিক ল্যাব</div>
+            <div class="info-row"><b>ফোন:</b> <a href="tel:09612-247247">09612-247247 / ০৯৬১২-২৪৭২৪৭</a></div>
+          </div>
+        </div>
+        <div class="info-card-footer">
+          <a href="tel:09612-247247" class="info-hotline-btn">কল করুন</a>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="09612-247247" data-copy-label="ইম্পেরিয়াল হসপিটাল লিমিটেড">কপি</button>
+          <a href="https://maps.google.com/?q=Imperial+Hospital+Chattogram" target="_blank" rel="noopener" class="info-hotline-btn">গুগল ম্যাপে দেখুন ↗</a>
+        </div>
+      </article>
+      <article class="info-card directory-card" data-category="hospital" data-area="৩৫/৩৬ মেহেদীবাগ রোড, চকবাজার">
+        <div>
+          <div class="info-card-header">
+            <div class="info-card-title">ম্যাক্স হসপিটাল অ্যান্ড ডায়াগনস্টিক</div>
+            <div class="info-card-type">জেনারেল হাসপাতাল ও ইমেজিং (৳৳)</div>
+          </div>
+          <div class="info-card-body">
+            <div class="info-row"><b>এলাকা:</b> ৩৫/৩৬ মেহেদীবাগ রোড, চকবাজার</div>
+            <div class="info-row"><b>ডায়াগনস্টিক:</b> সকাল ৭:০০–রাত ১০:৩০</div>
+            <div class="info-row"><b>সেবা:</b> ২৪/৭ ল্যাবরেটরি, কনসালটেশন, এনআইসিইউ, জরুরি অ্যাম্বুলেন্স</div>
+            <div class="info-row"><b>ফোন:</b> <a href="tel:01713998199">০১৭১৩-৯৯৮১৬৬, ০১৭১৩-৯৯৮১৯৯</a></div>
+          </div>
+        </div>
+        <div class="info-card-footer">
+          <a href="tel:01713998199" class="info-hotline-btn">কল করুন</a>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="01713998199" data-copy-label="ম্যাক্স হসপিটাল অ্যান্ড ডায়াগনস্টিক">কপি</button>
+          <a href="https://maps.google.com/?q=Max+Hospital+Mehedibag+Chattogram" target="_blank" rel="noopener" class="info-hotline-btn">গুগল ম্যাপে দেখুন ↗</a>
+        </div>
+      </article>
+      <article class="info-card directory-card" data-category="hospital" data-area="১৪/১৫ মেহেদীবাগ রোড, দামপাড়া">
+        <div>
+          <div class="info-card-header">
+            <div class="info-card-title">ন্যাশনাল হসপিটাল চট্টগ্রাম</div>
+            <div class="info-card-type">প্রাইভেট হাসপাতাল ও ডায়াগনস্টিক (৳৳)</div>
+          </div>
+          <div class="info-card-body">
+            <div class="info-row"><b>এলাকা:</b> ১৪/১৫ মেহেদীবাগ রোড, দামপাড়া</div>
+            <div class="info-row"><b>ল্যাব ও ওপিডি:</b> সকাল ৭:৩০–রাত ১০:০০</div>
+            <div class="info-row"><b>সেবা:</b> ক্রিটিক্যাল কেয়ার, ক্যাথ ল্যাব, ডায়ালিসিস সেন্টার, জরুরি সার্জারি</div>
+            <div class="info-row"><b>ফোন:</b> <a href="tel:01827402322">০৩১-৬২৭৯১৩, ০১৮২৭-৪০২৩২২</a></div>
+          </div>
+        </div>
+        <div class="info-card-footer">
+          <a href="tel:01827402322" class="info-hotline-btn">কল করুন</a>
+          <button type="button" class="btn-copy" data-action="copyNumber" data-copy-num="01827402322" data-copy-label="ন্যাশনাল হসপিটাল চট্টগ্রাম">কপি</button>
+          <a href="https://maps.google.com/?q=National+Hospital+Chattogram+Mehedibag" target="_blank" rel="noopener" class="info-hotline-btn">গুগল ম্যাপে দেখুন ↗</a>
+        </div>
+      </article>
+    </div>
+</div>
+<!-- /directory-listings -->
+    <div class="reveal" style="margin-top:26px; padding:22px 24px; border:1px solid var(--line); border-radius:16px; background:var(--card-bg);">
+      <h3 style="font-family:var(--serif); font-weight:400; font-size:1.25rem; margin-bottom:8px;">আপনার ব্যবসা যোগ করুন · বিজ্ঞাপন দিন</h3>
+      <p style="color:var(--text-soft); margin-bottom:14px;">হোটেল, রেস্টুরেন্ট ও হাসপাতালের তালিকা উপরের সেকশনগুলোতে ইতিমধ্যে আছে। বাকি ক্যাটাগরিতে যাচাই করা লিস্টিং ধাপে ধাপে যোগ হচ্ছে — ভুল বা বানানো তথ্য আমরা প্রকাশ করি না। আপনার ব্যবসা (নাম, এলাকা, ফোন/WhatsApp, সময়, ম্যাপ লিংক) ডিরেক্টরিতে তুলতে বা ফিচার্ড লিস্টিং ও বিজ্ঞাপনের জন্য ইমেইল করুন।</p>
+      <a href="mailto:ctgportal@gtouchbd.com?subject=%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%AC%E0%A6%B8%E0%A6%BE%20%E0%A6%AF%E0%A7%8B%E0%A6%97%20%2F%20%E0%A6%AC%E0%A6%BF%E0%A6%9C%E0%A7%8D%E0%A6%9E%E0%A6%BE%E0%A6%AA%E0%A6%A8%20%E2%80%94%20CTG%20Portal" class="chat-nav-btn teal" style="padding:11px 20px; font-size:.92rem; display:inline-block;">✉️ ctgportal@gtouchbd.com</a>
     </div>
   </div>
 </section>
@@ -2454,7 +3082,7 @@
   <div class="wrap">
     <div class="section-head reveal">
       <div class="section-stamp">১৮ · আয়োজন</div>
-      <h2 class="section-title">বাৎসরিক ইভেন্ট ও উৎসব</h2>
+      <h2 class="section-title" data-i18n="sec_event_title">বাৎসরিক ইভেন্ট ও উৎসব</h2>
       <p class="section-desc">বছরজুড়ে বন্দরনগরীতে আয়োজিত উল্লেখযোগ্য বার্ষিক মেলা ও সাংস্কৃতিক উৎসব।</p>
     </div>
     <div class="event-countdown-grid reveal" id="eventCountdownGrid"></div>
@@ -2471,16 +3099,16 @@
   <div class="wrap">
     <div class="section-head reveal">
       <div class="section-stamp">১৯ · গাইড</div>
-      <h2 class="section-title">ভ্রমণ ও জীবনযাত্রা ব্লগ</h2>
+      <h2 class="section-title" data-i18n="sec_blog_title">ভ্রমণ ও জীবনযাত্রা ব্লগ</h2>
       <p class="section-desc">চট্টগ্রাম ভ্রমণের সেরা পথনির্দেশ ও প্র্যাকটিক্যাল গাইডলাইন।</p>
     </div>
     <div class="grid grid-3 reveal">
-      <div class="card clickable-card" data-action="openPlace" data-place-id="patenga"><span class="card-num">ট্যুর গাইড</span><h3>পতেঙ্গা ও মেরিন ড্রাইভ ট্যুর</h3><p>বিকেলের স্নিগ্ধ বাতাস, সূর্যাস্ত এবং স্ট্রিট ফুড উপভোগের পূর্ণাঙ্গ প্ল্যান।</p></div>
-      <div class="card clickable-card" data-action="openPlace" data-place-id="crb"><span class="card-num">হেরিটেজ গাইড</span><h4>সিআরবি ও শতবর্ষী শিরীষতলা</h4><p>ব্রিটিশ ঔপনিবেশিক রেলওয়ে ঐতিহ্য এবং নির্মল পাহাড়ি পরিবেশের গল্প।</p></div>
-      <div class="card clickable-card" data-action="openPlace" data-place-id="khoiyachora"><span class="card-num">ট্রেকিং গাইড</span><h4>খৈয়াছড়া ঝর্ণা অ্যাডভেঞ্চার</h4><p>মিরসরাই ট্রেইল, ঝিরিপথ হাঁটা এবং প্রয়োজনীয় সতর্কতা নির্দেশিকা।</p></div>
-      <div class="card clickable-card" data-action="openPlace" data-place-id="cu"><span class="card-num">ক্যাম্পাস গাইড</span><h4>চট্টগ্রাম বিশ্ববিদ্যালয় ও শাটল ট্রেন</h4><p>পাহাড়ঘেরা সবুজ ক্যাম্পাস এবং শাটল ট্রেনে ভ্রমণের অনন্য অভিজ্ঞতা।</p></div>
-      <div class="card clickable-card" data-action="openPlace" data-place-id="chandranath"><span class="card-num">ট্রেকিং গাইড</span><h4>চন্দ্রনাথ পাহাড় চূড়ায় যাত্রা</h4><p>সীতাকুণ্ডের ১,১৫২ ফুট চূড়ায় ওঠা এবং মেঘের মিতালির রোমাঞ্চ।</p></div>
-      <div class="card clickable-card" data-action="openPlace" data-place-id="parkibeach"><span class="card-num">বীচ গাইড</span><h4>কর্ণফুলী টানেল হয়ে পারকি সৈকত</h4><p>টানেল পাড়ি দিয়ে ঝাউবনঘেরা সৈকতে একদিনের পারিবারিক ভ্রমণ।</p></div>
+      <a class="card clickable-card" href="/patenga-guide" style="text-decoration:none; color:inherit; display:block;"><span class="card-num">ট্যুর গাইড</span><h3>পতেঙ্গা ও মেরিন ড্রাইভ ট্যুর</h3><p>বিকেলের স্নিগ্ধ বাতাস, সূর্যাস্ত এবং স্ট্রিট ফুড উপভোগের পূর্ণাঙ্গ প্ল্যান।</p><p style="margin-top:10px; font-size:.82rem; color:var(--text-soft);">CTG Portal টিম · ২৫ ডিসেম্বর ২০২৬</p></a>
+      <a class="card clickable-card" href="/crb-guide" style="text-decoration:none; color:inherit; display:block;"><span class="card-num">হেরিটেজ গাইড</span><h3>সিআরবি ও শতবর্ষী শিরীষতলা</h3><p>ব্রিটিশ ঔপনিবেশিক রেলওয়ে ঐতিহ্য এবং নির্মল পাহাড়ি পরিবেশের গল্প।</p><p style="margin-top:10px; font-size:.82rem; color:var(--text-soft);">CTG Portal টিম · ২৫ ডিসেম্বর ২০২৬</p></a>
+      <a class="card clickable-card" href="/khoiyachora-guide" style="text-decoration:none; color:inherit; display:block;"><span class="card-num">ট্রেকিং গাইড</span><h3>খৈয়াছড়া ঝর্ণা অ্যাডভেঞ্চার</h3><p>মিরসরাই ট্রেইল, ঝিরিপথ হাঁটা এবং প্রয়োজনীয় সতর্কতা নির্দেশিকা।</p><p style="margin-top:10px; font-size:.82rem; color:var(--text-soft);">CTG Portal টিম · ২৫ ডিসেম্বর ২০২৬</p></a>
+      <a class="card clickable-card" href="/cu-shuttle-guide" style="text-decoration:none; color:inherit; display:block;"><span class="card-num">ক্যাম্পাস গাইড</span><h3>চট্টগ্রাম বিশ্ববিদ্যালয় ও শাটল ট্রেন</h3><p>পাহাড়ঘেরা সবুজ ক্যাম্পাস এবং শাটল ট্রেনে ভ্রমণের অনন্য অভিজ্ঞতা।</p><p style="margin-top:10px; font-size:.82rem; color:var(--text-soft);">CTG Portal টিম · ২৫ ডিসেম্বর ২০২৬</p></a>
+      <a class="card clickable-card" href="/chandranath-guide" style="text-decoration:none; color:inherit; display:block;"><span class="card-num">ট্রেকিং গাইড</span><h3>চন্দ্রনাথ পাহাড় চূড়ায় যাত্রা</h3><p>সীতাকুণ্ডের চন্দ্রনাথ চূড়ায় ওঠা এবং মেঘের মিতালির রোমাঞ্চ।</p><p style="margin-top:10px; font-size:.82rem; color:var(--text-soft);">CTG Portal টিম · ২৫ ডিসেম্বর ২০২৬</p></a>
+      <a class="card clickable-card" href="/parki-guide" style="text-decoration:none; color:inherit; display:block;"><span class="card-num">বীচ গাইড</span><h3>কর্ণফুলী টানেল হয়ে পারকি সৈকত</h3><p>টানেল পাড়ি দিয়ে ঝাউবনঘেরা সৈকতে একদিনের পারিবারিক ভ্রমণ।</p><p style="margin-top:10px; font-size:.82rem; color:var(--text-soft);">CTG Portal টিম · ২৫ ডিসেম্বর ২০২৬</p></a>
     </div>
   </div>
 </section>
@@ -2492,7 +3120,7 @@
   <div class="wrap">
     <div class="section-head reveal">
       <div class="section-stamp">২০ · ভবিষ্যৎ রূপরেখা</div>
-      <h2 class="section-title">আসছে সামনে (Future Roadmap)</h2>
+      <h2 class="section-title" data-i18n="sec_roadmap_title">আসছে সামনে (Future Roadmap)</h2>
       <p class="section-desc">পোর্টালকে পূর্ণাঙ্গ ডিজিটাল স্মার্ট সিটি প্ল্যাটফর্মে রূপ দিতে শীঘ্রই যুক্ত হচ্ছে এই ফিচারগুলো।</p>
     </div>
     <div class="roadmap-grid reveal">
@@ -2546,6 +3174,7 @@
         <button type="button" class="footer-link-btn" data-action="openSearchModal">দ্রুত সার্চ করুন</button>
         <a href="/emergency">৯৯৯ ও জরুরি ডিরেক্টরি</a>
         <button type="button" class="footer-link-btn" data-action="openFeedback" data-feedback-target="সাধারণ পোর্টাল ফিডব্যাক" style="color:var(--signal-amber);">তথ্য সংশোধন বা ফিডব্যাক</button>
+        <a href="/about">আমাদের সম্পর্কে ও যোগাযোগ</a>
         <a href="/privacy">গোপনীয়তা নীতি ও শর্তাবলি</a>
         <a href="mailto:ctgportal@gtouchbd.com">ইমেইল: ctgportal@gtouchbd.com</a>
       </div>
@@ -2733,29 +3362,29 @@
         </div>
         <div class="sos-card-btn">📞 ০৩১-৬১৯৪০০</div>
       </a>
-      <a href="tel:01730002444" class="sos-call-card">
+      <a href="tel:102" class="sos-call-card">
         <div class="sos-card-info">
           <span class="sos-card-badge">আগ্রাবাদ সদর দফতর</span>
           <div class="sos-card-name">ফায়ার সার্ভিস নিয়ন্ত্রণ কক্ষ</div>
           <div class="sos-card-sub">বিভাগীয় অগ্নিনির্বাপণ ও উদ্ধার অভিযান</div>
         </div>
-        <div class="sos-card-btn">📞 ০১৭৩০-০০২৪৪৪</div>
+        <div class="sos-card-btn">📞 ১০২</div>
       </a>
-      <a href="tel:01713373256" class="sos-call-card">
+      <a href="tel:01320057998" class="sos-call-card">
         <div class="sos-card-info">
           <span class="sos-card-badge">সিএমপি কোতোয়ালী</span>
           <div class="sos-card-name">সিএমপি পুলিশ কন্ট্রোল রুম</div>
           <div class="sos-card-sub">আইনশৃঙ্খলা ও বন্দরনগরী নিরাপত্তা</div>
         </div>
-        <div class="sos-card-btn">📞 ০১৭১৩-৩৭৩২৫৬</div>
+        <div class="sos-card-btn">📞 ০১৩২০-০৫৭৯৯৮</div>
       </a>
-      <a href="tel:16107" class="sos-call-card">
+      <a href="tel:031-616501" class="sos-call-card">
         <div class="sos-card-info">
           <span class="sos-card-badge">চসিক নাগরিক হটলাইন</span>
           <div class="sos-card-name">চট্টগ্রাম সিটি কর্পোরেশন (চসিক)</div>
           <div class="sos-card-sub">জরুরি নাগরিক সেবা ও দুর্যোগ কন্ট্রোল</div>
         </div>
-        <div class="sos-card-btn">📞 ১৬১০৭</div>
+        <div class="sos-card-btn">📞 ০৩১-৬১৬৫০১</div>
       </a>
     </div>
     <div class="sos-modal-footer">
