@@ -5,7 +5,7 @@
  * - Bounded Dynamic Cache (max 50 entries) + Stale-While-Revalidate for assets
  */
 
-const CACHE_VERSION = 'ctg-portal-v4.1.0';
+const CACHE_VERSION = 'ctg-portal-v4.1.1';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const DYNAMIC_CACHE = `${CACHE_VERSION}-dynamic`;
 const MAX_DYNAMIC_ENTRIES = 150;

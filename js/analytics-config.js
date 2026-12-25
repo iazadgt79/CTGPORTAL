@@ -8,7 +8,7 @@
  *    (DNS যাচাই করলে meta ট্যাগ লাগবে না।)
  */
 (function () {
-  var GA_MEASUREMENT_ID = ''; // <-- এখানে আসল GA4 ID বসান, যেমন 'G-ABC123XYZ0'
+  var GA_MEASUREMENT_ID = 'G-ZWJ3EV10RR';
   if (!GA_MEASUREMENT_ID) return;
   var s = document.createElement('script');
   s.async = true;
