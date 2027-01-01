@@ -1779,11 +1779,17 @@ document.addEventListener('DOMContentLoaded', () => {
     if (window.ctgBotKB) return Promise.resolve(window.ctgBotKB);
     if (kbLoadPromise) return kbLoadPromise;
     kbLoadPromise = new Promise((resolve) => {
-      const s = document.createElement('script');
-      s.src = 'js/chatbot-kb.js?v=4.6.0';
-      s.onload = () => resolve(window.ctgBotKB || null);
-      s.onerror = () => resolve(null);
-      document.head.appendChild(s);
+      const load = (src) => new Promise((done) => {
+        const s = document.createElement('script');
+        s.src = src;
+        s.onload = () => done(true);
+        s.onerror = () => done(false);
+        document.head.appendChild(s);
+      });
+      // Synced site data first (generated), then the KB engine that merges it.
+      load('js/chatbot-data.js?v=4.7.0')
+        .then(() => load('js/chatbot-kb.js?v=4.7.0'))
+        .then(() => resolve(window.ctgBotKB || null));
     });
     return kbLoadPromise;
   }
@@ -2124,9 +2130,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const snippets = [];
 
     if (kb && typeof kb.getTopKnowledgeEntries === 'function') {
-      const topKb = kb.getTopKnowledgeEntries(normRaw, 2);
+      const topKb = kb.getTopKnowledgeEntries(normRaw, 4);
       topKb.forEach(item => {
-        snippets.push({ title: item.title, text: item.text.slice(0, 320) });
+        snippets.push({ title: item.title, text: item.text.slice(0, 600) });
       });
     }
 
@@ -2142,10 +2148,11 @@ document.addEventListener('DOMContentLoaded', () => {
         })
         .filter(x => x.score >= 2)
         .sort((a, b) => b.score - a.score)
-        .slice(0, 2);
+        .slice(0, 3);
 
       topPlaces.forEach(({ it }) => {
-        snippets.push({ title: `${it.title} (${it.type})`, text: it.desc.slice(0, 180) });
+        if (snippets.some(sn => sn.title.includes(it.title))) return;
+        snippets.push({ title: `${it.title} (${it.type})`, text: it.desc.slice(0, 260) });
       });
     }
 
@@ -2154,7 +2161,7 @@ document.addEventListener('DOMContentLoaded', () => {
         tempC: weatherLoaded ? liveTempC : null,
         rainMm: weatherLoaded ? liveRainMm : null
       },
-      ragSnippets: snippets.slice(0, 4)
+      ragSnippets: snippets.slice(0, 6)
     };
   }
 

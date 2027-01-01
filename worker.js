@@ -42,7 +42,7 @@ const SYSTEM_INSTRUCTION = `তুমি "চাটগাঁইয়া স্ম�
      • অ্যাকশনের প্রয়োজন না হলে type="none", target="", label=""`;
 
 const SERVER_CORE_FACTS = [
-  'যাচাইকৃত জরুরি নম্বর: জাতীয় জরুরি 999, সিএমপি পুলিশ কন্ট্রোল ০১৭১৩-৩৭৩২৫৬, আগ্রাবাদ ফায়ার কন্ট্রোল ০১৭৩০-০০২৪৪৪, চমেক জরুরি ০৩১-৬১৯৪০০, সন্ধানী রক্ত ০১৭১২-২৫৪৪৪৪।',
+  'যাচাইকৃত জরুরি নম্বর (সাইটের /emergency পেজ অনুযায়ী, সর্বশেষ যাচাই ২৫ ডিসেম্বর ২০২৬): জাতীয় জরুরি 999, নাগরিক সেবা 333, সিএমপি সেন্ট্রাল পুলিশ কন্ট্রোল রুম ০১৩২০-০৫৭৯৯৮, আগ্রাবাদ ফায়ার সেন্ট্রাল কন্ট্রোল ১০২ (০৩১-৭১৬৩২৬), চমেক জরুরি ০৩১-৬১৯৪০০, বিদ্যুৎ অভিযোগ ১৬২০০, ওয়াসা ০৯৬১২-৫০০৮০০। সন্ধানী/বাঁধন/মেডিসিন ক্লাবের সরাসরি নম্বর অফিসিয়াল সূত্রে নিশ্চিত নয় — কখনোই বানিয়ে বলবে না, চমেক অফিসে খোঁজ নিতে বা badhan.org দেখতে বলবে। reference_facts-এ ফোন নম্বর থাকলে সেটি হুবহু ব্যবহার করা যাবে।',
   'বৈধ রুট হাব কী (VALID_ROUTE_KEYS): station, newmarket, gec, ak_khan, muradpur, agrabad, chawkbazar, lalkhan, oxygen, notun_bridge, patenga, airport, cmch, parki, foyslake, sitakunda, mirsarai, cu, cuet, banshkhali, dc_park, patharghata, halishahar, jamalkhan, patiya, boalkhali, khatunganj, andarkilla, madarbari, dewanhat, epz, nasirabad, probortok, bakolia, pahartali, bayezid, kalurghat।'
 ];
 
@@ -134,10 +134,10 @@ function buildSafeReferenceContext(body) {
 
   if (Array.isArray(body?.ragSnippets)) {
     const cleanSnippets = [];
-    for (const s of body.ragSnippets.slice(0, 4)) {
+    for (const s of body.ragSnippets.slice(0, 6)) {
       if (!s || typeof s !== 'object') continue;
-      const title = String(s.title || '').replace(/[<>]/g, '').trim().slice(0, 100);
-      const text = String(s.text || '').replace(/[<>]/g, '').trim().slice(0, 340);
+      const title = String(s.title || '').replace(/[<>]/g, '').trim().slice(0, 120);
+      const text = String(s.text || '').replace(/[<>]/g, '').trim().slice(0, 650);
       if (title && text) cleanSnippets.push(`- ${title}: ${text}`);
     }
     if (cleanSnippets.length) {
