@@ -452,7 +452,7 @@ document.addEventListener('DOMContentLoaded', () => {
     shell.innerHTML = `
       <div class="quiz-top">
         <span>প্রশ্ন ${B(quizState.idx + 1)}/${B(QUIZ.length)}</span>
-        <span>স্কোর: ${B(quizState.score)}</span>
+        <span id="quizScoreNow">স্কোর: ${B(quizState.score)}</span>
       </div>
       <div class="px-progress" role="progressbar" aria-valuemin="0" aria-valuemax="${QUIZ.length}" aria-valuenow="${quizState.idx}" aria-label="কুইজ অগ্রগতি"><i style="width:${(quizState.idx / QUIZ.length) * 100}%"></i></div>
       <div class="quiz-q">${esc(item.q)}</div>
@@ -467,6 +467,8 @@ document.addEventListener('DOMContentLoaded', () => {
         quizState.answered = true;
         const correct = btn.dataset.ans === item.a;
         if (correct) quizState.score++;
+        const scoreNow = document.getElementById('quizScoreNow');
+        if (scoreNow) scoreNow.textContent = 'স্কোর: ' + B(quizState.score);
         shell.querySelectorAll('.quiz-opt').forEach(b => {
           b.disabled = true;
           if (b.dataset.ans === item.a) b.classList.add('right');
@@ -609,8 +611,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const hash = (window.location.hash || '').toLowerCase();
     const view = (params.get('view') || params.get('tab') || params.get('sec') || '').toLowerCase();
 
-    // 1. Passport navigation (via ?view=passport, ?p=..., or #ctg-passport)
-    if (view === 'passport' || params.has('p') || hash === '#ctg-passport' || hash === '#passport') {
+    // Hash wins over ?view= so shared links land on the named section.
+    const hashTarget = hash === '#ctg-quiz' || hash === '#quiz' ? 'ctg-quiz'
+      : hash === '#ctg-passport' || hash === '#passport' ? 'ctg-passport' : null;
+    if (hashTarget) {
+      const target = document.getElementById(hashTarget);
+      if (target) { smoothScrollToElement(target); return; }
+    }
+    // 1. Passport navigation (via ?view=passport or ?p=...)
+    if (view === 'passport' || params.has('p')) {
       const target = document.getElementById('passportFriendCompare') || document.getElementById('ctg-passport');
       if (target) {
         smoothScrollToElement(target);
@@ -619,7 +628,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // 2. Quiz navigation (via ?view=quiz, ?quiz=..., or #ctg-quiz)
-    if (view === 'quiz' || params.has('quiz') || hash === '#ctg-quiz' || hash === '#quiz') {
+    if (view === 'quiz' || params.has('quiz')) {
       const target = document.getElementById('ctg-quiz');
       if (target) {
         smoothScrollToElement(target);
