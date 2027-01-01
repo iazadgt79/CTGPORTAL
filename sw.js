@@ -5,7 +5,7 @@
  * - Bounded Dynamic Cache (max 50 entries) + Stale-While-Revalidate for assets
  */
 
-const CACHE_VERSION = 'ctg-portal-v4.2.0';
+const CACHE_VERSION = 'ctg-portal-v4.3.0';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const DYNAMIC_CACHE = `${CACHE_VERSION}-dynamic`;
 const MAX_DYNAMIC_ENTRIES = 150;
@@ -63,6 +63,7 @@ const PRECACHE_URLS = [
   './manifest.json',
   './icons/ctg-portal-favicon.png',
   './icons/ctg-portal-main-logo.png',
+  './icons/ctg-portal-main-logo-dark.png',
   './icons/icon-192.png'
 ];
 

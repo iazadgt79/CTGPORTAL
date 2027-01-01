@@ -3316,3 +3316,9 @@ img,svg,video,iframe{max-width:100%;}
   .ctg-chat-window{right:12px; bottom:70px; width:calc(100vw - 24px); max-width:calc(100vw - 24px); height:min(72dvh,560px); max-height:calc(100dvh - 90px);}
   .toast{left:14px; right:14px; bottom:76px;}
 }
+
+/* New lighthouse logo: white-text lockup on dark backgrounds */
+footer img[src*="ctg-portal-main-logo"],
+[data-theme="dark"] img[src*="ctg-portal-main-logo"] {
+  content: url("../icons/ctg-portal-main-logo-dark.png");
+}
