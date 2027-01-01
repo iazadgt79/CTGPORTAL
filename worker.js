@@ -250,28 +250,39 @@ async function handleChatApi(request, env) {
   contents.push({ role: 'user', parts: [{ text: finalUserPrompt }] });
 
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${CHAT_MODEL}:generateContent`;
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 9000);
+  const requestBody = JSON.stringify({
+    systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
+    contents,
+    generationConfig: {
+      responseMimeType: 'application/json',
+      maxOutputTokens: 650
+    }
+  });
+  const callGemini = async () => {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 9000);
+    try {
+      return await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': env.GEMINI_API_KEY
+        },
+        signal: controller.signal,
+        body: requestBody
+      });
+    } finally {
+      clearTimeout(timeoutId);
+    }
+  };
 
   try {
-    const upstream = await fetch(endpoint, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-goog-api-key': env.GEMINI_API_KEY
-      },
-      signal: controller.signal,
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
-        contents,
-        generationConfig: {
-          responseMimeType: 'application/json',
-          temperature: 0.45,
-          maxOutputTokens: 650
-        }
-      })
-    });
-    clearTimeout(timeoutId);
+    let upstream = await callGemini();
+    // Free-tier model occasionally returns 503 under load: one short retry.
+    if (upstream.status === 503) {
+      await new Promise(r => setTimeout(r, 1200));
+      upstream = await callGemini();
+    }
 
     if (!upstream.ok) {
       const reason = upstream.status === 429 ? 'quota_exceeded' : `upstream_${upstream.status}`;
