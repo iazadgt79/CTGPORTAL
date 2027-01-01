@@ -5,7 +5,7 @@
  * - Serves static assets cleanly (direct /emergency canonical serving + custom 404.html)
  */
 
-const CHAT_MODEL = 'gemini-2.5-flash';
+const CHAT_MODEL = 'gemini-3.5-flash-lite'; // free-tier model (2.5-flash retired Dec 2026)
 const RATE_LIMIT_MAX_PER_MIN = 15;
 const ALLOWED_ACTION_TYPES = new Set(['route', 'modal', 'scroll', 'link', 'none']);
 const ALLOWED_ORIGINS = new Set([
