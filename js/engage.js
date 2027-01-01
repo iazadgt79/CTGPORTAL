@@ -516,6 +516,7 @@ function initCtgEngage() {
           <button type="button" class="passport-ctrl-btn" id="quizRetryBtn">আবার খেলুন</button>
         </div>
       </div>`;
+    if (window.ctgI18n) window.ctgI18n.refresh();
     document.getElementById('quizRetryBtn').addEventListener('click', startQuiz);
     document.getElementById('quizShareBtn').addEventListener('click', () => {
       const summary = `🏆 "আপনি কতটা চাটগাঁইয়া?" কুইজে আমি পেয়েছি ${B(quizState.score)}/${B(QUIZ.length)} — খেতাব: ${rank.title}!`;
@@ -531,12 +532,14 @@ function initCtgEngage() {
     shell.innerHTML = `
       <div class="quiz-result">
         <div class="quiz-q">১০টি প্রশ্ন · প্রতিটিতে ৪টি অপশন</div>
+        ${(window.ctgI18n && window.ctgI18n.getLang() === 'en') ? '<p class="px-desc">Note: the questions and options are in the Chatgaiya dialect by design — that is the challenge!</p>' : ''}
         <p class="px-desc">${best ? `আপনার আগের সেরা স্কোর: <b>${B(best)}/${B(QUIZ.length)}</b>` : 'চাটগাঁইয়া শব্দগুলোর মানে কতটা জানেন, যাচাই করুন!'}</p>
         <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:16px;">
           <button type="button" class="passport-dl-btn" id="quizStartBtn">কুইজ শুরু করুন</button>
           <button type="button" class="passport-share-btn" id="quizIntroShareBtn">কুইজ লিংক বন্ধুদের পাঠান</button>
         </div>
       </div>`;
+    if (window.ctgI18n) window.ctgI18n.refresh();
     document.getElementById('quizStartBtn').addEventListener('click', startQuiz);
     document.getElementById('quizIntroShareBtn')?.addEventListener('click', () => shareQuizLink());
   }
@@ -554,13 +557,13 @@ function initCtgEngage() {
   // - Trade fair (CITF) 2026: 20 Nov-29 Dec, Polo Ground, Chittagong Chamber.
   // - Maizbhandar Orosh: 10 Magh = 24 Jan (121st, 24 Jan 2027 announced).
   const EVENTS = [
-    { name: 'মাইজভান্ডার ওরশ শরিফ', place: 'মাইজভান্ডার দরবার শরিফ, ফটিকছড়ি (১০ মাঘ)', month: 1, day: 24, approx: false, note: 'আয়োজক: গাউছিয়া আহমদিয়া মঞ্জিল' },
-    { name: 'অমর একুশে (শহীদ দিবস)', place: 'কেন্দ্রীয় শহীদ মিনার, চট্টগ্রাম', month: 2, day: 21, approx: false, note: 'বইমেলার তারিখ আয়োজক (চসিক) ঘোষণা অনুযায়ী — ভেন্যু: এম এ আজিজ স্টেডিয়াম সংলগ্ন জিমনেসিয়াম মাঠ' },
-    { name: 'পহেলা বৈশাখ', place: 'ডিসি হিল ও সিআরবি শিরীষতলা', month: 4, day: 14, approx: false, note: 'আয়োজক: জেলা প্রশাসন (ডিসি হিল) ও সম্মিলিত নববর্ষ উদ্‌যাপন পরিষদ (সিআরবি)' },
-    { name: 'জব্বারের বলি খেলা', place: 'লালদীঘি ময়দান (প্রতি বছর ১২ বৈশাখ)', month: 4, day: 25, approx: false, note: 'আয়োজক: আবদুল জব্বার স্মৃতি বলীখেলা ও বৈশাখী মেলা কমিটি' },
-    { name: 'চট্টগ্রাম আন্তর্জাতিক বাণিজ্য মেলা', place: 'রেলওয়ে পলোগ্রাউন্ড মাঠ', month: 11, day: 20, approx: true, note: 'আয়োজক: চিটাগাং চেম্বার (সিসিসিআই)। ২০২৬ আসর: ২০ নভেম্বর–২৯ ডিসেম্বর; পরের আসরের তারিখ আয়োজকের ঘোষণা অনুযায়ী' },
-    { name: 'বিজয় মেলা', place: 'ভেন্যু প্রতি বছর বদলায় (২০২৬: সিআরবি শিরীষতলা ও লালদীঘি ময়দান)', month: 12, day: 14, approx: true, note: 'আয়োজক: জেলা প্রশাসন / বিসিক। তারিখ ও ভেন্যু আয়োজকের ঘোষণা অনুযায়ী' },
-    { name: 'মহান বিজয় দিবস', place: 'চট্টগ্রাম শহীদ মিনার ও সারা শহর', month: 12, day: 16, approx: false, note: '' }
+    { name: 'মাইজভান্ডার ওরশ শরিফ', enName: "Maizbhandar Orosh Sharif", enPlace: "Maizbhandar Darbar Sharif, Fatikchhari (10 Magh)", enNote: "Organiser: Gausia Ahmadiya Manzil", place: 'মাইজভান্ডার দরবার শরিফ, ফটিকছড়ি (১০ মাঘ)', month: 1, day: 24, approx: false, note: 'আয়োজক: গাউছিয়া আহমদিয়া মঞ্জিল' },
+    { name: 'অমর একুশে (শহীদ দিবস)', enName: "Ekushey February (Martyrs' Day)", enPlace: "Central Shaheed Minar, Chattogram", enNote: "Book fair dates per organiser (CCC) \u2014 venue: gymnasium ground beside M A Aziz Stadium", place: 'কেন্দ্রীয় শহীদ মিনার, চট্টগ্রাম', month: 2, day: 21, approx: false, note: 'বইমেলার তারিখ আয়োজক (চসিক) ঘোষণা অনুযায়ী — ভেন্যু: এম এ আজিজ স্টেডিয়াম সংলগ্ন জিমনেসিয়াম মাঠ' },
+    { name: 'পহেলা বৈশাখ', enName: "Pahela Boishakh", enPlace: "DC Hill & CRB Shirish Tala", enNote: "Organisers: District Administration (DC Hill) & Sammilita Nababarsha Committee (CRB)", place: 'ডিসি হিল ও সিআরবি শিরীষতলা', month: 4, day: 14, approx: false, note: 'আয়োজক: জেলা প্রশাসন (ডিসি হিল) ও সম্মিলিত নববর্ষ উদ্‌যাপন পরিষদ (সিআরবি)' },
+    { name: 'জব্বারের বলি খেলা', enName: "Jabbarer Boli Khela", enPlace: "Laldighi Maidan (every year on 12 Boishakh)", enNote: "Organiser: Abdul Jabbar Smriti Bolikhela & Boishakhi Mela Committee", place: 'লালদীঘি ময়দান (প্রতি বছর ১২ বৈশাখ)', month: 4, day: 25, approx: false, note: 'আয়োজক: আবদুল জব্বার স্মৃতি বলীখেলা ও বৈশাখী মেলা কমিটি' },
+    { name: 'চট্টগ্রাম আন্তর্জাতিক বাণিজ্য মেলা', enName: "Chattogram International Trade Fair", enPlace: "Railway Polo Ground", enNote: "Organiser: Chittagong Chamber (CCCI). 2026 edition: 20 Nov\u201329 Dec; next dates per organiser", place: 'রেলওয়ে পলোগ্রাউন্ড মাঠ', month: 11, day: 20, approx: true, note: 'আয়োজক: চিটাগাং চেম্বার (সিসিসিআই)। ২০২৬ আসর: ২০ নভেম্বর–২৯ ডিসেম্বর; পরের আসরের তারিখ আয়োজকের ঘোষণা অনুযায়ী' },
+    { name: 'বিজয় মেলা', enName: "Bijoy Mela", enPlace: "Venue changes yearly (2026: CRB Shirish Tala & Laldighi Maidan)", enNote: "Organisers: District Administration / BSCIC. Dates & venue per organiser", place: 'ভেন্যু প্রতি বছর বদলায় (২০২৬: সিআরবি শিরীষতলা ও লালদীঘি ময়দান)', month: 12, day: 14, approx: true, note: 'আয়োজক: জেলা প্রশাসন / বিসিক। তারিখ ও ভেন্যু আয়োজকের ঘোষণা অনুযায়ী' },
+    { name: 'মহান বিজয় দিবস', enName: "Victory Day", enPlace: "Chattogram Shaheed Minar & across the city", enNote: "", place: 'চট্টগ্রাম শহীদ মিনার ও সারা শহর', month: 12, day: 16, approx: false, note: '' }
   ];
 
   function renderEventCountdown() {
@@ -575,13 +578,16 @@ function initCtgEngage() {
       return { ...ev, date: d, days, year: d.getFullYear() };
     }).sort((a, b) => a.days - b.days);
     const monthBn = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+    const monthEn = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const isEn = window.ctgI18n && window.ctgI18n.getLang() === 'en';
+    const num = isEn ? (n => String(n)) : B;
     grid.innerHTML = list.map((ev, i) => `
       <div class="ev-card ${i === 0 ? 'next' : ''}">
-        <div class="ev-days">${ev.approx ? '<small>তারিখ আয়োজকের ঘোষণা অনুযায়ী</small>' : (ev.days === 0 ? 'আজ!' : `${B(ev.days)} <small>দিন বাকি</small>`)}</div>
-        <div class="ev-name">${esc(ev.name)}</div>
-        <div class="ev-date">${ev.approx ? 'সাধারণত ' : ''}${B(ev.day)} ${monthBn[ev.month - 1]} ${B(ev.year)}</div>
-        <div class="ev-place">${esc(ev.place)}</div>
-        ${ev.note ? `<div class="ev-note">${esc(ev.note)}</div>` : ''}
+        <div class="ev-days">${ev.approx ? `<small>${isEn ? 'Date per organiser announcement' : 'তারিখ আয়োজকের ঘোষণা অনুযায়ী'}</small>` : (ev.days === 0 ? (isEn ? 'Today!' : 'আজ!') : `${num(ev.days)} <small>${isEn ? 'days left' : 'দিন বাকি'}</small>`)}</div>
+        <div class="ev-name">${esc(isEn && ev.enName ? ev.enName : ev.name)}</div>
+        <div class="ev-date">${ev.approx ? (isEn ? 'Usually ' : 'সাধারণত ') : ''}${num(ev.day)} ${isEn ? monthEn[ev.month - 1] : monthBn[ev.month - 1]} ${num(ev.year)}</div>
+        <div class="ev-place">${esc(isEn && ev.enPlace ? ev.enPlace : ev.place)}</div>
+        ${(isEn ? ev.enNote : ev.note) ? `<div class="ev-note">${esc(isEn ? ev.enNote : ev.note)}</div>` : ''}
       </div>`).join('');
   }
 
@@ -647,6 +653,11 @@ function initCtgEngage() {
   }
   renderQuizIntro();
   renderEventCountdown();
+  document.addEventListener('ctg:langchange', () => {
+    renderEventCountdown();
+    if (document.getElementById('quizStartBtn')) renderQuizIntro();
+    if (window.ctgI18n) window.ctgI18n.refresh();
+  });
 
   // Multi-stage auto-navigation triggers to overcome mobile in-app browser delays
   handleDirectNavigation();

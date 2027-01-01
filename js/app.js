@@ -464,21 +464,22 @@ document.addEventListener('DOMContentLoaded', () => {
       (typeof searchIndex !== 'undefined' ? searchIndex : []).map((i) => normalizeSearchText(i.title))
     );
     const items = [];
-    document.querySelectorAll('.directory-card').forEach((card, idx) => {
+    document.querySelectorAll('.directory-card, #hotel .info-card, #hospital .info-card').forEach((card, idx) => {
       const titleEl = card.querySelector('.info-card-title');
       const typeEl = card.querySelector('.info-card-type');
       const title = titleEl ? titleEl.textContent.trim() : '';
       if (!title || knownTitles.has(normalizeSearchText(title))) return;
       if (!card.id) card.id = 'dir-listing-' + (idx + 1);
-      const meta = catMeta[card.dataset.category] || ['business', ''];
+      const inferredCat = card.dataset.category || (card.closest('#hotel') ? 'hotel' : card.closest('#hospital') ? 'hospital' : 'business');
+      const meta = catMeta[inferredCat] || ['business', ''];
       items.push({
         title,
         category: meta[0],
         type: 'ডিরেক্টরি · ' + (typeEl ? typeEl.textContent.trim() : 'লিস্টিং'),
-        desc: card.dataset.area || '',
+        desc: card.dataset.area || (card.querySelector('.info-card-body .info-row')?.textContent.replace(/^[^:]+:\s*/, '').trim() || ''),
         actionType: 'scroll',
         target: '#' + card.id,
-        keywords: 'directory ডিরেক্টরি লিস্টিং ' + meta[1] + ' ' + (card.dataset.area || '')
+        keywords: 'directory ডিরেক্টরি লিস্টিং ' + meta[1] + ' ' + (card.dataset.area || '') + ' ' + card.textContent.slice(0, 300)
       });
     });
     directorySearchCache = items;
@@ -553,7 +554,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  document.querySelectorAll('#directory .chip-grid a[href^="#dir-"]').forEach(link => {
+  document.querySelectorAll('a[href^="#dir-"]').forEach(link => {
     link.addEventListener('click', () => {
       const targetEl = document.querySelector(link.getAttribute('href'));
       expandCollapsibleForElement(targetEl || document.getElementById('directoryListings'));
@@ -912,6 +913,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       </div>
     `).join('');
+    if (window.ctgI18n) window.ctgI18n.refresh();
   }
 
   // Blood Pills Event Listeners
@@ -1629,6 +1631,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="w-zone-status ${z.cls}">${z.badge} · ${z.note}</div>
       </div>
     `).join('');
+    if (window.ctgI18n) window.ctgI18n.refresh();
   }
 
   window.toggleRainSimulation = function() {
@@ -1760,7 +1763,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (kbLoadPromise) return kbLoadPromise;
     kbLoadPromise = new Promise((resolve) => {
       const s = document.createElement('script');
-      s.src = 'js/chatbot-kb.js?v=4.5.0';
+      s.src = 'js/chatbot-kb.js?v=4.6.0';
       s.onload = () => resolve(window.ctgBotKB || null);
       s.onerror = () => resolve(null);
       document.head.appendChild(s);
@@ -1773,7 +1776,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (engageLoadPromise) return engageLoadPromise;
     engageLoadPromise = new Promise((resolve) => {
       const s = document.createElement('script');
-      s.src = 'js/engage.js?v=4.5.0';
+      s.src = 'js/engage.js?v=4.6.0';
       s.onload = () => resolve(true);
       s.onerror = () => resolve(false);
       document.head.appendChild(s);
@@ -3052,7 +3055,20 @@ document.addEventListener('DOMContentLoaded', () => {
       savedCityIds.forEach(id => { if (validWardIds.has(id)) checkedCityWardIds.add(id); });
     }
 
-    const savedName = localStorage.getItem('ctg_passport_name') || '';
+    let savedName = localStorage.getItem('ctg_passport_name') || '';
+    // Clear legacy sample state (sample name + exact old starter set) so
+    // first-time visitors start clean at 0%; real saved progress is kept.
+    const SAMPLE_NAME = 'রাহিম উদ্দিন';
+    const SAMPLE_IDS = ['z_city', 'z_mirsarai', 'z_fatikchhari_uttar', 'z_sitakunda', 'n_patenga', 'h_crb', 'f_mezban'];
+    if (savedName === SAMPLE_NAME && checkedPassportIds.size === SAMPLE_IDS.length &&
+        SAMPLE_IDS.every(id => checkedPassportIds.has(id))) {
+      checkedPassportIds.clear();
+      savedName = '';
+      try {
+        localStorage.setItem('ctg_passport_checked', '[]');
+        localStorage.removeItem('ctg_passport_name');
+      } catch (e) {}
+    }
     const nameInput = document.getElementById('passportUserName');
     if (nameInput && savedName) nameInput.value = savedName;
   } catch (e) {}
@@ -3956,6 +3972,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       </div>
     `).join('');
+    if (window.ctgI18n) window.ctgI18n.refresh();
   }
   renderFoodSpots('all');
 

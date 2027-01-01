@@ -304,6 +304,12 @@ details.nav-group .nav-dropdown a { font-size: .9rem; padding: 8px 10px; }
 
 /* Hero Section — Fixed High-Contrast Light-on-Navy in BOTH Light & Dark Modes */
 .hero{position:relative; background:linear-gradient(180deg, #081726 0%, #0F2438 62%, #184A47 100%); color:#F2E9D8; padding:56px 0 0; overflow:hidden;}
+.hero-photo{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 62%;}
+.hero-photo-overlay{position:absolute; inset:0; background:linear-gradient(90deg, rgba(8,23,38,0.93) 0%, rgba(8,23,38,0.82) 46%, rgba(8,23,38,0.42) 78%, rgba(8,23,38,0.55) 100%), linear-gradient(180deg, rgba(8,23,38,0.25), rgba(15,36,56,0.55) 78%, rgba(24,74,71,0.72));}
+[data-theme="dark"] .hero-photo-overlay{background:linear-gradient(90deg, rgba(4,12,20,0.96) 0%, rgba(4,12,20,0.88) 46%, rgba(4,12,20,0.58) 78%, rgba(4,12,20,0.7) 100%), linear-gradient(180deg, rgba(4,12,20,0.4), rgba(4,12,20,0.75));}
+.hero-photo-credit{position:absolute; right:14px; bottom:8px; z-index:4; margin:0; font-size:.68rem; color:rgba(242,233,216,0.75);}
+.hero-photo-credit a{color:rgba(242,233,216,0.9);}
+@media(max-width:960px){.hero-photo-overlay{background:linear-gradient(180deg, rgba(8,23,38,0.9), rgba(8,23,38,0.78) 55%, rgba(15,36,56,0.88));}}
 .hero-inner{max-width:1180px; margin:0 auto; padding:0 24px 52px; position:relative; z-index:3;}
 .hero-grid{display:grid; grid-template-columns:1.35fr 0.85fr; gap:32px; align-items:center;}
 @media(max-width:960px){.hero-grid{grid-template-columns:1fr; gap:24px;}}

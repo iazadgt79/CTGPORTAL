@@ -166,12 +166,17 @@
         rows.map(function (r) {
           return '<div class="prayer-item"><span class="prayer-name">' + r[0] + '</span><span class="prayer-time">' + r[1] + '</span></div>';
         }).join('');
+      if (window.ctgI18n) window.ctgI18n.refresh();
     }).catch(function () {
       el.innerHTML = '<p class="daily-widget-note">এই মুহূর্তে লাইভ আবহাওয়া পাওয়া যাচ্ছে না। কিছুক্ষণ পর আবার চেষ্টা করুন।</p>';
     });
   }
 
   if (typeof document !== 'undefined') {
+    document.addEventListener('ctg:langchange', function () {
+      renderPrayer();
+      if (window.ctgI18n) window.ctgI18n.refresh();
+    });
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', function () { renderPrayer(); renderWeather(); });
     } else { renderPrayer(); renderWeather(); }

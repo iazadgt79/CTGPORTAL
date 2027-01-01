@@ -5,7 +5,7 @@
  * - Bounded Dynamic Cache (max 50 entries) + Stale-While-Revalidate for assets
  */
 
-const CACHE_VERSION = 'ctg-portal-v4.5.0';
+const CACHE_VERSION = 'ctg-portal-v4.6.0';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const DYNAMIC_CACHE = `${CACHE_VERSION}-dynamic`;
 const MAX_DYNAMIC_ENTRIES = 150;
@@ -50,15 +50,15 @@ const PRECACHE_URLS = [
   './upazila-chandanaish.html',
   './upazila-satkania.html',
   './upazila-lohagara.html',
-  './js/daily-widget.js?v=4.2.0',
+  './js/daily-widget.js?v=4.6.0',
   './404.html',
-  './css/style.css?v=4.5.0',
+  './css/style.css?v=4.6.0',
   './js/data.js?v=4.2.0',
   './js/place-photos.js?v=4.2.0',
-  './js/i18n.js?v=4.5.0',
-  './js/chatbot-kb.js?v=4.5.0',
-  './js/app.js?v=4.5.0',
-  './js/engage.js?v=4.5.0',
+  './js/i18n.js?v=4.6.0',
+  './js/chatbot-kb.js?v=4.6.0',
+  './js/app.js?v=4.6.0',
+  './js/engage.js?v=4.6.0',
   './js/emergency.js?v=4.2.0',
   './manifest.json',
   './icons/ctg-portal-favicon.png',
