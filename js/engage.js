@@ -19,24 +19,29 @@ document.addEventListener('DOMContentLoaded', () => {
   // ===================================================================
   // 1. CHALLENGE LINK — encode checked items as a bitmask in the URL
   // ===================================================================
+  // v1 links encoded the old 52-item order (before Fatikchhari Uttar was
+  // added as a zone); keep that order for decoding so old links still work.
+  const LEGACY_ORDER = ['z_city','z_mirsarai','z_fatikchhari','z_sitakunda','z_sandwip','z_hathazari','z_raozan','z_rangunia','z_boalkhali','z_karnaphuli','z_anwara','z_patiya','z_chandanaish','z_satkania','z_banshkhali','z_lohagara','n_patenga','n_parki','n_guliakhali','n_banshkhali_beach','n_karnaphuli_naval','n_chandranath','n_batali','n_dchill','n_crb_hill','n_tigerpass','n_khoiyachora','n_napittachora','n_sahasradhara','n_suptadhara','n_jhorjhori','n_foyslake','n_mohamaya','n_bhatiari','n_sitakunda_eco','n_banshkhali_eco','n_hazarikhil','n_dc_park','n_ctg_zoo','n_butterfly','h_sampan','h_kalurghat','h_bolikhela','h_bijoymela','h_tunnel','h_shuttle','h_crb','h_warcemetery','f_mezban','f_kalabhuna','f_crab','f_shutki'];
+
   function encodePassport(idSet) {
     const items = api.allItems;
     const bytes = new Uint8Array(Math.ceil(items.length / 8));
     items.forEach((it, i) => { if (idSet.has(it.id)) bytes[i >> 3] |= (1 << (i & 7)); });
     let bin = '';
     bytes.forEach(b => { bin += String.fromCharCode(b); });
-    return '1.' + btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    return '2.' + btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   }
 
   function decodePassport(code) {
     try {
       const [ver, data] = String(code).split('.');
-      if (ver !== '1' || !data) return null;
+      if (!data || (ver !== '1' && ver !== '2')) return null;
+      const order = ver === '1' ? LEGACY_ORDER : api.allItems.map(i => i.id);
       const bin = atob(data.replace(/-/g, '+').replace(/_/g, '/'));
       const set = new Set();
-      api.allItems.forEach((it, i) => {
+      order.forEach((id, i) => {
         const byte = bin.charCodeAt(i >> 3) || 0;
-        if (byte & (1 << (i & 7))) set.add(it.id);
+        if (byte & (1 << (i & 7))) set.add(id);
       });
       return set;
     } catch (e) {
@@ -47,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function buildChallengeUrl() {
     const params = new URLSearchParams();
     params.set('view', 'passport');
-    params.set('p', encodePassport(api.getChecked()));
+    params.set('p', encodePassport(api.getDistrictChecked()));
     const name = api.getName();
     if (name) params.set('n', name.slice(0, 32));
     return `${SITE_URL}?${params.toString()}#ctg-passport`;
@@ -61,12 +66,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Override the basic share function from app.js with a link-based challenge
   window.sharePassportScoreText = function () {
-    const mine = api.getChecked();
-    const { done, total, percent } = scoreOf(mine);
-    const rank = api.getRank(percent);
     const name = api.getName() || 'একজন চট্টগ্রাম অভিযাত্রী';
-    const url = buildChallengeUrl();
-    const text = `🏆 আমার চাটগাঁইয়া পাসপোর্ট স্কোর: ${B(percent)}% (${B(done)}/${B(total)})!\n👤 অভিযাত্রী: ${name}\n🎖️ খেতাব: ${rank.title}\n\nতুমি কি আমাকে হারাতে পারবে? এই লিংকে আমার স্কোর দেখো আর নিজের পাসপোর্ট কার্ড বানিয়ে চ্যালেঞ্জ নাও:\n👉 ${url}`;
+    let url, text;
+    if (api.getMode() === 'city') {
+      const wards = api.cityWards || [];
+      const done = wards.filter(w => api.getCityChecked().has(w.id)).length;
+      const percent = Math.round((done / wards.length) * 100);
+      const rank = api.getRank(percent);
+      url = `${SITE_URL}?view=passport#ctg-passport`;
+      text = `🏙️ আমার চাটগাঁইয়া মহানগর পাসপোর্ট স্কোর: ${B(percent)}% (${B(done)}/৪১ ওয়ার্ড)!\n👤 অভিযাত্রী: ${name}\n🎖️ খেতাব: ${rank.title}\n\nআপনি চট্টগ্রাম শহরের ৪১টি ওয়ার্ডের কতটিতে পা রেখেছেন? নিজের সিটি পাসপোর্ট কার্ড বানিয়ে চ্যালেঞ্জ নিন:\n👉 ${url}`;
+    } else {
+      const mine = api.getDistrictChecked();
+      const { done, total, percent } = scoreOf(mine);
+      const rank = api.getRank(percent);
+      url = buildChallengeUrl();
+      text = `🏆 আমার চাটগাঁইয়া পাসপোর্ট স্কোর: ${B(percent)}% (${B(done)}/${B(total)})!\n👤 অভিযাত্রী: ${name}\n🎖️ খেতাব: ${rank.title}\n\nআপনি কি আমাকে হারাতে পারবেন? এই লিংকে আমার স্কোর দেখুন আর নিজের পাসপোর্ট কার্ড বানিয়ে চ্যালেঞ্জ নিন:\n👉 ${url}`;
+    }
 
     if (navigator.share) {
       navigator.share({ title: 'আমার চট্টগ্রাম পাসপোর্ট চ্যালেঞ্জ', text, url }).catch(() => {});
@@ -105,7 +120,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!shell) return;
       shell.parentNode.insertBefore(box, shell);
     }
-    const mine = api.getChecked();
+    const mine = api.getDistrictChecked();
     const f = scoreOf(friendSet);
     const m = scoreOf(mine);
     const both = api.allItems.filter(i => friendSet.has(i.id) && mine.has(i.id)).length;
@@ -139,7 +154,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="pf-verdict">${verdict}</div>
       <div class="pf-stats">দুজনেই ঘুরেছেন: <b>${B(both)}টি</b> · শুধু ${esc(friendName)} ঘুরেছেন: <b>${B(onlyFriend.length)}টি</b></div>
       ${onlyFriend.length ? `<div class="pf-only">${onlyFriend.slice(0, 12).map(i =>
-        `<button type="button" class="pf-chip" data-action="togglePassportItem" data-item-id="${esc(i.id)}">${esc(i.short)} +</button>`).join('')}</div>` : ''}
+        `<button type="button" class="pf-chip" data-action="toggleDistrictItem" data-item-id="${esc(i.id)}">${esc(i.short)} +</button>`).join('')}</div>` : ''}
       <div class="pf-actions">
         <button type="button" class="passport-share-btn" data-action="sharePassportScoreText">আমার স্কোর দিয়ে পাল্টা চ্যালেঞ্জ</button>
       </div>`;
@@ -179,7 +194,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function renderPassportExtras() {
     const box = document.getElementById('passportExtras');
     if (!box) return;
-    const set = api.getChecked();
+    const set = api.getDistrictChecked();
     const season = getSeasonalChallenge();
     const seasonDone = season.items.filter(id => set.has(id)).length;
     const seasonPct = Math.round((seasonDone / season.items.length) * 100);
@@ -195,7 +210,7 @@ document.addEventListener('DOMContentLoaded', () => {
           ${season.items.map(id => {
             const it = itemById(id);
             if (!it) return '';
-            return `<button type="button" class="px-chip ${set.has(id) ? 'done' : ''}" data-action="togglePassportItem" data-item-id="${esc(id)}">${set.has(id) ? '✓ ' : ''}${esc(it.short)}</button>`;
+            return `<button type="button" class="px-chip ${set.has(id) ? 'done' : ''}" data-action="toggleDistrictItem" data-item-id="${esc(id)}" aria-pressed="${set.has(id)}">${set.has(id) ? '✓ ' : ''}${esc(it.short)}</button>`;
           }).join('')}
         </div>
       </div>
@@ -210,7 +225,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
             <div class="px-next-actions">
               <button type="button" class="px-mini-btn" data-action="askCtgBot" data-bot-query="${esc(it.short)} কীভাবে যাব">কীভাবে যাব</button>
-              <button type="button" class="px-mini-btn done" data-action="togglePassportItem" data-item-id="${esc(it.id)}">ঘুরেছি</button>
+              <button type="button" class="px-mini-btn done" data-action="toggleDistrictItem" data-item-id="${esc(it.id)}">ঘুরেছি</button>
             </div>
           </div>`).join('') : '<p class="px-desc">অভিনন্দন! আপনি চট্টগ্রামের সব জায়গা ঘুরে ফেলেছেন।</p>'}
       </div>`;
@@ -248,7 +263,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ctx.fillStyle = '#0F2438'; ctx.font = '700 58px "Hind Siliguri", sans-serif';
     ctx.fillText(isCity ? 'আমার চাটগাঁইয়া মহানগর পাসপোর্ট' : 'আমার চাটগাঁইয়া জেলা পাসপোর্ট', W / 2, 210);
     ctx.fillStyle = '#475569'; ctx.font = '600 32px "Hind Siliguri", sans-serif';
-    ctx.fillText(`অভিযাত্রী: ${name}`, W / 2, 266);
+    if (window.fitCanvasText) window.fitCanvasText(ctx, `অভিযাত্রী: ${name}`, W / 2, 266, 880); else ctx.fillText(`অভিযাত্রী: ${name}`, W / 2, 266);
 
     // Score ring with progress arc
     const cx = W / 2, cy = 430, r = 118;
@@ -265,7 +280,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Rank banner
     ctx.fillStyle = '#B5572E'; ctx.fillRect(140, 590, W - 280, 76);
     ctx.fillStyle = '#FFFFFF'; ctx.font = '700 40px "Hind Siliguri", sans-serif';
-    ctx.fillText(rank.title, W / 2, 642);
+    if (window.fitCanvasText) window.fitCanvasText(ctx, rank.title, W / 2, 642, 760); else ctx.fillText(rank.title, W / 2, 642);
     ctx.fillStyle = '#1E293B'; ctx.font = '500 27px "Hind Siliguri", sans-serif';
     if (wrap) wrap(ctx, rank.desc, W / 2, 715, 820, 38, 2);
 
@@ -373,13 +388,16 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // Footer
+    // Footer (with new lighthouse logo)
     ctx.fillStyle = '#0F2438'; ctx.fillRect(90, 1780, W - 180, 80);
+    if (window.loadPosterLogo && window.drawPosterLogo) {
+      window.drawPosterLogo(ctx, await window.loadPosterLogo(), 150, 1820, 32);
+    }
     ctx.strokeStyle = '#1F5C58'; ctx.lineWidth = 2; ctx.strokeRect(90, 1780, W - 180, 80);
     ctx.fillStyle = '#FFFFFF'; ctx.font = '700 25px "Hind Siliguri", sans-serif';
-    ctx.fillText(isCity ? 'নিজের ৪১ ওয়ার্ড সিটি পাসপোর্ট বানান:' : 'নিজের পাসপোর্ট কার্ড বানান:', W / 2, 1813);
+    ctx.fillText(isCity ? 'নিজের ৪১ ওয়ার্ড সিটি পাসপোর্ট বানান:' : 'নিজের পাসপোর্ট কার্ড বানান:', W / 2 + 30, 1813);
     ctx.fillStyle = '#E3A857'; ctx.font = '700 26px "IBM Plex Mono", monospace';
-    ctx.fillText('ctgportal.gtouchbd.com/passport', W / 2, 1846);
+    ctx.fillText('ctgportal.gtouchbd.com', W / 2 + 30, 1846);
 
     const link = document.createElement('a');
     link.download = isCity ? `chattogram-city-passport-story-${percent}pct.png` : `chattogram-passport-story-${percent}pct.png`;
@@ -436,12 +454,12 @@ document.addEventListener('DOMContentLoaded', () => {
         <span>প্রশ্ন ${B(quizState.idx + 1)}/${B(QUIZ.length)}</span>
         <span>স্কোর: ${B(quizState.score)}</span>
       </div>
-      <div class="px-progress"><i style="width:${(quizState.idx / QUIZ.length) * 100}%"></i></div>
+      <div class="px-progress" role="progressbar" aria-valuemin="0" aria-valuemax="${QUIZ.length}" aria-valuenow="${quizState.idx}" aria-label="কুইজ অগ্রগতি"><i style="width:${(quizState.idx / QUIZ.length) * 100}%"></i></div>
       <div class="quiz-q">${esc(item.q)}</div>
       <div class="quiz-opts">
         ${options.map(op => `<button type="button" class="quiz-opt" data-ans="${esc(op)}">${esc(op)}</button>`).join('')}
       </div>
-      <div class="quiz-feedback" id="quizFeedback"></div>`;
+      <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>`;
     quizState.answered = false;
     shell.querySelectorAll('.quiz-opt').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -458,7 +476,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (fb) {
           fb.innerHTML = `${correct ? '<b>ঠিক উত্তর!</b>' : `<b>হয়নি!</b> সঠিক উত্তর: ${esc(item.a)}`}
             <button type="button" class="px-mini-btn" id="quizNextBtn">${quizState.idx + 1 >= QUIZ.length ? 'ফলাফল দেখুন' : 'পরের প্রশ্ন'}</button>`;
-          document.getElementById('quizNextBtn').addEventListener('click', () => { quizState.idx++; renderQuiz(); });
+          const nextBtn = document.getElementById('quizNextBtn');
+          nextBtn.addEventListener('click', () => { quizState.idx++; renderQuiz(); });
+          nextBtn.focus();
         }
       });
     });
@@ -467,8 +487,8 @@ document.addEventListener('DOMContentLoaded', () => {
   function shareQuizLink(scoreText = '') {
     const quizUrl = `${SITE_URL}?view=quiz#ctg-quiz`;
     const text = scoreText
-      ? `${scoreText}\n\nতুমি কতটা চাটগাঁইয়া? পরীক্ষা দিয়ে দেখো:\n👉 ${quizUrl}`
-      : `🗣️ "আপনি কতটা চাটগাঁইয়া?"—১০টি খাঁটি চাটগাঁইয়া শব্দের অর্থ জানেন কি? এখনই পরীক্ষা দিয়ে তোমার স্কোর ও খেতাব জানো:\n👉 ${quizUrl}`;
+      ? `${scoreText}\n\nআপনি কতটা চাটগাঁইয়া? পরীক্ষা দিয়ে দেখুন:\n👉 ${quizUrl}`
+      : `🗣️ "আপনি কতটা চাটগাঁইয়া?"—১০টি খাঁটি চাটগাঁইয়া শব্দের অর্থ জানেন কি? এখনই পরীক্ষা দিয়ে আপনার স্কোর ও খেতাব জানুন:\n👉 ${quizUrl}`;
 
     if (navigator.share) {
       navigator.share({ title: 'আপনি কতটা চাটগাঁইয়া? কুইজ', text: text, url: quizUrl }).catch(() => {});
@@ -483,7 +503,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function renderQuizResult(shell) {
     const rank = quizRank(quizState.score);
-    try { localStorage.setItem('ctg_quiz_best', String(Math.max(quizState.score, Number(localStorage.getItem('ctg_quiz_best') || 0)))); } catch (e) {}
+    try { const prevBest = Math.min(QUIZ.length, Math.max(0, Number(localStorage.getItem('ctg_quiz_best') || 0) || 0)); localStorage.setItem('ctg_quiz_best', String(Math.max(quizState.score, prevBest))); } catch (e) {}
     shell.innerHTML = `
       <div class="quiz-result">
         <div class="quiz-result-score">${B(quizState.score)}/${B(QUIZ.length)}</div>
@@ -505,7 +525,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const shell = document.getElementById('ctgQuizShell');
     if (!shell) return;
     let best = 0;
-    try { best = Number(localStorage.getItem('ctg_quiz_best') || 0); } catch (e) {}
+    try { best = Math.min(QUIZ.length, Math.max(0, Number(localStorage.getItem('ctg_quiz_best') || 0) || 0)); } catch (e) {}
     shell.innerHTML = `
       <div class="quiz-result">
         <div class="quiz-q">১০টি প্রশ্ন · প্রতিটিতে ৪টি অপশন</div>

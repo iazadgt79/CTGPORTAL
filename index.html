@@ -63,7 +63,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Tiro+Bangla&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <!-- Core Stylesheet (Cache-busted, Optimized) -->
-<link rel="stylesheet" href="css/style.css?v=4.2.0">
+<link rel="stylesheet" href="css/style.css?v=4.4.0">
 
 <!-- Schema.org JSON-LD Structured Data (Enhanced Knowledge Graph & Rich Snippets) -->
 <script type="application/ld+json">
@@ -676,7 +676,7 @@
           <span class="mode-icon">📍</span>
           <span class="mode-info">
             <span class="mode-title">বৃহত্তর চট্টগ্রাম জেলা</span>
-            <span class="mode-subtitle">১৬টি অঞ্চল, উপজেলা ও শীর্ষ আকর্ষণ</span>
+            <span class="mode-subtitle">১৭টি অঞ্চল (মহানগর + ১৬ উপজেলা) ও শীর্ষ আকর্ষণ</span>
           </span>
         </button>
       </div>
@@ -685,8 +685,7 @@
       <div class="passport-top-bar">
         <div class="passport-name-box">
           <label for="passportUserName">পাসপোর্টে আপনার নাম:</label>
-          <label for="passportUserName" class="sr-only">পাসপোর্টের জন্য আপনার নাম</label>
-          <input type="text" id="passportUserName" aria-label="আপনার নাম" placeholder="আপনার নাম লিখুন (যেমন: তানভীর আহমেদ)" maxlength="32">
+          <input type="text" id="passportUserName" autocomplete="name" placeholder="আপনার নাম লিখুন (যেমন: তানভীর আহমেদ)" maxlength="32">
         </div>
         <div class="passport-top-actions">
           <button type="button" class="passport-ctrl-btn" data-action="presetCtgPassport" data-preset="popular">জনপ্রিয় স্পট সিলেক্ট</button>
@@ -718,7 +717,7 @@
                 <div class="p-rank-tag" id="pRankTag">আমি চট্টগ্রাম থাকি</div>
                 <div class="p-rank-desc" id="pRankDesc">নিচের ম্যাপ বা তালিকা থেকে আপনার ঘোরা জায়গাগুলোতে টিক দিন!</div>
                 <div class="p-mini-stats" id="pMiniStats">
-                  <span>অঞ্চল: ০/১৬</span>
+                  <span>অঞ্চল: ০/১৭</span>
                   <span>পর্যটন ও স্পট: ০/২৪</span>
                   <span>ঐতিহ্য ও স্বাদ: ০/১২</span>
                 </div>
@@ -733,7 +732,7 @@
                 <span class="hover-icon">📍</span>
                 <span class="hover-text" id="ctgMapHoverText">মানচিত্রের যেকোনো ওয়ার্ডে মাউস রাখুন...</span>
               </div>
-              <svg id="ctgPassportSvgMap" viewBox="25 25 430 775" xmlns="http://www.w3.org/2000/svg" aria-label="চট্টগ্রামের মানচিত্র" onmouseleave="resetCtgMapHover()">
+              <svg id="ctgPassportSvgMap" viewBox="25 25 430 775" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="চট্টগ্রামের মানচিত্র — ওয়ার্ড বা অঞ্চলে ক্লিক করে ঘোরা চিহ্নিত করুন">
                 <!-- Dynamically populated & bound in js/app.js -->
               </svg>
               <div class="p-map-legend">
@@ -744,7 +743,7 @@
 
             <div class="p-card-footer">
               <span>ctgportal.gtouchbd.com · আপনার স্কোর কত?</span>
-              <span id="pCheckedTotalBadge">০ / ৫২ সম্পন্ন</span>
+              <span id="pCheckedTotalBadge">০ / ৫৩ সম্পন্ন</span>
             </div>
           </div>
 
@@ -762,8 +761,8 @@
             </button>
           </div>
           <p style="margin-top:12px; font-size:.9rem; color:var(--text-soft);">পোস্টারটা ফেসবুকে পোস্ট করে বন্ধুদের চ্যালেঞ্জ করুন — কে কয়টা জায়গা ঘুরেছে দেখা যাক!
-            <a class="passport-fb-share" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fctgportal.gtouchbd.com%2F%23passport" style="color:var(--karnaphuli-teal); font-weight:600;">ফেসবুকে শেয়ার ↗</a> ·
-            <a target="_blank" rel="noopener" href="https://wa.me/?text=%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%9A%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE%20%E0%A6%AA%E0%A6%BE%E0%A6%B8%E0%A6%AA%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A7%87%20%E0%A6%95%E0%A6%AF%E0%A6%BC%E0%A6%9F%E0%A6%BE%20%E0%A6%9C%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%97%E0%A6%BE%20%E0%A6%98%E0%A7%81%E0%A6%B0%E0%A7%87%E0%A6%9B%E0%A6%BF%2C%20%E0%A6%A4%E0%A7%81%E0%A6%AE%E0%A6%BF%3F%20https%3A%2F%2Fctgportal.gtouchbd.com%2F%23passport" style="color:var(--karnaphuli-teal); font-weight:600;">WhatsApp-এ পাঠান ↗</a>
+            <a class="passport-fb-share" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fctgportal.gtouchbd.com%2F%3Fview%3Dpassport%23ctg-passport" style="color:var(--karnaphuli-teal); font-weight:600;">ফেসবুকে শেয়ার ↗</a> ·
+            <a target="_blank" rel="noopener" href="https://wa.me/?text=%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%9A%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE%20%E0%A6%AA%E0%A6%BE%E0%A6%B8%E0%A6%AA%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A7%87%20%E0%A6%95%E0%A6%AF%E0%A6%BC%E0%A6%9F%E0%A6%BE%20%E0%A6%9C%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%97%E0%A6%BE%20%E0%A6%98%E0%A7%81%E0%A6%B0%E0%A7%87%E0%A6%9B%E0%A6%BF%2C%20%E0%A6%A4%E0%A7%81%E0%A6%AE%E0%A6%BF%3F%20https%3A%2F%2Fctgportal.gtouchbd.com%2F%3Fview%3Dpassport%23ctg-passport" style="color:var(--karnaphuli-teal); font-weight:600;">WhatsApp-এ পাঠান ↗</a>
           </p>
         </div>
 
@@ -802,15 +801,15 @@
       </div>
       <div class="lexicon-search-bar">
         <input type="text" id="lexiconSearchInput" placeholder="শব্দ লিখুন (যেমন: হনডে, গম আছনি, কাইজ্জা, বাইন, পুত, মেজ্জান)..." aria-label="চাটগাঁইয়া শব্দ খুঁজুন">
-        <span class="lexicon-count" id="lexiconCount">৫০+ শব্দ</span>
+        <span class="lexicon-count" id="lexiconCount" aria-live="polite">৫০টি শব্দ</span>
       </div>
       <div class="lexicon-pills" id="lexiconPills">
-        <button type="button" class="lex-pill active" data-lexcat="all">সব শব্দ (৫০)</button>
-        <button type="button" class="lex-pill" data-lexcat="greeting">সম্ভাষণ ও সৌজন্য</button>
-        <button type="button" class="lex-pill" data-lexcat="emotion">অনুভূতি ও স্বভাব</button>
-        <button type="button" class="lex-pill" data-lexcat="food">খাবার ও রান্না</button>
-        <button type="button" class="lex-pill" data-lexcat="daily">দৈনন্দিন কথা</button>
-        <button type="button" class="lex-pill" data-lexcat="proverb">প্রবাদ ও প্রবচন</button>
+        <button type="button" class="lex-pill active" data-lexcat="all" aria-pressed="true">সব শব্দ (৫০)</button>
+        <button type="button" class="lex-pill" data-lexcat="greeting" aria-pressed="false">সম্ভাষণ ও সৌজন্য (৫)</button>
+        <button type="button" class="lex-pill" data-lexcat="emotion" aria-pressed="false">অনুভূতি ও স্বভাব (৭)</button>
+        <button type="button" class="lex-pill" data-lexcat="food" aria-pressed="false">খাবার ও রান্না (৭)</button>
+        <button type="button" class="lex-pill" data-lexcat="daily" aria-pressed="false">দৈনন্দিন কথা (২৬)</button>
+        <button type="button" class="lex-pill" data-lexcat="proverb" aria-pressed="false">প্রবাদ ও প্রবচন (৫)</button>
       </div>
       <div class="lexicon-grid" id="lexiconGrid"></div>
     </div>
@@ -4083,10 +4082,10 @@
 <!-- Modular Scripts (Deferred for instant mobile paint, version-tagged for instant cache invalidation) -->
 <script src="js/data.js?v=4.2.0" defer></script>
 <script src="js/place-photos.js?v=4.2.0" defer></script>
-<script src="js/i18n.js?v=4.2.0" defer></script>
+<script src="js/i18n.js?v=4.4.0" defer></script>
 <script src="js/chatbot-kb.js?v=4.2.0" defer></script>
-<script src="js/app.js?v=4.2.0" defer></script>
-<script src="js/engage.js?v=4.2.0" defer></script>
+<script src="js/app.js?v=4.4.0" defer></script>
+<script src="js/engage.js?v=4.4.0" defer></script>
 <script src="js/daily-widget.js?v=4.2.0" defer></script>
 
 

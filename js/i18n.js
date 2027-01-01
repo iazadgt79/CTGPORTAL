@@ -524,7 +524,7 @@ const staticTextEn = {
   "চট্টগ্রাম মহানগর পাসপোর্ট": "Chattogram City Passport",
   "চসিকের ৪১টি ওয়ার্ড ভ্রমণ ও মানচিত্র": "Travel & map of CCC's 41 wards",
   "বৃহত্তর চট্টগ্রাম জেলা": "Greater Chattogram District",
-  "১৬টি অঞ্চল, উপজেলা ও শীর্ষ আকর্ষণ": "16 zones, upazilas & top attractions",
+  "১৭টি অঞ্চল (মহানগর + ১৬ উপজেলা) ও শীর্ষ আকর্ষণ": "17 zones (city + 16 upazilas) & top attractions",
   "পাসপোর্টে আপনার নাম:": "Your name on the passport:",
   "পাসপোর্টের জন্য আপনার নাম": "Your name for the passport",
   "জনপ্রিয় স্পট সিলেক্ট": "Select Popular Spots",
@@ -534,7 +534,7 @@ const staticTextEn = {
   "এক্সপ্লোরড": "Explored",
   "আমি চট্টগ্রাম থাকি": "I Live in Chattogram",
   "নিচের ম্যাপ বা তালিকা থেকে আপনার ঘোরা জায়গাগুলোতে টিক দিন!": "Tick the places you have visited on the map or list below!",
-  "অঞ্চল: ০/১৬": "Zones: 0/16",
+  "অঞ্চল: ০/১৭": "Zones: 0/17",
   "পর্যটন ও স্পট: ০/২৪": "Tourism & Spots: 0/24",
   "ঐতিহ্য ও স্বাদ: ০/১২": "Heritage & Taste: 0/12",
   "চট্টগ্রাম মহানগরের মানচিত্র:": "Map of Chattogram City:",
@@ -543,14 +543,19 @@ const staticTextEn = {
   "ঘোরা হয়েছে (সবুজ)": "Visited (green)",
   "এখনো বাকি (লাল)": "Yet to visit (red)",
   "ctgportal.gtouchbd.com · আপনার স্কোর কত?": "ctgportal.gtouchbd.com · What's your score?",
-  "০ / ৫২ সম্পন্ন": "0 / 52 completed",
+  "০ / ৫৩ সম্পন্ন": "0 / 53 completed",
   "পোস্টার ডাউনলোড (১০৮০×১৩৫০)": "Download Poster (1080×1350)",
   "স্টোরি সাইজ ডাউনলোড (১০৮০×১৯২০)": "Download Story Size (1080×1920)",
   "বন্ধুকে চ্যালেঞ্জ লিংক পাঠান": "Send Challenge Link to a Friend",
   "পোস্টারটা ফেসবুকে পোস্ট করে বন্ধুদের চ্যালেঞ্জ করুন — কে কয়টা জায়গা ঘুরেছে দেখা যাক!": "Post the poster on Facebook and challenge your friends — let's see who has visited the most places!",
   "ফেসবুকে শেয়ার ↗": "Share on Facebook ↗",
   "WhatsApp-এ পাঠান ↗": "Send on WhatsApp ↗",
-  "৫০+ শব্দ": "50+ words",
+  "৫০টি শব্দ": "50 words",
+  "সম্ভাষণ ও সৌজন্য (৫)": "Greetings & Courtesy (5)",
+  "অনুভূতি ও স্বভাব (৭)": "Feelings & Character (7)",
+  "খাবার ও রান্না (৭)": "Food & Cooking (7)",
+  "দৈনন্দিন কথা (২৬)": "Everyday Talk (26)",
+  "প্রবাদ ও প্রবচন (৫)": "Proverbs & Sayings (5)",
   "সব শব্দ (৫০)": "All Words (50)",
   "সম্ভাষণ ও সৌজন্য": "Greetings & Courtesy",
   "অনুভূতি ও স্বভাব": "Feelings & Character",
@@ -1658,3 +1663,10 @@ function toggleLanguage() {
   const nextLang = currentLang === 'bn' ? 'en' : 'bn';
   setLanguage(nextLang);
 }
+
+// Dynamic sections (passport/quiz/lexicon) re-render in Bangla; let them
+// re-apply the current language to freshly rendered nodes.
+window.ctgI18n = {
+  getLang: () => currentLang,
+  refresh: () => { if (currentLang === 'en') translateStaticText('en'); }
+};

@@ -3322,3 +3322,21 @@ footer img[src*="ctg-portal-main-logo"],
 [data-theme="dark"] img[src*="ctg-portal-main-logo"] {
   content: url("../icons/ctg-portal-main-logo-dark.png");
 }
+
+/* Passport/quiz audit (v4.4.0): focus visibility + touch targets */
+.p-check-item{min-height:48px}
+.passport-ctrl-btn,.passport-dl-btn,.passport-share-btn,.quiz-opt,.px-chip,.pf-chip,.px-mini-btn{min-height:44px}
+.p-check-item:focus-visible,.quiz-opt:focus-visible,.lex-pill:focus-visible,
+.px-chip:focus-visible,.pf-chip:focus-visible,.px-mini-btn:focus-visible,
+.passport-mode-btn:focus-visible,.passport-ctrl-btn:focus-visible,
+.passport-dl-btn:focus-visible,.passport-share-btn:focus-visible{
+  outline:3px solid var(--signal-amber); outline-offset:2px;
+}
+.svg-zone-node:focus{outline:none}
+.svg-zone-node:focus-visible path{stroke:var(--signal-amber); stroke-width:3}
+.svg-zone-node .w-map-label{pointer-events:none}
+.quiz-feedback{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+@media (max-width:640px){
+  .passport-top-actions .passport-ctrl-btn{flex:1 1 auto}
+  .p-mini-stats{flex-wrap:wrap}
+}
