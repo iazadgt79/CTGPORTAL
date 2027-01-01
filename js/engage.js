@@ -229,6 +229,7 @@ function initCtgEngage() {
             </div>
           </div>`).join('') : '<p class="px-desc">অভিনন্দন! আপনি চট্টগ্রামের সব জায়গা ঘুরে ফেলেছেন।</p>'}
       </div>`;
+    if (window.ctgI18n) window.ctgI18n.refresh();
   }
 
   // ===================================================================
@@ -654,6 +655,7 @@ function initCtgEngage() {
   renderQuizIntro();
   renderEventCountdown();
   document.addEventListener('ctg:langchange', () => {
+    renderPassportExtras();
     renderEventCountdown();
     if (document.getElementById('quizStartBtn')) renderQuizIntro();
     if (window.ctgI18n) window.ctgI18n.refresh();

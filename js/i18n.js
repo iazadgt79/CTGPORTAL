@@ -1771,7 +1771,56 @@ const staticTextEn = {
   "আনুমানিক সময়:": "Approx. time:",
   "বাস ভাড়া:": "Bus fare:",
   "সিএনজি ভাড়া:": "CNG fare:",
-  "রুট:": "Route:"
+  "রুট:": "Route:",
+  /* v4.6.1 residuals: toc/intent chips, passport extras, route/tide labels */
+  "হাসপাতাল": "Hospitals",
+  "হোটেল ও রিসোর্ট": "Hotels & resorts",
+  "ব্লাড ব্যাংক": "Blood banks",
+  "শীতের মেলা ও সৈকত চ্যালেঞ্জ": "Winter Fair & Beach Challenge",
+  "বিজয় মেলা, টিউলিপ বাগান আর শীতের সৈকতে সূর্যাস্ত — শীতেই চট্টগ্রাম সবচেয়ে রঙিন।": "Bijoy Mela, tulip gardens and winter beach sunsets — Chattogram is most colourful in winter.",
+  "বর্ষার ঝর্ণা চ্যালেঞ্জ": "Monsoon Waterfall Challenge",
+  "বর্ষায় ঝর্ণাগুলো পূর্ণ যৌবনে থাকে। পিচ্ছিল পথে সাবধানে ট্রেক করুন।": "Waterfalls are at their fullest in the monsoon. Trek carefully on slippery paths.",
+  "হেমন্তের পাহাড় ও লেক চ্যালেঞ্জ": "Autumn Hill & Lake Challenge",
+  "আকাশ পরিষ্কার, আবহাওয়া আরামদায়ক — পাহাড়ে ওঠা ও লেকে নৌকা ভ্রমণের সেরা সময়।": "Clear skies and comfortable weather — the best time for hill climbs and lake boat rides.",
+  "বৈশাখী ঐতিহ্য চ্যালেঞ্জ": "Boishakhi Heritage Challenge",
+  "জব্বারের বলি খেলা, সিআরবির বৈশাখ আর কর্ণফুলীর সাম্পান — খাঁটি চাটগাঁইয়া বৈশাখ।": "Jabbar's Boli Khela, Boishakh at CRB and Karnaphuli sampans — a true Chatgaiya Boishakh.",
+  "আপনার পরবর্তী গন্তব্য": "Your next destinations",
+  "কীভাবে যাব": "How to get there",
+  "ঘুরেছি": "Visited",
+  "জনপ্রিয় দর্শনীয় স্থান": "Popular place to see",
+  "নতুন অভিজ্ঞতা": "A new experience",
+  "অভিনন্দন! আপনি চট্টগ্রামের সব জায়গা ঘুরে ফেলেছেন।": "Congratulations! You have visited every place in Chattogram.",
+  "নির্বাচিত রুট নির্দেশিকা": "Selected route guide",
+  "লোকাল বাস / টেম্পু / ট্রেন": "Local bus / tempo / train",
+  "যাত্রী টিপস:": "Passenger tip:",
+  "সিএনজি অটোরিকশা (ন্যায্য ভাড়া)": "CNG auto-rickshaw (fair fare)",
+  "ভাড়া যাচাই:": "Fare check:",
+  "স্মার্ট রুট": "Smart route",
+  "জলাবদ্ধতা স্ট্যাটাস:": "Waterlogging status:",
+  "ফ্লাইওভার ও এলিভেটেড রুট অগ্রাধিকার দিন।": "Prefer flyover and elevated routes.",
+  "সকল নিচু সড়ক ও আন্ডারপাস বর্তমানে স্বাভাবিক আছে।": "All low roads and underpasses are currently normal.",
+  "✓ বিআরটিএ ও চট্টগ্রাম স্থানীয় পরিবহন ভাড়ার সর্বশেষ হার অনুযায়ী প্রাক্কলিত।": "✓ Estimated from the latest BRTA and local Chattogram transport fares.",
+  "রুট ও ভাড়া কপি / শেয়ার করুন": "Copy / share route & fare",
+  "ভাড়া সংশোধন দিন": "Suggest a fare correction",
+  "ভারী বৃষ্টি / জলাবদ্ধতা সতর্কতা:": "Heavy rain / waterlogging warning:",
+  "[ডেমো মহড়া মোড] ভারী বৃষ্টি / জলাবদ্ধতা সতর্কতা:": "[Demo drill mode] Heavy rain / waterlogging warning:",
+  "নিচু সড়কে (মুরাদপুর, বহদ্দারহাট, চকবাজার ও আগ্রাবাদ এক্সেস রোড) পানি জমার ঝুঁকি থাকতে পারে। যাতায়াতে": "Low roads (Muradpur, Bahaddarhat, Chawkbazar and Agrabad Access Road) may flood. For travel, consider",
+  "আখতারুজ্জামান ফ্লাইওভার": "Akhtaruzzaman Flyover",
+  "অথবা": "or",
+  "এলিভেটেড এক্সপ্রেসওয়ে": "Elevated Expressway",
+  "বিবেচনা করুন।": ".",
+  "এটি কেবল": "This is only a",
+  "মহড়া (Demo)": "drill (Demo)",
+  "— আসল আবহাওয়া সতর্কতা নয়। নিচু এলাকায় জলজট দেখা দিলে ফ্লাইওভার ও এলিভেটেড এক্সপ্রেসওয়ে বিকল্প হিসেবে সহায়ক।": "— not a real weather warning. If low areas flood, flyovers and the Elevated Expressway help as alternatives.",
+  "বৃষ্টিপাত সতর্কতা (Open-Meteo):": "Rain warning (Open-Meteo):",
+  "ভারী বৃষ্টির সাথে গাণিতিক জোয়ার থাকলে চাক্তাই, মুরাদপুর বা আগ্রাবাদ নিচু এলাকায় জলাবদ্ধতা হতে পারে। রওনার আগে স্থানীয় রাস্তার অবস্থা যাচাই করুন।": "Heavy rain with a mathematical high tide may flood low areas of Chaktai, Muradpur or Agrabad. Check local road conditions before leaving.",
+  "গাণিতিক জোয়ার-ভাটার আনুমানিক হিসাব (কর্ণফুলী):": "Estimated mathematical tide calculation (Karnaphuli):",
+  "সম্ভাব্য জোয়ারের সময় (ঢাকা সময়)": "Possible high-tide window (Dhaka time)",
+  "সম্ভাব্য ভাটার সময় (ঢাকা সময়)": "Possible low-tide window (Dhaka time)",
+  "সতর্কতা: এটি ঘড়ির সময়ভিত্তিক": "Note: this is a clock-based",
+  "আনুমানিক গাণিতিক হিসাব": "mathematical estimate",
+  ", অফিশিয়াল বন্দর/BIWTA লাইভ জোয়ার চার্ট বা সড়ক সেন্সর নয়। প্রকৃত রাস্তা পরিস্থিতি যাচাই করে রওনা দিন।": ", not an official port/BIWTA live tide chart or road sensor. Check actual road conditions before leaving.",
+  "সতর্কতা: এটি অফিশিয়াল বন্দর/BIWTA লাইভ সেন্সর বা ট্র্যাফিক রিপোর্ট নয় — কেবল সাধারণ আনুমানিক ধারণা। ভারী বৃষ্টি হলে স্থানীয়ভাবে জলজট হতে পারে।": "Note: this is not an official port/BIWTA live sensor or traffic report — only a general estimate. Heavy rain may cause local waterlogging."
 };
 
 /**
@@ -1845,6 +1894,28 @@ Object.keys(staticTextEn).forEach(k => { staticTextEnNorm[k.normalize('NFC')] = 
 function staticEnFor(text) {
   const norm = text.normalize('NFC');
   if (Object.prototype.hasOwnProperty.call(staticTextEnNorm, norm)) return staticTextEnNorm[norm];
+  // Label-prefix patterns for combined label+value text nodes (photo
+  // credit, route badges, tide/rain readouts). The value part keeps its
+  // place names; only the UI label and digits are converted.
+  const prefixEn = [
+    ['ছবি:', 'Photo:'],
+    ['আনুমানিক দূরত্ব:', 'Approx. distance:'],
+    ['সময়:', 'Time:'],
+    ['সময়:', 'Time:'],
+    ['বর্তমানে ', 'Currently '],
+    ['ডেমো মহড়া:', 'Demo drill:'],
+    ['ডেমো মহড়া:', 'Demo drill:']
+  ];
+  for (const [bnPrefix, enPrefix] of prefixEn) {
+    if (norm.startsWith(bnPrefix)) {
+      return enPrefix + toEnDigits(norm.slice(bnPrefix.length))
+        .replace(' মিমি বৃষ্টিপাত রেকর্ড হয়েছে — নিচু সড়কে পানি জমতে পারে', ' mm of rain recorded — low roads may flood')
+        .replace(' মিমি বৃষ্টিপাত রেকর্ড হয়েছে — নিচু সড়কে পানি জমতে পারে', ' mm of rain recorded — low roads may flood')
+        .replace(' কিমি', ' km').replace(' মিমি/ঘণ্টা বর্ষণ', ' mm/h rain')
+        .replace(' মিনিট', ' min')
+        .replace(' মিমি বৃষ্টি', ' mm rain');
+    }
+  }
   let converted = toEnDigits(text)
     .replace(' / রাত', ' / night')
     .replace(' / ব্যক্তি', ' / person')

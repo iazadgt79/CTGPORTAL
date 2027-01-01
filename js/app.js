@@ -544,13 +544,29 @@ document.addEventListener('DOMContentLoaded', () => {
       : '');
   }
 
+  // Expand/collapse button label in the current UI language (the static
+  // i18n pass only translates text present at toggle time, so labels set
+  // later by clicks must be language-aware themselves).
+  function expandDirLabel(btn, isCollapsed) {
+    const isEn = window.ctgI18n && window.ctgI18n.getLang() === 'en';
+    if (!isCollapsed) return isEn ? 'Show less ▴' : 'সংক্ষিপ্ত করুন ▴';
+    const bnLabel = btn.dataset.labelExpand || 'সবগুলো দেখুন ▾';
+    if (!isEn) return bnLabel;
+    const enLabels = {
+      'সবগুলো হাসপাতাল দেখুন ▾': 'Show all hospitals ▾',
+      'সবগুলো ডিরেক্টরি লিস্টিং দেখুন (১৪টি বিভাগ) ▾': 'Show all directory listings (14 categories) ▾',
+      'সবগুলো দেখুন ▾': 'Show all ▾'
+    };
+    return enLabels[bnLabel] || 'Show all ▾';
+  }
+
   function expandCollapsibleForElement(el) {
     if (!el) return;
     const collapsedWrap = el.closest('.collapsible-grid-wrap.collapsed, .collapsible-dir-wrap.collapsed');
     if (collapsedWrap) {
       collapsedWrap.classList.remove('collapsed');
       const toggleBtn = document.querySelector(`[data-action="toggleExpandDir"][data-dir-target="${collapsedWrap.id}"]`);
-      if (toggleBtn) toggleBtn.textContent = 'সংক্ষিপ্ত করুন ▴';
+      if (toggleBtn) toggleBtn.textContent = expandDirLabel(toggleBtn, false);
     }
   }
 
@@ -1425,6 +1441,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       </div>
     `;
+    if (window.ctgI18n) window.ctgI18n.refresh();
   };
 
   window.setCommuteRoute = function(fromKey, toKey, btnEl) {
@@ -1776,7 +1793,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (engageLoadPromise) return engageLoadPromise;
     engageLoadPromise = new Promise((resolve) => {
       const s = document.createElement('script');
-      s.src = 'js/engage.js?v=4.6.0';
+      s.src = 'js/engage.js?v=4.6.1';
       s.onload = () => resolve(true);
       s.onerror = () => resolve(false);
       document.head.appendChild(s);
@@ -4160,7 +4177,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const wrapEl = wrapId ? document.getElementById(wrapId) : null;
         if (wrapEl) {
           const isCollapsed = wrapEl.classList.toggle('collapsed');
-          target.textContent = isCollapsed ? (target.dataset.labelExpand || 'সবগুলো দেখুন ▾') : 'সংক্ষিপ্ত করুন ▴';
+          target.textContent = expandDirLabel(target, isCollapsed);
         }
       }
       if (target.closest('.hero-live-dropdown') && heroLiveDropdown) {
