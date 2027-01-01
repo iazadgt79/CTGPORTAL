@@ -7,7 +7,7 @@
  * - Annual event countdown
  * Depends on window.ctgPassportAPI exposed by js/app.js.
  */
-document.addEventListener('DOMContentLoaded', () => {
+function initCtgEngage() {
   'use strict';
 
   const SITE_URL = 'https://ctgportal.gtouchbd.com/';
@@ -687,4 +687,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const btn = document.getElementById('pwaInstallBtn');
     if (btn) btn.style.display = 'none';
   });
-});
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initCtgEngage);
+} else {
+  initCtgEngage();
+}

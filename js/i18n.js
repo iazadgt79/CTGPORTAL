@@ -13,6 +13,8 @@ const translations = {
     nav_group_business: "ব্যবসা",
     nav_group_guides: "গাইড",
     nav_passport: "চট্টগ্রাম পাসপোর্ট",
+    nav_quiz: "কুইজ",
+    nav_lexicon: "অভিধান",
     nav_route: "রুট ও ভাড়া",
     nav_about: "আমাদের সম্পর্কে",
     nav_itihash: "ইতিহাস",
@@ -208,6 +210,8 @@ const translations = {
     nav_group_business: "Business",
     nav_group_guides: "Guides",
     nav_passport: "CTG Passport",
+    nav_quiz: "Dialect Quiz",
+    nav_lexicon: "Dialect Lexicon",
     nav_route: "Routes & Fares",
     nav_about: "About Us",
     nav_itihash: "History",
@@ -1648,6 +1652,7 @@ function setLanguage(lang) {
   // Static body text without data-i18n (cards, labels, directory, ...).
   translateStaticText(lang);
 
+  document.body.classList.toggle('lang-en', lang === 'en');
   document.documentElement.lang = lang === 'en' ? 'en' : 'bn';
   document.title = lang === 'en'
     ? 'Chattogram Portal — Port City Travel & Emergency Guide | Chattogram'

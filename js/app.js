@@ -543,6 +543,23 @@ document.addEventListener('DOMContentLoaded', () => {
       : '');
   }
 
+  function expandCollapsibleForElement(el) {
+    if (!el) return;
+    const collapsedWrap = el.closest('.collapsible-grid-wrap.collapsed, .collapsible-dir-wrap.collapsed');
+    if (collapsedWrap) {
+      collapsedWrap.classList.remove('collapsed');
+      const toggleBtn = document.querySelector(`[data-action="toggleExpandDir"][data-dir-target="${collapsedWrap.id}"]`);
+      if (toggleBtn) toggleBtn.textContent = 'সংক্ষিপ্ত করুন ▴';
+    }
+  }
+
+  document.querySelectorAll('#directory .chip-grid a[href^="#dir-"]').forEach(link => {
+    link.addEventListener('click', () => {
+      const targetEl = document.querySelector(link.getAttribute('href'));
+      expandCollapsibleForElement(targetEl || document.getElementById('directoryListings'));
+    });
+  });
+
   window.handleResultClick = function(actionType, target, modalId) {
     closeSearchModal();
     if (actionType === 'modal' && modalId) {
@@ -552,6 +569,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (actionType === 'scroll' && target) {
       const el = document.querySelector(target);
       if (el) {
+        expandCollapsibleForElement(el);
         el.scrollIntoView({ behavior: 'smooth', block: target.startsWith('#dir-listing-') ? 'center' : 'start' });
         el.classList.remove('section-target-highlight');
         void el.offsetWidth;
@@ -571,12 +589,53 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Search Event Listeners
+  // Search Event Listeners + Hero Live Suggestions
+  const heroLiveDropdown = document.getElementById('heroLiveDropdown');
+  function renderHeroLiveSuggestions(query) {
+    if (!heroLiveDropdown || typeof searchIndex === 'undefined') return;
+    const clean = String(query || '').toLowerCase().trim();
+    if (clean.length < 2) {
+      heroLiveDropdown.classList.remove('open');
+      heroLiveDropdown.innerHTML = '';
+      return;
+    }
+    const matches = searchIndex.filter(it => {
+      const hay = (it.title + ' ' + it.desc + ' ' + it.type + ' ' + (it.keywords || '')).toLowerCase();
+      return hay.includes(clean);
+    }).slice(0, 6);
+
+    if (matches.length === 0) {
+      heroLiveDropdown.classList.remove('open');
+      heroLiveDropdown.innerHTML = '';
+      return;
+    }
+
+    heroLiveDropdown.innerHTML = matches.map(item => `
+      <button type="button" class="hero-live-item" data-action="handleResultClick" data-action-type="${escapeHTML(item.actionType)}" data-target="${escapeHTML(item.target || '')}" data-modal-id="${escapeHTML(item.modalId || '')}">
+        <span>${escapeHTML(item.title)}</span>
+        <span class="hero-live-badge">${escapeHTML(item.type)}</span>
+      </button>
+    `).join('');
+    heroLiveDropdown.classList.add('open');
+  }
+
   if (headerSearchBtn) headerSearchBtn.addEventListener('click', () => openSearchModal());
   if (heroSearchBtn && heroSearchInput) {
-    heroSearchBtn.addEventListener('click', () => openSearchModal(heroSearchInput.value));
+    heroSearchBtn.addEventListener('click', () => {
+      heroLiveDropdown?.classList.remove('open');
+      openSearchModal(heroSearchInput.value);
+    });
+    heroSearchInput.addEventListener('input', (e) => renderHeroLiveSuggestions(e.target.value));
     heroSearchInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') openSearchModal(heroSearchInput.value);
+      if (e.key === 'Enter') {
+        heroLiveDropdown?.classList.remove('open');
+        openSearchModal(heroSearchInput.value);
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (heroLiveDropdown && !e.target.closest('.hero-search-wrapper')) {
+        heroLiveDropdown.classList.remove('open');
+      }
     });
   }
   if (searchModalInput) {
@@ -1695,6 +1754,63 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  let kbLoadPromise = null;
+  function ensureChatbotKbLoaded() {
+    if (window.ctgBotKB) return Promise.resolve(window.ctgBotKB);
+    if (kbLoadPromise) return kbLoadPromise;
+    kbLoadPromise = new Promise((resolve) => {
+      const s = document.createElement('script');
+      s.src = 'js/chatbot-kb.js?v=4.5.0';
+      s.onload = () => resolve(window.ctgBotKB || null);
+      s.onerror = () => resolve(null);
+      document.head.appendChild(s);
+    });
+    return kbLoadPromise;
+  }
+
+  let engageLoadPromise = null;
+  function ensureEngageLoaded() {
+    if (engageLoadPromise) return engageLoadPromise;
+    engageLoadPromise = new Promise((resolve) => {
+      const s = document.createElement('script');
+      s.src = 'js/engage.js?v=4.5.0';
+      s.onload = () => resolve(true);
+      s.onerror = () => resolve(false);
+      document.head.appendChild(s);
+    });
+    return engageLoadPromise;
+  }
+
+  // Idle / Viewport Lazy-Load for Chatbot KB & Engagement Modules (~154KB saved on initial parse)
+  (function setupModuleLazyLoading() {
+    const u = new URLSearchParams(window.location.search);
+    if (u.get('view') || u.get('c') || /passport|quiz|event/i.test(window.location.hash)) {
+      ensureEngageLoaded();
+    } else if ('IntersectionObserver' in window) {
+      const engageTargets = ['#ctg-passport', '#ctg-quiz', '#event']
+        .map(id => document.querySelector(id))
+        .filter(Boolean);
+      if (engageTargets.length) {
+        const obs = new IntersectionObserver((entries) => {
+          if (entries.some(en => en.isIntersecting)) {
+            obs.disconnect();
+            ensureEngageLoaded();
+          }
+        }, { rootMargin: '400px 0px' });
+        engageTargets.forEach(t => obs.observe(t));
+      }
+    }
+    const loadOnIdle = () => {
+      ensureChatbotKbLoaded();
+      ensureEngageLoaded();
+    };
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(loadOnIdle, { timeout: 3500 });
+    } else {
+      setTimeout(loadOnIdle, 2500);
+    }
+  })();
+
   window.toggleCtgChatbot = function(forceState) {
     if (!chatWindow) return;
     const isOpen = typeof forceState === 'boolean' ? forceState : !chatWindow.classList.contains('open');
@@ -1702,6 +1818,7 @@ document.addEventListener('DOMContentLoaded', () => {
     chatWindow.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
 
     if (isOpen) {
+      ensureChatbotKbLoaded();
       if (!chatInitialized) {
         chatInitialized = true;
         appendChatMessage(`
@@ -2022,6 +2139,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   async function askCtgBotHybrid(questionText) {
+    await ensureChatbotKbLoaded();
     if (shouldUseDeterministicOffline(questionText) || !location.protocol.startsWith('http')) {
       setTimeout(() => {
         const res = generateCtgBotResponse(questionText);
@@ -2920,25 +3038,18 @@ document.addEventListener('DOMContentLoaded', () => {
   let checkedCityWardIds = new Set();
   const passportChangeListeners = [];
 
-  // Load saved passport state from localStorage
+  // Load saved passport state from localStorage (clean 0% start for new visitors)
   try {
-    // Respect a saved empty array (user reset) — only seed starter picks
-    // on first visit, and drop stale/unknown ids so counts can't inflate.
     const validDistrictIds = new Set(allPassportItems.map(i => i.id));
     const savedDistrictIds = JSON.parse(localStorage.getItem('ctg_passport_checked') || 'null');
     if (Array.isArray(savedDistrictIds)) {
       savedDistrictIds.forEach(id => { if (validDistrictIds.has(id)) checkedPassportIds.add(id); });
-    } else {
-      ['z_city', 'z_sitakunda', 'n_patenga', 'h_crb', 'f_mezban'].forEach(id => checkedPassportIds.add(id));
     }
 
     const validWardIds = new Set(ctgCityWards.map(w => w.id));
     const savedCityIds = JSON.parse(localStorage.getItem('ctg_city_checked') || 'null');
     if (Array.isArray(savedCityIds)) {
       savedCityIds.forEach(id => { if (validWardIds.has(id)) checkedCityWardIds.add(id); });
-    } else {
-      // Starter selection of iconic city wards
-      ['w1', 'w7', 'w14', 'w15', 'w16', 'w21', 'w24', 'w27', 'w31', 'w32', 'w41'].forEach(id => checkedCityWardIds.add(id));
     }
 
     const savedName = localStorage.getItem('ctg_passport_name') || '';
@@ -4025,6 +4136,18 @@ document.addEventListener('DOMContentLoaded', () => {
         toggleSosModal();
       } else if (act === 'closeSosModal') {
         closeSosModal(e);
+      } else if (act === 'openMobileMenu') {
+        if (topbarNav) topbarNav.classList.toggle('open');
+      } else if (act === 'toggleExpandDir') {
+        const wrapId = target.dataset.dirTarget;
+        const wrapEl = wrapId ? document.getElementById(wrapId) : null;
+        if (wrapEl) {
+          const isCollapsed = wrapEl.classList.toggle('collapsed');
+          target.textContent = isCollapsed ? (target.dataset.labelExpand || 'সবগুলো দেখুন ▾') : 'সংক্ষিপ্ত করুন ▴';
+        }
+      }
+      if (target.closest('.hero-live-dropdown') && heroLiveDropdown) {
+        heroLiveDropdown.classList.remove('open');
       }
     });
 
